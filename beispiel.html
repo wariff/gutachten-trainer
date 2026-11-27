@@ -5,121 +5,251 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gutachten-Trainer Beispiel</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--text:#1d1d1b;--muted:#6b6a66;--accent:#23395d;--mark:#fff4d6;--red:#b3261e;--green:#2e7d32;--border:#e3e1da}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#222;--text:#eee;--muted:#a3a3a3;--accent:#8fb3ff;--mark:#3a3420;--red:#ff8a80;--green:#81c784;--border:#333}}
-:root[data-theme="dark"]{--bg:#161616;--card:#222;--text:#eee;--muted:#a3a3a3;--accent:#8fb3ff;--mark:#3a3420;--red:#ff8a80;--green:#81c784;--border:#333}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
-h1{margin:0;color:var(--accent)}h2{font-size:1.1rem;margin:24px 0 8px}
-.sub,.hint{color:var(--muted)}.hint{font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
-label{display:block;font-weight:600;margin:12px 0 6px}
-select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px}
-.sv{background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:12px}.sv p{margin:0 0 8px}.frage{font-weight:600;margin:0!important}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-button{font:inherit;background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
-button.link{background:none;color:var(--muted);padding:0;text-decoration:underline}
-.punkte{font-size:1.2rem}.punkte strong{font-size:2.2rem;color:var(--accent)}.punkte span{color:var(--muted)}
-.staerken li{color:var(--green)}
-.korrigiert{border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:.95rem}
-.zeile{display:grid;grid-template-columns:32px 1fr 1fr;gap:10px;padding:4px 10px;border-bottom:1px solid var(--border)}
-.zeile:last-child{border-bottom:0}.zeile.markiert{background:var(--mark)}
-.nr{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-.rand{display:flex;flex-direction:column;gap:4px}.rb{color:var(--red);font-size:.85rem}.rb.lob{color:var(--green)}
-.next{border-left:3px solid var(--accent);padding-left:12px}
-.profil{list-style:none;padding:0;margin:8px 0}
-.profil li{display:grid;grid-template-columns:minmax(0,1fr) 2fr 36px;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}
-.bar{height:8px;background:var(--accent);border-radius:4px}
-footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:32px}
-@media (max-width:640px){.zeile{grid-template-columns:28px 1fr}.rand{grid-column:2}}
+:root {
+  --bg: #f4f3ef;
+  --card: #ffffff;
+  --sunk: #f8f7f4;
+  --text: #1d1d1b;
+  --muted: #6b6a66;
+  --accent: #23395d;
+  --accent-soft: #e6ebf3;
+  --mark: #fff4d6;
+  --red: #b3261e;
+  --red-soft: #fdecea;
+  --green: #2e7d32;
+  --green-soft: #e8f3e9;
+  --border: #e3e1da;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131313;
+    --card: #1e1e1e;
+    --sunk: #171717;
+    --text: #ececec;
+    --muted: #a3a3a3;
+    --accent: #8fb3ff;
+    --accent-soft: #24304a;
+    --mark: #3a3420;
+    --red: #ff8a80;
+    --red-soft: #3a2220;
+    --green: #81c784;
+    --green-soft: #1f3321;
+    --border: #2f2f2f;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1180px; margin: 0 auto; padding: 28px 16px 56px; }
+header { margin-bottom: 8px; }
+h1 { margin: 0; color: var(--accent); font-size: 1.8rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+h3 { font-size: 0.95rem; margin: 20px 0 8px; }
+.sub, .hint, footer { color: var(--muted); }
+.sub { margin: 4px 0 0; }
+.hint { font-size: 0.85rem; }
+footer { font-size: 0.8rem; margin-top: 32px; text-align: center; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-top: 16px;
+}
+.kopf { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.kopf h2 { margin: 0; }
+
+/* Schritte */
+.schritte { display: flex; gap: 8px; list-style: none; padding: 0; margin: 20px 0 0; flex-wrap: wrap; }
+.schritte li {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 6px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); font-size: 0.9rem;
+}
+.schritte .kreis {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--sunk); font-size: 0.8rem; font-weight: 700;
+}
+.schritte li.aktiv { color: var(--text); border-color: var(--accent); }
+.schritte li.aktiv .kreis { background: var(--accent); color: var(--card); }
+.schritte li.fertig .kreis { background: var(--green); color: var(--card); }
+
+/* Buttons */
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primaer {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: var(--card);
+  border-radius: 10px; padding: 11px 22px; font-weight: 600;
+  transition: transform 0.1s, filter 0.15s;
+}
+.primaer:not(:disabled):hover { filter: brightness(1.1); }
+.primaer:not(:disabled):active { transform: translateY(1px); }
+button.link { color: var(--muted); padding: 0; text-decoration: underline; font-size: 0.85rem; }
+
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 5px 12px; border-radius: 999px; font-size: 0.85rem;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.chip:hover { color: var(--text); }
+.chip.an { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* Fallkarten */
+.faelle { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.fallkarte {
+  display: flex; flex-direction: column; gap: 2px; text-align: left;
+  padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--sunk);
+  transition: border-color 0.15s, background 0.15s;
+}
+.fallkarte:hover { border-color: var(--muted); }
+.fallkarte.an { border-color: var(--accent); background: var(--accent-soft); }
+.fallkarte .gebiet { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.fallkarte .titel { font-weight: 600; }
+.fallkarte .meta { font-size: 0.8rem; color: var(--muted); }
+.fallkarte.eigen { border-style: dashed; }
+
+/* Arbeitsbereich */
+.arbeitsbereich { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+.arbeitsbereich .card { margin-top: 16px; }
+.sachverhalt { position: sticky; top: 16px; }
+.sachverhalt p { margin: 0 0 12px; }
+.frage { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-weight: 600; }
+.frage span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); }
+.spick { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.9rem; }
+.spick summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.spick ol { padding-left: 20px; margin: 8px 0; }
+
+label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 12px; }
+textarea, input {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+  font: inherit; font-weight: 400; color: var(--text);
+  background: var(--sunk); border: 1px solid var(--border); border-radius: 10px;
+}
+textarea:focus, input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.speicher { font-size: 0.8rem; color: var(--muted); }
+.speicher.ok { color: var(--green); }
+.toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.baustein {
+  font-size: 0.8rem; padding: 4px 10px; border-radius: 8px;
+  background: var(--sunk); border: 1px solid var(--border);
+}
+.baustein:hover { border-color: var(--accent); color: var(--accent); }
+.editor textarea {
+  margin: 0; min-height: 380px; resize: vertical;
+  line-height: 1.7; font-size: 0.98rem; background: var(--card);
+}
+.absatz { margin: 6px 0 0; }
+.fortschritt { height: 4px; background: var(--sunk); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.fortschritt span { display: block; height: 100%; background: var(--muted); transition: width 0.2s; }
+.fortschritt span.ok { background: var(--green); }
+.aktion { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.taste { opacity: 0.7; }
+.fehler { color: var(--red); background: var(--red-soft); padding: 10px 12px; border-radius: 10px; margin: 12px 0 0; }
+
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: drehen 0.8s linear infinite;
+}
+@keyframes drehen { to { transform: rotate(360deg); } }
+.laden .skeleton { height: 14px; border-radius: 6px; background: var(--sunk); margin-bottom: 10px; animation: puls 1.2s ease-in-out infinite; }
+.w30 { width: 30%; } .w70 { width: 70%; } .w90 { width: 90%; }
+@keyframes puls { 50% { opacity: 0.5; } }
+
+/* Ergebnis */
+.ergebnis-kopf { display: flex; gap: 20px; align-items: center; }
+.ring {
+  --p: 0;
+  flex: none; width: 104px; height: 104px; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  background:
+    radial-gradient(closest-side, var(--card) 80%, transparent 81%),
+    conic-gradient(var(--accent) calc(var(--p) * 1%), var(--sunk) 0);
+}
+.ring strong { font-size: 2rem; line-height: 1; color: var(--accent); }
+.ring span { font-size: 0.75rem; color: var(--muted); }
+.note { font-size: 1.15rem; font-weight: 700; text-transform: capitalize; }
+.votum { margin: 4px 0; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.box { border-radius: 12px; padding: 12px 16px; }
+.box h3 { margin: 0 0 6px; }
+.box ul { margin: 0; padding-left: 18px; }
+.box.gut { background: var(--green-soft); }
+.box.gut h3 { color: var(--green); }
+.box.schwach { background: var(--red-soft); }
+.box.schwach h3 { color: var(--red); }
+.anz { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+
+.korrigiert { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.zeile {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 0.85fr); gap: 12px;
+  padding: 6px 12px; border-bottom: 1px solid var(--border); font-size: 0.95rem;
+  transition: background 0.15s;
+}
+.zeile:last-child { border-bottom: 0; }
+.zeile.markiert { background: var(--mark); }
+.zeile.lobzeile { background: var(--green-soft); }
+.zeile.aktiv { box-shadow: inset 3px 0 0 var(--accent); }
+.nr { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: 0.85rem; padding-top: 1px; }
+.text { white-space: pre-wrap; }
+.rand { display: flex; flex-direction: column; gap: 6px; }
+.rb { font-size: 0.85rem; color: var(--red); border-left: 2px solid currentColor; padding-left: 8px; }
+.rb b { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.02em; }
+.rb.lob { color: var(--green); }
+
+.next { margin-top: 20px; padding: 16px; border-radius: 12px; background: var(--accent-soft); }
+.next b { color: var(--accent); }
+.next p { margin: 4px 0 12px; }
+
+.profil { list-style: none; padding: 0; margin: 0 0 12px; }
+.profil li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 2fr) 36px; align-items: center; gap: 12px; padding: 5px 0; font-size: 0.9rem; }
+.balken { display: block; height: 8px; background: var(--sunk); border-radius: 4px; overflow: hidden; }
+.balken span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+
+@media (max-width: 860px) {
+  .arbeitsbereich { grid-template-columns: 1fr; gap: 0; }
+  .sachverhalt { position: static; }
+  .editor textarea { min-height: 280px; }
+}
+@media (max-width: 640px) {
+  .zwei { grid-template-columns: 1fr; }
+  .ergebnis-kopf { flex-direction: column; align-items: flex-start; }
+  .zeile { grid-template-columns: 26px minmax(0, 1fr); }
+  .rand { grid-column: 2; }
+  .taste { display: none; }
+  .primaer { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (max-width: 640px) {
+  .faelle { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -20px; padding-inline: 20px; }
+  .fallkarte { flex: 0 0 72%; scroll-snap-align: start; }
+}
+
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Gutachten-Trainer</h1>
-    <p class="sub">Schreib deine Lösung selbst. Die KI korrigiert wie ein Korrektor: Randbemerkungen, Punkte, Fehlerprofil.</p>
-  </header>
-
-  <section class="card">
-    <label>Fall
-      <select disabled><option>Zivilrecht – BGB AT: Das Fahrrad</option></select>
-    </label>
-    <div class="sv">
-      <p>A bietet B per WhatsApp sein gebrauchtes Fahrrad für 300 € an. B antwortet: „Abgemacht, ich hole es morgen.“ Am nächsten Tag will A das Rad nicht mehr hergeben, weil C ihm 400 € geboten hat.</p>
-      <p class="frage">Kann B von A die Übereignung und Übergabe des Fahrrads verlangen?</p>
-    </div>
-    <label>Deine Lösung im Gutachtenstil
-      <textarea rows="9" readonly id="loesung"></textarea>
-    </label>
-    <div class="row">
-      <span class="hint" id="zeichen"></span>
-      <button disabled>Korrigiert ✓</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="punkte"><strong>8</strong> Punkte <span>(befriedigend)</span></div>
-    <p>Die Lösung erkennt die richtige Anspruchsgrundlage und prüft Angebot und Annahme sauber im Gutachtenstil. Die Definition der Willenserklärung fehlt jedoch, und der Rechtsbindungswille wird nur behauptet. Das Angebot des C wird angesprochen, aber nicht rechtlich eingeordnet.</p>
-    <ul class="staerken">
-      <li>Klarer Obersatz mit korrekter Anspruchsgrundlage (§ 433 I 1 BGB)</li>
-      <li>Konsequente Trennung von Angebot und Annahme</li>
-    </ul>
-
-    <h2>Deine Lösung mit Randbemerkungen</h2>
-    <div class="korrigiert" id="korrigiert"></div>
-
-    <p class="next"><b>Nächster Schritt:</b> Formuliere für jedes Tatbestandsmerkmal zuerst eine Definition, bevor du subsumierst. Übe das an der Willenserklärung (objektiver und subjektiver Tatbestand).</p>
-    <p class="hint">Verlauf bei diesem Fall: 5 → 8 Punkte</p>
-  </section>
-
-  <section class="card">
-    <h2 style="margin-top:0">Dein Fehlerprofil</h2>
-    <p class="hint">4 korrigierte Versuche (lokal gespeichert)</p>
-    <ul class="profil" id="profil"></ul>
-    <button class="link" disabled>Profil zurücksetzen</button>
-  </section>
-
-  <footer>Beispielansicht mit statischen Daten. Lernwerkzeug, keine Rechtsberatung. Punktzahlen sind Schätzungen.</footer>
-</main>
-<script>
-const loesung = [
-  "B könnte gegen A einen Anspruch auf Übereignung und Übergabe des Fahrrads aus § 433 I 1 BGB haben.",
-  "Dazu müsste ein wirksamer Kaufvertrag zwischen A und B zustande gekommen sein.",
-  "Ein Kaufvertrag kommt durch zwei übereinstimmende Willenserklärungen zustande.",
-  "Die WhatsApp-Nachricht des A ist ein Angebot.",
-  "A wollte sich rechtlich binden und hat Kaufsache und Preis genannt.",
-  "B müsste das Angebot angenommen haben. B schreibt „Abgemacht“, damit stimmt er vorbehaltlos zu.",
-  "Die Annahme ist A auch zugegangen.",
-  "Dass C mehr bietet, ändert daran nichts.",
-  "Also ist ein Kaufvertrag zustande gekommen.",
-  "B hat gegen A einen Anspruch aus § 433 I 1 BGB."
-];
-const rb = {
-  1: [["lob", "Sauberer Obersatz mit Anspruchsgrundlage."]],
-  3: [["Definition fehlt/falsch", "Was ist eine Willenserklärung? Definition fehlt."]],
-  4: [["Urteilsstil statt Gutachtenstil", "Ergebnis vorweggenommen – hier ist der Konjunktiv angebracht."]],
-  5: [["Subsumtion zu dünn", "Rechtsbindungswille nur behauptet. Woraus folgt er?"]],
-  7: [["Subsumtion zu dünn", "Zugang unter Abwesenden: Norm nennen (§ 130 I 1 BGB)."]],
-  8: [["Materiell-rechtlicher Fehler", "Warum ändert es nichts? Bindung an das Angebot (§ 145 BGB) ansprechen."]]
-};
-const profil = [["Subsumtion zu dünn", 7], ["Definition fehlt/falsch", 5], ["Urteilsstil statt Gutachtenstil", 3], ["Obersatz fehlt/unpräzise", 1]];
-
-const ta = document.getElementById("loesung");
-ta.value = loesung.join("\n");
-document.getElementById("zeichen").textContent = ta.value.length + " Zeichen";
-
-const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-document.getElementById("korrigiert").innerHTML = loesung.map((z, i) => {
-  const r = rb[i + 1] || [];
-  return `<div class="zeile ${r.length ? "markiert" : ""}"><span class="nr">${i + 1}</span><span class="text">${esc(z)}</span><span class="rand">${
-    r.map(([k, t]) => k === "lob" ? `<span class="rb lob">${esc(t)}</span>` : `<span class="rb"><b>${esc(k)}: </b>${esc(t)}</span>`).join("")
-  }</span></div>`;
-}).join("");
-
-document.getElementById("profil").innerHTML = profil.map(([k, n]) =>
-  `<li><span>${k}</span><span class="bar" style="width:${Math.min(100, n * 12)}%"></span><span>${n}×</span></li>`).join("");
-</script>
+<main><header><h1>Gutachten-Trainer</h1><p class="sub">Schreib deine Lösung selbst – die KI korrigiert wie ein Korrektor: Randbemerkungen, Punkte, Fehlerprofil.</p></header><ol class="schritte" aria-label="Fortschritt"><li class="fertig"><span class="kreis">✓</span>Fall wählen</li><li class="fertig"><span class="kreis">✓</span>Lösung schreiben</li><li class="aktiv"><span class="kreis">3</span>Korrektur lesen</li></ol><section class="card" aria-labelledby="h-fall"><div class="kopf"><h2 id="h-fall">1 · Fall wählen</h2><div class="chips" role="tablist"><button role="tab" aria-selected="true" class="chip an">Alle</button><button role="tab" aria-selected="false" class="chip ">Zivilrecht</button><button role="tab" aria-selected="false" class="chip ">Strafrecht</button><button role="tab" aria-selected="false" class="chip ">Öffentliches Recht</button></div></div><div class="faelle"><button class="fallkarte an" aria-pressed="true"><span class="gebiet">Zivilrecht – BGB AT</span><span class="titel">Das Fahrrad</span><span class="meta">Bestwert 8 P.</span></button><button class="fallkarte " aria-pressed="false"><span class="gebiet">Strafrecht – BT</span><span class="titel">Das Handy in der Mensa</span><span class="meta">Noch nicht bearbeitet</span></button><button class="fallkarte " aria-pressed="false"><span class="gebiet">Öffentliches Recht – Grundrechte</span><span class="titel">Die spontane Demo</span><span class="meta">Noch nicht bearbeitet</span></button><button class="fallkarte " aria-pressed="false"><span class="gebiet">Zivilrecht – BGB AT</span><span class="titel">Der Taschengeld-Kauf</span><span class="meta">Noch nicht bearbeitet</span></button><button class="fallkarte " aria-pressed="false"><span class="gebiet">Zivilrecht – Deliktsrecht</span><span class="titel">Der Fußball und die Scheibe</span><span class="meta">Noch nicht bearbeitet</span></button><button class="fallkarte " aria-pressed="false"><span class="gebiet">Strafrecht – AT</span><span class="titel">Die Ohrfeige im Club</span><span class="meta">Noch nicht bearbeitet</span></button><button class="fallkarte " aria-pressed="false"><span class="gebiet">Öffentliches Recht – Verwaltungsrecht AT</span><span class="titel">Die Sperrstunde</span><span class="meta">Noch nicht bearbeitet</span></button><button class="fallkarte eigen " aria-pressed="false"><span class="gebiet">Eigener Fall</span><span class="titel">+ Sachverhalt einfügen</span><span class="meta">z. B. aus Übungsheft oder AG</span></button></div></section><div class="arbeitsbereich"><aside class="card sachverhalt" aria-labelledby="h-sv"><h2 id="h-sv">Sachverhalt</h2><p>A bietet B per WhatsApp sein gebrauchtes Fahrrad für 300 € an. B antwortet: „Abgemacht, ich hole es morgen.“ Am nächsten Tag will A das Rad nicht mehr hergeben, weil C ihm 400 € geboten hat.</p><p class="frage"><span>Fallfrage</span>Kann B von A die Übereignung und Übergabe des Fahrrads verlangen?</p><details class="spick"><summary>Spickzettel Gutachtenstil</summary><ol><li><b>Obersatz</b> – Was wird geprüft? Im Konjunktiv.</li><li><b>Definition</b> – Abstrakte Bedeutung des Merkmals.</li><li><b>Subsumtion</b> – Sachverhalt unter die Definition fassen.</li><li><b>Ergebnis</b> – Zwischenergebnis im Indikativ.</li></ol><p class="hint">Unproblematisches darf kurz im Feststellungsstil abgehandelt werden.</p></details></aside><section class="card editor-card" aria-labelledby="h-loesung"><div class="kopf"><h2 id="h-loesung">2 · Deine Lösung</h2><span class="speicher ok">✓ Entwurf gespeichert</span></div><div class="toolbar" aria-label="Formulierungsbausteine"><button class="baustein" title="Hypothese im Konjunktiv">+ Obersatz</button><button class="baustein" title="Problem einleiten">+ Fraglich</button><button class="baustein" title="Begriff abstrakt definieren">+ Definition</button><button class="baustein" title="Sachverhalt unter Definition fassen">+ Subsumtion</button><button class="baustein" title="Zwischenergebnis im Indikativ">+ Ergebnis</button></div><div class="editor"><textarea id="loesung" spellcheck="true" placeholder="B könnte gegen A einen Anspruch auf … aus § … haben.
+Dazu müsste …" aria-label="Deine Lösung im Gutachtenstil">B könnte gegen A einen Anspruch auf Übereignung und Übergabe des Fahrrads aus § 433 I 1 BGB haben.
+Dazu müsste ein wirksamer Kaufvertrag zwischen A und B zustande gekommen sein.
+Ein Kaufvertrag kommt durch zwei übereinstimmende Willenserklärungen zustande.
+Die WhatsApp-Nachricht des A ist ein Angebot.
+A wollte sich rechtlich binden und hat Kaufsache und Preis genannt.
+B schreibt „Abgemacht“, damit stimmt er vorbehaltlos zu.
+Dass C mehr bietet, ändert daran nichts.
+B hat gegen A einen Anspruch aus § 433 I 1 BGB.</textarea></div><p class="hint absatz">Tipp: Jeder Absatz wird als eigene Zeile nummeriert – so landen die Randbemerkungen genau dort.</p><div class="fortschritt" aria-hidden="true"><span style="width: 100%;" class="ok"></span></div><div class="aktion"><span class="hint">516 Zeichen · 8 Zeilen<span class="taste"> · Strg/⌘ + Enter</span></span><button class="primaer">Erneut korrigieren</button></div></section></div><section class="card ergebnis" aria-labelledby="h-ergebnis"><h2 id="h-ergebnis">3 · Korrektur</h2><div class="ergebnis-kopf"><div class="ring" style="--p: 44.44444444444444;"><strong>8</strong><span>von 18</span></div><div><div class="note">befriedigend</div><p class="votum">Die Lösung erkennt die richtige Anspruchsgrundlage und trennt Angebot und Annahme sauber. Die Definition der Willenserklärung fehlt, der Rechtsbindungswille wird nur behauptet, und das Angebot des C wird nicht rechtlich eingeordnet.</p></div></div><div class="zwei"><div class="box gut"><h3>Das war gut</h3><ul><li>Klarer Obersatz mit § 433 I 1 BGB</li><li>Angebot und Annahme sauber getrennt</li></ul></div><div class="box schwach"><h3>Daran arbeiten</h3><ul><li>Definition fehlt/falsch <span class="anz">1×</span></li><li>Urteilsstil statt Gutachtenstil <span class="anz">1×</span></li><li>Subsumtion zu dünn <span class="anz">1×</span></li><li>Materiell-rechtlicher Fehler <span class="anz">1×</span></li></ul></div></div><h3>Deine Lösung mit Randbemerkungen</h3><div class="korrigiert"><div class="zeile lobzeile "><span class="nr">1</span><span class="text">B könnte gegen A einen Anspruch auf Übereignung und Übergabe des Fahrrads aus § 433 I 1 BGB haben.</span><span class="rand"><span class="rb lob"><b>👍 Gut</b>Sauberer Obersatz mit Anspruchsgrundlage.</span></span></div><div class="zeile  "><span class="nr">2</span><span class="text">Dazu müsste ein wirksamer Kaufvertrag zwischen A und B zustande gekommen sein.</span><span class="rand"></span></div><div class="zeile markiert "><span class="nr">3</span><span class="text">Ein Kaufvertrag kommt durch zwei übereinstimmende Willenserklärungen zustande.</span><span class="rand"><span class="rb "><b>Definition fehlt/falsch</b>Was ist eine Willenserklärung? Definition fehlt.</span></span></div><div class="zeile markiert "><span class="nr">4</span><span class="text">Die WhatsApp-Nachricht des A ist ein Angebot.</span><span class="rand"><span class="rb "><b>Urteilsstil statt Gutachtenstil</b>Ergebnis vorweggenommen – hier ist der Konjunktiv angebracht.</span></span></div><div class="zeile markiert "><span class="nr">5</span><span class="text">A wollte sich rechtlich binden und hat Kaufsache und Preis genannt.</span><span class="rand"><span class="rb "><b>Subsumtion zu dünn</b>Rechtsbindungswille nur behauptet. Woraus folgt er?</span></span></div><div class="zeile  "><span class="nr">6</span><span class="text">B schreibt „Abgemacht“, damit stimmt er vorbehaltlos zu.</span><span class="rand"></span></div><div class="zeile markiert aktiv"><span class="nr">7</span><span class="text">Dass C mehr bietet, ändert daran nichts.</span><span class="rand"><span class="rb "><b>Materiell-rechtlicher Fehler</b>Warum ändert das Angebot des C nichts? Bindung an das Angebot (§ 145 BGB).</span></span></div><div class="zeile  "><span class="nr">8</span><span class="text">B hat gegen A einen Anspruch aus § 433 I 1 BGB.</span><span class="rand"></span></div></div><div class="next"><b>Dein nächster Schritt</b><p>Formuliere für jedes Tatbestandsmerkmal zuerst eine Definition, bevor du subsumierst. Übe das an der Willenserklärung.</p><button class="primaer">Lösung überarbeiten</button></div></section><section class="card" aria-labelledby="h-profil"><div class="kopf"><h2 id="h-profil">Dein Fehlerprofil</h2><span class="hint">1 Versuche · nur in diesem Browser</span></div><ul class="profil"><li><span>Urteilsstil statt Gutachtenstil</span><span class="balken"><span style="width: 100%;"></span></span><span class="anz">1×</span></li><li><span>Definition fehlt/falsch</span><span class="balken"><span style="width: 100%;"></span></span><span class="anz">1×</span></li><li><span>Subsumtion zu dünn</span><span class="balken"><span style="width: 100%;"></span></span><span class="anz">1×</span></li><li><span>Materiell-rechtlicher Fehler</span><span class="balken"><span style="width: 100%;"></span></span><span class="anz">1×</span></li></ul><button class="link">Profil zurücksetzen</button></section><footer>Lernwerkzeug, keine Rechtsberatung. Punktzahlen sind Schätzungen. Nicht für Prüfungsleistungen verwenden.</footer></main>
 </body>
 </html>
