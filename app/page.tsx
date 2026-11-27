@@ -1,8 +1,6 @@
-import { FAELLE } from "@/lib/faelle";
-import Trainer, { OeffentlicherFall } from "./Trainer";
+import { oeffentlicheFaelle } from "@/lib/faelle";
+import Start from "./Start";
 
 export default function Page() {
-  // Lösungsskizzen bleiben auf dem Server.
-  const faelle: OeffentlicherFall[] = FAELLE.map(({ loesungsskizze: _, ...f }) => f);
-  return <Trainer faelle={faelle} />;
+  return <Start faelle={oeffentlicheFaelle()} />;
 }

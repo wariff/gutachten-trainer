@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Korrektur } from "./korrektur";
+
+export type Profil = Record<string, number>;
+export type Verlauf = Record<string, { punkte: number; datum: string }[]>;
+
+export const KEYS = {
+  profil: "gutachten-trainer:fehlerprofil",
+  verlauf: "gutachten-trainer:verlauf",
+  letzter: "gutachten-trainer:letzter-fall",
+  menu: "gutachten-trainer:menu-eingeklappt",
+  gruppen: "gutachten-trainer:menu-gruppen",
+  entwurf: (fallId: string) => `gutachten-trainer:entwurf:${fallId}`,
+};
+
+export function lese<T>(key: string, fallback: T): T {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+export function schreibe(key: string, wert: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(wert));
+  } catch {
+    /* Speicher nicht verfügbar */
+  }
+}
+
+const EVENT = "gutachten-trainer:lernstand";
+const melde = () => window.dispatchEvent(new Event(EVENT));
+
+export function hatEntwurf(fallId: string) {
+  return lese<string>(KEYS.entwurf(fallId), "").trim().length > 0;
+}
+
+/** Gemeinsamer Lernstand (Profil, Verlauf, letzter Fall) – synchron über alle Komponenten und Tabs. */
+export function useLernstand() {
+  const [profil, setProfil] = useState<Profil>({});
+  const [verlauf, setVerlauf] = useState<Verlauf>({});
+  const [letzter, setLetzter] = useState<string | null>(null);
+  const [geladen, setGeladen] = useState(false);
+
+  useEffect(() => {
+    const lade = () => {
+      setProfil(lese(KEYS.profil, {}));
+      setVerlauf(lese(KEYS.verlauf, {}));
+      setLetzter(lese<string | null>(KEYS.letzter, null));
+      setGeladen(true);
+    };
+    lade();
+    window.addEventListener(EVENT, lade);
+    window.addEventListener("storage", lade);
+    return () => {
+      window.removeEventListener(EVENT, lade);
+      window.removeEventListener("storage", lade);
+    };
+  }, []);
+
+  function speichereKorrektur(fallId: string, k: Korrektur) {
+    const p = lese<Profil>(KEYS.profil, {});
+    for (const r of k.randbemerkungen) if (r.kategorie !== "lob") p[r.kategorie] = (p[r.kategorie] || 0) + 1;
+    p.__versuche = (p.__versuche || 0) + 1;
+    const v = lese<Verlauf>(KEYS.verlauf, {});
+    v[fallId] = [...(v[fallId] || []), { punkte: k.punkte, datum: new Date().toISOString() }].slice(-20);
+    schreibe(KEYS.profil, p);
+    schreibe(KEYS.verlauf, v);
+    melde();
+  }
+
+  function merkeLetzten(fallId: string) {
+    schreibe(KEYS.letzter, fallId);
+    melde();
+  }
+
+  function zuruecksetzen() {
+    schreibe(KEYS.profil, {});
+    schreibe(KEYS.verlauf, {});
+    melde();
+  }
+
+  const bestwert = (id: string) => (verlauf[id]?.length ? Math.max(...verlauf[id].map((x) => x.punkte)) : null);
+
+  return { profil, verlauf, letzter, geladen, bestwert, speichereKorrektur, merkeLetzten, zuruecksetzen };
+}
+
+export const meldeEntwurf = melde;

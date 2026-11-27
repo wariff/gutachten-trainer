@@ -1,0 +1,84 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import type { OeffentlicherFall } from "@/lib/faelle";
+import { gebiet, unterGebiet } from "@/lib/format";
+import { hatEntwurf, useLernstand } from "@/lib/speicher";
+
+type Status = "alle" | "offen" | "bearbeitet";
+
+export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) {
+  const { verlauf, bestwert, geladen } = useLernstand();
+  const [filter, setFilter] = useState("Alle");
+  const [status, setStatus] = useState<Status>("alle");
+  const [suche, setSuche] = useState("");
+  const gebiete = ["Alle", ...Array.from(new Set(faelle.map((f) => gebiet(f.rechtsgebiet))))];
+
+  const liste = faelle.filter((f) => {
+    if (filter !== "Alle" && gebiet(f.rechtsgebiet) !== filter) return false;
+    const fertig = !!verlauf[f.id]?.length;
+    if (status === "offen" && fertig) return false;
+    if (status === "bearbeitet" && !fertig) return false;
+    return !suche || `${f.titel} ${f.rechtsgebiet} ${f.sachverhalt}`.toLowerCase().includes(suche.toLowerCase());
+  });
+
+  return (
+    <>
+      <header className="seitenkopf">
+        <div className="eyebrow">Fallbibliothek</div>
+        <h1>Alle Fälle</h1>
+        <p className="lead">Kurze Fälle zu den Grundlagen – jeweils mit vertraulicher Lösungsskizze als Maßstab für die Korrektur.</p>
+      </header>
+
+      <div className="filterleiste">
+        <div className="chips" role="tablist" aria-label="Rechtsgebiet">
+          {gebiete.map((g) => (
+            <button key={g} role="tab" aria-selected={filter === g} className={`chip ${filter === g ? "an" : ""}`} onClick={() => setFilter(g)}>
+              {g}
+            </button>
+          ))}
+        </div>
+        <div className="filter-rechts">
+          <select value={status} onChange={(e) => setStatus(e.target.value as Status)} aria-label="Status">
+            <option value="alle">Alle Status</option>
+            <option value="offen">Offen</option>
+            <option value="bearbeitet">Bearbeitet</option>
+          </select>
+          <input className="suchfeld" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Suchen …" aria-label="Fälle durchsuchen" />
+        </div>
+      </div>
+
+      <div className="fallgitter">
+        {liste.map((f) => {
+          const bw = bestwert(f.id);
+          const versuche = verlauf[f.id]?.length ?? 0;
+          const entwurf = geladen && bw === null && hatEntwurf(f.id);
+          return (
+            <Link key={f.id} href={`/fall/${f.id}`} className="fallkarte">
+              <span className="fk-kopf">
+                <span className="label">{gebiet(f.rechtsgebiet)}</span>
+                <span className={`status ${bw !== null ? (bw >= 7 ? "gut" : "mittel") : entwurf ? "entwurf" : ""}`}>
+                  {bw !== null ? `${bw} P.` : entwurf ? "Entwurf" : "Offen"}
+                </span>
+              </span>
+              <strong>{f.titel}</strong>
+              <span className="fk-unter">{unterGebiet(f.rechtsgebiet)}</span>
+              <span className="fk-text">{f.sachverhalt}</span>
+              <span className="fk-fuss">
+                {versuche ? `${versuche} Versuch${versuche > 1 ? "e" : ""}` : "Noch nicht bearbeitet"}
+                <span className="kachel-pfeil">→</span>
+              </span>
+            </Link>
+          );
+        })}
+        <Link href="/fall/eigen" className="fallkarte eigen">
+          <span className="label">Eigener Fall</span>
+          <strong>+ Sachverhalt einfügen</strong>
+          <span className="fk-text">Aus Übungsheft, AG oder Skript. Ohne Lösungsskizze sind die Punkte unsicherer.</span>
+        </Link>
+      </div>
+      {!liste.length && <p className="leer">Keine Fälle für diese Auswahl.</p>}
+    </>
+  );
+}

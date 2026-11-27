@@ -24,6 +24,27 @@ npm run dev                  # http://localhost:3000
 
 Repo importieren → Umgebungsvariable `ANTHROPIC_API_KEY` setzen → Deploy.
 
+## Seiten
+
+| Pfad | Inhalt |
+|---|---|
+| `/` | Start: Weitermachen, Empfehlung, Fortschritt, Fokus-Tipp |
+| `/faelle` | Fallbibliothek mit Filter, Status und Suche |
+| `/fall/[id]` | Training: Sachverhalt, Editor, Korrektur (`/fall/eigen` für eigenen Sachverhalt) |
+| `/profil` | Fehlerprofil, Kennzahlen, Verlauf je Fall |
+| `/leitfaden` | Gutachtenstil in vier Schritten, Fehlerkategorien |
+| `/ueber` | FAQ, Datenschutz, Grenzen |
+
+Menü: einklappbar (`Strg/⌘ + B`), Suche (`/`), Fälle blättern (`Alt + ↑/↓`).
+
+## Demo ohne Server
+
+`npm run demo` erzeugt `beispiel.html` – eine klickbare Einzeldatei mit allen Seiten. Die Korrektur ist dort simuliert, es wird nichts versendet.
+
+## Logo
+
+GT-Monogramm: Der Kopf des T bildet den Querbalken im Bauch des G. Dateien: `public/brand/logo-gt.svg` (hell), `public/brand/logo-gt-kachel.svg` und `app/icon.svg` (App-Icon/Favicon), Komponente `app/Logo.tsx`.
+
 ## Struktur
 
 | Datei | Zweck |
@@ -32,7 +53,9 @@ Repo importieren → Umgebungsvariable `ANTHROPIC_API_KEY` setzen → Deploy.
 | `lib/korrektur.ts` | System-Prompt, Bewertungsschema, Fehlerkategorien |
 | `lib/ratelimit.ts` | Rate-Limit pro IP (`RATE_LIMIT_PRO_STUNDE`, optional Upstash) |
 | `app/api/korrektur/route.ts` | API-Route: ruft Claude mit erzwungenem Tool-Output auf |
-| `app/Trainer.tsx` | Oberfläche: Editor, Randbemerkungen, Fehlerprofil |
+| `app/Shell.tsx` | Rahmen mit Seitenmenü (Suche, Gruppen, Einklappen, Tastenkürzel) |
+| `app/fall/[id]/Training.tsx` | Editor, Randbemerkungen, Ergebnis |
+| `lib/speicher.ts` | Lernstand im Browser (Profil, Verlauf, Entwürfe) |
 
 ## Nächste Schritte
 

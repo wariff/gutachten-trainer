@@ -130,3 +130,10 @@ Typische Fehler: Merkmale nur aufgezählt ohne Definition, Regelung vs. bloßer 
 export function findeFall(id: string) {
   return FAELLE.find((f) => f.id === id);
 }
+
+export type OeffentlicherFall = Omit<Fall, "loesungsskizze">;
+
+/** Fälle ohne Lösungsskizze – nur diese dürfen an den Browser. */
+export function oeffentlicheFaelle(): OeffentlicherFall[] {
+  return FAELLE.map(({ loesungsskizze: _, ...f }) => f);
+}
