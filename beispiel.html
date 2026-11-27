@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutachten-Trainer Beispiel</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--text:#1d1d1b;--muted:#6b6a66;--accent:#23395d;--mark:#fff4d6;--red:#b3261e;--green:#2e7d32;--border:#e3e1da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#222;--text:#eee;--muted:#a3a3a3;--accent:#8fb3ff;--mark:#3a3420;--red:#ff8a80;--green:#81c784;--border:#333}}
+:root[data-theme="dark"]{--bg:#161616;--card:#222;--text:#eee;--muted:#a3a3a3;--accent:#8fb3ff;--mark:#3a3420;--red:#ff8a80;--green:#81c784;--border:#333}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0;color:var(--accent)}h2{font-size:1.1rem;margin:24px 0 8px}
+.sub,.hint{color:var(--muted)}.hint{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+label{display:block;font-weight:600;margin:12px 0 6px}
+select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px}
+.sv{background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:12px}.sv p{margin:0 0 8px}.frage{font-weight:600;margin:0!important}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+button.link{background:none;color:var(--muted);padding:0;text-decoration:underline}
+.punkte{font-size:1.2rem}.punkte strong{font-size:2.2rem;color:var(--accent)}.punkte span{color:var(--muted)}
+.staerken li{color:var(--green)}
+.korrigiert{border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:.95rem}
+.zeile{display:grid;grid-template-columns:32px 1fr 1fr;gap:10px;padding:4px 10px;border-bottom:1px solid var(--border)}
+.zeile:last-child{border-bottom:0}.zeile.markiert{background:var(--mark)}
+.nr{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.rand{display:flex;flex-direction:column;gap:4px}.rb{color:var(--red);font-size:.85rem}.rb.lob{color:var(--green)}
+.next{border-left:3px solid var(--accent);padding-left:12px}
+.profil{list-style:none;padding:0;margin:8px 0}
+.profil li{display:grid;grid-template-columns:minmax(0,1fr) 2fr 36px;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}
+.bar{height:8px;background:var(--accent);border-radius:4px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:32px}
+@media (max-width:640px){.zeile{grid-template-columns:28px 1fr}.rand{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gutachten-Trainer</h1>
+    <p class="sub">Schreib deine Lösung selbst. Die KI korrigiert wie ein Korrektor: Randbemerkungen, Punkte, Fehlerprofil.</p>
+  </header>
+
+  <section class="card">
+    <label>Fall
+      <select disabled><option>Zivilrecht – BGB AT: Das Fahrrad</option></select>
+    </label>
+    <div class="sv">
+      <p>A bietet B per WhatsApp sein gebrauchtes Fahrrad für 300 € an. B antwortet: „Abgemacht, ich hole es morgen.“ Am nächsten Tag will A das Rad nicht mehr hergeben, weil C ihm 400 € geboten hat.</p>
+      <p class="frage">Kann B von A die Übereignung und Übergabe des Fahrrads verlangen?</p>
+    </div>
+    <label>Deine Lösung im Gutachtenstil
+      <textarea rows="9" readonly id="loesung"></textarea>
+    </label>
+    <div class="row">
+      <span class="hint" id="zeichen"></span>
+      <button disabled>Korrigiert ✓</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="punkte"><strong>8</strong> Punkte <span>(befriedigend)</span></div>
+    <p>Die Lösung erkennt die richtige Anspruchsgrundlage und prüft Angebot und Annahme sauber im Gutachtenstil. Die Definition der Willenserklärung fehlt jedoch, und der Rechtsbindungswille wird nur behauptet. Das Angebot des C wird angesprochen, aber nicht rechtlich eingeordnet.</p>
+    <ul class="staerken">
+      <li>Klarer Obersatz mit korrekter Anspruchsgrundlage (§ 433 I 1 BGB)</li>
+      <li>Konsequente Trennung von Angebot und Annahme</li>
+    </ul>
+
+    <h2>Deine Lösung mit Randbemerkungen</h2>
+    <div class="korrigiert" id="korrigiert"></div>
+
+    <p class="next"><b>Nächster Schritt:</b> Formuliere für jedes Tatbestandsmerkmal zuerst eine Definition, bevor du subsumierst. Übe das an der Willenserklärung (objektiver und subjektiver Tatbestand).</p>
+    <p class="hint">Verlauf bei diesem Fall: 5 → 8 Punkte</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Dein Fehlerprofil</h2>
+    <p class="hint">4 korrigierte Versuche (lokal gespeichert)</p>
+    <ul class="profil" id="profil"></ul>
+    <button class="link" disabled>Profil zurücksetzen</button>
+  </section>
+
+  <footer>Beispielansicht mit statischen Daten. Lernwerkzeug, keine Rechtsberatung. Punktzahlen sind Schätzungen.</footer>
+</main>
+<script>
+const loesung = [
+  "B könnte gegen A einen Anspruch auf Übereignung und Übergabe des Fahrrads aus § 433 I 1 BGB haben.",
+  "Dazu müsste ein wirksamer Kaufvertrag zwischen A und B zustande gekommen sein.",
+  "Ein Kaufvertrag kommt durch zwei übereinstimmende Willenserklärungen zustande.",
+  "Die WhatsApp-Nachricht des A ist ein Angebot.",
+  "A wollte sich rechtlich binden und hat Kaufsache und Preis genannt.",
+  "B müsste das Angebot angenommen haben. B schreibt „Abgemacht“, damit stimmt er vorbehaltlos zu.",
+  "Die Annahme ist A auch zugegangen.",
+  "Dass C mehr bietet, ändert daran nichts.",
+  "Also ist ein Kaufvertrag zustande gekommen.",
+  "B hat gegen A einen Anspruch aus § 433 I 1 BGB."
+];
+const rb = {
+  1: [["lob", "Sauberer Obersatz mit Anspruchsgrundlage."]],
+  3: [["Definition fehlt/falsch", "Was ist eine Willenserklärung? Definition fehlt."]],
+  4: [["Urteilsstil statt Gutachtenstil", "Ergebnis vorweggenommen – hier ist der Konjunktiv angebracht."]],
+  5: [["Subsumtion zu dünn", "Rechtsbindungswille nur behauptet. Woraus folgt er?"]],
+  7: [["Subsumtion zu dünn", "Zugang unter Abwesenden: Norm nennen (§ 130 I 1 BGB)."]],
+  8: [["Materiell-rechtlicher Fehler", "Warum ändert es nichts? Bindung an das Angebot (§ 145 BGB) ansprechen."]]
+};
+const profil = [["Subsumtion zu dünn", 7], ["Definition fehlt/falsch", 5], ["Urteilsstil statt Gutachtenstil", 3], ["Obersatz fehlt/unpräzise", 1]];
+
+const ta = document.getElementById("loesung");
+ta.value = loesung.join("\n");
+document.getElementById("zeichen").textContent = ta.value.length + " Zeichen";
+
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+document.getElementById("korrigiert").innerHTML = loesung.map((z, i) => {
+  const r = rb[i + 1] || [];
+  return `<div class="zeile ${r.length ? "markiert" : ""}"><span class="nr">${i + 1}</span><span class="text">${esc(z)}</span><span class="rand">${
+    r.map(([k, t]) => k === "lob" ? `<span class="rb lob">${esc(t)}</span>` : `<span class="rb"><b>${esc(k)}: </b>${esc(t)}</span>`).join("")
+  }</span></div>`;
+}).join("");
+
+document.getElementById("profil").innerHTML = profil.map(([k, n]) =>
+  `<li><span>${k}</span><span class="bar" style="width:${Math.min(100, n * 12)}%"></span><span>${n}×</span></li>`).join("");
+</script>
+</body>
+</html>
