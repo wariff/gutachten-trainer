@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { findeFall } from "@/lib/faelle";
 import { KORREKTUR_TOOL, Korrektur, nummeriere, systemPrompt } from "@/lib/korrektur";
+import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -18,6 +19,15 @@ type Body = {
 export async function POST(req: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
     return NextResponse.json({ fehler: "ANTHROPIC_API_KEY ist nicht gesetzt." }, { status: 500 });
+  }
+
+  const rl = await pruefeRateLimit(clientIp(req));
+  if (!rl.ok) {
+    const min = Math.ceil(rl.resetSek / 60);
+    return NextResponse.json(
+      { fehler: `Limit erreicht. Neue Korrekturen in ca. ${min} Min. möglich.` },
+      { status: 429, headers: { "Retry-After": String(rl.resetSek) } }
+    );
   }
 
   let body: Body;
@@ -50,7 +60,8 @@ export async function POST(req: Request) {
     const res = await client.messages.create({
       model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
       max_tokens: 4000,
-      system: systemPrompt(fall?.loesungsskizze ?? null),
+      // System-Prompt pro Fall stabil → Prompt-Caching spart Kosten bei wiederholten Versuchen.
+      system: [{ type: "text", text: systemPrompt(fall?.loesungsskizze ?? null), cache_control: { type: "ephemeral" } }],
       tools: [KORREKTUR_TOOL],
       tool_choice: { type: "tool", name: KORREKTUR_TOOL.name },
       messages: [
@@ -67,7 +78,8 @@ export async function POST(req: Request) {
     }
     const k = toolUse.input as Korrektur;
     k.punkte = Math.max(0, Math.min(18, Math.round(k.punkte)));
-    return NextResponse.json(k);
+    k.randbemerkungen = (k.randbemerkungen ?? []).filter((r) => Number.isInteger(r.zeile) && r.zeile >= 1);
+    return NextResponse.json(k, { headers: { "X-RateLimit-Remaining": String(rl.verbleibend) } });
   } catch (e) {
     console.error(e);
     return NextResponse.json({ fehler: "Korrektur fehlgeschlagen. Bitte später erneut versuchen." }, { status: 502 });

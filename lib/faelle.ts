@@ -58,6 +58,73 @@ Typische Fehler: Fundsache/§ 246 vorschnell, Gewahrsamslockerung nicht erörter
 Ergebnis: Verletzung (+).
 Typische Fehler: Brokdorf/Spontanversammlung übersehen, Verhältnismäßigkeit nur behauptet, Schutzbereich ohne Definition.`,
   },
+  {
+    id: "bgb-minderjaehriger-handy",
+    titel: "Der Taschengeld-Kauf",
+    rechtsgebiet: "Zivilrecht – BGB AT",
+    sachverhalt:
+      "Der 16-jährige M kauft ohne Wissen seiner Eltern im Elektronikmarkt des V ein Smartphone für 600 € und bezahlt es mit Geld, das er über ein Jahr aus seinem Taschengeld angespart hat. Als die Eltern davon erfahren, sind sie empört und verlangen von V die Rückzahlung des Kaufpreises.",
+    fallfrage: "Ist zwischen M und V ein wirksamer Kaufvertrag zustande gekommen?",
+    loesungsskizze: `Wirksamer Kaufvertrag § 433 BGB?
+1. Einigung: Angebot/Annahme (+).
+2. Wirksamkeit: M beschränkt geschäftsfähig, §§ 2, 106 BGB.
+ a) Lediglich rechtlich vorteilhaft, § 107 BGB (-): Kaufpreispflicht.
+ b) Einwilligung der Eltern ausdrücklich (-).
+ c) § 110 BGB „Taschengeldparagraph“: Leistung mit Mitteln, die zu diesem Zweck oder zur freien Verfügung überlassen wurden; Vertrag erst mit vollständiger Bewirkung wirksam. Taschengeld = zur freien Verfügung; auch angespartes Taschengeld grds. erfasst. Aber: Auslegung des Überlassungszwecks – bei ungewöhnlich hohen Anschaffungen fraglich, ob die Eltern dies gedeckt hätten (vertretbar beide Ergebnisse, Argumentation entscheidend).
+ d) Genehmigung § 108 I BGB: Eltern verweigern → endgültig unwirksam, sofern nicht § 110.
+Ergebnis: je nach Argumentation zu § 110 BGB vertretbar.
+Typische Fehler: § 110 als Einwilligungsfall nicht verstanden, § 107 übersprungen, Abstraktionsprinzip (Übereignung des Geldes) vermischt.`,
+  },
+  {
+    id: "bgb-deliktsrecht-fussball",
+    titel: "Der Fußball und die Scheibe",
+    rechtsgebiet: "Zivilrecht – Deliktsrecht",
+    sachverhalt:
+      "Der 25-jährige S kickt auf einer Wiese direkt neben dem Wohnhaus der E einen Fußball mit voller Wucht in Richtung eines improvisierten Tores. Er verfehlt das Tor deutlich, der Ball zertrümmert die Fensterscheibe der E. Die Reparatur kostet 450 €.",
+    fallfrage: "Hat E gegen S einen Anspruch auf Zahlung von 450 € aus § 823 I BGB?",
+    loesungsskizze: `§ 823 I BGB
+1. Rechtsgutsverletzung: Eigentum der E (Substanzverletzung Scheibe) (+).
+2. Handlung: Schuss = menschliches, willensgesteuertes Verhalten (+).
+3. Haftungsbegründende Kausalität: Äquivalenz (conditio sine qua non) + Adäquanz (+); ggf. Schutzzweck.
+4. Rechtswidrigkeit: indiziert durch Rechtsgutsverletzung (Lehre vom Erfolgsunrecht) (+).
+5. Verschulden: § 276 II BGB Fahrlässigkeit = Außerachtlassen der im Verkehr erforderlichen Sorgfalt; scharfer Schuss nahe Wohnhaus vorhersehbar und vermeidbar (+). Deliktsfähigkeit § 828 (+).
+6. Schaden: § 249 II 1 BGB Geldbetrag statt Herstellung (450 €); haftungsausfüllende Kausalität (+).
+Ergebnis: Anspruch (+).
+Typische Fehler: Prüfungsreihenfolge, Fahrlässigkeit nur behauptet, § 249 II nicht genannt.`,
+  },
+  {
+    id: "stgb-koerperverletzung-notwehr",
+    titel: "Die Ohrfeige im Club",
+    rechtsgebiet: "Strafrecht – AT",
+    sachverhalt:
+      "Im Club wird A von dem deutlich kräftigeren B ohne Grund am Kragen gepackt und gegen die Wand gedrückt. B holt erkennbar zum Faustschlag aus. A stößt B mit beiden Händen kräftig weg, B stürzt und erleidet eine Platzwunde am Hinterkopf.",
+    fallfrage: "Hat sich A nach § 223 I StGB strafbar gemacht?",
+    loesungsskizze: `§ 223 I StGB
+I. Tatbestand: körperliche Misshandlung (üble, unangemessene Behandlung, die Wohlbefinden/körperliche Unversehrtheit nicht nur unerheblich beeinträchtigt) (+); Gesundheitsschädigung (Hervorrufen/Steigern eines pathologischen Zustands) Platzwunde (+). Kausalität, objektive Zurechnung (+). Vorsatz: dolus eventualis bzgl. Sturz/Verletzung (+).
+II. Rechtswidrigkeit: Notwehr § 32 StGB
+ 1. Notwehrlage: gegenwärtiger rechtswidriger Angriff auf Körper/Freiheit des A (+).
+ 2. Notwehrhandlung: erforderlich = geeignet + relativ mildestes Mittel; Wegstoßen gegen kräftigeren Angreifer (+); Gebotenheit: keine Einschränkungen (keine Provokation, kein krasses Missverhältnis) (+).
+ 3. Verteidigungswille (+).
+Ergebnis: gerechtfertigt, nicht strafbar.
+Typische Fehler: Notwehr im Tatbestand, Erforderlichkeit mit Verhältnismäßigkeit verwechselt, Vorsatz bzgl. Verletzung übersehen.`,
+  },
+  {
+    id: "oer-verwaltungsakt-gaststaette",
+    titel: "Die Sperrstunde",
+    rechtsgebiet: "Öffentliches Recht – Verwaltungsrecht AT",
+    sachverhalt:
+      "Die zuständige Behörde ordnet gegenüber Wirt W per Bescheid an, dass seine Gaststätte wegen wiederholter Lärmbeschwerden ab sofort um 23 Uhr schließen muss. W möchte wissen, wie er sich wehren kann und ob er überhaupt durch einen Verwaltungsakt betroffen ist.",
+    fallfrage: "Handelt es sich bei der Anordnung um einen Verwaltungsakt im Sinne von § 35 S. 1 VwVfG?",
+    loesungsskizze: `§ 35 S. 1 VwVfG – Merkmale:
+1. Hoheitliche Maßnahme: einseitig, öffentlich-rechtlich (Gaststätten-/Immissionsschutzrecht) (+).
+2. Behörde i.S.d. § 1 IV VwVfG (+).
+3. Auf dem Gebiet des öffentlichen Rechts (+).
+4. Regelung: auf Setzung einer Rechtsfolge gerichtet (Gebot zur Schließung um 23 Uhr) (+).
+5. Einzelfall: konkret-individuell (W, seine Gaststätte) (+).
+6. Außenwirkung: Rechtsfolge gegenüber W als außerhalb der Verwaltung stehendem Bürger (+).
+Ergebnis: VA (+) → Rechtsschutz: Widerspruch/Anfechtungsklage (§ 42 I Alt. 1 VwGO), ggf. Eilrechtsschutz § 80 V VwGO.
+Typische Fehler: Merkmale nur aufgezählt ohne Definition, Regelung vs. bloßer Hinweis nicht abgegrenzt, Allgemeinverfügung (§ 35 S. 2) unnötig breit.`,
+  },
 ];
 
 export function findeFall(id: string) {

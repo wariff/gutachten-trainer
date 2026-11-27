@@ -104,3 +104,4 @@ button.link { background: none; color: var(--muted); padding: 0; font-weight: 40
   padding: 4px 0;
 }
 .bar { display: block; height: 8px; background: var(--accent); border-radius: 4px; }
+.verlauf { margin-top: 8px; }

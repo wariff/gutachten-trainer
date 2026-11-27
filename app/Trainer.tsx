@@ -13,6 +13,26 @@ export type OeffentlicherFall = {
 
 type Profil = Record<string, number>;
 const PROFIL_KEY = "gutachten-trainer:fehlerprofil";
+const VERLAUF_KEY = "gutachten-trainer:verlauf";
+const ENTWURF_KEY = (fallId: string) => `gutachten-trainer:entwurf:${fallId}`;
+
+type Verlauf = Record<string, { punkte: number; datum: string }[]>;
+
+function lese<T>(key: string, fallback: T): T {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function schreibe(key: string, wert: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(wert));
+  } catch {
+    /* Speicher nicht verfügbar */
+  }
+}
 
 function ladeProfil(): Profil {
   try {
@@ -49,8 +69,25 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
   const [korrektur, setKorrektur] = useState<Korrektur | null>(null);
   const [eingereicht, setEingereicht] = useState("");
   const [profil, setProfil] = useState<Profil>({});
+  const [verlauf, setVerlauf] = useState<Verlauf>({});
 
-  useEffect(() => setProfil(ladeProfil()), []);
+  useEffect(() => {
+    setProfil(ladeProfil());
+    setVerlauf(lese<Verlauf>(VERLAUF_KEY, {}));
+  }, []);
+
+  // Entwurf pro Fall laden …
+  useEffect(() => {
+    setLoesung(lese<string>(ENTWURF_KEY(fallId), ""));
+    setKorrektur(null);
+    setFehler(null);
+  }, [fallId]);
+
+  // … und beim Tippen speichern.
+  useEffect(() => {
+    const t = setTimeout(() => schreibe(ENTWURF_KEY(fallId), loesung), 400);
+    return () => clearTimeout(t);
+  }, [fallId, loesung]);
 
   const fall = faelle.find((f) => f.id === fallId);
 
@@ -77,6 +114,9 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
       neu.__versuche = (neu.__versuche || 0) + 1;
       setProfil(neu);
       speichereProfil(neu);
+      const v = { ...verlauf, [fallId]: [...(verlauf[fallId] || []), { punkte: data.punkte, datum: new Date().toISOString() }].slice(-20) };
+      setVerlauf(v);
+      schreibe(VERLAUF_KEY, v);
     } catch (e) {
       setFehler(e instanceof Error ? e.message : "Unbekannter Fehler");
     } finally {
@@ -130,6 +170,7 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
         <label>
           Deine Lösung im Gutachtenstil
           <textarea
+            id="loesung"
             rows={14}
             value={loesung}
             onChange={(e) => setLoesung(e.target.value)}
@@ -183,6 +224,23 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
           <p className="next">
             <b>Nächster Schritt:</b> {korrektur.naechsterSchritt}
           </p>
+
+          {(verlauf[fallId]?.length ?? 0) > 1 && (
+            <p className="hint verlauf">
+              Verlauf bei diesem Fall: {verlauf[fallId].map((v) => v.punkte).join(" → ")} Punkte
+            </p>
+          )}
+          <div className="row">
+            <span className="hint">Randbemerkungen einarbeiten und erneut einreichen.</span>
+            <button
+              onClick={() => {
+                document.getElementById("loesung")?.focus();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              Überarbeiten
+            </button>
+          </div>
         </section>
       )}
 
