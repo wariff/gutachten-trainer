@@ -13,6 +13,7 @@ export type OeffentlicherFall = {
 
 type Profil = Record<string, number>;
 type Verlauf = Record<string, { punkte: number; datum: string }[]>;
+type Ansicht = "training" | "profil" | "leitfaden";
 
 const PROFIL_KEY = "gutachten-trainer:fehlerprofil";
 const VERLAUF_KEY = "gutachten-trainer:verlauf";
@@ -54,13 +55,13 @@ function notenstufe(p: number) {
   return "ungenügend";
 }
 
-function gebiet(rechtsgebiet: string) {
-  return rechtsgebiet.split("–")[0].trim();
-}
+const gebiet = (r: string) => r.split("–")[0].trim();
+const unterGebiet = (r: string) => r.split("–")[1]?.trim() ?? "";
 
 export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
+  const [ansicht, setAnsicht] = useState<Ansicht>("training");
+  const [menuOffen, setMenuOffen] = useState(false);
   const [fallId, setFallId] = useState(faelle[0]?.id ?? "eigen");
-  const [filter, setFilter] = useState("Alle");
   const [eigenerSV, setEigenerSV] = useState("");
   const [eigeneFrage, setEigeneFrage] = useState("");
   const [loesung, setLoesung] = useState("");
@@ -69,7 +70,6 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
   const [fehler, setFehler] = useState<string | null>(null);
   const [korrektur, setKorrektur] = useState<Korrektur | null>(null);
   const [eingereicht, setEingereicht] = useState("");
-  const [aktiveZeile, setAktiveZeile] = useState<number | null>(null);
   const [profil, setProfil] = useState<Profil>({});
   const [verlauf, setVerlauf] = useState<Verlauf>({});
   const editorRef = useRef<HTMLTextAreaElement>(null);
@@ -97,12 +97,23 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
   }, [fallId, loesung]);
 
   const fall = faelle.find((f) => f.id === fallId);
-  const gebiete = ["Alle", ...Array.from(new Set(faelle.map((f) => gebiet(f.rechtsgebiet))))];
-  const sichtbar = faelle.filter((f) => filter === "Alle" || gebiet(f.rechtsgebiet) === filter);
+  const gruppen = useMemo(() => {
+    const m = new Map<string, OeffentlicherFall[]>();
+    faelle.forEach((f) => m.set(gebiet(f.rechtsgebiet), [...(m.get(gebiet(f.rechtsgebiet)) || []), f]));
+    return [...m.entries()];
+  }, [faelle]);
+
   const zeichen = loesung.trim().length;
   const bereit =
     zeichen >= MIN_ZEICHEN && zeichen <= MAX_ZEICHEN && (fall || (eigenerSV.trim() && eigeneFrage.trim()));
   const schritt = korrektur ? 3 : zeichen > 0 ? 2 : 1;
+
+  function waehle(a: Ansicht, id?: string) {
+    setAnsicht(a);
+    if (id) setFallId(id);
+    setMenuOffen(false);
+    window.scrollTo({ top: 0 });
+  }
 
   async function korrigieren() {
     if (!bereit || laedt) return;
@@ -148,18 +159,12 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
     const { selectionStart: a, selectionEnd: b } = el;
     const vor = loesung.slice(0, a);
     const prefix = vor && !vor.endsWith("\n") && !vor.endsWith(" ") ? " " : "";
-    const neu = vor + prefix + text + loesung.slice(b);
-    setLoesung(neu);
+    setLoesung(vor + prefix + text + loesung.slice(b));
     requestAnimationFrame(() => {
       el.focus();
       const pos = a + prefix.length + text.length;
       el.setSelectionRange(pos, pos);
     });
-  }
-
-  function ueberarbeiten() {
-    editorRef.current?.focus();
-    editorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   const bemerkungenProZeile = useMemo(() => {
@@ -174,286 +179,393 @@ export default function Trainer({ faelle }: { faelle: OeffentlicherFall[] }) {
     return Object.entries(m).sort((a, b) => b[1] - a[1]);
   }, [korrektur]);
 
-  const topFehler = FEHLERKATEGORIEN.filter((k) => profil[k])
-    .sort((a, b) => profil[b] - profil[a])
-    .slice(0, 5);
+  const topFehler = FEHLERKATEGORIEN.filter((k) => profil[k]).sort((a, b) => profil[b] - profil[a]);
   const maxFehler = Math.max(1, ...topFehler.map((k) => profil[k]));
   const fallVerlauf = verlauf[fallId] || [];
+  const bestwert = (id: string) => (verlauf[id]?.length ? Math.max(...verlauf[id].map((x) => x.punkte)) : null);
+  const bearbeitet = faelle.filter((f) => verlauf[f.id]?.length).length;
 
   return (
-    <>
-      <ol className="schritte" aria-label="Fortschritt">
-        {["Fall wählen", "Lösung schreiben", "Korrektur lesen"].map((s, i) => (
-          <li key={s} className={schritt > i + 1 ? "fertig" : schritt === i + 1 ? "aktiv" : ""}>
-            <span className="kreis">{schritt > i + 1 ? "✓" : i + 1}</span>
-            {s}
-          </li>
-        ))}
-      </ol>
+    <div className={`app ${menuOffen ? "menu-offen" : ""}`}>
+      {/* Mobile-Leiste */}
+      <div className="topbar">
+        <button className="burger" aria-label="Menü öffnen" aria-expanded={menuOffen} onClick={() => setMenuOffen(!menuOffen)}>
+          <span />
+          <span />
+        </button>
+        <span className="wortmarke klein">
+          Gutachten<em>trainer</em>
+        </span>
+      </div>
+      <div className="schleier" onClick={() => setMenuOffen(false)} aria-hidden />
 
-      {/* 1 – Fallauswahl */}
-      <section className="card" aria-labelledby="h-fall">
-        <div className="kopf">
-          <h2 id="h-fall">1 · Fall wählen</h2>
-          <div className="chips" role="tablist">
-            {gebiete.map((g) => (
-              <button
-                key={g}
-                role="tab"
-                aria-selected={filter === g}
-                className={`chip ${filter === g ? "an" : ""}`}
-                onClick={() => setFilter(g)}
-              >
-                {g}
-              </button>
-            ))}
-          </div>
+      {/* Seitenmenü */}
+      <nav className="seitenleiste" aria-label="Hauptmenü">
+        <div className="wortmarke">
+          Gutachten<em>trainer</em>
         </div>
-        <div className="faelle">
-          {sichtbar.map((f) => {
-            const v = verlauf[f.id];
-            return (
-              <button
-                key={f.id}
-                className={`fallkarte ${fallId === f.id ? "an" : ""}`}
-                onClick={() => setFallId(f.id)}
-                aria-pressed={fallId === f.id}
-              >
-                <span className="gebiet">{f.rechtsgebiet}</span>
-                <span className="titel">{f.titel}</span>
-                <span className="meta">{v?.length ? `Bestwert ${Math.max(...v.map((x) => x.punkte))} P.` : "Noch nicht bearbeitet"}</span>
-              </button>
-            );
-          })}
-          <button
-            className={`fallkarte eigen ${fallId === "eigen" ? "an" : ""}`}
-            onClick={() => setFallId("eigen")}
-            aria-pressed={fallId === "eigen"}
-          >
-            <span className="gebiet">Eigener Fall</span>
-            <span className="titel">+ Sachverhalt einfügen</span>
-            <span className="meta">z. B. aus Übungsheft oder AG</span>
+
+        <div className="nav-gruppe">
+          <div className="nav-titel">Übersicht</div>
+          <button className={`nav-item ${ansicht === "profil" ? "an" : ""}`} onClick={() => waehle("profil")}>
+            <Icon name="profil" /> Fehlerprofil
+            {profil.__versuche ? <span className="zahl">{profil.__versuche}</span> : null}
+          </button>
+          <button className={`nav-item ${ansicht === "leitfaden" ? "an" : ""}`} onClick={() => waehle("leitfaden")}>
+            <Icon name="buch" /> Leitfaden Gutachtenstil
           </button>
         </div>
-      </section>
 
-      {/* 2 – Arbeitsbereich */}
-      <div className="arbeitsbereich">
-        <aside className="card sachverhalt" aria-labelledby="h-sv">
-          <h2 id="h-sv">Sachverhalt</h2>
-          {fall ? (
-            <>
-              <p>{fall.sachverhalt}</p>
-              <p className="frage">
-                <span>Fallfrage</span>
-                {fall.fallfrage}
-              </p>
-            </>
-          ) : (
-            <>
-              <label>
-                Sachverhalt
-                <textarea
-                  rows={7}
-                  value={eigenerSV}
-                  onChange={(e) => setEigenerSV(e.target.value)}
-                  placeholder="Sachverhalt hier einfügen …"
-                />
-              </label>
-              <label>
-                Fallfrage
-                <input
-                  value={eigeneFrage}
-                  onChange={(e) => setEigeneFrage(e.target.value)}
-                  placeholder="z. B. Hat B gegen A einen Anspruch auf …?"
-                />
-              </label>
-            </>
-          )}
-          <details className="spick">
-            <summary>Spickzettel Gutachtenstil</summary>
-            <ol>
-              <li><b>Obersatz</b> – Was wird geprüft? Im Konjunktiv.</li>
-              <li><b>Definition</b> – Abstrakte Bedeutung des Merkmals.</li>
-              <li><b>Subsumtion</b> – Sachverhalt unter die Definition fassen.</li>
-              <li><b>Ergebnis</b> – Zwischenergebnis im Indikativ.</li>
-            </ol>
-            <p className="hint">Unproblematisches darf kurz im Feststellungsstil abgehandelt werden.</p>
-          </details>
-        </aside>
-
-        <section className="card editor-card" aria-labelledby="h-loesung">
-          <div className="kopf">
-            <h2 id="h-loesung">2 · Deine Lösung</h2>
-            <span className={`speicher ${gespeichert ? "ok" : ""}`}>{gespeichert ? "✓ Entwurf gespeichert" : "Speichert …"}</span>
+        <div className="nav-gruppe faelle-nav">
+          <div className="nav-titel">
+            Fälle <span>{bearbeitet}/{faelle.length}</span>
           </div>
-
-          <div className="toolbar" aria-label="Formulierungsbausteine">
-            {BAUSTEINE.map((b) => (
-              <button key={b.label} className="baustein" title={b.tipp} onClick={() => bausteinEinfuegen(b.text)}>
-                + {b.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="editor">
-            <textarea
-              id="loesung"
-              ref={editorRef}
-              value={loesung}
-              spellCheck
-              onChange={(e) => setLoesung(e.target.value)}
-              onKeyDown={(e) => {
-                if ((e.metaKey || e.ctrlKey) && e.key === "Enter") korrigieren();
-              }}
-              placeholder={"B könnte gegen A einen Anspruch auf … aus § … haben.\nDazu müsste …"}
-              aria-label="Deine Lösung im Gutachtenstil"
-            />
-          </div>
-
-          <p className="hint absatz">Tipp: Jeder Absatz wird als eigene Zeile nummeriert – so landen die Randbemerkungen genau dort.</p>
-          <div className="fortschritt" aria-hidden>
-            <span style={{ width: `${Math.min(100, (zeichen / MIN_ZEICHEN) * 100)}%` }} className={zeichen >= MIN_ZEICHEN ? "ok" : ""} />
-          </div>
-          <div className="aktion">
-            <span className="hint">
-              {zeichen < MIN_ZEICHEN
-                ? `Noch ${MIN_ZEICHEN - zeichen} Zeichen bis zur Korrektur`
-                : `${zeichen.toLocaleString("de-DE")} Zeichen · ${loesung.split("\n").length} Zeilen`}
-              <span className="taste"> · Strg/⌘ + Enter</span>
-            </span>
-            <button className="primaer" onClick={korrigieren} disabled={!bereit || laedt}>
-              {laedt ? <><span className="spinner" aria-hidden /> Wird korrigiert …</> : korrektur ? "Erneut korrigieren" : "Korrigieren lassen"}
-            </button>
-          </div>
-          {fehler && (
-            <p className="fehler" role="alert">
-              {fehler}
-            </p>
-          )}
-        </section>
-      </div>
-
-      {/* 3 – Ergebnis */}
-      {laedt && (
-        <section className="card laden" aria-live="polite">
-          <div className="skeleton w30" />
-          <div className="skeleton w90" />
-          <div className="skeleton w70" />
-          <p className="hint">Der Korrektor liest deine Lösung – das dauert meist 15–30 Sekunden.</p>
-        </section>
-      )}
-
-      {korrektur && (
-        <section className="card ergebnis" ref={ergebnisRef} aria-labelledby="h-ergebnis">
-          <h2 id="h-ergebnis">3 · Korrektur</h2>
-          <div className="ergebnis-kopf">
-            <div className="ring" style={{ ["--p" as string]: `${(korrektur.punkte / 18) * 100}` }}>
-              <strong>{korrektur.punkte}</strong>
-              <span>von 18</span>
+          {gruppen.map(([g, liste]) => (
+            <div key={g} className="nav-sub">
+              <div className="nav-subtitel">{g}</div>
+              {liste.map((f) => {
+                const bw = bestwert(f.id);
+                return (
+                  <button
+                    key={f.id}
+                    className={`nav-item fall ${ansicht === "training" && fallId === f.id ? "an" : ""}`}
+                    onClick={() => waehle("training", f.id)}
+                  >
+                    <span className={`punkt ${bw !== null ? (bw >= 7 ? "gut" : "mittel") : ""}`} />
+                    <span className="nav-text">{f.titel}</span>
+                    {bw !== null && <span className="zahl">{bw}</span>}
+                  </button>
+                );
+              })}
             </div>
-            <div>
-              <div className="note">{notenstufe(korrektur.punkte)}</div>
-              <p className="votum">{korrektur.votum}</p>
-              {fallVerlauf.length > 1 && (
-                <p className="hint">
-                  Verlauf: {fallVerlauf.map((v) => v.punkte).join(" → ")} Punkte
-                  {fallVerlauf.at(-1)!.punkte > fallVerlauf.at(-2)!.punkte && " 📈"}
-                </p>
-              )}
-            </div>
-          </div>
+          ))}
+          <button
+            className={`nav-item eigen ${ansicht === "training" && fallId === "eigen" ? "an" : ""}`}
+            onClick={() => waehle("training", "eigen")}
+          >
+            <Icon name="plus" /> Eigener Sachverhalt
+          </button>
+        </div>
 
-          <div className="zwei">
-            {korrektur.staerken.length > 0 && (
-              <div className="box gut">
-                <h3>Das war gut</h3>
-                <ul>
-                  {korrektur.staerken.map((s, i) => (
-                    <li key={i}>{s}</li>
+        <p className="nav-fuss">Lernwerkzeug, keine Rechtsberatung. Daten bleiben in deinem Browser.</p>
+      </nav>
+
+      {/* Inhalt */}
+      <main className="inhalt">
+        {ansicht === "training" && (
+          <>
+            <header className="seitenkopf">
+              <div className="eyebrow">{fall ? fall.rechtsgebiet : "Eigener Fall"}</div>
+              <h1>{fall ? fall.titel : "Eigener Sachverhalt"}</h1>
+              <ol className="schritte" aria-label="Fortschritt">
+                {["Lesen", "Schreiben", "Korrektur"].map((s, i) => (
+                  <li key={s} className={schritt > i + 1 ? "fertig" : schritt === i + 1 ? "aktiv" : ""}>
+                    <span className="kreis">{schritt > i + 1 ? "✓" : i + 1}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            </header>
+
+            <div className="arbeitsbereich">
+              <aside className="sachverhalt" aria-labelledby="h-sv">
+                <h2 id="h-sv" className="label">Sachverhalt</h2>
+                {fall ? (
+                  <>
+                    <p className="sv-text">{fall.sachverhalt}</p>
+                    <div className="frage">
+                      <span className="label">Fallfrage</span>
+                      {fall.fallfrage}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <label>
+                      Sachverhalt
+                      <textarea rows={7} value={eigenerSV} onChange={(e) => setEigenerSV(e.target.value)} placeholder="Sachverhalt hier einfügen …" />
+                    </label>
+                    <label>
+                      Fallfrage
+                      <input value={eigeneFrage} onChange={(e) => setEigeneFrage(e.target.value)} placeholder="z. B. Hat B gegen A einen Anspruch auf …?" />
+                    </label>
+                  </>
+                )}
+                <button className="textlink" onClick={() => waehle("leitfaden")}>
+                  Leitfaden Gutachtenstil öffnen →
+                </button>
+              </aside>
+
+              <section className="editor-bereich" aria-labelledby="h-loesung">
+                <div className="kopf">
+                  <h2 id="h-loesung" className="label">Deine Lösung</h2>
+                  <span className={`speicher ${gespeichert ? "ok" : ""}`}>{gespeichert ? "Entwurf gespeichert" : "Speichert …"}</span>
+                </div>
+                <div className="toolbar" aria-label="Formulierungsbausteine">
+                  {BAUSTEINE.map((b) => (
+                    <button key={b.label} className="baustein" title={b.tipp} onClick={() => bausteinEinfuegen(b.text)}>
+                      {b.label}
+                    </button>
                   ))}
-                </ul>
-              </div>
+                </div>
+                <textarea
+                  id="loesung"
+                  ref={editorRef}
+                  className="editor"
+                  value={loesung}
+                  spellCheck
+                  onChange={(e) => setLoesung(e.target.value)}
+                  onKeyDown={(e) => {
+                    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") korrigieren();
+                  }}
+                  placeholder={"B könnte gegen A einen Anspruch auf … aus § … haben.\nDazu müsste …"}
+                  aria-label="Deine Lösung im Gutachtenstil"
+                />
+                <div className="fortschritt" aria-hidden>
+                  <span style={{ width: `${Math.min(100, (zeichen / MIN_ZEICHEN) * 100)}%` }} className={zeichen >= MIN_ZEICHEN ? "ok" : ""} />
+                </div>
+                <div className="aktion">
+                  <span className="hint">
+                    {zeichen < MIN_ZEICHEN
+                      ? `Noch ${MIN_ZEICHEN - zeichen} Zeichen bis zur Korrektur`
+                      : `${zeichen.toLocaleString("de-DE")} Zeichen · ${loesung.split("\n").length} Absätze`}
+                    <span className="taste"> · Strg/⌘ + Enter</span>
+                  </span>
+                  <button className="primaer" onClick={korrigieren} disabled={!bereit || laedt}>
+                    {laedt ? (
+                      <>
+                        <span className="spinner" aria-hidden /> Wird korrigiert …
+                      </>
+                    ) : korrektur ? (
+                      "Erneut korrigieren"
+                    ) : (
+                      "Korrigieren lassen"
+                    )}
+                  </button>
+                </div>
+                <p className="hint klein">Jeder Absatz zählt als eine Zeile – so landen die Randbemerkungen genau dort.</p>
+                {fehler && (
+                  <p className="fehler" role="alert">
+                    {fehler}
+                  </p>
+                )}
+              </section>
+            </div>
+
+            {laedt && (
+              <section className="block laden" aria-live="polite">
+                <div className="skeleton w30" />
+                <div className="skeleton w90" />
+                <div className="skeleton w70" />
+                <p className="hint">Der Korrektor liest deine Lösung – meist 15–30 Sekunden.</p>
+              </section>
             )}
-            {kategorienDieserKorrektur.length > 0 && (
-              <div className="box schwach">
-                <h3>Daran arbeiten</h3>
-                <ul>
-                  {kategorienDieserKorrektur.map(([k, n]) => (
+
+            {korrektur && (
+              <section className="block ergebnis" ref={ergebnisRef} aria-labelledby="h-ergebnis">
+                <h2 id="h-ergebnis" className="label">Korrektur</h2>
+                <div className="ergebnis-kopf">
+                  <div className="ring" style={{ ["--p" as string]: `${(korrektur.punkte / 18) * 100}` }}>
+                    <strong>{korrektur.punkte}</strong>
+                    <span>von 18</span>
+                  </div>
+                  <div>
+                    <div className="note">{notenstufe(korrektur.punkte)}</div>
+                    <p className="votum">{korrektur.votum}</p>
+                    {fallVerlauf.length > 1 && <p className="hint">Verlauf: {fallVerlauf.map((v) => v.punkte).join(" → ")} Punkte</p>}
+                  </div>
+                </div>
+
+                <div className="zwei">
+                  {korrektur.staerken.length > 0 && (
+                    <div className="box gut">
+                      <h3>Das war gut</h3>
+                      <ul>
+                        {korrektur.staerken.map((s, i) => (
+                          <li key={i}>{s}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {kategorienDieserKorrektur.length > 0 && (
+                    <div className="box schwach">
+                      <h3>Daran arbeiten</h3>
+                      <ul>
+                        {kategorienDieserKorrektur.map(([k, n]) => (
+                          <li key={k}>
+                            {KATEGORIE_LABEL[k as keyof typeof KATEGORIE_LABEL]} <span className="anz">{n}×</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+
+                <h3>Deine Lösung mit Randbemerkungen</h3>
+                <div className="korrigiert">
+                  {eingereicht.split("\n").map((zeile, i) => {
+                    const rb = bemerkungenProZeile.get(i + 1) || [];
+                    const art = rb.length ? (rb.every((r) => r.kategorie === "lob") ? "lobzeile" : "markiert") : "";
+                    return (
+                      <div key={i} className={`zeile ${art}`}>
+                        <span className="nr">{i + 1}</span>
+                        <span className="text">{zeile || " "}</span>
+                        <span className="rand">
+                          {rb.map((r, j) => (
+                            <span key={j} className={`rb ${r.kategorie === "lob" ? "lob" : ""}`}>
+                              <b>{r.kategorie === "lob" ? "Gut" : KATEGORIE_LABEL[r.kategorie]}</b>
+                              {r.kommentar}
+                            </span>
+                          ))}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="next">
+                  <span className="label">Dein nächster Schritt</span>
+                  <p>{korrektur.naechsterSchritt}</p>
+                  <button
+                    className="primaer"
+                    onClick={() => {
+                      editorRef.current?.focus();
+                      editorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }}
+                  >
+                    Lösung überarbeiten
+                  </button>
+                </div>
+              </section>
+            )}
+          </>
+        )}
+
+        {ansicht === "profil" && (
+          <>
+            <header className="seitenkopf">
+              <div className="eyebrow">Übersicht</div>
+              <h1>Dein Fehlerprofil</h1>
+              <p className="lead">Welche Fehler dir am häufigsten passieren – über alle Korrekturen hinweg.</p>
+            </header>
+            <div className="kennzahlen">
+              <div>
+                <strong>{profil.__versuche || 0}</strong>
+                <span>Korrekturen</span>
+              </div>
+              <div>
+                <strong>
+                  {bearbeitet}/{faelle.length}
+                </strong>
+                <span>Fälle bearbeitet</span>
+              </div>
+              <div>
+                <strong>{Math.max(0, ...faelle.map((f) => bestwert(f.id) ?? 0)) || "–"}</strong>
+                <span>Bestwert (Punkte)</span>
+              </div>
+            </div>
+            {topFehler.length ? (
+              <section className="block">
+                <h2 className="label">Häufigste Fehler</h2>
+                <ul className="profil">
+                  {topFehler.map((k) => (
                     <li key={k}>
-                      {KATEGORIE_LABEL[k as keyof typeof KATEGORIE_LABEL]} <span className="anz">{n}×</span>
+                      <span>{KATEGORIE_LABEL[k]}</span>
+                      <span className="balken">
+                        <span style={{ width: `${(profil[k] / maxFehler) * 100}%` }} />
+                      </span>
+                      <span className="anz">{profil[k]}×</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </section>
+            ) : (
+              <p className="leer">Noch keine Korrekturen. Wähle links einen Fall und reiche deine erste Lösung ein.</p>
             )}
-          </div>
-
-          <h3>Deine Lösung mit Randbemerkungen</h3>
-          <div className="korrigiert">
-            {eingereicht.split("\n").map((zeile, i) => {
-              const rb = bemerkungenProZeile.get(i + 1) || [];
-              return (
-                <div
-                  key={i}
-                  className={`zeile ${rb.length ? (rb.every((r) => r.kategorie === "lob") ? "lobzeile" : "markiert") : ""} ${aktiveZeile === i + 1 ? "aktiv" : ""}`}
-                  onMouseEnter={() => rb.length && setAktiveZeile(i + 1)}
-                  onMouseLeave={() => setAktiveZeile(null)}
-                >
-                  <span className="nr">{i + 1}</span>
-                  <span className="text">{zeile || " "}</span>
-                  <span className="rand">
-                    {rb.map((r, j) => (
-                      <span key={j} className={`rb ${r.kategorie === "lob" ? "lob" : ""}`}>
-                        <b>{r.kategorie === "lob" ? "👍 Gut" : KATEGORIE_LABEL[r.kategorie]}</b>
-                        {r.kommentar}
-                      </span>
+            {bearbeitet > 0 && (
+              <section className="block">
+                <h2 className="label">Verlauf je Fall</h2>
+                <ul className="verlaufliste">
+                  {faelle
+                    .filter((f) => verlauf[f.id]?.length)
+                    .map((f) => (
+                      <li key={f.id}>
+                        <button className="textlink" onClick={() => waehle("training", f.id)}>
+                          {f.titel}
+                        </button>
+                        <span className="hint">{unterGebiet(f.rechtsgebiet)}</span>
+                        <span className="verlauf-werte">{verlauf[f.id].map((v) => v.punkte).join(" → ")}</span>
+                      </li>
                     ))}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+                </ul>
+              </section>
+            )}
+            {topFehler.length > 0 && (
+              <button
+                className="textlink gedimmt"
+                onClick={() => {
+                  if (!confirm("Fehlerprofil und Verlauf wirklich zurücksetzen?")) return;
+                  setProfil({});
+                  setVerlauf({});
+                  schreibe(PROFIL_KEY, {});
+                  schreibe(VERLAUF_KEY, {});
+                }}
+              >
+                Profil zurücksetzen
+              </button>
+            )}
+          </>
+        )}
 
-          <div className="next">
-            <b>Dein nächster Schritt</b>
-            <p>{korrektur.naechsterSchritt}</p>
-            <button className="primaer" onClick={ueberarbeiten}>
-              Lösung überarbeiten
+        {ansicht === "leitfaden" && (
+          <>
+            <header className="seitenkopf">
+              <div className="eyebrow">Übersicht</div>
+              <h1>Leitfaden Gutachtenstil</h1>
+              <p className="lead">Die vier Schritte, an denen jede Korrektur gemessen wird.</p>
+            </header>
+            <ol className="leitfaden">
+              {[
+                ["Obersatz", "Formuliere die zu prüfende Hypothese im Konjunktiv: Wer will was von wem woraus?", "„B könnte gegen A einen Anspruch auf … aus § 433 I 1 BGB haben.“"],
+                ["Definition", "Bestimme abstrakt, was das Tatbestandsmerkmal bedeutet – ohne Bezug zum Fall.", "„Eine Willenserklärung ist …“"],
+                ["Subsumtion", "Ordne die Fakten des Sachverhalts der Definition zu. Hier entstehen die meisten Punkte.", "„Hier hat A … Damit …“"],
+                ["Ergebnis", "Halte das Zwischenergebnis im Indikativ fest und beantworte den Obersatz.", "„Somit liegt ein Angebot vor.“"],
+              ].map(([t, d, b], i) => (
+                <li key={t}>
+                  <span className="nummer">{i + 1}</span>
+                  <div>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
+                    <p className="beispiel">{b}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <section className="block">
+              <h2 className="label">Schwerpunkte setzen</h2>
+              <p>
+                Unproblematische Merkmale darfst du knapp im Feststellungsstil abhandeln („Ein Kaufvertrag liegt vor.“). Den
+                ausführlichen Gutachtenstil brauchst du dort, wo der Sachverhalt ein echtes Problem enthält.
+              </p>
+            </section>
+            <button className="primaer" onClick={() => waehle("training")}>
+              Zurück zum Fall
             </button>
-          </div>
-        </section>
-      )}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
 
-      {topFehler.length > 0 && (
-        <section className="card" aria-labelledby="h-profil">
-          <div className="kopf">
-            <h2 id="h-profil">Dein Fehlerprofil</h2>
-            <span className="hint">{profil.__versuche || 0} Versuche · nur in diesem Browser</span>
-          </div>
-          <ul className="profil">
-            {topFehler.map((k) => (
-              <li key={k}>
-                <span>{KATEGORIE_LABEL[k]}</span>
-                <span className="balken">
-                  <span style={{ width: `${(profil[k] / maxFehler) * 100}%` }} />
-                </span>
-                <span className="anz">{profil[k]}×</span>
-              </li>
-            ))}
-          </ul>
-          <button
-            className="link"
-            onClick={() => {
-              if (!confirm("Fehlerprofil wirklich zurücksetzen?")) return;
-              setProfil({});
-              schreibe(PROFIL_KEY, {});
-            }}
-          >
-            Profil zurücksetzen
-          </button>
-        </section>
-      )}
-    </>
+function Icon({ name }: { name: "profil" | "buch" | "plus" }) {
+  const d = {
+    profil: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+    buch: "M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5zM4 20.5A1.5 1.5 0 0 0 5.5 22H20",
+    plus: "M12 5v14M5 12h14",
+  }[name];
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={d} />
+    </svg>
   );
 }
