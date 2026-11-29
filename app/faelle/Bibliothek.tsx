@@ -55,7 +55,7 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
           const versuche = verlauf[f.id]?.length ?? 0;
           const entwurf = geladen && bw === null && hatEntwurf(f.id);
           return (
-            <Link key={f.id} href={`/fall/${f.id}`} className="fallkarte">
+            <Link key={f.id} href={`/training/${f.id}`} className="fallkarte">
               <span className="fk-kopf">
                 <span className="label">{gebiet(f.rechtsgebiet)}</span>
                 <span className={`status ${bw !== null ? (bw >= 7 ? "gut" : "mittel") : entwurf ? "entwurf" : ""}`}>
@@ -72,10 +72,10 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
             </Link>
           );
         })}
-        <Link href="/fall/eigen" className="fallkarte eigen">
-          <span className="label">Eigener Fall</span>
-          <strong>+ Sachverhalt einfügen</strong>
-          <span className="fk-text">Aus Übungsheft, AG oder Skript. Ohne Lösungsskizze sind die Punkte unsicherer.</span>
+        <Link href="/neu" className="fallkarte eigen">
+          <span className="label">Eigene Aufgabe</span>
+          <strong>+ Hochladen oder einfügen</strong>
+          <span className="fk-text">Foto, PDF oder Word – auch Handschrift. Ohne geprüfte Lösungsskizze ist die Punktespanne unsicherer.</span>
         </Link>
       </div>
       {!liste.length && <p className="leer">Keine Fälle für diese Auswahl.</p>}

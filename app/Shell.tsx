@@ -11,6 +11,7 @@ import Logo from "./Logo";
 
 const SEITEN: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Start", icon: "start" },
+  { href: "/neu", label: "Eigene Aufgabe hochladen", icon: "neu" },
   { href: "/faelle", label: "Fallbibliothek", icon: "bibliothek" },
   { href: "/profil", label: "Fehlerprofil", icon: "profil" },
   { href: "/leitfaden", label: "Leitfaden", icon: "buch" },
@@ -42,7 +43,12 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
     setEntwuerfe(Object.fromEntries(faelle.map((f) => [f.id, hatEntwurf(f.id)])));
   }, [pfad, verlauf, faelle]);
 
-  const aktiverFall = pfad.startsWith("/fall/") ? decodeURIComponent(pfad.slice(6)) : null;
+  const aktiverFall = pfad.startsWith("/fall/")
+    ? decodeURIComponent(pfad.slice(6))
+    : pfad.startsWith("/training/")
+      ? decodeURIComponent(pfad.slice(10))
+      : null;
+  const modusPfad = pfad.startsWith("/fall/") ? "/fall" : "/training";
   const gruppen = useMemo(() => {
     const m = new Map<string, OeffentlicherFall[]>();
     faelle.forEach((f) => m.set(gebiet(f.rechtsgebiet), [...(m.get(gebiet(f.rechtsgebiet)) || []), f]));
@@ -70,7 +76,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
     const offen = faelle.filter((f) => !verlauf[f.id]?.length && f.id !== aktiverFall);
     const pool = offen.length ? offen : faelle.filter((f) => f.id !== aktiverFall);
     const f = pool[Math.floor(Math.random() * pool.length)];
-    if (f) router.push(`/fall/${f.id}`);
+    if (f) router.push(`${modusPfad}/${f.id}`);
   }
 
   useEffect(() => {
@@ -90,7 +96,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
         const i = faelle.findIndex((f) => f.id === aktiverFall);
         const n = faelle.length;
         const j = i < 0 ? 0 : e.key === "ArrowDown" ? (i + 1) % n : (i - 1 + n) % n;
-        router.push(`/fall/${faelle[j].id}`);
+        router.push(`${modusPfad}/${faelle[j].id}`);
       }
     }
     window.addEventListener("keydown", taste);
@@ -114,7 +120,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
       ? "Eigener Fall"
       : aktiverFall
         ? faelle.find((f) => f.id === aktiverFall)?.titel
-        : SEITEN.find((s) => s.href === pfad)?.label ?? (pfad === "/ueber" ? "Über" : "");
+        : SEITEN.find((s) => s.href === pfad)?.label ?? (pfad === "/ueber" ? "Über" : pfad === "/einstellungen" ? "Einstellungen" : "");
 
   return (
     <div className={`app ${menuOffen ? "menu-offen" : ""} ${eingeklappt ? "eingeklappt" : ""}`}>
@@ -159,7 +165,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
                 e.currentTarget.blur();
               }
               if (e.key === "Enter" && treffer[0]) {
-                router.push(`/fall/${treffer[0].id}`);
+                router.push(`${modusPfad}/${treffer[0].id}`);
                 setSuche("");
               }
             }}
@@ -209,7 +215,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
                       return (
                         <Link
                           key={f.id}
-                          href={`/fall/${f.id}`}
+                          href={`${modusPfad}/${f.id}`}
                           className={`nav-item fall ${an ? "an" : ""}`}
                           data-tip={`${f.titel}${bw !== null ? ` · ${bw} P.` : ""}`}
                           aria-current={an ? "page" : undefined}
@@ -235,13 +241,16 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
             <button className="nav-item" onClick={zufallsfall} data-tip="Zufälliger Fall">
               <Icon name="zufall" /> <span className="nav-text">Zufälliger Fall</span>
             </button>
-            <Link href="/fall/eigen" className={`nav-item eigen ${aktiverFall === "eigen" ? "an" : ""}`} data-tip="Eigener Sachverhalt">
+            <Link href="/neu" className={`nav-item eigen ${aktiverFall === "eigen" ? "an" : ""}`} data-tip="Eigener Sachverhalt">
               <Icon name="plus" /> <span className="nav-text">Eigener Sachverhalt</span>
             </Link>
           </div>
         </div>
 
         <div className="nav-fuss">
+          <Link href="/einstellungen" className={`nav-item ${pfad === "/einstellungen" ? "an" : ""}`} data-tip="Einstellungen & Daten">
+            <Icon name="zahnrad" /> <span className="nav-text">Einstellungen & Daten</span>
+          </Link>
           <Link href="/ueber" className={`nav-item ${pfad === "/ueber" ? "an" : ""}`} data-tip="Über & Datenschutz">
             <Icon name="info" /> <span className="nav-text">Über & Datenschutz</span>
           </Link>

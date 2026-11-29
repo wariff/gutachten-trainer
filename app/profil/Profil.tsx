@@ -76,7 +76,7 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
               const werte = verlauf[f.id].map((v) => v.punkte);
               return (
                 <li key={f.id}>
-                  <Link className="textlink" href={`/fall/${f.id}`}>
+                  <Link className="textlink" href={`/training/${f.id}`}>
                     {f.titel}
                   </Link>
                   <span className="hint">{unterGebiet(f.rechtsgebiet)}</span>

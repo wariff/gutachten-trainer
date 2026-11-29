@@ -1,22 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import type { OeffentlicherFall } from "@/lib/faelle";
-import { notenstufe } from "@/lib/format";
-import { KATEGORIE_LABEL, Korrektur, Randbemerkung } from "@/lib/korrektur";
-import { KEYS, lese, meldeEntwurf, schreibe, useLernstand } from "@/lib/speicher";
+import type { Korrektur } from "@/lib/korrektur";
+import { KEYS, lese, leseEigenenFall, meldeEntwurf, schreibe, schreibeEigenenFall, useLernstand } from "@/lib/speicher";
+import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
+import Auswertung from "../../Auswertung";
 
 const MIN_ZEICHEN = 100;
 const MAX_ZEICHEN = 20000;
-
-const BAUSTEINE: { label: string; text: string; tipp: string }[] = [
-  { label: "Obersatz", text: "… könnte … haben. Dazu müsste …", tipp: "Hypothese im Konjunktiv" },
-  { label: "Fraglich", text: "Fraglich ist, ob …", tipp: "Problem einleiten" },
-  { label: "Definition", text: "… ist/sind …", tipp: "Begriff abstrakt definieren" },
-  { label: "Subsumtion", text: "Hier …", tipp: "Sachverhalt unter Definition fassen" },
-  { label: "Ergebnis", text: "Somit …", tipp: "Zwischenergebnis im Indikativ" },
-];
 
 type Props = {
   fall: OeffentlicherFall | null;
@@ -36,11 +30,20 @@ export default function Training({ fall, vorher, nachher }: Props) {
   const [fehler, setFehler] = useState<string | null>(null);
   const [korrektur, setKorrektur] = useState<Korrektur | null>(null);
   const [eingereicht, setEingereicht] = useState("");
+  const [hausarbeit, setHausarbeit] = useState(false);
   const editorRef = useRef<HTMLTextAreaElement>(null);
-  const ergebnisRef = useRef<HTMLElement>(null);
+  const ergebnisRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const bausteine = EDITOR_BAUSTEINE[rechtsgebietVon(fall ? fall.rechtsgebiet : `${eigenerSV} ${eigeneFrage}`)];
 
   useEffect(() => {
-    setLoesung(lese(KEYS.entwurf(fallId), ""));
+    const eigen = !fall ? leseEigenenFall() : null;
+    if (eigen) {
+      setEigenerSV(eigen.sachverhalt);
+      setEigeneFrage(eigen.fallfrage);
+      setHausarbeit(eigen.hausarbeit);
+    }
+    setLoesung(eigen?.loesung || lese(KEYS.entwurf(fallId), ""));
     setGeladen(true);
     merkeLetzten(fallId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -72,7 +75,9 @@ export default function Training({ fall, vorher, nachher }: Props) {
       const res = await fetch("/api/korrektur", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fall ? { fallId, loesung } : { eigenerSachverhalt: eigenerSV, eigeneFallfrage: eigeneFrage, loesung }),
+        body: JSON.stringify(
+          fall ? { fallId, loesung, hausarbeit } : { eigenerSachverhalt: eigenerSV, eigeneFallfrage: eigeneFrage, loesung, hausarbeit }
+        ),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.fehler || "Fehler");
@@ -101,17 +106,15 @@ export default function Training({ fall, vorher, nachher }: Props) {
     });
   }
 
-  const bemerkungenProZeile = useMemo(() => {
-    const m = new Map<number, Randbemerkung[]>();
-    korrektur?.randbemerkungen.forEach((r) => m.set(r.zeile, [...(m.get(r.zeile) || []), r]));
-    return m;
-  }, [korrektur]);
-
-  const kategorien = useMemo(() => {
-    const m: Record<string, number> = {};
-    korrektur?.randbemerkungen.forEach((r) => r.kategorie !== "lob" && (m[r.kategorie] = (m[r.kategorie] || 0) + 1));
-    return Object.entries(m).sort((a, b) => b[1] - a[1]);
-  }, [korrektur]);
+  function nachbereiten(abschnitte: string[]) {
+    schreibeEigenenFall({
+      sachverhalt: fall ? fall.sachverhalt : eigenerSV,
+      fallfrage: fall ? fall.fallfrage : eigeneFrage,
+      hausarbeit,
+      fokus: abschnitte,
+    });
+    router.push(`/training/${fallId}?modus=nachbereitung`);
+  }
 
   return (
     <>
@@ -121,6 +124,12 @@ export default function Training({ fall, vorher, nachher }: Props) {
         </nav>
         <div className="eyebrow">{fall ? fall.rechtsgebiet : "Eigener Fall"}</div>
         <h1>{fall ? fall.titel : "Eigener Sachverhalt"}</h1>
+        <div className="modus-zeile">
+          <Link className="modus-pille" href={`/training/${fallId}`}>
+            Geführt
+          </Link>
+          <span className="modus-pille an">Frei schreiben</span>
+        </div>
         <ol className="schritte" aria-label="Fortschritt">
           {["Lesen", "Schreiben", "Korrektur"].map((s, i) => (
             <li key={s} className={schritt > i + 1 ? "fertig" : schritt === i + 1 ? "aktiv" : ""}>
@@ -155,6 +164,17 @@ export default function Training({ fall, vorher, nachher }: Props) {
               <p className="hinweis">Ohne Lösungsskizze bewertet die KI nach eigenem Fachwissen – die Punkte sind hier unsicherer.</p>
             </>
           )}
+          <label className="check">
+            <input type="checkbox" checked={hausarbeit} onChange={(e) => setHausarbeit(e.target.checked)} />
+            Das ist Teil einer laufenden Hausarbeit
+          </label>
+          {hausarbeit && <p className="hinweis">Für Hausarbeiten gibt es nur methodische Hinweise – deine Eigenständigkeitserklärung gilt.</p>}
+          <div className="modus-wechsel">
+            <span className="label">Lieber geführt?</span>
+            <Link className="sekundaer" href={`/training/${fallId}`} onClick={() => !fall && schreibeEigenenFall({ sachverhalt: eigenerSV, fallfrage: eigeneFrage, hausarbeit })}>
+              Schritt für Schritt mit Hinweisen →
+            </Link>
+          </div>
           <Link className="textlink" href="/leitfaden">
             Leitfaden Gutachtenstil öffnen →
           </Link>
@@ -166,7 +186,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
             <span className={`speicher ${gespeichert ? "ok" : ""}`}>{gespeichert ? "Entwurf gespeichert" : "Speichert …"}</span>
           </div>
           <div className="toolbar" aria-label="Formulierungsbausteine">
-            {BAUSTEINE.map((b) => (
+            {bausteine.map((b) => (
               <button key={b.label} className="baustein" title={b.tipp} onClick={() => bausteinEinfuegen(b.text)}>
                 {b.label}
               </button>
@@ -226,88 +246,30 @@ export default function Training({ fall, vorher, nachher }: Props) {
       )}
 
       {korrektur && (
-        <section className="block ergebnis" ref={ergebnisRef} aria-labelledby="h-ergebnis">
-          <h2 id="h-ergebnis" className="label">Korrektur</h2>
-          <div className="ergebnis-kopf">
-            <div className="ring" style={{ ["--p" as string]: `${(korrektur.punkte / 18) * 100}` }}>
-              <strong>{korrektur.punkte}</strong>
-              <span>von 18</span>
-            </div>
-            <div>
-              <div className="note">{notenstufe(korrektur.punkte)}</div>
-              <p className="votum">{korrektur.votum}</p>
-              {fallVerlauf.length > 1 && <p className="hint">Verlauf: {fallVerlauf.map((v) => v.punkte).join(" → ")} Punkte</p>}
-            </div>
-          </div>
-
-          <div className="zwei">
-            {korrektur.staerken.length > 0 && (
-              <div className="box gut">
-                <h3>Das war gut</h3>
-                <ul>
-                  {korrektur.staerken.map((s, i) => (
-                    <li key={i}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {kategorien.length > 0 && (
-              <div className="box schwach">
-                <h3>Daran arbeiten</h3>
-                <ul>
-                  {kategorien.map(([k, n]) => (
-                    <li key={k}>
-                      {KATEGORIE_LABEL[k as keyof typeof KATEGORIE_LABEL]} <span className="anz">{n}×</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <div ref={ergebnisRef}>
+          <Auswertung
+            korrektur={korrektur}
+            text={eingereicht}
+            verlauf={fallVerlauf.map((v) => v.punkte)}
+            onNachbereiten={nachbereiten}
+          />
+          <div className="knopfreihe abstand-oben">
+            <button
+              className="sekundaer"
+              onClick={() => {
+                editorRef.current?.focus();
+                editorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+              }}
+            >
+              Lösung überarbeiten
+            </button>
+            {nachher && (
+              <Link className="sekundaer" href={`/fall/${nachher.id}`}>
+                Nächster Fall →
+              </Link>
             )}
           </div>
-
-          <h3>Deine Lösung mit Randbemerkungen</h3>
-          <div className="korrigiert">
-            {eingereicht.split("\n").map((zeile, i) => {
-              const rb = bemerkungenProZeile.get(i + 1) || [];
-              const art = rb.length ? (rb.every((r) => r.kategorie === "lob") ? "lobzeile" : "markiert") : "";
-              return (
-                <div key={i} className={`zeile ${art}`}>
-                  <span className="nr">{i + 1}</span>
-                  <span className="text">{zeile || " "}</span>
-                  <span className="rand">
-                    {rb.map((r, j) => (
-                      <span key={j} className={`rb ${r.kategorie === "lob" ? "lob" : ""}`}>
-                        <b>{r.kategorie === "lob" ? "Gut" : KATEGORIE_LABEL[r.kategorie]}</b>
-                        {r.kommentar}
-                      </span>
-                    ))}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="next">
-            <span className="label">Dein nächster Schritt</span>
-            <p>{korrektur.naechsterSchritt}</p>
-            <div className="knopfreihe">
-              <button
-                className="primaer"
-                onClick={() => {
-                  editorRef.current?.focus();
-                  editorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-                }}
-              >
-                Lösung überarbeiten
-              </button>
-              {nachher && (
-                <Link className="sekundaer" href={`/fall/${nachher.id}`}>
-                  Nächster Fall →
-                </Link>
-              )}
-            </div>
-          </div>
-        </section>
+        </div>
       )}
 
       {fall && (

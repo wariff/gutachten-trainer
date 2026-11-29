@@ -89,3 +89,51 @@ export function useLernstand() {
 }
 
 export const meldeEntwurf = melde;
+
+/* ---------- Eigener Fall (Übergabe zwischen /neu, Klausur- und Schritt-Modus) ---------- */
+
+export type EigenerFall = { sachverhalt: string; fallfrage: string; hausarbeit: boolean; loesung?: string; fokus?: string[] };
+const EIGEN_KEY = "gutachten-trainer:eigener-fall";
+
+export function schreibeEigenenFall(f: EigenerFall) {
+  try {
+    sessionStorage.setItem(EIGEN_KEY, JSON.stringify(f));
+  } catch {
+    /* nicht verfügbar */
+  }
+}
+export function leseEigenenFall(): EigenerFall | null {
+  try {
+    const v = sessionStorage.getItem(EIGEN_KEY);
+    return v ? (JSON.parse(v) as EigenerFall) : null;
+  } catch {
+    return null;
+  }
+}
+
+/* ---------- Datenexport und Löschung ---------- */
+
+const PREFIX = "gutachten-trainer:";
+
+export function exportiereAlles(): Record<string, unknown> {
+  const daten: Record<string, unknown> = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)!;
+      if (k.startsWith(PREFIX)) daten[k.slice(PREFIX.length)] = lese(k, null);
+    }
+  } catch {
+    /* nicht verfügbar */
+  }
+  return daten;
+}
+
+export function loescheAlles() {
+  try {
+    Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k));
+    sessionStorage.removeItem(EIGEN_KEY);
+  } catch {
+    /* nicht verfügbar */
+  }
+  window.dispatchEvent(new Event("gutachten-trainer:lernstand"));
+}

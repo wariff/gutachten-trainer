@@ -1,8 +1,10 @@
 export type IconName =
-  | "start" | "bibliothek" | "profil" | "buch" | "info" | "plus" | "lupe" | "pfeil" | "zufall" | "ein" | "aus";
+  | "start" | "neu" | "zahnrad" | "bibliothek" | "profil" | "buch" | "info" | "plus" | "lupe" | "pfeil" | "zufall" | "ein" | "aus";
 
 const PFADE: Record<IconName, string> = {
   start: "M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5",
+  neu: "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
+  zahnrad: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
   bibliothek: "M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.5 1-4 15-3.5-1",
   profil: "M4 20V10M10 20V4M16 20v-7M22 20H2",
   buch: "M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5zM4 20.5A1.5 1.5 0 0 0 5.5 22H20",

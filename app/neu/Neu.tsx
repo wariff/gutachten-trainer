@@ -1,0 +1,218 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { schreibeEigenenFall } from "@/lib/speicher";
+
+type Feld = "aufgabe" | "loesung";
+type Ocr = { text: string; engine: string; qualitaet: number; warnung?: string };
+
+const ENGINE: Record<string, string> = {
+  docx: "Word-Datei",
+  text: "Textdatei",
+  "pdf-text": "PDF-Textebene",
+  mistral: "Mistral OCR",
+  claude: "Claude Vision",
+  "mistral+claude": "Mistral OCR + Claude Vision",
+};
+
+function Upload({ feld, onText }: { feld: Feld; onText: (o: Ocr) => void }) {
+  const [laedt, setLaedt] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const [ziehen, setZiehen] = useState(false);
+
+  async function hochladen(datei: File) {
+    setLaedt(true);
+    setFehler(null);
+    try {
+      const fd = new FormData();
+      fd.append("datei", datei);
+      const res = await fetch("/api/ocr", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.fehler || "Upload fehlgeschlagen");
+      onText(data);
+    } catch (e) {
+      setFehler(e instanceof Error ? e.message : "Fehler");
+    } finally {
+      setLaedt(false);
+    }
+  }
+
+  return (
+    <div
+      className={`dropzone ${ziehen ? "ziehen" : ""}`}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setZiehen(true);
+      }}
+      onDragLeave={() => setZiehen(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setZiehen(false);
+        const f = e.dataTransfer.files[0];
+        if (f) hochladen(f);
+      }}
+    >
+      <input
+        id={`datei-${feld}`}
+        type="file"
+        accept=".pdf,.docx,.txt,image/jpeg,image/png,image/webp"
+        capture={feld === "loesung" ? "environment" : undefined}
+        onChange={(e) => e.target.files?.[0] && hochladen(e.target.files[0])}
+        hidden
+      />
+      <label htmlFor={`datei-${feld}`} className="dropzone-inhalt">
+        {laedt ? (
+          <>
+            <span className="spinner" aria-hidden /> Text wird erkannt … (Handschrift kann bis zu einer Minute dauern)
+          </>
+        ) : (
+          <>
+            <strong>Datei wählen oder hierher ziehen</strong>
+            <span className="hint">PDF, Word, Foto (JPG/PNG) · max. 20 MB, 30 Seiten · auch Handschrift</span>
+          </>
+        )}
+      </label>
+      {fehler && <p className="fehler">{fehler}</p>}
+    </div>
+  );
+}
+
+function Pruefung({ titel, text, setText, ocr }: { titel: string; text: string; setText: (t: string) => void; ocr: Ocr | null }) {
+  const zeilen = text.split("\n").length;
+  return (
+    <div className="ocr-review">
+      <div className="kopf">
+        <h3>{titel}</h3>
+        {ocr && (
+          <span className="hint">
+            {ENGINE[ocr.engine] ?? ocr.engine} · Qualität {Math.round(ocr.qualitaet * 100)} %
+          </span>
+        )}
+      </div>
+      {ocr?.warnung && <p className="hinweis">{ocr.warnung}</p>}
+      <div className="nummeriert">
+        <div className="gutter" aria-hidden>
+          {Array.from({ length: zeilen }, (_, i) => (
+            <span key={i}>{i + 1}</span>
+          ))}
+        </div>
+        <textarea value={text} onChange={(e) => setText(e.target.value)} wrap="off" spellCheck aria-label={titel} />
+      </div>
+    </div>
+  );
+}
+
+export default function Neu() {
+  const router = useRouter();
+  const [schritt, setSchritt] = useState(1);
+  const [aufgabe, setAufgabe] = useState("");
+  const [aufgabeOcr, setAufgabeOcr] = useState<Ocr | null>(null);
+  const [loesung, setLoesung] = useState("");
+  const [loesungOcr, setLoesungOcr] = useState<Ocr | null>(null);
+  const [frage, setFrage] = useState("");
+  const [hausarbeit, setHausarbeit] = useState(false);
+
+  function los(modus: "schritt" | "frei") {
+    schreibeEigenenFall({ sachverhalt: aufgabe.trim(), fallfrage: frage.trim(), hausarbeit, loesung: modus === "frei" ? loesung.trim() : undefined });
+    router.push(modus === "schritt" ? "/training/eigen" : "/fall/eigen");
+  }
+
+  return (
+    <>
+      <header className="seitenkopf">
+        <div className="eyebrow">Neu</div>
+        <h1>Eigene Aufgabe hochladen</h1>
+        <p className="lead">
+          Sachverhalt als Foto, PDF oder Word – optional auch deine (handschriftliche) Bearbeitung zur Nachbereitung. Dateien werden nur
+          zur Texterkennung verarbeitet und nicht gespeichert.
+        </p>
+      </header>
+
+      <ol className="wizard-schritte" aria-label="Schritte">
+        {["Aufgabe", "Deine Bearbeitung", "Prüfen", "Modus"].map((s, i) => (
+          <li key={s} className={schritt === i + 1 ? "aktiv" : schritt > i + 1 ? "fertig" : ""}>
+            <span className="kreis">{schritt > i + 1 ? "✓" : i + 1}</span>
+            {s}
+          </li>
+        ))}
+      </ol>
+
+      {schritt === 1 && (
+        <section className="wizard">
+          <Upload feld="aufgabe" onText={(o) => (setAufgabe(o.text), setAufgabeOcr(o), setSchritt(2))} />
+          <p className="oder">oder Text einfügen</p>
+          <textarea rows={8} value={aufgabe} onChange={(e) => setAufgabe(e.target.value)} placeholder="Sachverhalt hier einfügen …" />
+          <label>
+            Fallfrage (falls nicht im Text)
+            <input value={frage} onChange={(e) => setFrage(e.target.value)} placeholder="z. B. Strafbarkeit des T?" />
+          </label>
+          <div className="knopfreihe">
+            <button className="primaer" disabled={aufgabe.trim().length < 50} onClick={() => setSchritt(2)}>
+              Weiter
+            </button>
+          </div>
+        </section>
+      )}
+
+      {schritt === 2 && (
+        <section className="wizard">
+          <p className="fliesstext">
+            Hast du die Klausur schon geschrieben? Lade deine Bearbeitung hoch – auch als Foto der Handschrift. Sonst überspringen und geführt
+            trainieren.
+          </p>
+          <Upload feld="loesung" onText={(o) => (setLoesung(o.text), setLoesungOcr(o), setSchritt(3))} />
+          <p className="oder">oder Text einfügen</p>
+          <textarea rows={8} value={loesung} onChange={(e) => setLoesung(e.target.value)} placeholder="Deine Bearbeitung (optional) …" />
+          <div className="knopfreihe">
+            <button className="sekundaer" onClick={() => setSchritt(1)}>
+              Zurück
+            </button>
+            <button className="primaer" onClick={() => setSchritt(3)}>
+              {loesung.trim() ? "Weiter" : "Überspringen"}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {schritt === 3 && (
+        <section className="wizard">
+          <p className="fliesstext">
+            Bitte prüfe den erkannten Text und korrigiere Erkennungsfehler. Die Zeilennummern sind die Grundlage für die Randbemerkungen.
+          </p>
+          <Pruefung titel="Sachverhalt" text={aufgabe} setText={setAufgabe} ocr={aufgabeOcr} />
+          {loesung.trim() && <Pruefung titel="Deine Bearbeitung" text={loesung} setText={setLoesung} ocr={loesungOcr} />}
+          <div className="knopfreihe">
+            <button className="sekundaer" onClick={() => setSchritt(2)}>
+              Zurück
+            </button>
+            <button className="primaer" disabled={aufgabe.trim().length < 50} onClick={() => setSchritt(4)}>
+              Text bestätigen
+            </button>
+          </div>
+        </section>
+      )}
+
+      {schritt === 4 && (
+        <section className="wizard">
+          <label className="check">
+            <input type="checkbox" checked={hausarbeit} onChange={(e) => setHausarbeit(e.target.checked)} />
+            Das ist Teil einer laufenden Hausarbeit (dann nur methodische Hinweise)
+          </label>
+          <div className="modus-karten">
+            <button className="modus-karte" onClick={() => los("schritt")}>
+              <span className="label">Empfohlen</span>
+              <strong>Schritt für Schritt trainieren</strong>
+              <span>Der Fall wird in Prüfungsschritte zerlegt. Du schreibst selbst, mit gestuften Hinweisen statt Lösung.</span>
+            </button>
+            <button className="modus-karte" onClick={() => los("frei")} disabled={loesung.trim().length < 100}>
+              <span className="label">{loesung.trim() ? "Nachbereitung" : "Bearbeitung nötig"}</span>
+              <strong>Bearbeitung auswerten lassen</strong>
+              <span>Randbemerkungen mit Schweregrad, Punktespanne – danach die schwächsten Abschnitte gezielt neu schreiben.</span>
+            </button>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

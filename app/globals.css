@@ -462,3 +462,140 @@ a.primaer { align-self: flex-start; }
   .verlaufliste li { grid-template-columns: 1fr auto; }
   .verlaufliste .sparkline { display: none; }
 }
+
+/* ---------- 2.0: Modus, Auswertung, Schritt-Training, Upload ---------- */
+.abstand-oben { margin-top: 16px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; color: var(--ink-soft); font-size: 0.88rem; cursor: pointer; }
+.check input { width: auto; margin: 3px 0 0; accent-color: var(--navy); }
+.modus-wechsel { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.modus-zeile { display: flex; gap: 6px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.modus-pille { padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; border: 1px solid var(--hair-strong); color: var(--ink-soft); }
+.modus-pille:hover { border-color: var(--gold); color: var(--ink); }
+.modus-pille.an { background: var(--navy); border-color: var(--navy); color: #fff; }
+.modus-zeile .textlink { margin: 0 0 0 auto; }
+
+/* Schweregrad-Farben: rot gravierend, orange mittel, grau gering, grün positiv */
+:root { --orange: #b25e09; --orange-soft: #fdf1e3; --grau-soft: #f3f4f6; }
+.schwere-leiste { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+.tag { font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.tag.gravierend { background: var(--rot-soft); color: var(--rot); }
+.tag.mittel { background: var(--orange-soft); color: var(--orange); }
+.tag.gering { background: var(--grau-soft); color: var(--ink-soft); }
+.tag.positiv { background: var(--gruen-soft); color: var(--gruen); }
+.zeile.s-gravierend { background: var(--rot-soft); }
+.zeile.s-mittel { background: var(--orange-soft); }
+.zeile.s-gering { background: var(--grau-soft); }
+.zeile.s-positiv { background: var(--gruen-soft); }
+.rb.gravierend { color: var(--rot); }
+.rb.mittel { color: var(--orange); }
+.rb.gering { color: var(--ink-soft); }
+.rb.positiv { color: var(--gruen); }
+.rb b em { font-style: normal; font-weight: 500; opacity: 0.8; text-transform: none; letter-spacing: 0; }
+.rb .vertretbar { color: var(--gruen); }
+.geruest { display: block; margin-top: 4px; font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 0.92rem; }
+.katalog { display: block; margin-top: 3px; color: var(--muted); font-size: 0.78rem; }
+.raster { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 28px; }
+.raster li { display: flex; flex-direction: column; gap: 4px; }
+.raster-kopf { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 500; }
+.next ol { margin: 8px 0 16px; padding-left: 20px; }
+.next li { margin: 4px 0; }
+.ki-hinweis { margin-top: 20px; font-size: 0.76rem; color: var(--muted); }
+.ergebnis .ring strong { font-size: 2rem; white-space: nowrap; }
+
+/* Schritt-Training */
+.start-training { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+.start-training > div { display: flex; flex-direction: column; gap: 14px; }
+.erklaer { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 1px solid var(--hair); border-radius: var(--r-md); background: var(--side); }
+.erklaer ol { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 0.92rem; display: flex; flex-direction: column; gap: 6px; }
+.schritt-kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.schritt-nav { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.schritt-pille {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--hair-strong); font-size: 0.85rem; font-weight: 600;
+  color: var(--ink-soft); background: #fff; transition: all 0.15s;
+}
+.schritt-pille:hover { border-color: var(--gold); }
+.schritt-pille.versucht { border-color: var(--gold); color: var(--gold); }
+.schritt-pille.fertig { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+.schritt-pille.an { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 0 0 3px var(--navy-soft); }
+.schritt-stats { display: flex; gap: 16px; font-size: 0.82rem; color: var(--muted); }
+.tabs { display: none; }
+.drei-spalten { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3.2fr); gap: 32px; align-items: start; }
+.spalte { display: flex; flex-direction: column; gap: 14px; }
+.sachverhalt-spalte, .hilfe-spalte { position: sticky; top: 24px; }
+.sv-zeilen { margin: 0; padding-left: 30px; font-family: var(--serif); font-size: 1.05rem; line-height: 1.6; }
+.sv-zeilen li { padding: 1px 6px; border-radius: 4px; transition: background 0.3s; }
+.sv-zeilen li::marker { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); }
+.sv-zeilen li.markiert { background: var(--gold-soft); box-shadow: inset 2px 0 0 var(--gold); }
+.schritt-titel h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.25; margin-top: 4px; }
+.schritt-titel em { font-style: normal; }
+.sp-hoch { color: var(--rot); } .sp-mittel { color: var(--orange); } .sp-gering { color: var(--muted); }
+.schritt-editor { min-height: 260px; }
+.feedback { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--hair); border-radius: var(--r-md); animation: einblenden 0.25s ease; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(4px); } }
+.fb-lob { color: var(--gruen); }
+.fb-lob::before { content: "✓ "; }
+.fb-mangel { color: var(--orange); }
+.fb-mangel::before { content: "→ "; }
+.fb-katalog { font-size: 0.82rem; color: var(--muted); }
+.leiter { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.leiter li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); color: var(--muted); }
+.leiter .sprosse { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--hair-strong); font-size: 0.75rem; font-weight: 600; }
+.leiter li.naechste { color: var(--ink); }
+.leiter li.naechste .sprosse { border-color: var(--gold); color: var(--gold); }
+.leiter li.offen { color: var(--ink); }
+.leiter li.offen .sprosse { background: var(--gold); border-color: var(--gold); color: #fff; }
+.leiter strong { font-size: 0.88rem; font-weight: 600; }
+.leiter p { font-size: 0.88rem; color: var(--ink-soft); margin-top: 4px; animation: einblenden 0.25s ease; }
+.voll { width: 100%; justify-content: center; }
+.abschluss { padding-top: 10px; border-top: 1px solid var(--hair); }
+
+/* Upload-Assistent */
+.wizard-schritte { display: flex; gap: 22px; list-style: none; padding: 0; margin: 0 0 28px; flex-wrap: wrap; }
+.wizard-schritte li { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--muted); }
+.wizard-schritte .kreis { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--hair-strong); font-size: 0.75rem; font-weight: 600; }
+.wizard-schritte li.aktiv { color: var(--ink); }
+.wizard-schritte li.aktiv .kreis { background: var(--navy); border-color: var(--navy); color: #fff; }
+.wizard-schritte li.fertig .kreis { border-color: var(--gold); color: var(--gold); }
+.wizard { display: flex; flex-direction: column; gap: 16px; max-width: 820px; }
+.dropzone { border: 1.5px dashed var(--hair-strong); border-radius: var(--r-md); background: var(--side); transition: all 0.15s; }
+.dropzone.ziehen, .dropzone:hover { border-color: var(--gold); background: var(--gold-soft); }
+.dropzone-inhalt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 20px; cursor: pointer; text-align: center; font-weight: 400; }
+.dropzone-inhalt strong { font-weight: 600; color: var(--ink); }
+.dropzone .fehler { margin: 0 16px 16px; }
+.oder { text-align: center; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; }
+.ocr-review h3 { font-size: 0.95rem; font-weight: 600; }
+.nummeriert { display: grid; grid-template-columns: 40px 1fr; border: 1px solid var(--hair-strong); border-radius: var(--r-sm); overflow: hidden; max-height: 460px; }
+.nummeriert .gutter { display: flex; flex-direction: column; padding: 10px 6px; background: var(--sunk); font-size: 0.78rem; line-height: 1.7; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; overflow: hidden; }
+.nummeriert textarea { border: 0; border-radius: 0; margin: 0; min-height: 300px; line-height: 1.7; font-size: 0.95rem; padding: 10px 12px; resize: vertical; white-space: pre; overflow: auto; box-shadow: none !important; }
+.modus-karten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.modus-karte {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 22px 24px; border: 1px solid var(--hair);
+  border-radius: var(--r-md); background: #fff; transition: all 0.2s;
+}
+.modus-karte:not(:disabled):hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(35, 41, 65, 0.07); }
+.modus-karte strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
+.modus-karte span:last-child { color: var(--ink-soft); font-size: 0.9rem; }
+.modus-karte .label { color: var(--gold); }
+
+/* Einstellungen */
+.einstellung { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--hair); }
+.einstellung:first-of-type { border-top: 1px solid var(--hair); }
+.einstellung .hint { max-width: 64ch; margin-top: 2px; }
+.gefahr { color: var(--rot); }
+.gefahr:hover { border-color: var(--rot); }
+
+@media (max-width: 1100px) {
+  .drei-spalten { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .hilfe-spalte { grid-column: 1 / -1; position: static; }
+}
+@media (max-width: 900px) {
+  .start-training, .modus-karten { grid-template-columns: 1fr; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--hair); position: sticky; top: 53px; background: #fff; z-index: 5; }
+  .tabs button { padding: 10px 12px; font-size: 0.88rem; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button.an { color: var(--ink); border-color: var(--gold); font-weight: 500; }
+  .drei-spalten { grid-template-columns: 1fr; }
+  .spalte { display: none; position: static; }
+  .spalte.mobil-an { display: flex; }
+  .einstellung { flex-direction: column; align-items: flex-start; }
+}
+.dropzone input[type="file"] { display: none; }
