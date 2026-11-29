@@ -1,0 +1,33 @@
+import { NextResponse } from "next/server";
+import { oeffentlicheAnalyse, versiegleAnalyse } from "@/lib/llm/analyse-token";
+import { analysiere } from "@/lib/llm/dienste";
+import { fallKontext } from "@/lib/llm/fall-kontext";
+import { fehlerAntwort, fehler, vorbereiten } from "@/lib/llm/route-helfer";
+import { hash } from "@/lib/llm/token";
+
+export const runtime = "nodejs";
+export const maxDuration = 90;
+
+type Body = { fallId?: string; sachverhalt?: string; fallfrage?: string; hausarbeit?: boolean; fokus?: string[] };
+
+export async function POST(req: Request) {
+  const v = await vorbereiten<Body>(req, "analyse");
+  if (!v.ok) return v.antwort;
+  const ctx = fallKontext(v.body);
+  if (typeof ctx === "string") return fehler(ctx);
+  const fokus = (v.body.fokus ?? []).map((f) => String(f).slice(0, 3000)).slice(0, 3);
+
+  try {
+    const analyse = await analysiere(ctx, {
+      schluessel: v.schluessel,
+      modell: v.modellDeep,
+      hausarbeit: !!v.body.hausarbeit,
+      fokus,
+      // Analyse je Sachverhalt nur einmal erzeugen (Nachbereitung ist individuell, daher ohne Cache).
+      cacheKey: fokus.length ? undefined : hash(`${ctx.fallId}|${ctx.sachverhalt}|${ctx.fallfrage}|${!!v.body.hausarbeit}`),
+    });
+    return NextResponse.json({ analyseToken: versiegleAnalyse(analyse, ctx), analyse: oeffentlicheAnalyse(analyse) });
+  } catch (e) {
+    return fehlerAntwort(e);
+  }
+}
