@@ -10,6 +10,26 @@
 - **Schutz:** keine Musterlösungen (Prompt-Regeln + Output-Filter > 60 Wörter am Stück), Hausarbeits-Sperre (Methodik-Modus), Prompt-Injection-Abwehr, Rate-Limits, Kostenbudget.
 - Wissensbasis in `lib/wissen/` (Raster, Fehlerkatalog, Formulierungsgerüste, Eselsbrücken).
 
+## Multi-Agenten-System
+
+Vier Agenten hinter einem Orchestrator (Code, kein LLM), siehe `lib/agenten/`:
+
+| Agent | Aufgabe | Werkzeuge | Modell (Standard) |
+|---|---|---|---|
+| Löser | Musterlösung im Gutachtenstil auf Basis der geprüften Skizze | `skizze_lesen`, `norm_lookup` | Opus 5.5 |
+| Kritiker | Prüft gegen Skizze und Fehlerkatalog, gibt höchstens 2× zurück | `norm_lookup` | Opus 5.5 |
+| Diagnose | Vergleicht Abgabe (Gliederung + Text) mit der Musterlösung, bestimmt Fehlerursachen | `lernermodell_lesen` | Sonnet 5.5 |
+| Tutor | Feedback, Rückfragen, Hinweise Stufe 1–3 – sieht nie die Musterlösung | `merksatz_suchen`, `lernermodell_schreiben` | Sonnet 5.5 |
+
+- **Ablauf 1 – Fall starten** (`/api/fall/start`): Löser ↔ Kritiker erzeugen die Musterlösung einmal pro Fall, danach Cache (`model_solutions`).
+- **Ablauf 2 – Abgabe** (`/api/abgabe`): erst Gliederung, dann Text → Diagnose → Lernermodell (Code) → Tutor. Gespräch über `/api/tutor`.
+- **Musterlösung** (`/api/musterloesung`): nur Bibliotheksfälle und nur nach eigener Abgabe. Bei eigenen Sachverhalten bleibt sie intern (keine Abschreibhilfe für Hausarbeiten).
+- **Lernermodell** (`lib/lernermodell.ts`): Beherrschung je Konzept 0–1, sinkt bei Fehlern nach Schwere, steigt bei richtiger Anwendung; nächster Fall = schwächste Konzepte.
+- **Daten** (`lib/db/`): Supabase, wenn `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` gesetzt sind, sonst In-Memory. Schema: `supabase/migrations/0001_multi_agenten.sql`, Startdaten: `npm run seed:sql`.
+- **Normen** (`npm run normen:import`): amtliche XML-Fassung von gesetze-im-internet.de → `data/normen/*.json` bzw. Tabelle `norms`.
+- **MCP-Server** (`/api/mcp`) fürs Claude-Plugin: siehe `docs/plugin-mcp.md`.
+- **Goldstandard** (`tests/eval/goldstandard/`): Gates Löser ≥ 90 % der Prüfpunkte, Diagnose ≥ 80 % Recall.
+
 ## Start
 
 ```bash

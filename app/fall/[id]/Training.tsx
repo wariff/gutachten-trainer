@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { AbgabeErgebnis } from "@/lib/agenten/orchestrator";
+import type { LoeserAusgabe, TutorAusgabe } from "@/lib/agenten/schemas";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import type { Korrektur } from "@/lib/korrektur";
 import { KEYS, lese, leseEigenenFall, meldeEntwurf, schreibe, schreibeEigenenFall, useLernstand } from "@/lib/speicher";
@@ -11,29 +13,43 @@ import Auswertung from "../../Auswertung";
 
 const MIN_ZEICHEN = 100;
 const MAX_ZEICHEN = 20000;
+const GLIEDERUNG_KEY = (id: string) => `gutachten-trainer:gliederung:${id}`;
 
-type Props = {
-  fall: OeffentlicherFall | null;
-  vorher: OeffentlicherFall | null;
-  nachher: OeffentlicherFall | null;
-};
+type Props = { fall: OeffentlicherFall | null; vorher: OeffentlicherFall | null; nachher: OeffentlicherFall | null };
+type Ergebnis = AbgabeErgebnis & { caseId: string };
+type Nachricht = { rolle: "ich" | "tutor"; text: string };
+
+async function anfrage<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, init);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.fehler || "Anfrage fehlgeschlagen");
+  return data as T;
+}
 
 export default function Training({ fall, vorher, nachher }: Props) {
   const fallId = fall?.id ?? "eigen";
+  const router = useRouter();
   const { verlauf, speichereKorrektur, merkeLetzten } = useLernstand();
   const [eigenerSV, setEigenerSV] = useState("");
   const [eigeneFrage, setEigeneFrage] = useState("");
+  const [gliederung, setGliederung] = useState("");
   const [loesung, setLoesung] = useState("");
+  const [phase, setPhase] = useState<"gliederung" | "text">("gliederung");
+  const [hausarbeit, setHausarbeit] = useState(false);
   const [geladen, setGeladen] = useState(false);
   const [gespeichert, setGespeichert] = useState(true);
   const [laedt, setLaedt] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
-  const [korrektur, setKorrektur] = useState<Korrektur | null>(null);
+  const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);
+  const [methodik, setMethodik] = useState<Korrektur | null>(null);
   const [eingereicht, setEingereicht] = useState("");
-  const [hausarbeit, setHausarbeit] = useState(false);
+  const [chat, setChat] = useState<Nachricht[]>([]);
+  const [frage, setFrage] = useState("");
+  const [chatLaedt, setChatLaedt] = useState(false);
+  const [muster, setMuster] = useState<{ inhalt: LoeserAusgabe; kritikerFreigabe: boolean } | null>(null);
+  const [musterLaedt, setMusterLaedt] = useState(false);
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const ergebnisRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const bausteine = EDITOR_BAUSTEINE[rechtsgebietVon(fall ? fall.rechtsgebiet : `${eigenerSV} ${eigeneFrage}`)];
 
   useEffect(() => {
@@ -43,9 +59,14 @@ export default function Training({ fall, vorher, nachher }: Props) {
       setEigeneFrage(eigen.fallfrage);
       setHausarbeit(eigen.hausarbeit);
     }
+    const gl = lese(GLIEDERUNG_KEY(fallId), "");
+    setGliederung(gl);
     setLoesung(eigen?.loesung || lese(KEYS.entwurf(fallId), ""));
+    if (gl.trim().length >= 20) setPhase("text");
     setGeladen(true);
     merkeLetzten(fallId);
+    // Musterlösung für Bibliotheksfälle im Hintergrund vorbereiten (einmal pro Fall, serverseitig gecacht).
+    if (fall) fetch("/api/fall/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ caseId: fall.id }) }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fallId]);
 
@@ -55,40 +76,83 @@ export default function Training({ fall, vorher, nachher }: Props) {
     const t = setTimeout(() => {
       const vorherLeer = !lese(KEYS.entwurf(fallId), "").trim();
       schreibe(KEYS.entwurf(fallId), loesung);
+      schreibe(GLIEDERUNG_KEY(fallId), gliederung);
       setGespeichert(true);
       if (vorherLeer !== !loesung.trim()) meldeEntwurf();
     }, 500);
     return () => clearTimeout(t);
-  }, [fallId, loesung, geladen]);
+  }, [fallId, loesung, gliederung, geladen]);
 
   const zeichen = loesung.trim().length;
-  const bereit = zeichen >= MIN_ZEICHEN && zeichen <= MAX_ZEICHEN && (fall || (eigenerSV.trim() && eigeneFrage.trim()));
-  const schritt = korrektur ? 3 : zeichen > 0 ? 2 : 1;
+  const glOk = gliederung.trim().length >= 20;
+  const bereit = glOk && zeichen >= MIN_ZEICHEN && zeichen <= MAX_ZEICHEN && (fall || eigenerSV.trim().length >= 50);
+  const schritt = ergebnis || methodik ? 3 : phase === "text" ? 2 : 1;
   const fallVerlauf = verlauf[fallId] || [];
 
-  async function korrigieren() {
+  async function abgeben() {
     if (!bereit || laedt) return;
     setLaedt(true);
     setFehler(null);
-    setKorrektur(null);
+    setErgebnis(null);
+    setMethodik(null);
+    setMuster(null);
+    setChat([]);
     try {
-      const res = await fetch("/api/korrektur", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          fall ? { fallId, loesung, hausarbeit } : { eigenerSachverhalt: eigenerSV, eigeneFallfrage: eigeneFrage, loesung, hausarbeit }
-        ),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.fehler || "Fehler");
-      setKorrektur(data);
+      const json = { "Content-Type": "application/json" };
+      if (hausarbeit) {
+        // Laufende Hausarbeit: nur Methodik-Rückmeldung, keine Diagnose gegen eine Musterlösung.
+        const k = await anfrage<Korrektur>("/api/korrektur", {
+          method: "POST", headers: json,
+          body: JSON.stringify(fall ? { fallId, loesung, hausarbeit: true } : { eigenerSachverhalt: eigenerSV, eigeneFallfrage: eigeneFrage, loesung, hausarbeit: true }),
+        });
+        setMethodik(k);
+        speichereKorrektur(fallId, k);
+      } else {
+        const r = await anfrage<Ergebnis>("/api/abgabe", {
+          method: "POST", headers: json,
+          body: JSON.stringify(fall ? { caseId: fallId, gliederung, text: loesung } : { caseId: "eigen", sachverhalt: eigenerSV, fallfrage: eigeneFrage, gliederung, text: loesung }),
+        });
+        setErgebnis(r);
+        setChat([{ rolle: "tutor", text: [r.tutor.feedback, ...r.tutor.rueckfragen].join("\n\n") }]);
+        speichereKorrektur(fallId, r.korrektur);
+      }
       setEingereicht(loesung);
-      speichereKorrektur(fallId, data);
-      setTimeout(() => ergebnisRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+      setTimeout(() => ergebnisRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) {
       setFehler(e instanceof Error ? e.message : "Unbekannter Fehler");
     } finally {
       setLaedt(false);
+    }
+  }
+
+  async function fragen() {
+    if (!ergebnis || !frage.trim() || chatLaedt) return;
+    const neu = [...chat, { rolle: "ich" as const, text: frage.trim() }];
+    setChat(neu);
+    setFrage("");
+    setChatLaedt(true);
+    try {
+      const t = await anfrage<TutorAusgabe>("/api/tutor", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ abgabeId: ergebnis.abgabeId, nachricht: neu[neu.length - 1].text, verlauf: neu.slice(0, -1) }),
+      });
+      const hinweise = t.hinweise.map((h) => `Hinweis (Stufe ${h.stufe}): ${h.text}`);
+      setChat([...neu, { rolle: "tutor", text: [t.feedback, ...t.rueckfragen, ...hinweise].filter(Boolean).join("\n\n") }]);
+    } catch (e) {
+      setChat([...neu, { rolle: "tutor", text: `Fehler: ${e instanceof Error ? e.message : "unbekannt"}` }]);
+    } finally {
+      setChatLaedt(false);
+    }
+  }
+
+  async function musterZeigen() {
+    setMusterLaedt(true);
+    try {
+      setMuster(await anfrage(`/api/musterloesung?caseId=${encodeURIComponent(ergebnis!.caseId)}`));
+    } catch (e) {
+      setFehler(e instanceof Error ? e.message : "Fehler");
+    } finally {
+      setMusterLaedt(false);
     }
   }
 
@@ -107,12 +171,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
   }
 
   function nachbereiten(abschnitte: string[]) {
-    schreibeEigenenFall({
-      sachverhalt: fall ? fall.sachverhalt : eigenerSV,
-      fallfrage: fall ? fall.fallfrage : eigeneFrage,
-      hausarbeit,
-      fokus: abschnitte,
-    });
+    schreibeEigenenFall({ sachverhalt: fall ? fall.sachverhalt : eigenerSV, fallfrage: fall ? fall.fallfrage : eigeneFrage, hausarbeit, fokus: abschnitte });
     router.push(`/training/${fallId}?modus=nachbereitung`);
   }
 
@@ -128,10 +187,10 @@ export default function Training({ fall, vorher, nachher }: Props) {
           <Link className="modus-pille" href={`/training/${fallId}`}>
             Geführt
           </Link>
-          <span className="modus-pille an">Frei schreiben</span>
+          <span className="modus-pille an">Klausur schreiben</span>
         </div>
         <ol className="schritte" aria-label="Fortschritt">
-          {["Lesen", "Schreiben", "Korrektur"].map((s, i) => (
+          {["Gliederung", "Ausformulieren", "Diagnose & Tutor"].map((s, i) => (
             <li key={s} className={schritt > i + 1 ? "fertig" : schritt === i + 1 ? "aktiv" : ""}>
               <span className="kreis">{schritt > i + 1 ? "✓" : i + 1}</span>
               {s}
@@ -161,20 +220,14 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 Fallfrage
                 <input value={eigeneFrage} onChange={(e) => setEigeneFrage(e.target.value)} placeholder="z. B. Hat B gegen A einen Anspruch auf …?" />
               </label>
-              <p className="hinweis">Ohne Lösungsskizze bewertet die KI nach eigenem Fachwissen – die Punkte sind hier unsicherer.</p>
+              <p className="hinweis">Bei eigenen Sachverhalten gibt es Diagnose und Tutor, aber keine Musterlösung zum Ansehen.</p>
             </>
           )}
           <label className="check">
             <input type="checkbox" checked={hausarbeit} onChange={(e) => setHausarbeit(e.target.checked)} />
             Das ist Teil einer laufenden Hausarbeit
           </label>
-          {hausarbeit && <p className="hinweis">Für Hausarbeiten gibt es nur methodische Hinweise – deine Eigenständigkeitserklärung gilt.</p>}
-          <div className="modus-wechsel">
-            <span className="label">Lieber geführt?</span>
-            <Link className="sekundaer" href={`/training/${fallId}`} onClick={() => !fall && schreibeEigenenFall({ sachverhalt: eigenerSV, fallfrage: eigeneFrage, hausarbeit })}>
-              Schritt für Schritt mit Hinweisen →
-            </Link>
-          </div>
+          {hausarbeit && <p className="hinweis">Für Hausarbeiten gibt es nur methodische Hinweise – keine Diagnose gegen eine Lösung. Deine Eigenständigkeitserklärung gilt.</p>}
           <Link className="textlink" href="/leitfaden">
             Leitfaden Gutachtenstil öffnen →
           </Link>
@@ -182,52 +235,79 @@ export default function Training({ fall, vorher, nachher }: Props) {
 
         <section className="editor-bereich" aria-labelledby="h-loesung">
           <div className="kopf">
-            <h2 id="h-loesung" className="label">Deine Lösung</h2>
+            <h2 id="h-loesung" className="label">{phase === "gliederung" ? "1 · Deine Gliederung" : "2 · Deine Lösung"}</h2>
             <span className={`speicher ${gespeichert ? "ok" : ""}`}>{gespeichert ? "Entwurf gespeichert" : "Speichert …"}</span>
           </div>
-          <div className="toolbar" aria-label="Formulierungsbausteine">
-            {bausteine.map((b) => (
-              <button key={b.label} className="baustein" title={b.tipp} onClick={() => bausteinEinfuegen(b.text)}>
-                {b.label}
-              </button>
-            ))}
-          </div>
-          <textarea
-            id="loesung"
-            ref={editorRef}
-            className="editor"
-            value={loesung}
-            spellCheck
-            onChange={(e) => setLoesung(e.target.value)}
-            onKeyDown={(e) => {
-              if ((e.metaKey || e.ctrlKey) && e.key === "Enter") korrigieren();
-            }}
-            placeholder={"B könnte gegen A einen Anspruch auf … aus § … haben.\nDazu müsste …"}
-            aria-label="Deine Lösung im Gutachtenstil"
-          />
-          <div className="fortschritt" aria-hidden>
-            <span style={{ width: `${Math.min(100, (zeichen / MIN_ZEICHEN) * 100)}%` }} className={zeichen >= MIN_ZEICHEN ? "ok" : ""} />
-          </div>
-          <div className="aktion">
-            <span className="hint">
-              {zeichen < MIN_ZEICHEN
-                ? `Noch ${MIN_ZEICHEN - zeichen} Zeichen bis zur Korrektur`
-                : `${zeichen.toLocaleString("de-DE")} Zeichen · ${loesung.split("\n").length} Absätze`}
-              <span className="taste"> · Strg/⌘ + Enter</span>
-            </span>
-            <button className="primaer" onClick={korrigieren} disabled={!bereit || laedt}>
-              {laedt ? (
-                <>
-                  <span className="spinner" aria-hidden /> Wird korrigiert …
-                </>
-              ) : korrektur ? (
-                "Erneut korrigieren"
-              ) : (
-                "Korrigieren lassen"
-              )}
-            </button>
-          </div>
-          <p className="hint klein">Jeder Absatz zählt als eine Zeile – so landen die Randbemerkungen genau dort.</p>
+
+          {phase === "gliederung" ? (
+            <>
+              <p className="hint">Wie im Examen: erst die Lösungsskizze. Prüfungspunkte mit Gliederungsebenen, Schwerpunkte markieren.</p>
+              <textarea
+                className="editor gliederung-editor"
+                value={gliederung}
+                onChange={(e) => setGliederung(e.target.value)}
+                placeholder={"A. Anspruch B gegen A aus § … \n  I. Anspruch entstanden\n    1. …  (Schwerpunkt)\n  II. …\nB. Ergebnis"}
+                aria-label="Gliederung"
+              />
+              <div className="aktion">
+                <span className="hint">{glOk ? "Gliederung steht." : `Noch ${20 - gliederung.trim().length} Zeichen`}</span>
+                <button className="primaer" disabled={!glOk} onClick={() => setPhase("text")}>
+                  Weiter zum Ausformulieren →
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <details className="gliederung-mini">
+                <summary>Deine Gliederung</summary>
+                <pre>{gliederung}</pre>
+                <button className="textlink" onClick={() => setPhase("gliederung")}>
+                  Gliederung bearbeiten
+                </button>
+              </details>
+              <div className="toolbar" aria-label="Formulierungsbausteine">
+                {bausteine.map((b) => (
+                  <button key={b.label} className="baustein" title={b.tipp} onClick={() => bausteinEinfuegen(b.text)}>
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+              <textarea
+                id="loesung"
+                ref={editorRef}
+                className="editor"
+                value={loesung}
+                spellCheck
+                onChange={(e) => setLoesung(e.target.value)}
+                onKeyDown={(e) => {
+                  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") abgeben();
+                }}
+                placeholder={"B könnte gegen A einen Anspruch auf … aus § … haben.\nDazu müsste …"}
+                aria-label="Deine Lösung im Gutachtenstil"
+              />
+              <div className="fortschritt" aria-hidden>
+                <span style={{ width: `${Math.min(100, (zeichen / MIN_ZEICHEN) * 100)}%` }} className={zeichen >= MIN_ZEICHEN ? "ok" : ""} />
+              </div>
+              <div className="aktion">
+                <span className="hint">
+                  {zeichen < MIN_ZEICHEN ? `Noch ${MIN_ZEICHEN - zeichen} Zeichen` : `${zeichen.toLocaleString("de-DE")} Zeichen · ${loesung.split("\n").length} Absätze`}
+                  <span className="taste"> · Strg/⌘ + Enter</span>
+                </span>
+                <button className="primaer" onClick={abgeben} disabled={!bereit || laedt}>
+                  {laedt ? (
+                    <>
+                      <span className="spinner" aria-hidden /> Wird analysiert …
+                    </>
+                  ) : ergebnis || methodik ? (
+                    "Erneut abgeben"
+                  ) : (
+                    "Abgeben"
+                  )}
+                </button>
+              </div>
+              <p className="hint klein">Jeder Absatz zählt als eine Zeile – so landen die Randbemerkungen genau dort.</p>
+            </>
+          )}
           {fehler && (
             <p className="fehler" role="alert">
               {fehler}
@@ -241,18 +321,117 @@ export default function Training({ fall, vorher, nachher }: Props) {
           <div className="skeleton w30" />
           <div className="skeleton w90" />
           <div className="skeleton w70" />
-          <p className="hint">Der Korrektor liest deine Lösung – meist 15–30 Sekunden.</p>
+          <p className="hint">Diagnose und Tutor arbeiten – beim ersten Mal pro Fall entsteht zusätzlich die geprüfte Musterlösung, das kann 1–3 Minuten dauern.</p>
         </section>
       )}
 
-      {korrektur && (
+      {methodik && (
         <div ref={ergebnisRef}>
-          <Auswertung
-            korrektur={korrektur}
-            text={eingereicht}
-            verlauf={fallVerlauf.map((v) => v.punkte)}
-            onNachbereiten={nachbereiten}
-          />
+          <Auswertung korrektur={methodik} text={eingereicht} verlauf={fallVerlauf.map((v) => v.punkte)} />
+        </div>
+      )}
+
+      {ergebnis && (
+        <div ref={ergebnisRef}>
+          <Auswertung korrektur={ergebnis.korrektur} text={eingereicht} verlauf={fallVerlauf.map((v) => v.punkte)} onNachbereiten={nachbereiten} />
+
+          {ergebnis.fehler.length > 0 && (
+            <section className="block">
+              <h2 className="label">Warum die Fehler entstehen</h2>
+              <ul className="ursachen">
+                {ergebnis.fehler.map((f, i) => (
+                  <li key={i} className={`s-${f.schwere}`}>
+                    <span className={`tag ${f.schwere}`}>{f.label}</span>
+                    <span>
+                      {f.ursache}
+                      <span className="hint">
+                        {f.gliederungspunkt ? ` · ${f.gliederungspunkt}` : ""}
+                        {f.zeile ? ` · Zeile ${f.zeile}` : ""}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className="block tutor">
+            <h2 className="label">Dein Tutor</h2>
+            <div className="chat" aria-live="polite">
+              {chat.map((n, i) => (
+                <div key={i} className={`blase ${n.rolle}`}>
+                  {n.text.split("\n\n").map((p, j) => (
+                    <p key={j}>{p}</p>
+                  ))}
+                </div>
+              ))}
+              {chatLaedt && (
+                <div className="blase tutor">
+                  <span className="spinner" aria-hidden />
+                </div>
+              )}
+            </div>
+            {ergebnis.tutor.hinweise.length > 0 && (
+              <details className="tutor-hinweise">
+                <summary>Hinweise ansehen ({ergebnis.tutor.hinweise.length})</summary>
+                <ol>
+                  {ergebnis.tutor.hinweise.map((h, i) => (
+                    <li key={i}>
+                      <b>Stufe {h.stufe}:</b> {h.text}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+            <form
+              className="chat-eingabe"
+              onSubmit={(e) => {
+                e.preventDefault();
+                fragen();
+              }}
+            >
+              <input value={frage} onChange={(e) => setFrage(e.target.value)} placeholder="Frag den Tutor, z. B. „Warum ist das ein Aufbaufehler?“" aria-label="Frage an den Tutor" />
+              <button className="primaer" disabled={!frage.trim() || chatLaedt}>
+                Senden
+              </button>
+            </form>
+          </section>
+
+          <section className="block">
+            <h2 className="label">Musterlösung</h2>
+            {!ergebnis.musterloesungVerfuegbar ? (
+              <p className="hint">Für eigene Sachverhalte gibt es keine Musterlösung – nur Diagnose und Tutor.</p>
+            ) : muster ? (
+              <div className="muster">
+                {!muster.kritikerFreigabe && <p className="hinweis">Diese Musterlösung hat die automatische Qualitätsprüfung nicht vollständig bestanden. Mit Vorsicht lesen.</p>}
+                {muster.inhalt.pruefungspunkte.map((p, i) => (
+                  <div key={i} className={`muster-punkt sp-${p.schwerpunkt}`}>
+                    <h3>
+                      {p.gliederung} {p.titel}
+                      {p.schwerpunkt === "hoch" && <span className="tag gravierend">Schwerpunkt</span>}
+                    </h3>
+                    <p>{p.obersatz}</p>
+                    {p.definition && <p>{p.definition}</p>}
+                    <p>{p.subsumtion}</p>
+                    <p>
+                      <b>{p.ergebnis}</b>
+                    </p>
+                  </div>
+                ))}
+                <p className="muster-ergebnis">
+                  <b>Ergebnis:</b> {muster.inhalt.gesamtergebnis}
+                </p>
+              </div>
+            ) : (
+              <>
+                <p className="hint">Du hast es selbst versucht – jetzt darfst du vergleichen. Tipp: Erst die Hinweise des Tutors nutzen und überarbeiten.</p>
+                <button className="sekundaer" onClick={musterZeigen} disabled={musterLaedt}>
+                  {musterLaedt ? "Lädt …" : "Musterlösung aufdecken"}
+                </button>
+              </>
+            )}
+          </section>
+
           <div className="knopfreihe abstand-oben">
             <button
               className="sekundaer"
@@ -263,9 +442,9 @@ export default function Training({ fall, vorher, nachher }: Props) {
             >
               Lösung überarbeiten
             </button>
-            {nachher && (
-              <Link className="sekundaer" href={`/fall/${nachher.id}`}>
-                Nächster Fall →
+            {ergebnis.empfehlung && (
+              <Link className="primaer" href={`/fall/${ergebnis.empfehlung.id}`}>
+                Empfohlen: {ergebnis.empfehlung.titel} →
               </Link>
             )}
           </div>

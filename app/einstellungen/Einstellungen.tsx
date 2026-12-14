@@ -5,6 +5,15 @@ import { exportiereAlles, loescheAlles } from "@/lib/speicher";
 
 export default function Einstellungen() {
   const [geloescht, setGeloescht] = useState(false);
+  const [schluessel, setSchluessel] = useState<string | null>(null);
+  const [kopiert, setKopiert] = useState(false);
+
+  async function schluesselErzeugen() {
+    if (schluessel === null && !confirm("Neuen Schlüssel erzeugen? Ein bisheriger Schlüssel wird ungültig.")) return;
+    const r = await fetch("/api/schluessel", { method: "POST" });
+    const d = await r.json();
+    if (r.ok) setSchluessel(d.schluessel);
+  }
 
   function exportieren() {
     const blob = new Blob([JSON.stringify(exportiereAlles(), null, 2)], { type: "application/json" });
@@ -58,6 +67,30 @@ export default function Einstellungen() {
             offengelegte KI-Überarbeitung kann als Täuschung gewertet werden. Prüfe deine Eigenständigkeitserklärung.
           </p>
         </div>
+      </section>
+      <section className="einstellung">
+        <div>
+          <strong>Claude-Plugin verbinden</strong>
+          <p className="hint">
+            Erzeugt einen API-Schlüssel für den MCP-Server <code>/api/mcp</code>. Der Schlüssel wird nur einmal angezeigt; gespeichert wird nur sein Hash.
+          </p>
+          {schluessel && (
+            <div className="schluessel">
+              <code>{schluessel}</code>
+              <button
+                className="textlink"
+                onClick={() => {
+                  navigator.clipboard?.writeText(schluessel).then(() => setKopiert(true)).catch(() => {});
+                }}
+              >
+                {kopiert ? "Kopiert" : "Kopieren"}
+              </button>
+            </div>
+          )}
+        </div>
+        <button className="sekundaer" onClick={schluesselErzeugen}>
+          Schlüssel erzeugen
+        </button>
       </section>
       <section className="einstellung">
         <div>

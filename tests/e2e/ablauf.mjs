@@ -106,5 +106,43 @@ await schritt("Upload-Assistent: Datei → Prüfen → Modus", async () => {
   await p.waitForURL("**/training/eigen");
   await p.waitForSelector("textarea");
 });
+await schritt("Klausur-Modus: Gliederung → Text → Diagnose → Tutor → Musterlösung", async () => {
+  const k2 = { ...korrektur, randbemerkungen: [rb(1, "definition", "gravierend", "Wissenslücke: Definition fehlt.")], uebersehen: ["Problem nicht erkannt (A.II.): Bindung an das Angebot"] };
+  await p.route("**/api/fall/start", (r) => r.fulfill({ json: { status: "wird_erstellt" } }));
+  await p.route("**/api/abgabe", (r) => r.fulfill({ json: {
+    abgabeId: "a1", caseId: "stgb-diebstahl-handy", korrektur: k2, musterloesungVerfuegbar: true, kritikerFreigabe: true,
+    empfehlung: { id: "oer-versammlung", titel: "Die spontane Demo" },
+    fehler: [{ typ: "wissensluecke", label: "Wissenslücke", ursache: "Definition fehlt.", zeile: 1, gliederungspunkt: "A.I.", schwere: "gravierend", konzept: "wegnahme", fehlerId: null }],
+    tutor: { feedback: "Dein Obersatz sitzt. Bei der Wegnahme fehlt die Definition.", rueckfragen: ["Was gehört zur Wegnahme?"], hinweise: [{ stufe: 1, text: "Bruch fremden, Begründung neuen Gewahrsams." }], merksaetze: ["Erst Gewahrsam prüfen."], naechsterFokus: "wegnahme" },
+  } }));
+  await p.route("**/api/tutor", (r) => r.fulfill({ json: { feedback: "Schau dir den Gewahrsam der O an.", rueckfragen: [], hinweise: [{ stufe: 2, text: "Wo befand sich O?" }], merksaetze: [], naechsterFokus: null } }));
+  await p.route("**/api/musterloesung**", (r) => r.fulfill({ json: { kritikerFreigabe: true, inhalt: { gesamtergebnis: "T ist strafbar.", pruefungspunkte: [{ gliederung: "A.", titel: "§ 242 I StGB", obersatz: "T könnte …", definition: null, subsumtion: "Hier …", ergebnis: "Somit …", normen: [], schwerpunkt: "hoch", konzepte: [] }] } } }));
+  await p.goto(`${BASE}/fall/stgb-diebstahl-handy`);
+  await p.fill(".gliederung-editor", "A. § 242 I StGB\n I. Tatbestand\n  1. Wegnahme (Schwerpunkt)");
+  await p.click("button:has-text('Weiter zum Ausformulieren')");
+  await p.fill("#loesung", "T könnte sich wegen Diebstahls gemäß § 242 I StGB strafbar gemacht haben, indem er das Handy einsteckte. Das Handy ist eine fremde bewegliche Sache.");
+  await p.click("button:has-text('Abgeben')");
+  await p.waitForSelector(".ursachen li");
+  await p.waitForSelector(".blase.tutor");
+  await p.fill(".chat-eingabe input", "Was übersehe ich?");
+  await p.click(".chat-eingabe button");
+  await p.waitForSelector(".blase.ich");
+  await p.waitForSelector("text=Schau dir den Gewahrsam");
+  await p.click("button:has-text('Musterlösung aufdecken')");
+  await p.waitForSelector(".muster-punkt");
+  if (AUSGABE) await p.screenshot({ path: `${AUSGABE}/e2e-5-klausur.png`, fullPage: true });
+});
+await schritt("MCP: ohne Schlüssel 401, mit Schlüssel tools/list", async () => {
+  const ctx = p.context().request;
+  const ohne = await ctx.post(`${BASE}/api/mcp`, { data: { jsonrpc: "2.0", id: 1, method: "tools/list" } });
+  if (ohne.status() !== 401) throw new Error(`erwartet 401, bekam ${ohne.status()}`);
+  const { schluessel } = await (await ctx.post(`${BASE}/api/schluessel`)).json();
+  const mit = await ctx.post(`${BASE}/api/mcp`, { data: { jsonrpc: "2.0", id: 2, method: "tools/list" }, headers: { Authorization: `Bearer ${schluessel}` } });
+  const j = await mit.json();
+  if (!j.result?.tools?.some((t) => t.name === "abgabe_einreichen")) throw new Error(JSON.stringify(j).slice(0, 200));
+  const call = await ctx.post(`${BASE}/api/mcp`, { data: { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "musterloesung_abrufen", arguments: { fall_id: "oer-versammlung" } } }, headers: { Authorization: `Bearer ${schluessel}` } });
+  const c = await call.json();
+  if (!c.result?.isError) throw new Error("Musterlösung vor Abgabe nicht gesperrt");
+});
 if (fehlerListe.length) { console.log("Seitenfehler:", fehlerListe); process.exitCode = 1; }
 await b.close();

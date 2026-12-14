@@ -9,10 +9,15 @@
     "demo": "node scripts/build-demo.mjs",
     "test": "vitest run",
     "eval": "RUN_EVALS=1 vitest run tests/eval",
-    "e2e": "node tests/e2e/ablauf.mjs"
+    "e2e": "node tests/e2e/ablauf.mjs",
+    "normen:import": "node scripts/normen-import.mts",
+    "seed:sql": "node scripts/seed-sql.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
     "mammoth": "^1.13.0",
     "next": "^15.5.0",
     "react": "^19.1.0",

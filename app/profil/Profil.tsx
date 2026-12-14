@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { URSACHE_LABEL, type Fehlerursache } from "@/lib/agenten/schemas";
+import { findeKonzept } from "@/lib/konzepte";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { unterGebiet } from "@/lib/format";
 import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
@@ -8,6 +11,14 @@ import { useLernstand } from "@/lib/speicher";
 
 export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
   const { profil, verlauf, bestwert, zuruecksetzen, geladen } = useLernstand();
+  const [lern, setLern] = useState<{
+    konzepte: { conceptId: string; beherrschung: number; fehleranzahl: number; notiz: string | null }[];
+    muster: { fehlertyp: string; haeufigkeit: number }[];
+    empfehlung: { id: string; titel: string } | null;
+  } | null>(null);
+  useEffect(() => {
+    fetch("/api/lernstand").then((r) => (r.ok ? r.json() : null)).then(setLern).catch(() => setLern(null));
+  }, []);
   const topFehler = FEHLERKATEGORIEN.filter((k) => profil[k]).sort((a, b) => profil[b] - profil[a]);
   const maxFehler = Math.max(1, ...topFehler.map((k) => profil[k]));
   const bearbeitet = faelle.filter((f) => verlauf[f.id]?.length);
@@ -43,6 +54,42 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
           <span>Bestwert</span>
         </div>
       </div>
+
+      {lern && lern.konzepte.length > 0 && (
+        <section className="block">
+          <div className="kopf">
+            <h2 className="label">Lernermodell: Beherrschung je Konzept</h2>
+            {lern.empfehlung && (
+              <Link className="sekundaer" href={`/fall/${lern.empfehlung.id}`}>
+                Empfohlen: {lern.empfehlung.titel} →
+              </Link>
+            )}
+          </div>
+          <ul className="konzepte">
+            {[...lern.konzepte].sort((a, b) => a.beherrschung - b.beherrschung).map((k) => {
+              const p = Math.round(k.beherrschung * 100);
+              return (
+                <li key={k.conceptId} title={findeKonzept(k.conceptId)?.merksatz}>
+                  <span className="raster-kopf">
+                    <span>{findeKonzept(k.conceptId)?.name ?? k.conceptId}</span>
+                    <span>{p} %</span>
+                  </span>
+                  <span className={`balken ${p < 40 ? "niedrig" : p < 70 ? "mittel" : "hoch"}`}>
+                    <span style={{ width: `${p}%` }} />
+                  </span>
+                  {k.notiz && <span className="hint">Tutor: {k.notiz}</span>}
+                </li>
+              );
+            })}
+          </ul>
+          {lern.muster.length > 0 && (
+            <p className="hint abstand-oben">
+              Fehlerursachen:{" "}
+              {[...lern.muster].sort((a, b) => b.haeufigkeit - a.haeufigkeit).map((m) => `${URSACHE_LABEL[m.fehlertyp as Fehlerursache] ?? m.fehlertyp} ${m.haeufigkeit}×`).join(" · ")}
+            </p>
+          )}
+        </section>
+      )}
 
       {geladen && !topFehler.length ? (
         <div className="leer-box">

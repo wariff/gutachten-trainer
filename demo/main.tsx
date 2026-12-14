@@ -69,6 +69,39 @@ window.fetch = async (url, init) => {
       erwartungshorizontUnsicher: !body.fallId, methodikModus: !!body.hausarbeit,
     });
   }
+  if (u.includes("/api/fall/start")) return json({ status: "bereit" });
+  if (u.includes("/api/abgabe")) {
+    await warte(1600);
+    const rb = (zeile: number, kategorie: string, schwere: string, kommentar: string) => ({ zeile, kategorie, schwere, fehlerId: null, kommentar, vertretbar: false, formulierungsgeruest: null });
+    return json({
+      abgabeId: "demo", caseId: body.caseId ?? "eigen", musterloesungVerfuegbar: body.caseId !== "eigen", kritikerFreigabe: true,
+      empfehlung: { id: "stgb-diebstahl-handy", titel: "Das Handy in der Mensa" },
+      fehler: [
+        { typ: "wissensluecke", label: "Wissenslücke", ursache: "Demo: Die Definition des zentralen Merkmals fehlt.", zeile: 1, gliederungspunkt: "A.I.", schwere: "gravierend", konzept: null, fehlerId: "definition_fehlt" },
+        { typ: "problem_nicht_erkannt", label: "Problem nicht erkannt", ursache: "Demo: Ein Schwerpunkt des Sachverhalts bleibt unverwertet.", zeile: null, gliederungspunkt: "A.II.", schwere: "mittel", konzept: null, fehlerId: null },
+      ],
+      korrektur: {
+        rohpunkte: Object.fromEntries(RASTER_IDS.map((k, i) => [k, { punkte: [9, 8, 6, 6, 8, 8, 6, 3, 3][i], begruendung: "Demo-Begründung." }])),
+        rohpunkteSumme: 57, punkte: 8, spanne: { min: 7, max: 9 },
+        votum: "Demo-Tutor: Dein Obersatz sitzt, der Aufbau stimmt. Beim zentralen Merkmal fehlt die Definition – daran hängt die ganze Subsumtion.",
+        staerken: ["Klarer Obersatz"], uebersehen: ["Problem nicht erkannt (A.II.): Ein Schwerpunkt bleibt unverwertet."],
+        randbemerkungen: [rb(1, "definition", "gravierend", "Wissenslücke: Definition fehlt.")],
+        empfehlungen: ["O-D-S-E: Obersatz, Definition, Subsumtion, Ergebnis."], erwartungshorizontUnsicher: false, methodikModus: false,
+      },
+      tutor: { feedback: "Demo-Tutor: Dein Obersatz sitzt, der Aufbau stimmt. Beim zentralen Merkmal fehlt die Definition.", rueckfragen: ["Wie würdest du das Merkmal abstrakt definieren?"], hinweise: [{ stufe: 1, text: "Erst definieren, dann subsumieren." }], merksaetze: ["O-D-S-E"], naechsterFokus: null },
+    });
+  }
+  if (u.includes("/api/tutor")) {
+    await warte(800);
+    return json({ feedback: "Demo-Tutor: Schau dir den Sachverhalt noch einmal genau an – welche Angabe hast du noch nicht verwertet?", rueckfragen: [], hinweise: [{ stufe: 2, text: "Welche Formulierung im zweiten Satz ist auffällig?" }], merksaetze: [], naechsterFokus: null });
+  }
+  if (u.includes("/api/musterloesung")) {
+    await warte(500);
+    return json({ kritikerFreigabe: true, inhalt: { gesamtergebnis: "Demo: Ergebnis der Musterlösung.", pruefungspunkte: [
+      { gliederung: "A.", titel: "Demo-Prüfungspunkt", obersatz: "Demo: Obersatz im Konjunktiv.", definition: "Demo: Abstrakte Definition.", subsumtion: "Demo: Subsumtion mit Sachverhaltsbezug.", ergebnis: "Demo: Zwischenergebnis.", normen: [], schwerpunkt: "hoch", konzepte: [] },
+    ] } });
+  }
+  if (u.includes("/api/lernstand")) return json({ konzepte: [], muster: [], empfehlung: null });
   if (u.includes("/api/ocr")) {
     await warte(1000);
     return json({ text: "A bietet B per WhatsApp sein Fahrrad für 300 € an.\nB antwortet: „Abgemacht.“\nAm nächsten Tag will A nicht mehr liefern.", engine: "claude", qualitaet: 0.94, warnung: "Demo: Text wurde nicht wirklich erkannt." });

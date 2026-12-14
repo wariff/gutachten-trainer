@@ -137,3 +137,23 @@ export type OeffentlicherFall = Omit<Fall, "loesungsskizze">;
 export function oeffentlicheFaelle(): OeffentlicherFall[] {
   return FAELLE.map(({ loesungsskizze: _, ...f }) => f);
 }
+
+export type FallMeta = {
+  konzepte: string[];
+  schwierigkeit: "anfaenger" | "fortgeschritten" | "examen";
+  /** Wer die Skizze juristisch geprüft hat. Pflicht vor dem Launch (Person mit 1. Staatsexamen). */
+  geprueftVon: string | null;
+};
+
+/** Konzept-Zuordnung für das Lernermodell und die Fallauswahl. */
+export const FALL_META: Record<string, FallMeta> = {
+  "bgb-kaufvertrag-fahrrad": { konzepte: ["willenserklaerung", "rechtsbindungswille", "angebot_annahme", "gutachtenstil"], schwierigkeit: "anfaenger", geprueftVon: null },
+  "stgb-diebstahl-handy": { konzepte: ["fremdheit", "wegnahme", "gewahrsam", "zueignungsabsicht"], schwierigkeit: "anfaenger", geprueftVon: null },
+  "oer-versammlung": { konzepte: ["versammlung_schutzbereich", "grundrechtseingriff", "verhaeltnismaessigkeit"], schwierigkeit: "fortgeschritten", geprueftVon: null },
+  "bgb-minderjaehriger-handy": { konzepte: ["beschraenkte_geschaeftsfaehigkeit", "taschengeldparagraph", "angebot_annahme"], schwierigkeit: "fortgeschritten", geprueftVon: null },
+  "bgb-deliktsrecht-fussball": { konzepte: ["rechtsgutsverletzung", "haftungsbegruendende_kausalitaet", "fahrlaessigkeit"], schwierigkeit: "anfaenger", geprueftVon: null },
+  "stgb-koerperverletzung-notwehr": { konzepte: ["koerperliche_misshandlung", "notwehr"], schwierigkeit: "fortgeschritten", geprueftVon: null },
+  "oer-verwaltungsakt-gaststaette": { konzepte: ["verwaltungsakt"], schwierigkeit: "anfaenger", geprueftVon: null },
+};
+
+export const fallMeta = (id: string): FallMeta => FALL_META[id] ?? { konzepte: [], schwierigkeit: "fortgeschritten", geprueftVon: null };
