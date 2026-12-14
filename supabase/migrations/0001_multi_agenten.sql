@@ -135,11 +135,17 @@ alter table norms enable row level security;
 alter table llm_nutzung enable row level security;
 
 -- Öffentlich lesbar: Bibliotheksfälle (ohne Skizzen), Konzepte, Normen.
+drop policy if exists cases_public_read on cases;
 create policy cases_public_read on cases for select using (is_public and owner_id is null);
+drop policy if exists concepts_read on concepts;
 create policy concepts_read on concepts for select using (true);
+drop policy if exists norms_read on norms;
 create policy norms_read on norms for select using (true);
 -- Eigene Daten (sobald Supabase Auth genutzt wird; auth.uid() = users.id).
+drop policy if exists own_submissions on submissions;
 create policy own_submissions on submissions for select using (user_id = auth.uid());
+drop policy if exists own_learner_concepts on learner_concepts;
 create policy own_learner_concepts on learner_concepts for select using (user_id = auth.uid());
+drop policy if exists own_learner_patterns on learner_patterns;
 create policy own_learner_patterns on learner_patterns for select using (user_id = auth.uid());
 -- solution_sketches und model_solutions: keine Policy → für Clients unsichtbar.

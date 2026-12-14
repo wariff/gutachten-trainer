@@ -27,4 +27,5 @@ $$;
 
 alter table stripe_events enable row level security;
 alter table usage_counters enable row level security;
+drop policy if exists own_usage on usage_counters;
 create policy own_usage on usage_counters for select using (user_id = auth.uid());
