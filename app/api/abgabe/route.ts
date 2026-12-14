@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { abgabeVerarbeiten, eigenenFallAnlegen } from "@/lib/agenten/orchestrator";
 import { store } from "@/lib/db";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
+import { erstatte, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 
 export const runtime = "nodejs";
@@ -20,8 +21,13 @@ export async function POST(req: Request) {
   if (text.length < 100) return fehler("Die Lösung ist zu kurz (mind. 100 Zeichen).");
   if (text.length > MAX.loesung || gliederung.length > 4000) return fehler("Text oder Gliederung zu lang.");
 
+  const userId = await nutzerId();
   try {
-    const userId = await nutzerId();
+    await verbrauche(userId, "auswertung");
+  } catch (e) {
+    return fehlerAntwort(e);
+  }
+  try {
     let caseId = b.caseId;
     if (!caseId || caseId === "eigen") {
       const sv = (b.sachverhalt ?? "").trim();
@@ -33,6 +39,7 @@ export async function POST(req: Request) {
     const r = await abgabeVerarbeiten({ userId, schluessel: v.schluessel, caseId, gliederung, text, ocrQuelle: b.ocrQuelle ?? null });
     return NextResponse.json({ ...r, caseId });
   } catch (e) {
+    await erstatte(userId, "auswertung");
     return fehlerAntwort(e);
   }
 }

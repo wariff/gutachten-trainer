@@ -15,6 +15,7 @@ const SEITEN: { href: string; label: string; icon: IconName }[] = [
   { href: "/faelle", label: "Fallbibliothek", icon: "bibliothek" },
   { href: "/profil", label: "Fehlerprofil", icon: "profil" },
   { href: "/leitfaden", label: "Leitfaden", icon: "buch" },
+  { href: "/preise", label: "Preise & Abo", icon: "stern" },
 ];
 
 export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[]; children: React.ReactNode }) {

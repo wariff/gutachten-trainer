@@ -47,7 +47,16 @@ export type LernerKonzept = { conceptId: string; beherrschung: number; letztePru
 export type LernerMuster = { fehlertyp: string; haeufigkeit: number; letzteBeobachtung: string | null };
 export type Norm = { gesetz: string; paragraph: string; absatz: string; titel: string | null; text: string; stand: string | null };
 
+export type Abo = { plan: "free" | "plus" | "examen"; stripeCustomerId: string | null; periodeEnde: string | null; email: string | null };
+
 export interface Store {
+  abo(userId: string): Promise<Abo>;
+  aboSetzen(userId: string, a: Partial<Abo>): Promise<void>;
+  nutzerPerStripeKunde(customerId: string): Promise<string | null>;
+  /** true, wenn das Ereignis neu ist (und jetzt als verarbeitet markiert wurde). */
+  stripeEreignisNeu(id: string, typ: string): Promise<boolean>;
+  nutzung(userId: string, monat: string): Promise<Record<string, number>>;
+  nutzungErhoehen(userId: string, monat: string, art: string, menge: number): Promise<number>;
   art: "supabase" | "speicher";
   fall(id: string): Promise<FallDB | null>;
   faelle(): Promise<FallDB[]>;

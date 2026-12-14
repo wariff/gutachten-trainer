@@ -637,3 +637,22 @@ a.primaer { align-self: flex-start; }
   .blase { max-width: 92%; }
 }
 .muster-punkt.sp-hoch, .muster-punkt.sp-mittel, .muster-punkt.sp-gering { color: inherit; }
+
+/* ---------- Preise & Abo ---------- */
+.intervall { display: flex; gap: 6px; margin-bottom: 20px; }
+.spar { font-size: 0.72rem; margin-left: 4px; color: var(--gold); font-weight: 600; }
+.chip.an .spar { color: #e6cf9c; }
+.preise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.preiskarte { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px; border: 1px solid var(--hair); border-radius: var(--r-md); background: #fff; }
+.preiskarte.hervor { border-color: var(--navy); box-shadow: 0 14px 40px rgba(35, 41, 65, 0.1); }
+.preiskarte .empfohlen { color: var(--gold); }
+.preiskarte h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; }
+.preis strong { font-family: var(--serif); font-size: 2.4rem; font-weight: 500; line-height: 1; display: block; }
+.preis span { font-size: 0.82rem; color: var(--muted); }
+.preiskarte ul { list-style: none; padding: 0; margin: 0 0 auto; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; color: var(--ink-soft); }
+.preiskarte li::before { content: "✓"; color: var(--gold); margin-right: 8px; font-weight: 700; }
+.abo-box { align-items: flex-start; }
+.nutzung { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-direction: column; gap: 6px; min-width: min(420px, 80vw); }
+.nutzung li { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; font-size: 0.86rem; }
+.schluessel input { margin: 0; width: auto; flex: 1; min-width: 220px; }
+@media (max-width: 900px) { .preise { grid-template-columns: 1fr; } }

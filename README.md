@@ -30,6 +30,10 @@ Vier Agenten hinter einem Orchestrator (Code, kein LLM), siehe `lib/agenten/`:
 - **MCP-Server** (`/api/mcp`) fürs Claude-Plugin: siehe `docs/plugin-mcp.md`.
 - **Goldstandard** (`tests/eval/goldstandard/`): Gates Löser ≥ 90 % der Prüfpunkte, Diagnose ≥ 80 % Recall.
 
+## Abo (Stripe)
+
+Free / Plus / Examen mit Monatskontingenten (`lib/plaene.ts`, `lib/kontingent.ts`), Checkout und Kundenportal von Stripe, signierter Webhook mit Idempotenz. Einrichtung und Live-Checkliste: `docs/stripe.md`. Test gegen den Stripe-Testmodus: `tests/e2e/stripe.mjs`.
+
 ## Start
 
 ```bash

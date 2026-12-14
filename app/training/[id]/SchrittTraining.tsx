@@ -12,6 +12,7 @@ import { findeFehler } from "@/lib/wissen/fehlerkatalog";
 import { eselsbrueckenFuer } from "@/lib/wissen/eselsbruecken";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
+import UpgradeHinweis from "../../UpgradeHinweis";
 
 type Hint = { stufe: 1 | 2 | 3 | 4; text: string; zeilen?: number[] };
 type SchrittStand = { text: string; feedback: SchrittFeedback | null; hints: Hint[]; versucht: boolean; erledigt: boolean };
@@ -277,7 +278,7 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
                 "Training starten"
               )}
             </button>
-            {fehler && <p className="fehler">{fehler}</p>}
+            {fehler && <UpgradeHinweis text={fehler} />}
           </aside>
         </div>
       </>
@@ -432,7 +433,7 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
               )}
             </>
           )}
-          {fehler && <p className="fehler">{fehler}</p>}
+          {fehler && <UpgradeHinweis text={fehler} />}
         </section>
 
         {/* Hint-Leiter */}

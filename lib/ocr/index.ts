@@ -14,7 +14,10 @@ const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.doc
 export class OcrFehler extends Error {}
 
 /** Wählt die Engine nach Dateityp und Qualität: lokal → Mistral → Claude Vision. */
-export async function erkenne(buffer: Buffer, mime: string, schluessel: string): Promise<OcrErgebnis> {
+/** `vorOcr(seiten)` wird vor einer kostenpflichtigen Texterkennung aufgerufen (Kontingent prüfen, darf werfen). */
+export async function erkenne(
+  buffer: Buffer, mime: string, schluessel: string, vorOcr: (seiten: number) => Promise<void> = async () => {}
+): Promise<OcrErgebnis> {
   if (buffer.length > MAX_BYTES) throw new OcrFehler("Datei zu groß (max. 20 MB).");
 
   if (mime === DOCX) {
@@ -30,12 +33,15 @@ export async function erkenne(buffer: Buffer, mime: string, schluessel: string):
     throw new OcrFehler("Dateityp nicht unterstützt. Erlaubt: PDF, DOCX, JPG, PNG, WEBP (HEIC bitte als JPG exportieren).");
   }
 
+  let seiten = 1;
   if (istPdf) {
-    const { text, seiten } = await pdfZuText(buffer);
+    const p = await pdfZuText(buffer);
+    seiten = p.seiten;
     if (seiten > MAX_SEITEN) throw new OcrFehler(`Zu viele Seiten (max. ${MAX_SEITEN}).`);
     // Textlayer vorhanden und brauchbar → keine OCR nötig.
-    if (text.length > 80 * seiten && !istSchlecht(text)) return { text, engine: "pdf-text", qualitaet: 1 - unbekannteWoerterQuote(text) };
+    if (p.text.length > 80 * seiten && !istSchlecht(p.text)) return { text: p.text, engine: "pdf-text", qualitaet: 1 - unbekannteWoerterQuote(p.text) };
   }
+  await vorOcr(seiten);
 
   let text = "";
   let engine = "";

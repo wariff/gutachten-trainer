@@ -3,6 +3,8 @@ import { oeffneAnalyse } from "@/lib/llm/analyse-token";
 import { werteAus } from "@/lib/llm/dienste";
 import { fallKontext } from "@/lib/llm/fall-kontext";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
+import { erstatte, verbrauche } from "@/lib/kontingent";
+import { nutzerId } from "@/lib/nutzer";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -28,6 +30,13 @@ export async function POST(req: Request) {
   const ctx = fallKontext(body);
   if (typeof ctx === "string") return fehler(ctx);
 
+  const userId = await nutzerId();
+  try {
+    await verbrauche(userId, "auswertung");
+  } catch (e) {
+    await erstatte(userId, "auswertung");
+    return fehlerAntwort(e);
+  }
   try {
     const k = await werteAus(ctx, loesung, {
       schluessel: v.schluessel,

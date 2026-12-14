@@ -132,17 +132,19 @@ await schritt("Klausur-Modus: Gliederung → Text → Diagnose → Tutor → Mus
   await p.waitForSelector(".muster-punkt");
   if (AUSGABE) await p.screenshot({ path: `${AUSGABE}/e2e-5-klausur.png`, fullPage: true });
 });
-await schritt("MCP: ohne Schlüssel 401, mit Schlüssel tools/list", async () => {
+await schritt("MCP: ohne Schlüssel 401, Schlüssel im Free-Plan gesperrt", async () => {
   const ctx = p.context().request;
   const ohne = await ctx.post(`${BASE}/api/mcp`, { data: { jsonrpc: "2.0", id: 1, method: "tools/list" } });
   if (ohne.status() !== 401) throw new Error(`erwartet 401, bekam ${ohne.status()}`);
-  const { schluessel } = await (await ctx.post(`${BASE}/api/schluessel`)).json();
-  const mit = await ctx.post(`${BASE}/api/mcp`, { data: { jsonrpc: "2.0", id: 2, method: "tools/list" }, headers: { Authorization: `Bearer ${schluessel}` } });
-  const j = await mit.json();
-  if (!j.result?.tools?.some((t) => t.name === "abgabe_einreichen")) throw new Error(JSON.stringify(j).slice(0, 200));
-  const call = await ctx.post(`${BASE}/api/mcp`, { data: { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "musterloesung_abrufen", arguments: { fall_id: "oer-versammlung" } } }, headers: { Authorization: `Bearer ${schluessel}` } });
-  const c = await call.json();
-  if (!c.result?.isError) throw new Error("Musterlösung vor Abgabe nicht gesperrt");
+  const k = await ctx.post(`${BASE}/api/schluessel`);
+  if (k.status() !== 402) throw new Error(`erwartet 402, bekam ${k.status()}`);
+});
+await schritt("Preisseite", async () => {
+  await p.goto(`${BASE}/preise`);
+  await p.waitForSelector(".preiskarte.hervor");
+  await p.click("text=Jährlich");
+  await p.waitForSelector("text=149 €");
+  if (AUSGABE) await p.screenshot({ path: `${AUSGABE}/e2e-6-preise.png` });
 });
 if (fehlerListe.length) { console.log("Seitenfehler:", fehlerListe); process.exitCode = 1; }
 await b.close();

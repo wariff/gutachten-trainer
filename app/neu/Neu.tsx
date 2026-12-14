@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { schreibeEigenenFall } from "@/lib/speicher";
+import UpgradeHinweis from "../UpgradeHinweis";
 
 type Feld = "aufgabe" | "loesung";
 type Ocr = { text: string; engine: string; qualitaet: number; warnung?: string };
@@ -73,7 +74,7 @@ function Upload({ feld, onText }: { feld: Feld; onText: (o: Ocr) => void }) {
           </>
         )}
       </label>
-      {fehler && <p className="fehler">{fehler}</p>}
+      {fehler && <UpgradeHinweis text={fehler} />}
     </div>
   );
 }

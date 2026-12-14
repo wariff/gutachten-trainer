@@ -1,6 +1,7 @@
 import { abgabeVerarbeiten, lernstand, musterloesungAlsText, musterloesungFuerNutzer, tutorGespraech } from "../agenten/orchestrator";
 import { store } from "../db";
 import { findeKonzept } from "../konzepte";
+import { erstatte, verbrauche } from "../kontingent";
 
 /**
  * Minimaler MCP-Server (JSON-RPC 2.0, Streamable HTTP ohne Sessions).
@@ -42,7 +43,11 @@ async function werkzeugAufrufen(name: string, a: Json, k: Kontext) {
     case "abgabe_einreichen": {
       const gl = s(a.gliederung).trim(), t = s(a.text).trim();
       if (gl.length < 20 || t.length < 100) return text("Gliederung (mind. 20 Zeichen) und Text (mind. 100 Zeichen) sind nötig.", true);
-      const r = await abgabeVerarbeiten({ userId: k.userId, schluessel: k.schluessel, caseId: s(a.fall_id), gliederung: gl.slice(0, 4000), text: t.slice(0, 20000), ocrQuelle: "mcp" });
+      await verbrauche(k.userId, "auswertung");
+      const r = await abgabeVerarbeiten({ userId: k.userId, schluessel: k.schluessel, caseId: s(a.fall_id), gliederung: gl.slice(0, 4000), text: t.slice(0, 20000), ocrQuelle: "mcp" }).catch(async (e) => {
+        await erstatte(k.userId, "auswertung");
+        throw e;
+      });
       const fehler = r.fehler.map((f) => `- ${f.label} (${f.schwere}${f.zeile ? `, Zeile ${f.zeile}` : ""}): ${f.ursache}`).join("\n");
       const hinweise = r.tutor.hinweise.map((h) => `Stufe ${h.stufe}: ${h.text}`).join("\n");
       return text(

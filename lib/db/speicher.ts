@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { bibliothek, bibliotheksFall, bibliotheksSkizze } from "./bibliothek";
-import type { Abgabe, DiagnoseDB, FallDB, LernerKonzept, LernerMuster, Musterloesung, Norm, Store } from "./typen";
+import type { Abgabe, Abo, DiagnoseDB, FallDB, LernerKonzept, LernerMuster, Musterloesung, Norm, Store } from "./typen";
 
 /** In-Memory-Speicher für Entwicklung und Tests (ohne Supabase). Daten gehen beim Neustart verloren. */
 export function speicherStore(): Store {
@@ -15,6 +15,9 @@ export function speicherStore(): Store {
   const nutzer = new Set<string>();
   const keys = new Map<string, string>();
   let normCache: Norm[] | null = null;
+  const abos = new Map<string, Abo>();
+  const ereignisse = new Set<string>();
+  const zaehler = new Map<string, number>();
 
   const ladeNormen = (): Norm[] => {
     if (normCache) return normCache;
@@ -27,6 +30,16 @@ export function speicherStore(): Store {
 
   return {
     art: "speicher",
+    async abo(u) { return abos.get(u) ?? { plan: "free", stripeCustomerId: null, periodeEnde: null, email: null }; },
+    async aboSetzen(u, a) { abos.set(u, { ...(await this.abo(u)), ...a }); },
+    async nutzerPerStripeKunde(c) { for (const [u, a] of abos) if (a.stripeCustomerId === c) return u; return null; },
+    async stripeEreignisNeu(id) { if (ereignisse.has(id)) return false; ereignisse.add(id); return true; },
+    async nutzung(u, m) {
+      const r: Record<string, number> = {};
+      for (const [k, v] of zaehler) { const [uu, mm, art] = k.split("|"); if (uu === u && mm === m) r[art] = v; }
+      return r;
+    },
+    async nutzungErhoehen(u, m, art, menge) { const k = `${u}|${m}|${art}`; const n = (zaehler.get(k) ?? 0) + menge; zaehler.set(k, n); return n; },
     async fall(id) { return bibliotheksFall(id) ?? eigeneFaelle.get(id) ?? null; },
     async faelle() { return bibliothek(); },
     async fallAnlegen(f) { eigeneFaelle.set(f.id, f); return f; },

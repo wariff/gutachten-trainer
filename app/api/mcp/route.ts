@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { verarbeite } from "@/lib/mcp/server";
 import { nutzerPerApiSchluessel } from "@/lib/nutzer";
 import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
+import { planVon } from "@/lib/kontingent";
+import { PLAENE } from "@/lib/plaene";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -11,6 +13,9 @@ export async function POST(req: Request) {
   const userId = await nutzerPerApiSchluessel(req.headers.get("authorization"));
   if (!userId) {
     return NextResponse.json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Ungültiger oder fehlender API-Schlüssel." } }, { status: 401, headers: { "WWW-Authenticate": "Bearer" } });
+  }
+  if (!PLAENE[await planVon(userId)].plugin) {
+    return NextResponse.json({ jsonrpc: "2.0", id: null, error: { code: -32003, message: "Das Claude-Plugin ist ab dem Plan Plus enthalten." } }, { status: 402 });
   }
   const rl = await pruefeRateLimit(`mcp:${userId}`, Number(process.env.RATE_LIMIT_MCP || 120));
   if (!rl.ok) return NextResponse.json({ jsonrpc: "2.0", id: null, error: { code: -32002, message: "Limit erreicht." } }, { status: 429 });

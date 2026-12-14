@@ -10,6 +10,7 @@ import type { Korrektur } from "@/lib/korrektur";
 import { KEYS, lese, leseEigenenFall, meldeEntwurf, schreibe, schreibeEigenenFall, useLernstand } from "@/lib/speicher";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
+import UpgradeHinweis from "../../UpgradeHinweis";
 
 const MIN_ZEICHEN = 100;
 const MAX_ZEICHEN = 20000;
@@ -308,11 +309,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
               <p className="hint klein">Jeder Absatz zählt als eine Zeile – so landen die Randbemerkungen genau dort.</p>
             </>
           )}
-          {fehler && (
-            <p className="fehler" role="alert">
-              {fehler}
-            </p>
-          )}
+          {fehler && <UpgradeHinweis text={fehler} />}
         </section>
       </div>
 

@@ -4,6 +4,8 @@ import { analysiere } from "@/lib/llm/dienste";
 import { fallKontext } from "@/lib/llm/fall-kontext";
 import { fehlerAntwort, fehler, vorbereiten } from "@/lib/llm/route-helfer";
 import { hash } from "@/lib/llm/token";
+import { erstatte, verbrauche } from "@/lib/kontingent";
+import { nutzerId } from "@/lib/nutzer";
 
 export const runtime = "nodejs";
 export const maxDuration = 90;
@@ -17,6 +19,13 @@ export async function POST(req: Request) {
   if (typeof ctx === "string") return fehler(ctx);
   const fokus = (v.body.fokus ?? []).map((f) => String(f).slice(0, 3000)).slice(0, 3);
 
+  const userId = await nutzerId();
+  try {
+    await verbrauche(userId, "training");
+  } catch (e) {
+    await erstatte(userId, "training");
+    return fehlerAntwort(e);
+  }
   try {
     const analyse = await analysiere(ctx, {
       schluessel: v.schluessel,

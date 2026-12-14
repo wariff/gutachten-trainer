@@ -22,6 +22,35 @@ export function supabaseStore(url: string, serviceKey: string): Store {
 
   return {
     art: "supabase",
+    async abo(u) {
+      const r = ok(await db.from("users").select("abo_plan, stripe_customer_id, abo_periode_ende, email_rechnung").eq("id", u).maybeSingle());
+      return { plan: r?.abo_plan ?? "free", stripeCustomerId: r?.stripe_customer_id ?? null, periodeEnde: r?.abo_periode_ende ?? null, email: r?.email_rechnung ?? null };
+    },
+    async aboSetzen(u, a) {
+      const z: Record<string, unknown> = {};
+      if (a.plan !== undefined) { z.abo_plan = a.plan; z.abo_status = a.plan; }
+      if (a.stripeCustomerId !== undefined) z.stripe_customer_id = a.stripeCustomerId;
+      if (a.periodeEnde !== undefined) z.abo_periode_ende = a.periodeEnde;
+      if (a.email !== undefined) z.email_rechnung = a.email;
+      ok(await db.from("users").upsert({ id: u, ...z }));
+    },
+    async nutzerPerStripeKunde(c) {
+      const r = ok(await db.from("users").select("id").eq("stripe_customer_id", c).maybeSingle());
+      return r?.id ?? null;
+    },
+    async stripeEreignisNeu(id, typ) {
+      const r = await db.from("stripe_events").insert({ id, typ });
+      if (r.error?.code === "23505") return false; // bereits verarbeitet
+      ok(r);
+      return true;
+    },
+    async nutzung(u, m) {
+      const r = ok(await db.from("usage_counters").select("art, anzahl").eq("user_id", u).eq("monat", m)) ?? [];
+      return Object.fromEntries(r.map((x: { art: string; anzahl: number }) => [x.art, x.anzahl]));
+    },
+    async nutzungErhoehen(u, m, art, menge) {
+      return ok(await db.rpc("usage_erhoehen", { p_user: u, p_monat: m, p_art: art, p_menge: menge })) as number;
+    },
     async fall(id) {
       const r = ok(await db.from("cases").select("*").eq("id", id).maybeSingle());
       return r ? fallAus(r) : bibliotheksFall(id);

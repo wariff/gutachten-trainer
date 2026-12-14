@@ -11,7 +11,8 @@
     "eval": "RUN_EVALS=1 vitest run tests/eval",
     "e2e": "node tests/e2e/ablauf.mjs",
     "normen:import": "node scripts/normen-import.mts",
-    "seed:sql": "node scripts/seed-sql.mts"
+    "seed:sql": "node scripts/seed-sql.mts",
+    "stripe:setup": "node scripts/stripe-setup.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -22,6 +23,7 @@
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "stripe": "^23.3.0",
     "unpdf": "^2.2.3",
     "zod": "^3.25.76"
   },
