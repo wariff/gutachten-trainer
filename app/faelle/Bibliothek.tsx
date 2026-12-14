@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { gebiet, unterGebiet } from "@/lib/format";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
@@ -13,6 +13,10 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
   const [filter, setFilter] = useState("Alle");
   const [status, setStatus] = useState<Status>("alle");
   const [suche, setSuche] = useState("");
+  const [kursFaelle, setKursFaelle] = useState<{ kurs: string; id: string; titel: string; rechtsgebiet: string }[]>([]);
+  useEffect(() => {
+    fetch("/api/campus").then((r) => r.json()).then((d) => setKursFaelle((d.kurse ?? []).flatMap((k: { org: { name: string }; faelle: { id: string; titel: string; rechtsgebiet: string }[] }) => k.faelle.map((f) => ({ ...f, kurs: k.org.name }))))).catch(() => {});
+  }, []);
   const gebiete = ["Alle", ...Array.from(new Set(faelle.map((f) => gebiet(f.rechtsgebiet))))];
 
   const liste = faelle.filter((f) => {
@@ -30,6 +34,24 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
         <h1>Alle Fälle</h1>
         <p className="lead">Kurze Fälle zu den Grundlagen – jeweils mit vertraulicher Lösungsskizze als Maßstab für die Korrektur.</p>
       </header>
+
+      {kursFaelle.length > 0 && (
+        <section className="kurs-faelle">
+          <h2 className="label">Fälle deines Kurses</h2>
+          <div className="fallgitter">
+            {kursFaelle.map((f) => (
+              <Link key={f.id} href={`/fall/${f.id}`} className="fallkarte">
+                <span className="fk-kopf">
+                  <span className="label">{f.kurs}</span>
+                  <span className="status gut">Kurs</span>
+                </span>
+                <strong>{f.titel}</strong>
+                <span className="fk-unter">{f.rechtsgebiet}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="filterleiste">
         <div className="chips" role="tablist" aria-label="Rechtsgebiet">

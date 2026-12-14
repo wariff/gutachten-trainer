@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { oeffentlicheAnalyse, versiegleAnalyse } from "@/lib/llm/analyse-token";
 import { analysiere } from "@/lib/llm/dienste";
-import { fallKontext } from "@/lib/llm/fall-kontext";
+import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehlerAntwort, fehler, vorbereiten } from "@/lib/llm/route-helfer";
 import { hash } from "@/lib/llm/token";
 import { erstatte, verbrauche } from "@/lib/kontingent";
@@ -15,7 +15,7 @@ type Body = { fallId?: string; sachverhalt?: string; fallfrage?: string; hausarb
 export async function POST(req: Request) {
   const v = await vorbereiten<Body>(req, "analyse");
   if (!v.ok) return v.antwort;
-  const ctx = fallKontext(v.body);
+  const ctx = await fallKontextAsync(v.body, await nutzerId());
   if (typeof ctx === "string") return fehler(ctx);
   const fokus = (v.body.fokus ?? []).map((f) => String(f).slice(0, 3000)).slice(0, 3);
 

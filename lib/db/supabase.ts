@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { bibliotheksFall, bibliotheksSkizze, bibliothek } from "./bibliothek";
-import type { Abgabe, DiagnoseDB, FallDB, Store } from "./typen";
+import type { Abgabe, DiagnoseDB, Einladung, FallDB, Mitgliedschaft, Organisation, Store } from "./typen";
 
 /** Supabase-Speicher (Region EU). Nur serverseitig mit Service-Role-Key verwenden. */
 export function supabaseStore(url: string, serviceKey: string): Store {
@@ -13,8 +13,14 @@ export function supabaseStore(url: string, serviceKey: string): Store {
     id: r.id as string, titel: r.titel as string, rechtsgebiet: r.rechtsgebiet as FallDB["rechtsgebiet"],
     rechtsgebietDetail: (r.rechtsgebiet_detail as string) ?? "", schwierigkeit: r.schwierigkeit as string,
     sachverhalt: r.sachverhalt as string, fallfrage: r.fallfrage as string, konzepte: (r.konzepte as string[]) ?? [],
-    ownerId: (r.owner_id as string) ?? null, isPublic: r.is_public as boolean,
+    ownerId: (r.owner_id as string) ?? null, isPublic: r.is_public as boolean, orgId: (r.org_id as string) ?? null,
   });
+  const orgAus = (r: Record<string, unknown>): Organisation => ({
+    id: r.id as string, name: r.name as string, typ: r.typ as Organisation["typ"], domains: (r.domains as string[]) ?? [],
+    plaetze: r.plaetze as number, laufzeitEnde: r.laufzeit_ende as string, stripeCustomerId: (r.stripe_customer_id as string) ?? null,
+  });
+  const mitAus = (r: Record<string, unknown>): Mitgliedschaft => ({ orgId: r.org_id as string, userId: r.user_id as string, rolle: r.rolle as Mitgliedschaft["rolle"], beigetretenAm: r.beigetreten_am as string });
+  const einAus = (r: Record<string, unknown>): Einladung => ({ code: r.code as string, orgId: r.org_id as string, rolle: r.rolle as Einladung["rolle"], maxNutzungen: r.max_nutzungen as number, genutzt: r.genutzt as number, ablauf: (r.ablauf as string) ?? null });
   const abgabeAus = (r: Record<string, unknown>): Abgabe => ({
     id: r.id as string, userId: r.user_id as string, caseId: r.case_id as string, gliederung: r.gliederung as string,
     text: r.text as string, ocrQuelle: (r.ocr_quelle as string) ?? null, erstelltAm: r.erstellt_am as string,
@@ -22,6 +28,63 @@ export function supabaseStore(url: string, serviceKey: string): Store {
 
   return {
     art: "supabase",
+    async konto(u) {
+      const r = ok(await db.from("users").select("auth_id, konto_email").eq("id", u).maybeSingle());
+      return { userId: u, authId: r?.auth_id ?? null, email: r?.konto_email ?? null };
+    },
+    async kontoPerEmail(e) {
+      const r = ok(await db.from("users").select("id, auth_id, konto_email").eq("konto_email", e.toLowerCase()).maybeSingle());
+      return r ? { userId: r.id, authId: r.auth_id, email: r.konto_email } : null;
+    },
+    async kontoVerknuepfen(u, authId, email) {
+      ok(await db.from("users").upsert({ id: u, auth_id: authId, konto_email: email.toLowerCase() }));
+    },
+    async sitzungAnlegen(h, u, ablauf) { ok(await db.from("sessions").insert({ token_hash: h, user_id: u, ablauf })); },
+    async sitzungNutzer(h) {
+      const r = ok(await db.from("sessions").select("user_id, ablauf").eq("token_hash", h).maybeSingle());
+      return r && r.ablauf > new Date().toISOString() ? r.user_id : null;
+    },
+    async sitzungLoeschen(h) { ok(await db.from("sessions").delete().eq("token_hash", h)); },
+    async orgAnlegen(o) {
+      return orgAus(ok<Record<string, unknown> | null>(await db.from("organizations").insert({ name: o.name, typ: o.typ, domains: o.domains, plaetze: o.plaetze, laufzeit_ende: o.laufzeitEnde, stripe_customer_id: o.stripeCustomerId }).select("*").single())!);
+    },
+    async org(id) { const r = ok(await db.from("organizations").select("*").eq("id", id).maybeSingle()); return r ? orgAus(r) : null; },
+    async orgsPerDomain(d) { return (ok(await db.from("organizations").select("*").contains("domains", [d.toLowerCase()])) ?? []).map(orgAus); },
+    async orgSetzen(id, o) {
+      const z: Record<string, unknown> = {};
+      if (o.name !== undefined) z.name = o.name;
+      if (o.domains !== undefined) z.domains = o.domains;
+      if (o.plaetze !== undefined) z.plaetze = o.plaetze;
+      if (o.laufzeitEnde !== undefined) z.laufzeit_ende = o.laufzeitEnde;
+      if (o.stripeCustomerId !== undefined) z.stripe_customer_id = o.stripeCustomerId;
+      ok(await db.from("organizations").update(z).eq("id", id));
+    },
+    async mitgliedschaften(u) { return (ok(await db.from("org_members").select("*").eq("user_id", u)) ?? []).map(mitAus); },
+    async mitglieder(o) { return (ok(await db.from("org_members").select("*").eq("org_id", o)) ?? []).map(mitAus); },
+    async mitgliedSetzen(m) { ok(await db.from("org_members").upsert({ org_id: m.orgId, user_id: m.userId, rolle: m.rolle, beigetreten_am: m.beigetretenAm })); },
+    async mitgliedEntfernen(o, u) { ok(await db.from("org_members").delete().eq("org_id", o).eq("user_id", u)); },
+    async einladungAnlegen(e) { ok(await db.from("org_invites").insert({ code: e.code, org_id: e.orgId, rolle: e.rolle, max_nutzungen: e.maxNutzungen, genutzt: e.genutzt, ablauf: e.ablauf })); },
+    async einladung(c) { const r = ok(await db.from("org_invites").select("*").eq("code", c).maybeSingle()); return r ? einAus(r) : null; },
+    async einladungen(o) { return (ok(await db.from("org_invites").select("*").eq("org_id", o)) ?? []).map(einAus); },
+    async einladungGenutzt(c) {
+      const r = ok(await db.from("org_invites").select("genutzt").eq("code", c).single());
+      ok(await db.from("org_invites").update({ genutzt: (r?.genutzt ?? 0) + 1 }).eq("code", c));
+    },
+    async orgFaelle(o) { return (ok(await db.from("cases").select("*").eq("org_id", o)) ?? []).map(fallAus); },
+    async skizzeSpeichern(s) {
+      ok(await db.from("solution_sketches").upsert({ case_id: s.caseId, gliederung: s.gliederung, schwerpunkte: s.schwerpunkte, geprueft_von: s.geprueftVon, geprueft_am: s.geprueftAm, erstellt_von: s.erstelltVon }));
+    },
+    async diagnosenVon(ids, seit) {
+      if (!ids.length) return [];
+      const subs = ok(await db.from("submissions").select("id, case_id").in("user_id", ids).gte("erstellt_am", seit)) ?? [];
+      if (!subs.length) return [];
+      const d = ok(await db.from("diagnoses").select("*").in("submission_id", subs.map((x: { id: string }) => x.id))) ?? [];
+      const fall = new Map(subs.map((x: { id: string; case_id: string }) => [x.id, x.case_id]));
+      return d.map((r: Record<string, unknown>) => ({
+        caseId: fall.get(r.submission_id as string)!,
+        diagnose: { submissionId: r.submission_id as string, fehler: r.fehler, richtig: r.richtig, rohpunkte: r.rohpunkte, punkteSchaetzung: r.punkte_schaetzung, punkteMin: r.punkte_min, punkteMax: r.punkte_max, tutorFeedback: r.tutor_feedback, modell: r.modell } as DiagnoseDB,
+      }));
+    },
     async abo(u) {
       const r = ok(await db.from("users").select("abo_plan, stripe_customer_id, abo_periode_ende, email_rechnung").eq("id", u).maybeSingle());
       return { plan: r?.abo_plan ?? "free", stripeCustomerId: r?.stripe_customer_id ?? null, periodeEnde: r?.abo_periode_ende ?? null, email: r?.email_rechnung ?? null };
@@ -62,7 +125,7 @@ export function supabaseStore(url: string, serviceKey: string): Store {
     async fallAnlegen(f) {
       ok(await db.from("cases").insert({
         id: f.id, titel: f.titel, rechtsgebiet: f.rechtsgebiet, rechtsgebiet_detail: f.rechtsgebietDetail, schwierigkeit: f.schwierigkeit,
-        sachverhalt: f.sachverhalt, fallfrage: f.fallfrage, konzepte: f.konzepte, owner_id: f.ownerId, is_public: f.isPublic,
+        sachverhalt: f.sachverhalt, fallfrage: f.fallfrage, konzepte: f.konzepte, owner_id: f.ownerId, is_public: f.isPublic, org_id: f.orgId ?? null,
       }));
       return f;
     },

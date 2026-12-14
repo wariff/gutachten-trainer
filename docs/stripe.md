@@ -29,6 +29,6 @@ Definiert in `lib/plaene.ts`. Schritt-Feedback und Hinweise sind nicht kontingen
 - [ ] `npm run stripe:setup` mit `sk_live_…`, Live-Webhook angelegt
 - [ ] Ein echter Kauf mit eigener Karte, danach im Portal gekündigt und erstattet
 
-## Bekannte Übergangslösung
+## Konto-Bindung
 
-Bis zum Login mit Supabase Auth hängt das Abo an einer anonymen Geräte-Kennung (Cookie). Nach dem Kauf erzeugt man unter Einstellungen einen Zugangsschlüssel; damit lässt sich das Abo auf weitere Geräte übertragen. Wer Cookies löscht und keinen Schlüssel hat, kann das Abo über das Stripe-Kundenportal nicht automatisch wiederherstellen – **vor dem echten Verkauf Supabase Auth (Magic Link) einbauen.**
+Ein Abo kann nur mit Konto (Login per E-Mail-Link, `docs/login.md`) gekauft werden; der Checkout übernimmt die Konto-E-Mail. Damit ist das Abo auf jedem Gerät nach dem Login verfügbar. Der Zugangsschlüssel (`gt_…`) bleibt für das Claude-Plugin.

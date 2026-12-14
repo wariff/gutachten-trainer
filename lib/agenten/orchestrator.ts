@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { store } from "../db";
+import { fallZugriff } from "../campus";
 import type { Abgabe, DiagnoseDB, FallDB, Musterloesung } from "../db/typen";
 import type { Fehlerkategorie, Korrektur, Randbemerkung } from "../korrektur";
 import { nummeriere } from "../korrektur";
@@ -126,7 +127,7 @@ export async function abgabeVerarbeiten(o: {
   await s.nutzerSichern(o.userId);
   const fall = await s.fall(o.caseId);
   if (!fall) throw new LLMFehler("Fall nicht gefunden.", 404);
-  if (fall.ownerId && fall.ownerId !== o.userId) throw new LLMFehler("Kein Zugriff auf diesen Fall.", 403);
+  if (!(await fallZugriff(o.userId, fall))) throw new LLMFehler("Kein Zugriff auf diesen Fall.", 403);
 
   // Erst speichern: Musterlösung zu eigenen Sachverhalten entsteht nur NACH einer Abgabe.
   const abgabe = await s.abgabeSpeichern({ userId: o.userId, caseId: o.caseId, gliederung: o.gliederung, text: o.text, ocrQuelle: o.ocrQuelle ?? null });
@@ -253,6 +254,7 @@ export async function musterloesungFuerNutzer(userId: string, caseId: string) {
   const fall = await s.fall(caseId);
   // Eigene Sachverhalte: Musterlösung bleibt intern (sonst Abschreibhilfe für Hausarbeiten).
   if (!fall || fall.ownerId) throw new LLMFehler("Musterlösungen gibt es nur für Fälle aus der Bibliothek.", 403);
+  if (!(await fallZugriff(userId, fall))) throw new LLMFehler("Kein Zugriff auf diesen Fall.", 403);
   const abgaben = await s.abgaben(userId, caseId);
   if (!abgaben.length) throw new LLMFehler("Die Musterlösung gibt es erst nach deiner eigenen Abgabe.", 403);
   const m = await s.musterloesung(caseId);

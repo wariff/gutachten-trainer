@@ -1,4 +1,5 @@
 import { store } from "./db";
+import { effektiverPlan } from "./campus";
 import { PLAENE, type Kontingentart, type Plan } from "./plaene";
 
 export const monat = (d = new Date()) => d.toISOString().slice(0, 7);
@@ -19,7 +20,7 @@ const TEXT: Record<Kontingentart, string> = {
 /** Prüft das Monatskontingent und zählt bei Erfolg hoch. Wirft KontingentFehler (HTTP 402). */
 export async function verbrauche(userId: string, art: Kontingentart, menge = 1): Promise<{ plan: Plan; verbraucht: number; limit: number }> {
   const s = store();
-  const { plan } = await s.abo(userId);
+  const plan = await effektiverPlan(userId);
   const limit = PLAENE[plan].limits[art];
   const vorher = (await s.nutzung(userId, monat()))[art] ?? 0;
   if (vorher + menge > limit) {
@@ -40,5 +41,5 @@ export async function erstatte(userId: string, art: Kontingentart, menge = 1) {
 }
 
 export async function planVon(userId: string): Promise<Plan> {
-  return (await store().abo(userId)).plan;
+  return effektiverPlan(userId);
 }

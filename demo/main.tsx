@@ -102,6 +102,10 @@ window.fetch = async (url, init) => {
     ] } });
   }
   if (u.includes("/api/lernstand")) return json({ konzepte: [], muster: [], empfehlung: null });
+  if (u.includes("/api/auth/ich")) return json({ angemeldet: false, email: null, plan: "free", campus: [] });
+  if (u.includes("/api/campus")) return json({ kurse: [] });
+  if (u.includes("/api/abo")) return json({ plan: "free", eigenerPlan: "free", angemeldet: false, planName: "Free", limits: { auswertung: 3, training: 3, ocr_seiten: 0 }, nutzung: {}, periodeEnde: null, kunde: false });
+  if (u.includes("/api/auth/link")) return json({ ok: true, devLink: "#/einstellungen" });
   if (u.includes("/api/ocr")) {
     await warte(1000);
     return json({ text: "A bietet B per WhatsApp sein Fahrrad für 300 € an.\nB antwortet: „Abgemacht.“\nAm nächsten Tag will A nicht mehr liefern.", engine: "claude", qualitaet: 0.94, warnung: "Demo: Text wurde nicht wirklich erkannt." });

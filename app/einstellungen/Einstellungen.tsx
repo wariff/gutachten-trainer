@@ -12,10 +12,12 @@ export default function Einstellungen() {
   const [aboFehler, setAboFehler] = useState<string | null>(null);
   const [geraetKey, setGeraetKey] = useState("");
   const [geraetStatus, setGeraetStatus] = useState<string | null>(null);
+  const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null; campus: { name: string; rolle: string }[] } | null>(null);
   const erfolg = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("abo") === "erfolg";
 
   useEffect(() => {
     const sid = new URLSearchParams(window.location.search).get("session_id");
+    fetch("/api/auth/ich").then((r) => r.json()).then(setKonto).catch(() => {});
     fetch(`/api/abo${sid ? `?session_id=${encodeURIComponent(sid)}` : ""}`).then((r) => r.json()).then(setAbo).catch(() => {});
   }, []);
 
@@ -61,6 +63,20 @@ export default function Einstellungen() {
       </header>
 
       {erfolg && <p className="hinweis">Danke! Dein Abo ist aktiv. Erzeuge unten einen Zugangsschlüssel und bewahre ihn auf – damit kannst du dein Abo auf anderen Geräten nutzen.</p>}
+      <section className="einstellung">
+        <div>
+          <strong>Konto</strong>
+          <p className="hint">
+            {konto?.angemeldet ? `Angemeldet als ${konto.email}` : "Nicht angemeldet – Lernstand liegt nur auf diesem Gerät. Für ein Abo ist ein Konto nötig."}
+            {konto?.campus?.length ? ` · Campus: ${konto.campus.map((c) => c.name).join(", ")}` : ""}
+          </p>
+        </div>
+        {konto && !konto.angemeldet && (
+          <Link className="sekundaer" href="/anmelden?weiter=/einstellungen">
+            Anmelden
+          </Link>
+        )}
+      </section>
       <section className="einstellung abo-box">
         <div>
           <strong>Dein Plan: {abo?.planName ?? "…"}</strong>

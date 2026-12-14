@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { oeffneAnalyse } from "@/lib/llm/analyse-token";
 import { werteAus } from "@/lib/llm/dienste";
-import { fallKontext } from "@/lib/llm/fall-kontext";
+import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
 import { erstatte, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   if (loesung.length < 100) return fehler("Die Lösung ist zu kurz (mind. 100 Zeichen).");
   if (loesung.length > MAX.loesung) return fehler(`Die Lösung ist zu lang (max. ${MAX.loesung} Zeichen).`);
 
-  const ctx = fallKontext(body);
+  const ctx = await fallKontextAsync(body, await nutzerId());
   if (typeof ctx === "string") return fehler(ctx);
 
   const userId = await nutzerId();

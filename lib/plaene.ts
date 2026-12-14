@@ -1,5 +1,5 @@
 /** Pläne und Kontingente (pro Kalendermonat). Preise: Endpreise in Euro. */
-export type Plan = "free" | "plus" | "examen";
+export type Plan = "free" | "plus" | "examen" | "campus";
 export type Kontingentart = "auswertung" | "training" | "ocr_seiten";
 
 export const PLAENE: Record<Plan, {
@@ -22,6 +22,12 @@ export const PLAENE: Record<Plan, {
     limits: { auswertung: 20, training: 30, ocr_seiten: 0 },
     uploads: "dokumente", plugin: true,
     vorteile: ["20 Auswertungen pro Monat", "30 geführte Trainings pro Monat", "Eigene Sachverhalte als PDF oder Word", "Tutor-Gespräch und Musterlösungen", "Claude-Plugin"],
+  },
+  campus: {
+    name: "Campus", preisMonat: null, preisJahr: null,
+    limits: { auswertung: 60, training: 60, ocr_seiten: 150 },
+    uploads: "alle", plugin: true,
+    vorteile: ["Lizenz deiner Hochschule", "Umfang wie Examen", "Fälle deines Kurses"],
   },
   examen: {
     name: "Examen", preisMonat: 19.9, preisJahr: 149,

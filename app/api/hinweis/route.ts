@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+import { nutzerId } from "@/lib/nutzer";
 import { oeffneAnalyse } from "@/lib/llm/analyse-token";
 import { hinweis } from "@/lib/llm/dienste";
-import { fallKontext } from "@/lib/llm/fall-kontext";
+import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehlerAntwort, fehler, MAX, vorbereiten } from "@/lib/llm/route-helfer";
 
 export const runtime = "nodejs";
@@ -13,7 +14,7 @@ type Body = { fallId?: string; sachverhalt?: string; fallfrage?: string; analyse
 export async function POST(req: Request) {
   const v = await vorbereiten<Body>(req, "hinweis");
   if (!v.ok) return v.antwort;
-  const ctx = fallKontext(v.body);
+  const ctx = await fallKontextAsync(v.body, await nutzerId());
   if (typeof ctx === "string") return fehler(ctx);
   const analyse = oeffneAnalyse(v.body.analyseToken, ctx);
   if (!analyse) return fehler("Training abgelaufen – bitte neu starten.", 410);

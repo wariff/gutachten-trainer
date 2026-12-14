@@ -1,8 +1,8 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { fehler } from "@/lib/llm/route-helfer";
 import { nutzerPerApiSchluessel } from "@/lib/nutzer";
 import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
+import { sitzungStarten } from "@/lib/sitzung";
 
 export const runtime = "nodejs";
 
@@ -16,6 +16,6 @@ export async function POST(req: Request) {
   const { schluessel } = (await req.json().catch(() => ({}))) as { schluessel?: string };
   const userId = await nutzerPerApiSchluessel(schluessel ? `Bearer ${schluessel}` : null);
   if (!userId) return fehler("Schlüssel ungültig.", 401);
-  (await cookies()).set("gt_uid", userId, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 365, path: "/" });
+  await sitzungStarten(userId);
   return NextResponse.json({ ok: true });
 }

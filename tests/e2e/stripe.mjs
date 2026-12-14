@@ -28,18 +28,23 @@ let uid, kunde, sub;
 await schritt("Free: Limits und Sperren", async () => {
   const a = await abo();
   if (a.plan !== "free" || a.limits.auswertung !== 3) throw new Error(JSON.stringify(a));
-  uid = (await ctx.cookies()).find((c) => c.name === "gt_uid")?.value;
-  if (!uid) throw new Error("kein Cookie");
   const k = await api.post(`${BASE}/api/schluessel`);
   if (k.status() !== 402) throw new Error(`Schlüssel im Free-Plan: ${k.status()}`);
   const ocr = await api.post(`${BASE}/api/ocr`, { multipart: { datei: { name: "a.png", mimeType: "image/png", buffer: Buffer.from("x") } } });
   if (ocr.status() !== 402) throw new Error(`Upload im Free-Plan: ${ocr.status()}`);
 });
 
-await schritt("Checkout-Sitzung bei Stripe", async () => {
+await schritt("Checkout erst nach Login, dann Sitzung bei Stripe", async () => {
+  const ohne = await api.post(`${BASE}/api/stripe/checkout`, { data: { preis: "examen_monat" } });
+  if (ohne.status() !== 401) throw new Error(`ohne Login: ${ohne.status()}`);
+  const { devLink } = await (await api.post(`${BASE}/api/auth/link`, { data: { email: `kaeufer${Date.now()}@example.com` } })).json();
+  await api.get(devLink);
   const r = await api.post(`${BASE}/api/stripe/checkout`, { data: { preis: "examen_monat" } });
   const d = await r.json();
   if (!d.url?.startsWith("https://checkout.stripe.com/")) throw new Error(JSON.stringify(d));
+  const cs = await stripe.checkout.sessions.retrieve(d.url.match(/cs_test_[A-Za-z0-9]+/)[0]);
+  uid = cs.client_reference_id;
+  if (!uid || !cs.customer_email) throw new Error("Sitzung ohne Nutzer oder E-Mail");
   const unbekannt = await api.post(`${BASE}/api/stripe/checkout`, { data: { preis: "gratis" } });
   if (unbekannt.status() !== 400) throw new Error("unbekannter Tarif akzeptiert");
 });

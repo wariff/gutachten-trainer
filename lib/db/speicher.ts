@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { bibliothek, bibliotheksFall, bibliotheksSkizze } from "./bibliothek";
-import type { Abgabe, Abo, DiagnoseDB, FallDB, LernerKonzept, LernerMuster, Musterloesung, Norm, Store } from "./typen";
+import type { Abgabe, Abo, DiagnoseDB, Einladung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, Skizze, Store } from "./typen";
 
 /** In-Memory-Speicher für Entwicklung und Tests (ohne Supabase). Daten gehen beim Neustart verloren. */
 export function speicherStore(): Store {
@@ -18,6 +18,12 @@ export function speicherStore(): Store {
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
   const zaehler = new Map<string, number>();
+  const konten = new Map<string, Konto>();
+  const sitzungen = new Map<string, { userId: string; ablauf: string }>();
+  const orgs = new Map<string, Organisation>();
+  const mitglieder = new Map<string, Mitgliedschaft>(); // key org|user
+  const einladungen = new Map<string, Einladung>();
+  const skizzen = new Map<string, Skizze>();
 
   const ladeNormen = (): Norm[] => {
     if (normCache) return normCache;
@@ -41,9 +47,35 @@ export function speicherStore(): Store {
     },
     async nutzungErhoehen(u, m, art, menge) { const k = `${u}|${m}|${art}`; const n = (zaehler.get(k) ?? 0) + menge; zaehler.set(k, n); return n; },
     async fall(id) { return bibliotheksFall(id) ?? eigeneFaelle.get(id) ?? null; },
+    async konto(u) { return konten.get(u) ?? { userId: u, authId: null, email: null }; },
+    async kontoPerEmail(e) { for (const k of konten.values()) if (k.email === e.toLowerCase()) return k; return null; },
+    async kontoVerknuepfen(u, authId, email) { konten.set(u, { userId: u, authId, email: email.toLowerCase() }); },
+    async sitzungAnlegen(h, u, ablauf) { sitzungen.set(h, { userId: u, ablauf }); },
+    async sitzungNutzer(h) { const s = sitzungen.get(h); return s && s.ablauf > new Date().toISOString() ? s.userId : null; },
+    async sitzungLoeschen(h) { sitzungen.delete(h); },
+    async orgAnlegen(o) { const neu = { ...o, id: randomUUID() }; orgs.set(neu.id, neu); return neu; },
+    async org(id) { return orgs.get(id) ?? null; },
+    async orgsPerDomain(d) { return [...orgs.values()].filter((o) => o.domains.includes(d.toLowerCase())); },
+    async orgSetzen(id, o) { const alt = orgs.get(id); if (alt) orgs.set(id, { ...alt, ...o }); },
+    async mitgliedschaften(u) { return [...mitglieder.values()].filter((m) => m.userId === u); },
+    async mitglieder(o) { return [...mitglieder.values()].filter((m) => m.orgId === o); },
+    async mitgliedSetzen(m) { mitglieder.set(`${m.orgId}|${m.userId}`, m); },
+    async mitgliedEntfernen(o, u) { mitglieder.delete(`${o}|${u}`); },
+    async einladungAnlegen(e) { einladungen.set(e.code, e); },
+    async einladung(c) { return einladungen.get(c) ?? null; },
+    async einladungen(o) { return [...einladungen.values()].filter((e) => e.orgId === o); },
+    async einladungGenutzt(c) { const e = einladungen.get(c); if (e) e.genutzt++; },
+    async orgFaelle(o) { return [...eigeneFaelle.values()].filter((f) => f.orgId === o); },
+    async skizzeSpeichern(s) { skizzen.set(s.caseId, { caseId: s.caseId, gliederung: s.gliederung, schwerpunkte: s.schwerpunkte, geprueftVon: s.geprueftVon, geprueftAm: s.geprueftAm }); },
+    async diagnosenVon(ids, seit) {
+      const set = new Set(ids);
+      return [...abgaben.values()]
+        .filter((a) => set.has(a.userId) && a.erstelltAm >= seit && diagnosen.has(a.id))
+        .map((a) => ({ caseId: a.caseId, diagnose: diagnosen.get(a.id)! }));
+    },
     async faelle() { return bibliothek(); },
     async fallAnlegen(f) { eigeneFaelle.set(f.id, f); return f; },
-    async skizze(id) { return bibliotheksSkizze(id); },
+    async skizze(id) { return bibliotheksSkizze(id) ?? skizzen.get(id) ?? null; },
     async musterloesung(id) { return loesungen.get(id) ?? null; },
     async musterloesungSpeichern(m) { loesungen.set(m.caseId, m); },
     async abgabeSpeichern(a) {

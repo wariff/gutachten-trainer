@@ -34,6 +34,11 @@ Vier Agenten hinter einem Orchestrator (Code, kein LLM), siehe `lib/agenten/`:
 
 Free / Plus / Examen mit Monatskontingenten (`lib/plaene.ts`, `lib/kontingent.ts`), Checkout und Kundenportal von Stripe, signierter Webhook mit Idempotenz. Einrichtung und Live-Checkliste: `docs/stripe.md`. Test gegen den Stripe-Testmodus: `tests/e2e/stripe.mjs`.
 
+## Login & Campus
+
+- **Login** per E-Mail-Link (Supabase Auth, im Entwicklungsmodus direkt angezeigt), eigene Sitzungen mit gehashten Tokens. Abos hängen am Konto. Details: `docs/login.md`.
+- **Campus-Lizenzen** für Hochschulen: Plätze, Beitritt per Code oder Mail-Domain, Lehrenden-Bereich mit Kursfällen und anonymisierter Statistik, Rechnungen über Stripe Invoicing. Details: `docs/campus.md`.
+
 ## Start
 
 ```bash

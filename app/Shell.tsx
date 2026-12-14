@@ -16,6 +16,7 @@ const SEITEN: { href: string; label: string; icon: IconName }[] = [
   { href: "/profil", label: "Fehlerprofil", icon: "profil" },
   { href: "/leitfaden", label: "Leitfaden", icon: "buch" },
   { href: "/preise", label: "Preise & Abo", icon: "stern" },
+  { href: "/campus", label: "Campus", icon: "uni" },
 ];
 
 export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[]; children: React.ReactNode }) {
@@ -28,6 +29,14 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
   const [zu, setZu] = useState<Record<string, boolean>>({});
   const [entwuerfe, setEntwuerfe] = useState<Record<string, boolean>>({});
   const sucheRef = useRef<HTMLInputElement>(null);
+  const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null } | null>(null);
+  useEffect(() => {
+    fetch("/api/auth/ich").then((r) => r.json()).then(setKonto).catch(() => {});
+  }, [pfad]);
+  async function abmelden() {
+    await fetch("/api/auth/abmelden", { method: "POST" });
+    window.location.href = "/";
+  }
 
   useEffect(() => {
     setEingeklappt(lese(KEYS.menu, false));
@@ -249,6 +258,18 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
         </div>
 
         <div className="nav-fuss">
+          {konto?.angemeldet ? (
+            <div className="konto-zeile" data-tip={konto.email ?? ""}>
+              <Icon name="person" /> <span className="nav-text">{konto.email}</span>
+              <button className="textlink" onClick={abmelden}>
+                Abmelden
+              </button>
+            </div>
+          ) : (
+            <Link href={`/anmelden?weiter=${encodeURIComponent(pfad)}`} className={`nav-item ${pfad === "/anmelden" ? "an" : ""}`} data-tip="Anmelden">
+              <Icon name="person" /> <span className="nav-text">Anmelden</span>
+            </Link>
+          )}
           <Link href="/einstellungen" className={`nav-item ${pfad === "/einstellungen" ? "an" : ""}`} data-tip="Einstellungen & Daten">
             <Icon name="zahnrad" /> <span className="nav-text">Einstellungen & Daten</span>
           </Link>

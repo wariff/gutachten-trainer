@@ -3,6 +3,7 @@ import { store } from "@/lib/db";
 import { monat } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 import { PLAENE } from "@/lib/plaene";
+import { effektiverPlan } from "@/lib/campus";
 import { ereignisVerarbeiten, stripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -23,6 +24,6 @@ export async function GET(req: Request) {
     }
   }
   const s = store();
-  const [abo, nutzung] = await Promise.all([s.abo(userId), s.nutzung(userId, monat())]);
-  return NextResponse.json({ plan: abo.plan, planName: PLAENE[abo.plan].name, limits: PLAENE[abo.plan].limits, nutzung, periodeEnde: abo.periodeEnde, kunde: !!abo.stripeCustomerId });
+  const [abo, nutzung, plan, konto] = await Promise.all([s.abo(userId), s.nutzung(userId, monat()), effektiverPlan(userId), s.konto(userId)]);
+  return NextResponse.json({ plan, eigenerPlan: abo.plan, angemeldet: !!konto.email, planName: PLAENE[plan].name, limits: PLAENE[plan].limits, nutzung, periodeEnde: abo.periodeEnde, kunde: !!abo.stripeCustomerId });
 }

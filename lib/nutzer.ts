@@ -1,23 +1,7 @@
-import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { cookies } from "next/headers";
+import { createHash, randomBytes } from "node:crypto";
 import { store } from "./db";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/**
- * Anonyme Nutzerkennung per httpOnly-Cookie, bis Supabase Auth angebunden ist.
- * Dieselbe ID wird später beim Login dem Konto zugeordnet.
- */
-export async function nutzerId(): Promise<string> {
-  const c = await cookies();
-  let id = c.get("gt_uid")?.value;
-  if (!id || !UUID.test(id)) {
-    id = randomUUID();
-    c.set("gt_uid", id, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 365, path: "/" });
-  }
-  await store().nutzerSichern(id);
-  return id;
-}
+export { nutzerId } from "./sitzung";
 
 export const hashSchluessel = (k: string) => createHash("sha256").update(k).digest("hex");
 

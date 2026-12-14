@@ -15,6 +15,7 @@ export type FallDB = {
   konzepte: string[];
   ownerId: string | null;
   isPublic: boolean;
+  orgId?: string | null;
 };
 
 export type Skizze = { caseId: string; gliederung: string; schwerpunkte: string[]; geprueftVon: string | null; geprueftAm: string | null };
@@ -47,9 +48,42 @@ export type LernerKonzept = { conceptId: string; beherrschung: number; letztePru
 export type LernerMuster = { fehlertyp: string; haeufigkeit: number; letzteBeobachtung: string | null };
 export type Norm = { gesetz: string; paragraph: string; absatz: string; titel: string | null; text: string; stand: string | null };
 
+export type Konto = { userId: string; authId: string | null; email: string | null };
+export type Rolle = "studierende" | "lehrende" | "admin";
+export type Organisation = {
+  id: string; name: string; typ: "uni" | "fh_verwaltung" | "repetitorium" | "sonstige";
+  domains: string[]; plaetze: number; laufzeitEnde: string; stripeCustomerId: string | null;
+};
+export type Mitgliedschaft = { orgId: string; userId: string; rolle: Rolle; beigetretenAm: string };
+export type Einladung = { code: string; orgId: string; rolle: Exclude<Rolle, "admin">; maxNutzungen: number; genutzt: number; ablauf: string | null };
+
 export type Abo = { plan: "free" | "plus" | "examen"; stripeCustomerId: string | null; periodeEnde: string | null; email: string | null };
 
 export interface Store {
+  // Konto & Sitzungen
+  konto(userId: string): Promise<Konto>;
+  kontoPerEmail(email: string): Promise<Konto | null>;
+  kontoVerknuepfen(userId: string, authId: string | null, email: string): Promise<void>;
+  sitzungAnlegen(tokenHash: string, userId: string, ablauf: string): Promise<void>;
+  sitzungNutzer(tokenHash: string): Promise<string | null>;
+  sitzungLoeschen(tokenHash: string): Promise<void>;
+  // Campus
+  orgAnlegen(o: Omit<Organisation, "id">): Promise<Organisation>;
+  org(id: string): Promise<Organisation | null>;
+  orgsPerDomain(domain: string): Promise<Organisation[]>;
+  mitgliedschaften(userId: string): Promise<Mitgliedschaft[]>;
+  mitglieder(orgId: string): Promise<Mitgliedschaft[]>;
+  mitgliedSetzen(m: Mitgliedschaft): Promise<void>;
+  mitgliedEntfernen(orgId: string, userId: string): Promise<void>;
+  einladungAnlegen(e: Einladung): Promise<void>;
+  einladung(code: string): Promise<Einladung | null>;
+  einladungen(orgId: string): Promise<Einladung[]>;
+  einladungGenutzt(code: string): Promise<void>;
+  orgFaelle(orgId: string): Promise<FallDB[]>;
+  skizzeSpeichern(s: Skizze & { erstelltVon: string | null }): Promise<void>;
+  orgSetzen(id: string, o: Partial<Omit<Organisation, "id">>): Promise<void>;
+  /** Diagnosen aller Abgaben der angegebenen Nutzer:innen (für anonymisierte Kursstatistik). */
+  diagnosenVon(userIds: string[], seit: string): Promise<{ caseId: string; diagnose: DiagnoseDB }[]>;
   abo(userId: string): Promise<Abo>;
   aboSetzen(userId: string, a: Partial<Abo>): Promise<void>;
   nutzerPerStripeKunde(customerId: string): Promise<string | null>;

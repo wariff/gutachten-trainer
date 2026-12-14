@@ -12,7 +12,7 @@ export function stripe(): Stripe {
 
 export const appUrl = (req: Request) => process.env.NEXT_PUBLIC_APP_URL || new URL(req.url).origin;
 
-export async function checkoutStarten(o: { userId: string; preis: PreisKey; basisUrl: string }) {
+export async function checkoutStarten(o: { userId: string; preis: PreisKey; basisUrl: string; email?: string | null }) {
   const s = stripe();
   const preise = await s.prices.list({ lookup_keys: [lookupKey(o.preis)], active: true, limit: 1 });
   if (!preise.data.length) throw new Error(`Preis ${lookupKey(o.preis)} fehlt – npm run stripe:setup ausführen.`);
@@ -21,7 +21,7 @@ export async function checkoutStarten(o: { userId: string; preis: PreisKey; basi
     mode: "subscription",
     line_items: [{ price: preise.data[0].id, quantity: 1 }],
     client_reference_id: o.userId,
-    ...(abo.stripeCustomerId ? { customer: abo.stripeCustomerId } : {}),
+    ...(abo.stripeCustomerId ? { customer: abo.stripeCustomerId } : o.email ? { customer_email: o.email } : {}),
     subscription_data: { metadata: { user_id: o.userId } },
     metadata: { user_id: o.userId },
     allow_promotion_codes: true,
@@ -42,7 +42,7 @@ export async function portalStarten(userId: string, basisUrl: string) {
 const AKTIV: Stripe.Subscription.Status[] = ["active", "trialing", "past_due"];
 
 /** Plan aus einem Abo ableiten: aktiv → Plan des Preises, sonst free. */
-export function planAusAbo(sub: Pick<Stripe.Subscription, "status" | "items">): Plan {
+export function planAusAbo(sub: Pick<Stripe.Subscription, "status" | "items">): Exclude<Plan, "campus"> {
   if (!AKTIV.includes(sub.status)) return "free";
   const plaene = sub.items.data.map((i) => planAusLookupKey(i.price.lookup_key)).filter(Boolean) as Plan[];
   return plaene.includes("examen") ? "examen" : plaene.includes("plus") ? "plus" : "free";

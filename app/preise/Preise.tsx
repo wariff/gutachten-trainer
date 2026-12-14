@@ -20,6 +20,10 @@ export default function Preise() {
     try {
       const r = await fetch("/api/stripe/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preis }) });
       const d = await r.json();
+      if (r.status === 401 && d.login) {
+        window.location.href = `/anmelden?weiter=${encodeURIComponent("/preise")}`;
+        return;
+      }
       if (!r.ok) throw new Error(d.fehler);
       window.location.href = d.url;
     } catch (e) {
