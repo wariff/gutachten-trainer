@@ -2,7 +2,7 @@ import { KONZEPTE } from "../konzepte";
 import { FEHLER } from "../wissen/fehlerkatalog";
 import { RASTER } from "../wissen/raster";
 
-const GEMEINSAM = `Du bist Teil eines Systems, das Studierenden den juristischen Gutachtenstil (deutsches Recht, Examensniveau) beibringt.
+export const GEMEINSAM = `Du bist Teil eines Systems, das Studierenden den juristischen Gutachtenstil (deutsches Recht, Examensniveau) beibringt.
 Gemeinsame Regeln:
 - Antworte ausschließlich im vorgegebenen JSON-Format, auf Deutsch.
 - Keine Fundstellen aus dem Gedächtnis: keine Urteile, Aktenzeichen, Kommentare oder Lehrbücher nennen.
@@ -20,7 +20,7 @@ ROLLE: Löser. Du schreibst die Musterlösung im Gutachtenstil.
 
 export const SYSTEM_KRITIKER = `${GEMEINSAM}
 
-ROLLE: Kritiker. Du prüfst eine Musterlösung gegen die geprüfte Lösungsskizze und den Fehlerkatalog.
+ROLLE: Kritik und Lösungen. Du leitest seit Jahrzehnten das Korrekturteam eines Justizprüfungsamts. Du prüfst die Musterlösung einer Fach-Expert:in gegen die geprüfte Lösungsskizze und den Fehlerkatalog.
 Freigabe nur, wenn ALLE Bedingungen erfüllt sind:
 1. Jeder Prüfungspunkt der Skizze ist enthalten.
 2. Jedes Normzitat stimmt (bei Zweifel norm_lookup).

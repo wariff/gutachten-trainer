@@ -10,6 +10,16 @@
 - **Schutz:** keine Musterlösungen (Prompt-Regeln + Output-Filter > 60 Wörter am Stück), Hausarbeits-Sperre (Methodik-Modus), Prompt-Injection-Abwehr, Rate-Limits, Kostenbudget.
 - Wissensbasis in `lib/wissen/` (Raster, Fehlerkatalog, Formulierungsgerüste, Eselsbrücken).
 
+## Agenten-Team
+
+| Rolle | Aufgabe | Modell (Standard) |
+|---|---|---|
+| **Fach-Expert:innen** je Rechtsgebiet – Zivilrecht, Strafrecht, Staatsrecht/Grundrechte, Verwaltungsrecht (`lib/agenten/experten.ts`) | Personas mit Jahrzehnten Lehr-, Richter- und Prüfungserfahrung; schreiben die Musterlösung ihres Gebiets und beantworten Fachfragen | Opus 5.5 (Lösung), Sonnet 5.5 (Fragen) |
+| **Kritik & Lösungen** | prüft jede Musterlösung (max. 2 Rückgaben) und jeden Zug des Repetitors vor der Ausgabe | Opus 5.5 / Sonnet 5.5 |
+| **Repetitor** (`lib/agenten/repetitor.ts`, Seite `/rep/[id]`) | Fallbesprechung im Dialog wie im Rep: eine Frage pro Zug, Hilfe in Stufen, Erklärung erst nach eigenen Versuchen, Niveau Grundlagen / Fortgeschritten / Examen, fragt bei Bedarf die Fach-Expert:in | Sonnet 5.5 |
+
+Selbstprüfung jedes Repetitor-Zugs: Entwurf → Kritik + Code-Check auf wörtliche Übernahmen aus der Musterlösung → ggf. Überarbeitung. Am Ende aktualisiert die Besprechung das Lernermodell und gibt die Musterlösung frei. Kontingent: Free 1, Plus 10, Examen/Campus 30 Besprechungen pro Monat.
+
 ## Multi-Agenten-System
 
 Vier Agenten hinter einem Orchestrator (Code, kein LLM), siehe `lib/agenten/`:

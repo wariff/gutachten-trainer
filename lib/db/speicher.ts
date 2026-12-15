@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { bibliothek, bibliotheksFall, bibliotheksSkizze } from "./bibliothek";
-import type { Abgabe, Abo, DiagnoseDB, Einladung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, Skizze, Store } from "./typen";
+import type { RepSitzung, Abgabe, Abo, DiagnoseDB, Einladung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, Skizze, Store } from "./typen";
 
 /** In-Memory-Speicher für Entwicklung und Tests (ohne Supabase). Daten gehen beim Neustart verloren. */
 export function speicherStore(): Store {
@@ -24,6 +24,7 @@ export function speicherStore(): Store {
   const mitglieder = new Map<string, Mitgliedschaft>(); // key org|user
   const einladungen = new Map<string, Einladung>();
   const skizzen = new Map<string, Skizze>();
+  const repSitzungen = new Map<string, RepSitzung>();
 
   const ladeNormen = (): Norm[] => {
     if (normCache) return normCache;
@@ -36,6 +37,9 @@ export function speicherStore(): Store {
 
   return {
     art: "speicher",
+    async repSitzung(id) { const r = repSitzungen.get(id); return r ? structuredClone(r) : null; },
+    async repSitzungSpeichern(r) { repSitzungen.set(r.id, structuredClone(r)); },
+    async repAbgeschlossen(u, c) { return [...repSitzungen.values()].some((r) => r.userId === u && r.caseId === c && r.abgeschlossen); },
     async abo(u) { return abos.get(u) ?? { plan: "free", stripeCustomerId: null, periodeEnde: null, email: null }; },
     async aboSetzen(u, a) { abos.set(u, { ...(await this.abo(u)), ...a }); },
     async nutzerPerStripeKunde(c) { for (const [u, a] of abos) if (a.stripeCustomerId === c) return u; return null; },

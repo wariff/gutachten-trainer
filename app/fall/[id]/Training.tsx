@@ -185,6 +185,11 @@ export default function Training({ fall, vorher, nachher }: Props) {
         <div className="eyebrow">{fall ? fall.rechtsgebiet : "Eigener Fall"}</div>
         <h1>{fall ? fall.titel : "Eigener Sachverhalt"}</h1>
         <div className="modus-zeile">
+          {fall && (
+            <Link className="modus-pille" href={`/rep/${fallId}`}>
+              Rep-Besprechung
+            </Link>
+          )}
           <Link className="modus-pille" href={`/training/${fallId}`}>
             Geführt
           </Link>

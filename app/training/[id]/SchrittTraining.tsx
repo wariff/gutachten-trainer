@@ -211,6 +211,11 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
       <div className="eyebrow">{nachbereitung ? "Nachbereitung" : "Schritt für Schritt"}</div>
       <h1>{fall ? fall.titel : "Eigener Sachverhalt"}</h1>
       <div className="modus-zeile">
+        {fall && (
+          <Link className="modus-pille" href={`/rep/${fallId}`}>
+            Rep-Besprechung
+          </Link>
+        )}
         <span className="modus-pille an">Geführt</span>
         <Link className="modus-pille" href={`/fall/${fallId}`}>
           Frei schreiben

@@ -12,10 +12,10 @@ const MUSTER_GEHEIM = "GEHEIMER-MUSTERLÖSUNGSTEXT";
 vi.mock("@/lib/agenten/laufen", () => ({
   agentLauf: vi.fn(async (o: Aufruf) => {
     aufrufe.push({ agent: o.agent, system: o.system, systemDynamisch: o.systemDynamisch, nutzer: o.nutzer });
-    switch (o.agent) {
-      case "loeser":
+    switch (o.agent.startsWith("experte:") ? "experte" : o.agent) {
+      case "experte":
         return { pruefungspunkte: [{ gliederung: "A.", titel: "Anspruch", obersatz: "B könnte …", definition: null, subsumtion: MUSTER_GEHEIM, ergebnis: "Somit …", normen: ["§ 433 I 1 BGB"], schwerpunkt: "hoch", konzepte: ["angebot_annahme"] }], gesamtergebnis: "Anspruch besteht." };
-      case "kritiker": {
+      case "kritik": {
         const f = kritikerFreigaben.shift() ?? true;
         return { freigabe: f, maengel: f ? [] : [{ pruefpunkt: "A.", art: "fehlt", beschreibung: "Zugang fehlt." }] };
       }
@@ -58,14 +58,24 @@ describe("Orchestrator", () => {
   it("Musterlösung wird pro Fall nur einmal erzeugt (Cache)", async () => {
     await abgabeVerarbeiten(ABGABE);
     await abgabeVerarbeiten(ABGABE);
-    expect(aufrufe.filter((a) => a.agent === "loeser")).toHaveLength(1);
+    expect(aufrufe.filter((a) => a.agent.startsWith("experte:"))).toHaveLength(1);
     expect(aufrufe.filter((a) => a.agent === "diagnose")).toHaveLength(2);
+  });
+
+  it("Fälle landen bei der passenden Fach-Expert:in", async () => {
+    await musterloesungSichern("bgb-kaufvertrag-fahrrad", "t");
+    await musterloesungSichern("stgb-diebstahl-handy", "t");
+    await musterloesungSichern("oer-versammlung", "t");
+    await musterloesungSichern("oer-verwaltungsakt-gaststaette", "t");
+    const experten = aufrufe.filter((a) => a.agent.startsWith("experte:")).map((a) => a.agent);
+    expect(experten).toEqual(["experte:zivilrecht", "experte:strafrecht", "experte:staatsrecht", "experte:verwaltungsrecht"]);
+    expect(aufrufe.find((a) => a.agent === "experte:strafrecht")!.system).toContain("Strafkammer");
   });
 
   it("Kritiker gibt höchstens 2-mal zurück", async () => {
     kritikerFreigaben = [false, false, false, false];
     const m = await musterloesungSichern("stgb-diebstahl-handy", "t");
-    expect(aufrufe.filter((a) => a.agent === "loeser")).toHaveLength(3);
+    expect(aufrufe.filter((a) => a.agent.startsWith("experte:"))).toHaveLength(3);
     expect(m.kritikerFreigabe).toBe(false);
     expect(m.kritikerMaengel.length).toBeGreaterThan(0);
     expect(aufrufe[2].nutzer).toContain("Zugang fehlt."); // 2. Löser-Runde bekommt die Mängel

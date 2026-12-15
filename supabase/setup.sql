@@ -1,4 +1,4 @@
--- Gutachten-Trainer: komplettes Datenbank-Setup (Migrationen 0001–0004 + Startdaten).
+-- Gutachten-Trainer: komplettes Datenbank-Setup (Migrationen 0001–0005 + Startdaten).
 -- In Supabase: SQL Editor → New query → alles einfügen → Run. Mehrfach ausführbar.
 
 -- ===== supabase/migrations/0001_multi_agenten.sql =====
@@ -346,4 +346,20 @@ alter default privileges in schema public grant execute on functions to service_
 grant select on cases, concepts, norms to anon, authenticated;
 -- Eigene Daten für angemeldete Nutzer:innen (Policies: user_id = auth.uid()).
 grant select on submissions, learner_concepts, learner_patterns, usage_counters to authenticated;
+
+-- ===== supabase/migrations/0005_repetitor.sql =====
+-- Repetitor: Fallbesprechungen im Dialog (Zustand als JSON, Server-Zugriff über service_role).
+create table if not exists rep_sessions (
+  id uuid primary key,
+  user_id uuid not null references users(id) on delete cascade,
+  case_id text not null references cases(id) on delete cascade,
+  niveau text not null check (niveau in ('grundlagen','fortgeschritten','examen')),
+  zustand jsonb not null,
+  abgeschlossen boolean not null default false,
+  erstellt_am timestamptz not null default now(),
+  aktualisiert_am timestamptz not null default now()
+);
+create index if not exists rep_sessions_user_case on rep_sessions(user_id, case_id);
+alter table rep_sessions enable row level security;
+grant all on rep_sessions to service_role;
 

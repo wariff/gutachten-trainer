@@ -146,5 +146,31 @@ await schritt("Preisseite", async () => {
   await p.waitForSelector("text=149 €");
   if (AUSGABE) await p.screenshot({ path: `${AUSGABE}/e2e-6-preise.png` });
 });
+await schritt("Rep-Fallbesprechung: Niveau, Dialog, Hilfe, Plan, Abschluss", async () => {
+  const sicht = (aktuell, ende, verlauf) => ({
+    id: "r1", caseId: "bgb-kaufvertrag-fahrrad", niveau: "examen", aktuell, abgeschlossen: ende, selbstkorrekturen: 1, verlauf,
+    punkte: [0, 1].map((i) => ({ nr: i + 1, status: ende || i < aktuell ? "erledigt" : i === aktuell ? "aktiv" : "offen", schwerpunkt: i <= aktuell ? "hoch" : null, titel: ende || i < aktuell ? ["A. Anspruch", "I. Angebot"][i] : null, versuche: 1, hilfen: 0 })),
+  });
+  const v1 = [{ rolle: "repetitor", text: "Wer will was von wem woraus?", bewertung: "frage", zeit: "" }];
+  await p.route("**/api/rep/start", (r) => r.fulfill({ json: sicht(0, false, v1) }));
+  let n = 0;
+  await p.route("**/api/rep/antwort", (r) => {
+    n++;
+    const v = [...v1, { rolle: "ich", text: "B gegen A aus § 433", zeit: "" }, { rolle: "repetitor", text: n === 1 ? "Richtig. Woran erkennst du den Bindungswillen?" : "Sehr gut, der Fall ist durch.", bewertung: "richtig", erklaerung: n === 1 ? null : "Kurze Erklärung zum Angebot.", zeit: "" }];
+    return r.fulfill({ json: sicht(n, n >= 2, v) });
+  });
+  await p.goto(`${BASE}/rep/bgb-kaufvertrag-fahrrad`);
+  await p.click("button.niveau:has-text('Examen')");
+  await p.click("button:has-text('Besprechung starten')");
+  await p.waitForSelector(".rep-chat .blase.tutor");
+  await p.fill(".rep-eingabe textarea", "B gegen A aus § 433");
+  await p.keyboard.press("Enter");
+  await p.waitForSelector("text=Woran erkennst du den Bindungswillen");
+  await p.waitForSelector(".rep-plan li.offen >> text=A. Anspruch");
+  if (AUSGABE) await p.screenshot({ path: `${AUSGABE}/rep-1-dialog.png` });
+  await p.click("button:has-text('Ich komme nicht weiter')");
+  await p.waitForSelector(".rep-ende");
+  await p.waitForSelector(".erklaerung");
+});
 if (fehlerListe.length) { console.log("Seitenfehler:", fehlerListe); process.exitCode = 1; }
 await b.close();

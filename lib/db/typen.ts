@@ -59,7 +59,19 @@ export type Einladung = { code: string; orgId: string; rolle: Exclude<Rolle, "ad
 
 export type Abo = { plan: "free" | "plus" | "examen"; stripeCustomerId: string | null; periodeEnde: string | null; email: string | null };
 
+export type RepNiveau = "grundlagen" | "fortgeschritten" | "examen";
+export type RepPunkt = { titel: string; schwerpunkt: "hoch" | "mittel" | "gering"; status: "offen" | "aktiv" | "erledigt"; versuche: number; hilfen: number; konzepte: string[] };
+export type RepNachricht = { rolle: "repetitor" | "ich"; text: string; zeit: string; bewertung?: string; erklaerung?: string | null };
+export type RepSitzung = {
+  id: string; userId: string; caseId: string; niveau: RepNiveau;
+  punkte: RepPunkt[]; aktuell: number; verlauf: RepNachricht[];
+  abgeschlossen: boolean; selbstkorrekturen: number; erstelltAm: string; aktualisiertAm: string;
+};
+
 export interface Store {
+  repSitzung(id: string): Promise<RepSitzung | null>;
+  repSitzungSpeichern(r: RepSitzung): Promise<void>;
+  repAbgeschlossen(userId: string, caseId: string): Promise<boolean>;
   // Konto & Sitzungen
   konto(userId: string): Promise<Konto>;
   kontoPerEmail(email: string): Promise<Konto | null>;

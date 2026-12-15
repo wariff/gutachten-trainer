@@ -15,6 +15,7 @@ const TEXT: Record<Kontingentart, string> = {
   auswertung: "Auswertungen",
   training: "geführte Trainings",
   ocr_seiten: "Seiten Handschrift-Erkennung",
+  rep: "Rep-Fallbesprechungen",
 };
 
 /** Prüft das Monatskontingent und zählt bei Erfolg hoch. Wirft KontingentFehler (HTTP 402). */

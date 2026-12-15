@@ -40,6 +40,9 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
           <Link href="/neu" className="primaer">
             Klausur hochladen
           </Link>
+          <Link href={`/rep/${faelle[0].id}`} className="sekundaer">
+            Rep-Fallbesprechung starten
+          </Link>
           <Link href="/faelle" className="sekundaer">
             Übungsfall wählen
           </Link>

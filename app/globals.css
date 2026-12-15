@@ -683,3 +683,37 @@ code.code { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; paddin
 .kurs-faelle { margin-bottom: 32px; }
 .kurs-faelle .label { margin-bottom: 12px; }
 @media (max-width: 640px) { .zwei-felder { grid-template-columns: 1fr; } }
+
+/* ---------- Rep-Fallbesprechung ---------- */
+.niveau-wahl { display: flex; flex-direction: column; gap: 8px; }
+.niveau { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border: 1.5px solid var(--hair); border-radius: var(--r-sm); background: #fff; transition: border-color 0.15s; }
+.niveau:hover { border-color: var(--hair-strong); }
+.niveau.an { border-color: var(--navy); background: var(--navy-soft); }
+.niveau strong { font-size: 0.95rem; }
+.niveau .label { color: var(--gold); }
+.rep-layout { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 6fr) minmax(0, 2.8fr); gap: 32px; align-items: start; }
+.rep-chat { display: flex; flex-direction: column; gap: 12px; min-height: 60vh; }
+.rep-chat .blase { max-width: 88%; }
+.sv-text.klein { font-size: 1rem; }
+.erklaerung { margin: -2px 0 10px; padding: 10px 12px; background: #fff; border-left: 3px solid var(--gold); border-radius: 6px; }
+.erklaerung p { font-family: var(--serif); font-size: 1rem; }
+.blase.b-richtig { box-shadow: inset 3px 0 0 var(--gruen); }
+.blase.b-teilweise { box-shadow: inset 3px 0 0 var(--orange); }
+.blase.b-falsch { box-shadow: inset 3px 0 0 var(--rot); }
+.blase.denkt { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.rep-eingabe { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 0 8px; background: linear-gradient(transparent, #fff 18%); }
+.rep-eingabe textarea { margin: 0; resize: vertical; }
+.rep-ende { margin-top: 16px; padding: 20px 22px; border: 1px solid var(--hair); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 10px; }
+.rep-ende h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; }
+.rep-plan, .rep-layout .sachverhalt-spalte { position: sticky; top: 24px; }
+@media (max-width: 1100px) {
+  .rep-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .rep-plan { grid-column: 1; grid-row: 2; position: static; }
+}
+@media (max-width: 900px) {
+  .rep-layout { grid-template-columns: 1fr; }
+  .rep-layout .spalte { display: flex; position: static; }
+  .rep-plan { order: -1; }
+  .rep-layout .sachverhalt-spalte { order: -2; }
+  .rep-chat .blase { max-width: 96%; }
+}

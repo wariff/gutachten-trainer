@@ -12,7 +12,8 @@ import { rechtsgebietVon } from "../wissen/bausteine";
 import { findeFehler } from "../wissen/fehlerkatalog";
 import { RASTER, type RasterId } from "../wissen/raster";
 import { agentLauf } from "./laufen";
-import { SYSTEM_DIAGNOSE, SYSTEM_KRITIKER, SYSTEM_LOESER, SYSTEM_TUTOR } from "./prompts";
+import { SYSTEM_DIAGNOSE, SYSTEM_KRITIKER, SYSTEM_TUTOR } from "./prompts";
+import { EXPERTEN, fachgebietVon, systemExperteLoesung } from "./experten";
 import {
   DiagnoseSchema, type DiagnoseAusgabe, type Fehlerursache, KritikerSchema, type KritikerMangel, LoeserSchema,
   type LoeserAusgabe, TutorSchema, type TutorAusgabe, URSACHE_LABEL,
@@ -28,7 +29,7 @@ export const AGENT_MODELLE = {
 };
 const MAX_KRITIKER_RUECKGABEN = 2;
 
-const fallDaten = (f: FallDB) => `${alsDaten("sachverhalt", nummeriere(f.sachverhalt))}\n\n${alsDaten("fallfrage", f.fallfrage)}`;
+export const fallDaten = (f: FallDB) => `${alsDaten("sachverhalt", nummeriere(f.sachverhalt))}\n\n${alsDaten("fallfrage", f.fallfrage)}`;
 export const musterloesungAlsText = (m: LoeserAusgabe) =>
   m.pruefungspunkte
     .map((p) => [`${p.gliederung} ${p.titel}`, p.obersatz, p.definition, p.subsumtion, p.ergebnis].filter(Boolean).join("\n"))
@@ -53,6 +54,7 @@ async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise
   const skizze = await store().skizze(caseId);
   const skizzeText = skizze?.gliederung ?? "Keine geprüfte Lösungsskizze vorhanden – nach Fachwissen lösen, Unsicherheiten zurückhaltend formulieren.";
 
+  const fachgebiet = fachgebietVon(fall);
   let loesung: LoeserAusgabe | null = null;
   let maengel: KritikerMangel[] = [];
   let freigabe = false;
@@ -60,8 +62,8 @@ async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise
 
   for (let r = 0; r <= MAX_KRITIKER_RUECKGABEN; r++) {
     loesung = await agentLauf({
-      agent: "loeser", schluessel, modell: AGENT_MODELLE.loeser, schema: LoeserSchema, effort: "high", maxTokens: 32000,
-      system: SYSTEM_LOESER,
+      agent: `experte:${fachgebiet}`, schluessel, modell: AGENT_MODELLE.loeser, schema: LoeserSchema, effort: "high", maxTokens: 32000,
+      system: systemExperteLoesung(fachgebiet),
       nutzer: fallDaten(fall) + (maengel.length
         ? `\n\nDer Kritiker hat deine vorige Fassung zurückgegeben. Behebe diese Mängel:\n${alsDaten("maengel", maengel.map((m) => `- [${m.art}] ${m.pruefpunkt}: ${m.beschreibung}`).join("\n"))}\n\nVorige Fassung:\n${alsDaten("musterloesung", musterloesungAlsText(loesung!))}`
         : ""),
@@ -69,7 +71,7 @@ async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise
       maxRunden: 10,
     });
     const k = await agentLauf({
-      agent: "kritiker", schluessel, modell: AGENT_MODELLE.kritiker, schema: KritikerSchema, effort: "medium", maxTokens: 12000,
+      agent: "kritik", schluessel, modell: AGENT_MODELLE.kritiker, schema: KritikerSchema, effort: "medium", maxTokens: 12000,
       system: SYSTEM_KRITIKER,
       nutzer: `${fallDaten(fall)}\n\n${alsDaten("skizze", skizzeText)}\n\n${alsDaten("musterloesung", musterloesungAlsText(loesung))}`,
       werkzeuge: [normLookup],
@@ -85,7 +87,7 @@ async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise
 
   const m: Musterloesung = {
     caseId, inhalt: loesung!, kritikerFreigabe: freigabe, kritikerRunden: runden,
-    kritikerMaengel: freigabe ? [] : maengel, version: 1, modell: AGENT_MODELLE.loeser,
+    kritikerMaengel: freigabe ? [] : maengel, version: 1, modell: `${AGENT_MODELLE.loeser} · ${EXPERTEN[fachgebiet].titel}`,
   };
   await store().musterloesungSpeichern(m);
   return m;
@@ -256,7 +258,7 @@ export async function musterloesungFuerNutzer(userId: string, caseId: string) {
   if (!fall || fall.ownerId) throw new LLMFehler("Musterlösungen gibt es nur für Fälle aus der Bibliothek.", 403);
   if (!(await fallZugriff(userId, fall))) throw new LLMFehler("Kein Zugriff auf diesen Fall.", 403);
   const abgaben = await s.abgaben(userId, caseId);
-  if (!abgaben.length) throw new LLMFehler("Die Musterlösung gibt es erst nach deiner eigenen Abgabe.", 403);
+  if (!abgaben.length && !(await s.repAbgeschlossen(userId, caseId))) throw new LLMFehler("Die Musterlösung gibt es erst nach deiner eigenen Abgabe.", 403);
   const m = await s.musterloesung(caseId);
   if (!m) throw new LLMFehler("Musterlösung wird noch erstellt.", 409);
   return { inhalt: m.inhalt, kritikerFreigabe: m.kritikerFreigabe };

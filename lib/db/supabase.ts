@@ -28,6 +28,18 @@ export function supabaseStore(url: string, serviceKey: string): Store {
 
   return {
     art: "supabase",
+    async repSitzung(id) {
+      const r = ok(await db.from("rep_sessions").select("*").eq("id", id).maybeSingle());
+      return r ? { ...(r.zustand as object), id: r.id, userId: r.user_id, caseId: r.case_id, niveau: r.niveau, abgeschlossen: r.abgeschlossen, erstelltAm: r.erstellt_am, aktualisiertAm: r.aktualisiert_am } as never : null;
+    },
+    async repSitzungSpeichern(x) {
+      const { id, userId, caseId, niveau, abgeschlossen, erstelltAm, ...zustand } = x;
+      ok(await db.from("rep_sessions").upsert({ id, user_id: userId, case_id: caseId, niveau, abgeschlossen, zustand, erstellt_am: erstelltAm, aktualisiert_am: new Date().toISOString() }));
+    },
+    async repAbgeschlossen(u, c) {
+      const r = ok(await db.from("rep_sessions").select("id").eq("user_id", u).eq("case_id", c).eq("abgeschlossen", true).limit(1));
+      return !!r?.length;
+    },
     async konto(u) {
       const r = ok(await db.from("users").select("auth_id, konto_email").eq("id", u).maybeSingle());
       return { userId: u, authId: r?.auth_id ?? null, email: r?.konto_email ?? null };
