@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { store } from "./db";
+import { env } from "./env";
 import { domainBeitritt } from "./campus";
 import { oeffne, versiegle } from "./llm/token";
 import { aktuelleNutzerId, sitzungStarten } from "./sitzung";
@@ -10,7 +11,7 @@ import { aktuelleNutzerId, sitzungStarten } from "./sitzung";
  * - "dev": ohne Supabase und nicht in Produktion – der Link wird direkt zurückgegeben (nur Entwicklung/Tests).
  */
 export function authModus(): "supabase" | "dev" | "aus" {
-  if (process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY) return "supabase";
+  if (env.supabaseUrl() && env.supabaseAnon()) return "supabase";
   if (process.env.NODE_ENV !== "production" || process.env.AUTH_DEV_LINKS === "1") return "dev";
   return "aus";
 }
@@ -21,7 +22,7 @@ export const istEmail = (e: string) => EMAIL.test(e) && e.length <= 254;
 /** Nur relative Pfade als Rücksprungziel (keine offenen Weiterleitungen). */
 export const sichererPfad = (p: string | null | undefined) => (p && /^\/(?!\/)[\w\-/?=&%.]*$/.test(p) ? p : "/einstellungen");
 
-const anon = () => createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!, { auth: { persistSession: false, autoRefreshToken: false } });
+const anon = () => createClient(env.supabaseUrl()!, env.supabaseAnon()!, { auth: { persistSession: false, autoRefreshToken: false } });
 
 export async function linkSenden(email: string, basisUrl: string, weiter: string): Promise<{ devLink?: string }> {
   const m = authModus();
