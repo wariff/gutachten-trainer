@@ -59,6 +59,19 @@ export async function linkPruefen(p: URLSearchParams): Promise<{ authId: string 
 }
 
 /**
+ * Standard-Mail von Supabase (ohne eigene Vorlage): Der Link landet mit #access_token im Browser.
+ * Die Seite schickt das Token hierher; Supabase bestätigt, zu wem es gehört.
+ */
+export async function zugriffstokenPruefen(accessToken: string): Promise<{ authId: string; email: string } | null> {
+  if (authModus() !== "supabase" || !accessToken) return null;
+  // Signatur über die öffentlichen Schlüssel (JWKS) des Projekts prüfen; Ablaufzeit wird mitgeprüft.
+  const { data, error } = await anon().auth.getClaims(accessToken);
+  const c = data?.claims as { sub?: string; email?: string; aud?: string | string[] } | undefined;
+  if (error || !c?.sub || !c.email) return null;
+  return { authId: c.sub, email: c.email.toLowerCase() };
+}
+
+/**
  * Anmeldung abschließen: Gibt es schon ein Konto mit dieser E-Mail, wechselt die Sitzung dorthin.
  * Sonst wird die aktuelle (anonyme) Kennung zum Konto – Lernstand und Abo bleiben erhalten.
  */

@@ -717,3 +717,12 @@ code.code { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; paddin
   .rep-layout .sachverhalt-spalte { order: -2; }
   .rep-chat .blase { max-width: 96%; }
 }
+
+/* ---------- Rechtstexte ---------- */
+.rechtstext { max-width: 760px; }
+.rechtstext h2 { font-size: 1rem; font-weight: 600; margin: 28px 0 8px; }
+.rechtstext p, .rechtstext li { color: var(--ink-soft); line-height: 1.65; }
+.rechtstext ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.rechtslinks { padding: 0 10px; font-size: 0.74rem; color: var(--muted); }
+.rechtslinks a:hover { color: var(--ink); text-decoration: underline; }
+.eingeklappt .rechtslinks { display: none; }

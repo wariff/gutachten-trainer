@@ -276,6 +276,9 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
           <Link href="/ueber" className={`nav-item ${pfad === "/ueber" ? "an" : ""}`} data-tip="Über & Datenschutz">
             <Icon name="info" /> <span className="nav-text">Über & Datenschutz</span>
           </Link>
+          <p className="rechtslinks">
+            <Link href="/impressum">Impressum</Link> · <Link href="/datenschutz">Datenschutz</Link> · <Link href="/agb">AGB</Link>
+          </p>
           <p className="tasten">
             <kbd>Strg</kbd>
             <kbd>B</kbd> Menü · <kbd>/</kbd> Suche
