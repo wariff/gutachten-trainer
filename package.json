@@ -12,7 +12,8 @@
     "e2e": "node tests/e2e/ablauf.mjs",
     "normen:import": "node scripts/normen-import.mts",
     "seed:sql": "node scripts/seed-sql.mts",
-    "stripe:setup": "node scripts/stripe-setup.mts"
+    "stripe:setup": "node scripts/stripe-setup.mts",
+    "db:migrate": "node scripts/db-migrate.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
