@@ -11,3 +11,10 @@ export const env = {
   supabaseAnon: () => erste("SUPABASE_ANON_KEY_", "_SUPABASE_ANON_KEY", "SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEY", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY"),
   supabaseService: () => erste("SUPABASE_SERVICE_ROLE_KEY_", "_SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY"),
 };
+
+/** Welche Variable den Wert liefert (nur Namen, nie Werte) – für die Diagnose. */
+export const quelle = (...namen: string[]) => namen.find((n) => process.env[n]?.trim()) ?? null;
+export const NAMEN = {
+  url: ["SUPABASE_URL_", "_SUPABASE_URL", "SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_URL"],
+  service: ["SUPABASE_SERVICE_ROLE_KEY_", "_SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY"],
+};
