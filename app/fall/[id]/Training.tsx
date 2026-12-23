@@ -18,7 +18,7 @@ const MAX_ZEICHEN = 20000;
 const GLIEDERUNG_KEY = (id: string) => `gutachten-trainer:gliederung:${id}`;
 
 type Props = { fall: OeffentlicherFall | null; vorher: OeffentlicherFall | null; nachher: OeffentlicherFall | null };
-type Ergebnis = AbgabeErgebnis & { caseId: string };
+type Ergebnis = AbgabeErgebnis & { caseId: string; vollversion?: boolean };
 type Nachricht = { rolle: "ich" | "tutor"; text: string };
 
 async function anfrage<T>(url: string, init?: RequestInit): Promise<T> {
@@ -400,6 +400,11 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 </ol>
               </details>
             )}
+            {ergebnis.vollversion === false ? (
+              <p className="abo-schloss">
+                Rückfragen an den Tutor gibt es ab Plus. <Link href="/preise" className="textlink">Pläne ansehen →</Link>
+              </p>
+            ) : (
             <form
               className="chat-eingabe"
               onSubmit={(e) => {
@@ -412,11 +417,16 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 Senden
               </button>
             </form>
+            )}
           </section>
 
           <section className="block">
             <h2 className="label">Musterlösung</h2>
-            {!ergebnis.musterloesungVerfuegbar ? (
+            {ergebnis.vollversion === false && ergebnis.musterloesungVerfuegbar ? (
+              <p className="abo-schloss">
+                Die geprüfte Musterlösung zum Vergleich gibt es ab Plus. <Link href="/preise" className="textlink">Pläne ansehen →</Link>
+              </p>
+            ) : !ergebnis.musterloesungVerfuegbar ? (
               <p className="hint">Für eigene Sachverhalte gibt es keine Musterlösung – nur Diagnose und Tutor.</p>
             ) : muster ? (
               <div className="muster">

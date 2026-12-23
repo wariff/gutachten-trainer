@@ -50,6 +50,8 @@ export type Korrektur = {
   empfehlungen: string[];
   erwartungshorizontUnsicher: boolean;
   methodikModus: boolean;
+  /** Nur im Free-Plan: Teile der Korrektur sind ausgeblendet (Vorschau aufs Abo). */
+  vorschau?: { versteckt: number; schwere: Record<"gravierend" | "mittel" | "gering", number> };
 };
 
 export function nummeriere(text: string) {

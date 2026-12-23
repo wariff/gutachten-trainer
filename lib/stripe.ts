@@ -45,7 +45,9 @@ const AKTIV: Stripe.Subscription.Status[] = ["active", "trialing", "past_due"];
 /** Plan aus einem Abo ableiten: aktiv → Plan des Preises, sonst free. */
 export function planAusAbo(sub: Pick<Stripe.Subscription, "status" | "items">): Exclude<Plan, "campus"> {
   if (!AKTIV.includes(sub.status)) return "free";
-  const plaene = sub.items.data.map((i) => planAusLookupKey(i.price.lookup_key)).filter(Boolean) as Plan[];
+  // Nach einer Preisänderung verlieren alte Preise ihren lookup_key → Plan dann aus den Metadaten (gt_plan).
+  const ausMeta = (m: Stripe.Metadata | null | undefined): Plan | null => (m?.gt_plan === "plus" || m?.gt_plan === "examen" ? m.gt_plan : null);
+  const plaene = sub.items.data.map((i) => planAusLookupKey(i.price.lookup_key) ?? ausMeta(i.price.metadata)).filter(Boolean) as Plan[];
   return plaene.includes("examen") ? "examen" : plaene.includes("plus") ? "plus" : "free";
 }
 

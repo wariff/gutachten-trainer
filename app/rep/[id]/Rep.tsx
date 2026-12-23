@@ -223,7 +223,11 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
                 </Link>
                 <button
                   className="sekundaer"
-                  onClick={async () => setMuster((await anfrage<{ inhalt: LoeserAusgabe }>(`/api/musterloesung?caseId=${encodeURIComponent(fall.id)}`)).inhalt)}
+                  onClick={() =>
+                    anfrage<{ inhalt: LoeserAusgabe }>(`/api/musterloesung?caseId=${encodeURIComponent(fall.id)}`)
+                      .then((m) => setMuster(m.inhalt))
+                      .catch((e) => setFehler(e instanceof Error ? e.message : "Fehler"))
+                  }
                 >
                   Musterlösung ansehen
                 </button>

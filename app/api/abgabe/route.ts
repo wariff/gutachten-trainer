@@ -4,6 +4,7 @@ import { store } from "@/lib/db";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
 import { erstatte, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
+import { istFree, kurzErgebnis } from "@/lib/vorschau";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -22,8 +23,9 @@ export async function POST(req: Request) {
   if (text.length > MAX.loesung || gliederung.length > 4000) return fehler("Text oder Gliederung zu lang.");
 
   const userId = await nutzerId();
+  let plan;
   try {
-    await verbrauche(userId, "auswertung");
+    plan = (await verbrauche(userId, "auswertung")).plan;
   } catch (e) {
     return fehlerAntwort(e);
   }
@@ -37,7 +39,8 @@ export async function POST(req: Request) {
       return fehler("Unbekannter Fall.", 404);
     }
     const r = await abgabeVerarbeiten({ userId, schluessel: v.schluessel, caseId, gliederung, text, ocrQuelle: b.ocrQuelle ?? null });
-    return NextResponse.json({ ...r, caseId });
+    // Free: Kurzkorrektur (schwerste Anmerkungen); der Rest bleibt auf dem Server.
+    return NextResponse.json(istFree(plan) ? { ...kurzErgebnis(r), caseId } : { ...r, caseId, vollversion: true });
   } catch (e) {
     await erstatte(userId, "auswertung");
     return fehlerAntwort(e);

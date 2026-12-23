@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { istWegwerfAdresse, WEGWERF_TEXT } from "@/lib/wegwerf";
 import { AuthFehler, anmeldungAbschliessen, istEmail, passwortAnmelden, passwortSetzen, passwortVergessen, registrieren, sichererPfad } from "@/lib/auth";
 import { store } from "@/lib/db";
 import { fehler } from "@/lib/llm/route-helfer";
@@ -40,6 +41,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ ziel: `${weiter}${weiter.includes("?") ? "&" : "?"}login=ok` });
     }
     if (b.aktion === "registrieren") {
+      if (istWegwerfAdresse(email)) return fehler(WEGWERF_TEXT);
       await registrieren(email, passwort, appUrl(req), weiter);
       return NextResponse.json({ ok: true, bestaetigen: true });
     }

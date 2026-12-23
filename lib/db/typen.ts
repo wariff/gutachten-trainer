@@ -144,6 +144,8 @@ export interface Store {
   // Qualitätsprotokoll
   protokollieren(e: QualitaetEintrag): Promise<void>;
   protokoll(limit: number): Promise<QualitaetEintrag[]>;
+  // Allgemeine Zähler (atomar; Rückgabe: neuer Stand)
+  zaehlerErhoehen(schluessel: string, zeitraum: string, menge: number): Promise<number>;
   // Besucherzähler
   besuchZaehlen(tag: string, kennung: string, pfad: string): Promise<void>;
   besuche(tageAb: string, seitenAb: string): Promise<{ tage: BesuchTag[]; seiten: BesuchSeite[] }>;

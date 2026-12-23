@@ -5,8 +5,8 @@
 | Plan | Preis | Auswertungen/Monat | Geführte Trainings/Monat | Uploads | Handschrift-OCR | Plugin |
 |---|---|---|---|---|---|---|
 | Free | 0 € | 3 | 3 | – | – | – |
-| Plus | 9,90 €/Monat · 69 €/Jahr | 20 | 30 | PDF, Word | – | ✓ |
-| Examen | 19,90 €/Monat · 149 €/Jahr | 60 | 60 | alle | 150 Seiten | ✓ |
+| Plus | 13,90 €/Monat · 69 €/Jahr | 20 | 30 | PDF, Word | – | ✓ |
+| Examen | 113,90 €/Monat · 149 €/Jahr | 60 | 60 | alle | 150 Seiten | ✓ |
 
 Definiert in `lib/plaene.ts`. Schritt-Feedback und Hinweise sind nicht kontingentiert (nur Rate-Limit pro IP).
 
