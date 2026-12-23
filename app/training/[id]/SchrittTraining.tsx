@@ -8,6 +8,7 @@ import type { Korrektur } from "@/lib/korrektur";
 import type { OeffentlicheAnalyse } from "@/lib/llm/analyse-token";
 import type { SchrittFeedback } from "@/lib/llm/schemas";
 import { lese, leseEigenenFall, schreibe, schreibeEigenenFall, useLernstand } from "@/lib/speicher";
+import { SYNC_EVENT } from "@/lib/sync";
 import { findeFehler } from "@/lib/wissen/fehlerkatalog";
 import { eselsbrueckenFuer } from "@/lib/wissen/eselsbruecken";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
@@ -64,6 +65,12 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
     setStand(lese<Stand | null>(standKey(fallId, nachbereitung), null));
     merkeLetzten(fallId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fallId, nachbereitung]);
+
+  useEffect(() => {
+    const nachladen = () => setStand((x) => x ?? lese<Stand | null>(standKey(fallId, nachbereitung), null));
+    window.addEventListener(SYNC_EVENT, nachladen);
+    return () => window.removeEventListener(SYNC_EVENT, nachladen);
   }, [fallId, nachbereitung]);
 
   useEffect(() => {

@@ -59,7 +59,11 @@ export default function Einstellungen() {
       <header className="seitenkopf">
         <div className="eyebrow">Einstellungen</div>
         <h1>Deine Daten</h1>
-        <p className="lead">Entwürfe, Fehlerprofil und Trainings liegen derzeit nur in diesem Browser.</p>
+        <p className="lead">
+          {konto?.angemeldet
+            ? "Entwürfe, Fehlerprofil und Trainings werden mit deinem Konto abgeglichen – du machst auf jedem Gerät dort weiter, wo du aufgehört hast."
+            : "Ohne Anmeldung liegen Entwürfe, Fehlerprofil und Trainings nur in diesem Browser. Mit Konto sind sie auf all deinen Geräten verfügbar."}
+        </p>
       </header>
 
       {erfolg && <p className="hinweis">Danke! Dein Abo ist aktiv. Erzeuge unten einen Zugangsschlüssel und bewahre ihn auf – damit kannst du dein Abo auf anderen Geräten nutzen.</p>}
@@ -67,7 +71,7 @@ export default function Einstellungen() {
         <div>
           <strong>Konto</strong>
           <p className="hint">
-            {konto?.angemeldet ? `Angemeldet als ${konto.email}` : "Nicht angemeldet – Lernstand liegt nur auf diesem Gerät. Für ein Abo ist ein Konto nötig."}
+            {konto?.angemeldet ? `Angemeldet als ${konto.email}` : "Nicht angemeldet – Lernstand liegt nur auf diesem Gerät. Mit Konto ist er auf allen Geräten verfügbar; für ein Abo ist ein Konto nötig."}
             {konto?.campus?.length ? ` · Campus: ${konto.campus.map((c) => c.name).join(", ")}` : ""}
           </p>
         </div>
@@ -117,12 +121,14 @@ export default function Einstellungen() {
       <section className="einstellung">
         <div>
           <strong>Alle Daten löschen</strong>
-          <p className="hint">Entfernt Entwürfe, Fehlerprofil, Verlauf und laufende Trainings unwiderruflich.</p>
+          <p className="hint">
+            Entfernt Entwürfe, Fehlerprofil, Verlauf und laufende Trainings unwiderruflich{konto?.angemeldet ? " – auf allen Geräten und in deinem Konto" : ""}.
+          </p>
         </div>
         <button
           className="sekundaer gefahr"
           onClick={() => {
-            if (confirm("Wirklich alle Daten in diesem Browser löschen?")) {
+            if (confirm(konto?.angemeldet ? "Wirklich alle Lerndaten löschen – auf allen Geräten und in deinem Konto?" : "Wirklich alle Daten in diesem Browser löschen?")) {
               loescheAlles();
               setGeloescht(true);
             }

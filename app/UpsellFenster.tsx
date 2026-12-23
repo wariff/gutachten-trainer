@@ -1,0 +1,159 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { euro, PLAENE, type PreisKey } from "@/lib/plaene";
+
+type Abo = { plan: string; limits: Record<string, number>; nutzung: Record<string, number> };
+
+const ersparnis = (monat: number, jahr: number) => Math.round((1 - jahr / (monat * 12)) * 100);
+
+/**
+ * Upgrade-Angebot nach jedem Login im Free-Plan.
+ * Aufbau: Aufmerksamkeit → echter Engpass (eigene Nutzung) → Nutzen/Vergleich → Preisanker (Jahr) → Risiko senken → Handlung.
+ * Bewusst ohne erfundene Bewertungen, Nutzerzahlen oder künstliche Countdowns (UWG).
+ */
+export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => void }) {
+  const [jaehrlich, setJaehrlich] = useState(true);
+  const [abo, setAbo] = useState<Abo | null>(null);
+  const [laedt, setLaedt] = useState<PreisKey | null>(null);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const kaufRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    fetch("/api/abo").then((r) => r.json()).then(setAbo).catch(() => {});
+    kaufRef.current?.focus({ preventScroll: true });
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onSchliessen();
+    window.addEventListener("keydown", esc);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", esc);
+      document.body.style.overflow = "";
+    };
+  }, [onSchliessen]);
+
+  async function buchen(preis: PreisKey) {
+    setLaedt(preis);
+    setFehler(null);
+    try {
+      const r = await fetch("/api/stripe/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preis }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.fehler);
+      window.location.href = d.url;
+    } catch (e) {
+      setFehler(e instanceof Error ? e.message : "Das hat nicht geklappt. Bitte versuche es erneut.");
+      setLaedt(null);
+    }
+  }
+
+  const free = PLAENE.free.limits;
+  const genutzt = abo?.nutzung?.auswertung ?? 0;
+  const zeile = (label: string, f: number | string, p: number | string, e: number | string) => (
+    <tr>
+      <th scope="row">{label}</th>
+      <td>{f}</td>
+      <td>{p}</td>
+      <td className="hervor">{e}</td>
+    </tr>
+  );
+
+  const karte = (plan: "plus" | "examen") => {
+    const P = PLAENE[plan];
+    const key = `${plan}_${jaehrlich ? "jahr" : "monat"}` as PreisKey;
+    const proMonat = jaehrlich ? P.preisJahr! / 12 : P.preisMonat!;
+    const empfohlen = plan === "examen";
+    return (
+      <div className={`upsell-plan ${empfohlen ? "empfohlen" : ""}`}>
+        {empfohlen && <span className="upsell-band">Empfohlen fürs Examen</span>}
+        <strong>{P.name}</strong>
+        <div className="upsell-preis">
+          {euro(Math.round(proMonat * 100) / 100)}
+          <span> / Monat</span>
+        </div>
+        <p className="upsell-klein">
+          {jaehrlich ? (
+            <>
+              {euro(P.preisJahr!)} jährlich · <b>{ersparnis(P.preisMonat!, P.preisJahr!)} % gespart</b>
+            </>
+          ) : (
+            "monatlich kündbar"
+          )}
+        </p>
+        <button ref={empfohlen ? kaufRef : undefined} className={empfohlen ? "primaer" : "sekundaer"} disabled={laedt !== null} onClick={() => buchen(key)}>
+          {laedt === key ? "Weiter zur Zahlung …" : `${P.name} freischalten`}
+        </button>
+      </div>
+    );
+  };
+
+  return (
+    <div className="upsell-schleier" onClick={onSchliessen}>
+      <div className="upsell" role="dialog" aria-modal="true" aria-labelledby="upsell-titel" onClick={(e) => e.stopPropagation()}>
+        <button className="upsell-zu" aria-label="Schließen" onClick={onSchliessen}>
+          ×
+        </button>
+
+        <div className="eyebrow">Willkommen zurück</div>
+        <h2 id="upsell-titel">Aus Üben wird Punkte holen.</h2>
+        <p className="upsell-lead">
+          Im Free-Plan hast du <b>{free.auswertung} Auswertungen</b> und <b>{free.rep} Fallbesprechung</b> pro Monat – genug zum Reinschnuppern, zu wenig für eine
+          echte Klausurvorbereitung. Wer regelmäßig schreibt und korrigiert bekommt, verbessert sich am schnellsten.
+        </p>
+
+        {abo && abo.plan === "free" && (
+          <div className="upsell-nutzung">
+            <span>Diesen Monat genutzt</span>
+            <span className="balken">
+              <span style={{ width: `${Math.min(100, (genutzt / free.auswertung) * 100)}%` }} />
+            </span>
+            <b>
+              {genutzt} von {free.auswertung} Auswertungen
+            </b>
+          </div>
+        )}
+
+        <table className="upsell-vergleich">
+          <thead>
+            <tr>
+              <th />
+              <th>Free</th>
+              <th>Plus</th>
+              <th className="hervor">Examen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {zeile("Auswertungen / Monat", free.auswertung, PLAENE.plus.limits.auswertung, PLAENE.examen.limits.auswertung)}
+            {zeile("Rep-Fallbesprechungen", free.rep, PLAENE.plus.limits.rep, PLAENE.examen.limits.rep)}
+            {zeile("Geführte Trainings", free.training, PLAENE.plus.limits.training, PLAENE.examen.limits.training)}
+            {zeile("Eigene Sachverhalte (PDF/Word)", "–", "✓", "✓")}
+            {zeile("Handschrift-Erkennung", "–", "–", "✓")}
+          </tbody>
+        </table>
+
+        <div className="upsell-umschalter" role="group" aria-label="Abrechnung">
+          <button className={jaehrlich ? "an" : ""} onClick={() => setJaehrlich(true)}>
+            Jährlich <span className="upsell-spar">bis {ersparnis(PLAENE.plus.preisMonat!, PLAENE.plus.preisJahr!)} % günstiger</span>
+          </button>
+          <button className={!jaehrlich ? "an" : ""} onClick={() => setJaehrlich(false)}>
+            Monatlich
+          </button>
+        </div>
+
+        <div className="upsell-plaene">
+          {karte("plus")}
+          {karte("examen")}
+        </div>
+        {fehler && <p className="fehler">{fehler}</p>}
+
+        <ul className="upsell-vertrauen">
+          <li>Sichere Zahlung über Stripe – Karte, Apple Pay, Klarna u. a.</li>
+          <li>Kündigung jederzeit zum Ende der Laufzeit, direkt in deinen Einstellungen</li>
+          <li>Dein Lernstand bleibt erhalten – egal in welchem Plan</li>
+        </ul>
+
+        <button className="textlink upsell-spaeter" onClick={onSchliessen}>
+          Vielleicht später – weiter mit Free
+        </button>
+      </div>
+    </div>
+  );
+}

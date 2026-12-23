@@ -16,6 +16,7 @@ export function speicherStore(): Store {
   const keys = new Map<string, string>();
   let normCache: Norm[] | null = null;
   const protokollListe: QualitaetEintrag[] = [];
+  const daten = new Map<string, Map<string, { wert: unknown; t: string }>>();
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
   const zaehler = new Map<string, number>();
@@ -107,6 +108,17 @@ export function speicherStore(): Store {
     async nutzerSichern(u) { nutzer.add(u); },
     async apiKeySetzen(u, h) { for (const [k, v] of keys) if (v === u) keys.delete(k); keys.set(h, u); },
     async nutzerPerApiKey(h) { return keys.get(h) ?? null; },
+    async datenLesen(u) {
+      return [...(daten.get(u) ?? new Map()).entries()].map(([schluessel, x]) => ({ schluessel, wert: x.wert, aktualisiertAm: x.t }));
+    },
+    async datenSchreiben(u, setzen, loeschen) {
+      const t = new Date().toISOString();
+      const m = daten.get(u) ?? new Map<string, { wert: unknown; t: string }>();
+      for (const [k, v] of Object.entries(setzen)) m.set(k, { wert: v, t });
+      for (const k of loeschen) m.delete(k);
+      daten.set(u, m);
+      return t;
+    },
     async protokollieren(e) { protokollListe.unshift({ ...e, id: crypto.randomUUID(), erstelltAm: new Date().toISOString() }); protokollListe.splice(500); },
     async protokoll(limit) { return protokollListe.slice(0, limit); },
     async normen(g, p) {

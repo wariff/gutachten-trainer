@@ -211,6 +211,18 @@ export function supabaseStore(url: string, serviceKey: string): Store {
       const r = ok(await db.from("users").select("id").eq("api_key_hash", h).maybeSingle());
       return r?.id ?? null;
     },
+    async datenLesen(u) {
+      return (ok(await db.from("nutzer_daten").select("schluessel, wert, aktualisiert_am").eq("user_id", u)) ?? []).map((r) => ({
+        schluessel: r.schluessel, wert: r.wert, aktualisiertAm: r.aktualisiert_am,
+      }));
+    },
+    async datenSchreiben(u, setzen, loeschen) {
+      const jetzt = new Date().toISOString();
+      const zeilen = Object.entries(setzen).map(([schluessel, wert]) => ({ user_id: u, schluessel, wert, aktualisiert_am: jetzt }));
+      if (zeilen.length) ok(await db.from("nutzer_daten").upsert(zeilen, { onConflict: "user_id,schluessel" }));
+      if (loeschen.length) ok(await db.from("nutzer_daten").delete().eq("user_id", u).in("schluessel", loeschen));
+      return jetzt;
+    },
     async protokollieren(e) {
       ok(await db.from("qualitaet_protokoll").insert({ agent: e.agent, pruefung: e.pruefung, bezug: e.bezug, befunde: e.befunde, korrigiert: e.korrigiert, entfernt: e.entfernt }));
     },

@@ -6,6 +6,7 @@ import type { RepSicht } from "@/lib/agenten/repetitor";
 import type { LoeserAusgabe } from "@/lib/agenten/schemas";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { lese, schreibe, useLernstand } from "@/lib/speicher";
+import { SYNC_EVENT } from "@/lib/sync";
 import UpgradeHinweis from "../../UpgradeHinweis";
 
 type Niveau = "grundlagen" | "fortgeschritten" | "examen";
@@ -41,6 +42,21 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
     if (id) anfrage<RepSicht>(`/api/rep?id=${id}`).then(setSitzung).catch(() => schreibe(SITZUNG_KEY(fall.id), null));
     fetch("/api/fall/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ caseId: fall.id }) }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fall.id]);
+
+  // Laufende Besprechung von einem anderen Gerät übernehmen (Sitzungs-ID kommt über den Konto-Abgleich).
+  useEffect(() => {
+    const nachladen = () => {
+      setSitzung((s) => {
+        if (s) return s;
+        const id = lese<string | null>(SITZUNG_KEY(fall.id), null);
+        if (id) anfrage<RepSicht>(`/api/rep?id=${id}`).then((x) => setSitzung((y) => y ?? x)).catch(() => {});
+        return s;
+      });
+      setNiveau(lese<Niveau>(NIVEAU_KEY, "fortgeschritten"));
+    };
+    window.addEventListener(SYNC_EVENT, nachladen);
+    return () => window.removeEventListener(SYNC_EVENT, nachladen);
   }, [fall.id]);
 
   useEffect(() => {

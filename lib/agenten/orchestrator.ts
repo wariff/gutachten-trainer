@@ -29,6 +29,8 @@ export const AGENT_MODELLE = {
   tutor: process.env.AGENT_MODEL_TUTOR || "claude-sonnet-5-5",
 };
 const MAX_KRITIKER_RUECKGABEN = 2;
+/** Neue Überarbeitungsrunde nur, wenn seit Beginn höchstens so viel Zeit vergangen ist (Vercel-Limit 300 s). */
+const NEUE_RUNDE_BIS_MS = Number(process.env.MUSTER_NEUE_RUNDE_BIS_MS || 110_000);
 
 export const fallDaten = (f: FallDB) => `${alsDaten("sachverhalt", nummeriere(f.sachverhalt))}\n\n${alsDaten("fallfrage", f.fallfrage)}`;
 export const musterloesungAlsText = (m: LoeserAusgabe) =>
@@ -60,8 +62,10 @@ async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise
   let maengel: KritikerMangel[] = [];
   let freigabe = false;
   let runden = 0;
+  const start = Date.now();
 
   for (let r = 0; r <= MAX_KRITIKER_RUECKGABEN; r++) {
+    if (r > 0 && Date.now() - start > NEUE_RUNDE_BIS_MS) break; // keine Zeit mehr: als nicht freigegeben speichern
     loesung = await agentLauf({
       agent: `experte:${fachgebiet}`, schluessel, modell: AGENT_MODELLE.loeser, schema: LoeserSchema, effort: "high", maxTokens: 32000,
       system: systemExperteLoesung(fachgebiet),
