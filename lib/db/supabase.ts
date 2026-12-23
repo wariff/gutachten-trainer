@@ -231,6 +231,18 @@ export function supabaseStore(url: string, serviceKey: string): Store {
         id: r.id, erstelltAm: r.erstellt_am, agent: r.agent, pruefung: r.pruefung, bezug: r.bezug, befunde: r.befunde, korrigiert: r.korrigiert, entfernt: r.entfernt,
       }));
     },
+    async besuchZaehlen(tag, kennung, pfad) {
+      ok(await db.rpc("besuch_zaehlen", { p_tag: tag, p_kennung: kennung, p_pfad: pfad }));
+    },
+    async besuche(tageAb, seitenAb) {
+      const [tage, seiten] = await Promise.all([
+        db.from("besuch_tage").select("tag, besucher, aufrufe").gte("tag", tageAb),
+        db.from("besuch_seiten").select("pfad, aufrufe").gte("tag", seitenAb),
+      ]);
+      const summe = new Map<string, number>();
+      for (const s of ok(seiten) ?? []) summe.set(s.pfad, (summe.get(s.pfad) ?? 0) + s.aufrufe);
+      return { tage: ok(tage) ?? [], seiten: [...summe].map(([pfad, aufrufe]) => ({ pfad, aufrufe })) };
+    },
     async normen(g, p) {
       return (ok(await db.from("norms").select("*").ilike("gesetz", g).eq("paragraph", p)) ?? []).map((r) => ({
         gesetz: r.gesetz, paragraph: r.paragraph, absatz: r.absatz, titel: r.titel, text: r.text, stand: r.stand,

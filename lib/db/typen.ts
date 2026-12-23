@@ -69,6 +69,8 @@ export type RepSitzung = {
 };
 
 export type NutzerDatum = { schluessel: string; wert: unknown; aktualisiertAm: string };
+export type BesuchTag = { tag: string; besucher: number; aufrufe: number };
+export type BesuchSeite = { pfad: string; aufrufe: number };
 
 export type QualitaetEintrag = {
   id?: string;
@@ -142,4 +144,7 @@ export interface Store {
   // Qualitätsprotokoll
   protokollieren(e: QualitaetEintrag): Promise<void>;
   protokoll(limit: number): Promise<QualitaetEintrag[]>;
+  // Besucherzähler
+  besuchZaehlen(tag: string, kennung: string, pfad: string): Promise<void>;
+  besuche(tageAb: string, seitenAb: string): Promise<{ tage: BesuchTag[]; seiten: BesuchSeite[] }>;
 }
