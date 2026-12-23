@@ -1,5 +1,5 @@
 
-/* Klar & modern: Weiß und kühles Grau, ein kräftiges Blau als einziger Akzent. */
+/* Graphit: Weiß und iOS-Grau, fast schwarzer Akzent; Farbe nur für Schweregrade. */
 :root {
   --bg: #ffffff;
   --side: #f8fafc;
@@ -7,14 +7,14 @@
   --ink: #0f172a;
   --ink-soft: #475569;
   --muted: #64748b;
-  /* --navy = Hauptfarbe (Buttons, aktive Elemente), --gold = Akzent (Auszeichnungen, Fortschritt) – beide Blau */
-  --navy: #2563eb;
-  --navy-soft: #eff6ff;
-  --gold: #2563eb;
-  --gold-soft: #eff6ff;
+  /* --navy = Hauptfarbe (Buttons, aktive Elemente), --gold = Akzent (Auszeichnungen, Fortschritt) – beide Graphit */
+  --navy: #1c1c1e;
+  --navy-soft: #f2f2f7;
+  --gold: #1c1c1e;
+  --gold-soft: #f2f2f7;
   --hair: rgba(15, 23, 42, 0.08);
   --hair-strong: rgba(15, 23, 42, 0.16);
-  --mark: #eff6ff;
+  --mark: #f2f2f7;
   --rot: #dc2626;
   --rot-soft: #fef2f2;
   --gruen: #16a34a;
@@ -214,7 +214,7 @@ textarea:focus, input:focus { outline: none; border-color: var(--navy); box-shad
   background: var(--navy); color: #fff; border-radius: 999px; padding: 11px 24px;
   font-weight: 500; font-size: 0.92rem; transition: background 0.15s, transform 0.1s;
 }
-.primaer:not(:disabled):hover { background: #1d4ed8; }
+.primaer:not(:disabled):hover { background: #000000; }
 .primaer:not(:disabled):active { transform: translateY(1px); }
 .fehler { margin-top: 14px; color: var(--rot); background: var(--rot-soft); padding: 10px 14px; border-radius: var(--r-sm); font-size: 0.9rem; }
 .spinner { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: drehen 0.8s linear infinite; }
@@ -379,7 +379,7 @@ a.primaer { align-self: flex-start; }
 .kachel:hover { border-color: var(--hair-strong); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07); transform: translateY(-2px); }
 .kachel strong { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2; }
 .kachel.gross { background: var(--navy); border-color: var(--navy); color: #fff; }
-.kachel.gross .label { color: #bfdbfe; }
+.kachel.gross .label { color: #d1d1d6; }
 .kachel.gross .kachel-meta { color: rgba(255, 255, 255, 0.7); }
 .kachel-meta { font-size: 0.84rem; color: var(--muted); margin-top: auto; }
 .kachel-pfeil { position: absolute; right: 22px; top: 20px; color: var(--gold); transition: transform 0.2s; }
@@ -644,7 +644,7 @@ a.primaer { align-self: flex-start; }
 /* ---------- Preise & Abo ---------- */
 .intervall { display: flex; gap: 6px; margin-bottom: 20px; }
 .spar { font-size: 0.72rem; margin-left: 4px; color: var(--gold); font-weight: 600; }
-.chip.an .spar { color: #bfdbfe; }
+.chip.an .spar { color: #d1d1d6; }
 .preise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
 .preiskarte { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px; border: 1px solid var(--hair); border-radius: var(--r-md); background: #fff; }
 .preiskarte.hervor { border-color: var(--navy); box-shadow: 0 14px 40px rgba(15, 23, 42, 0.1); }
@@ -787,7 +787,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .passwort-feld input { padding-right: 96px; }
 .passwort-feld .textlink { position: absolute; right: 12px; top: 50%; transform: translateY(calc(-50% + 3px)); margin: 0; font-size: 0.84rem; }
 .anmelde-form > .textlink { align-self: flex-start; font-size: 0.88rem; }
-.einstellung.hervor { border: 1px solid var(--gold); border-radius: var(--r-md); padding: 20px; background: #f8fbff; }
+.einstellung.hervor { border: 1px solid var(--gold); border-radius: var(--r-md); padding: 20px; background: #fafafa; }
 .passwort-zeile { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 10px; }
 .passwort-zeile label { flex: 1 1 220px; }
 
@@ -798,8 +798,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .upsell-lead { color: var(--ink-soft); line-height: 1.6; margin: 0 0 18px; }
 .upsell-zu { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; font-size: 1.6rem; color: var(--muted); border-radius: 999px; }
 .upsell-zu:hover { background: var(--side); color: var(--ink); }
-.upsell-nutzung { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; font-size: 0.86rem; color: var(--ink-soft); padding: 12px 14px; background: var(--navy-soft); border: 1px solid #bfdbfe; border-radius: 12px; margin-bottom: 18px; }
-.upsell-nutzung .balken { height: 6px; background: #dbeafe; border-radius: 6px; overflow: hidden; }
+.upsell-nutzung { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; font-size: 0.86rem; color: var(--ink-soft); padding: 12px 14px; background: var(--navy-soft); border: 1px solid #d1d1d6; border-radius: 12px; margin-bottom: 18px; }
+.upsell-nutzung .balken { height: 6px; background: #e5e5ea; border-radius: 6px; overflow: hidden; }
 .upsell-nutzung .balken span { display: block; height: 100%; background: var(--gold); }
 .upsell-vergleich { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 20px; }
 .upsell-vergleich th, .upsell-vergleich td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--hair); }
@@ -812,7 +812,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .upsell-spar { color: var(--gruen); font-weight: 600; margin-left: 4px; font-size: 0.8rem; }
 .upsell-plaene { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .upsell-plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 18px 18px; border: 1px solid var(--hair-strong); border-radius: 16px; }
-.upsell-plan.empfohlen { border: 2px solid var(--navy); background: #f8fbff; }
+.upsell-plan.empfohlen { border: 2px solid var(--navy); background: #fafafa; }
 .upsell-band { position: absolute; top: -11px; left: 18px; background: var(--gold); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
 .upsell-preis { font-size: 1.9rem; font-weight: 600; color: var(--ink); }
 .upsell-preis span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
@@ -859,13 +859,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   background: linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.08) 46%, rgba(255,255,255,0) 52%, rgba(255,255,255,0.06) 100%);
 }
 .primaer {
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.96) 0%, rgba(37, 99, 235, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(58, 58, 60, 0.96) 0%, rgba(28, 28, 30, 0.98) 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(0,0,0,0.3), 0 1px 2px rgba(15,23,42,0.2), 0 6px 16px -6px rgba(15,23,42,0.4);
 }
 .primaer::before { background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0) 52%); }
 .primaer:not(:disabled):hover {
-  background: linear-gradient(180deg, rgba(79, 145, 249, 0.97) 0%, rgba(29, 78, 216, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(72, 72, 74, 0.97) 0%, rgba(0, 0, 0, 0.98) 100%);
   transform: translateY(-1px);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.3), 0 2px 4px rgba(15,23,42,0.2), 0 10px 22px -8px rgba(15,23,42,0.45);
 }
@@ -882,7 +882,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .sekundaer:active, .chip:active, .google-knopf:active { transform: translateY(0) scale(0.98); }
 .sekundaer.gefahr:hover { border-color: rgba(178, 59, 59, 0.45); }
 .chip.an {
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.96) 0%, rgba(37, 99, 235, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(58, 58, 60, 0.96) 0%, rgba(28, 28, 30, 0.98) 100%);
   border-color: rgba(255,255,255,0.22); color: #fff;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 16px -6px rgba(15,23,42,0.45);
 }
@@ -908,10 +908,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    Bewegte Farbwolken hinter dem Inhalt geben dem Glas etwas zum Brechen;
    GlasLicht.tsx setzt --mx/--my/--licht für den Lichtreflex unter Maus/Finger. */
 .glas-hintergrund { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.glas-hintergrund span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.38; will-change: transform; }
-.glas-hintergrund span:nth-child(1) { width: 46vw; height: 46vw; left: 30vw; top: -14vw; background: #93c5fd; animation: wolke1 26s ease-in-out infinite alternate; }
-.glas-hintergrund span:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 34vh; background: #a5b4fc; animation: wolke2 32s ease-in-out infinite alternate; }
-.glas-hintergrund span:nth-child(3) { width: 34vw; height: 34vw; left: 18vw; bottom: -16vw; background: #7dd3fc; animation: wolke3 38s ease-in-out infinite alternate; }
+.glas-hintergrund span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; will-change: transform; }
+.glas-hintergrund span:nth-child(1) { width: 46vw; height: 46vw; left: 30vw; top: -14vw; background: #c7c7cc; animation: wolke1 26s ease-in-out infinite alternate; }
+.glas-hintergrund span:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 34vh; background: #d1d1d6; animation: wolke2 32s ease-in-out infinite alternate; }
+.glas-hintergrund span:nth-child(3) { width: 34vw; height: 34vw; left: 18vw; bottom: -16vw; background: #e5e5ea; animation: wolke3 38s ease-in-out infinite alternate; }
 @keyframes wolke1 { to { transform: translate(-12vw, 10vh) scale(1.15); } }
 @keyframes wolke2 { to { transform: translate(-16vw, -12vh) scale(0.9); } }
 @keyframes wolke3 { to { transform: translate(18vw, -8vh) scale(1.2); } }
@@ -923,11 +923,11 @@ html { background: var(--bg); }
 .artikel-cta, .upsell-plan.empfohlen, .niveau.an, .nav-item.an, .schritt-pille.fertig, .dropzone.ziehen, .dropzone:hover {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(135deg, rgba(219, 234, 254, 0.62) 0%, rgba(239, 246, 255, 0.38) 55%, rgba(224, 231, 255, 0.5) 100%);
+  background: linear-gradient(135deg, rgba(242, 242, 247, 0.72) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(229, 229, 234, 0.55) 100%);
   backdrop-filter: blur(18px) saturate(190%);
   -webkit-backdrop-filter: blur(18px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(37, 99, 235, 0.08), 0 8px 24px rgba(37, 99, 235, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(28, 28, 30, 0.08), 0 8px 24px rgba(28, 28, 30, 0.08);
   transition: box-shadow 0.3s, transform 0.3s;
 }
 /* Lichtreflex, folgt dem Zeiger */
@@ -938,20 +938,20 @@ html { background: var(--bg); }
   background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.75), transparent 65%);
   opacity: calc(var(--licht, 0) * 0.9); transition: opacity 0.35s;
 }
-.fokus:hover, .next:hover, .upsell-plan.empfohlen:hover { box-shadow: inset 0 1px 0 #fff, 0 14px 34px rgba(37, 99, 235, 0.14); }
-.schritt-pille.fertig { border-color: rgba(37, 99, 235, 0.35); }
-.upsell-plan.empfohlen, .einstellung.hervor { border: 2px solid rgba(37, 99, 235, 0.55); }
+.fokus:hover, .next:hover, .upsell-plan.empfohlen:hover { box-shadow: inset 0 1px 0 #fff, 0 14px 34px rgba(28, 28, 30, 0.14); }
+.schritt-pille.fertig { border-color: rgba(28, 28, 30, 0.35); }
+.upsell-plan.empfohlen, .einstellung.hervor { border: 2px solid rgba(28, 28, 30, 0.55); }
 
 /* Große Kachel: tiefblaues Glas mit wanderndem Schimmer */
 .kachel.gross {
   position: relative; isolation: isolate; overflow: hidden;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.94) 0%, rgba(37, 99, 235, 0.96) 50%, rgba(79, 70, 229, 0.94) 100%);
+  background: linear-gradient(135deg, rgba(58, 58, 60, 0.94) 0%, rgba(28, 28, 30, 0.96) 50%, rgba(44, 44, 46, 0.94) 100%);
   background-size: 200% 200%; animation: schimmer 14s ease-in-out infinite alternate;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 36px rgba(37, 99, 235, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 36px rgba(28, 28, 30, 0.28);
 }
 .kachel.gross::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.28), transparent 60%); }
-.kachel.gross:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 20px 44px rgba(37, 99, 235, 0.36); }
+.kachel.gross:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 20px 44px rgba(28, 28, 30, 0.36); }
 @keyframes schimmer { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -967,7 +967,7 @@ html { background: var(--bg); }
   /* Ausgeklapptes Menü auf dem Handy bleibt deckend */
   .seitenleiste { background: rgba(255, 255, 255, 0.92); }
 }
-.nav-item.an { border: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #fff, 0 4px 14px rgba(37, 99, 235, 0.1); }
+.nav-item.an { border: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #fff, 0 4px 14px rgba(28, 28, 30, 0.1); }
 .kachel.gross .kachel-pfeil { color: #fff; }
 
 /* ===== Typografie Apple-Stil =====
@@ -983,3 +983,38 @@ h1 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
 .sv-text { font-size: 1.06rem; }
 .sv-zeilen, .muster-punkt p { font-size: 0.98rem; }
 .beispiel, .geruest, .prosa blockquote { font-family: var(--sans); }
+
+/* ===== Dynamic Island: schwebende Kopfzeile (Handy & iPad hochkant) ===== */
+@media (max-width: 900px) {
+  .topbar.insel {
+    position: fixed; z-index: 25; left: 50%; top: calc(env(safe-area-inset-top) + 10px);
+    transform: translateX(-50%);
+    width: min(calc(100% - 24px), 520px); height: 52px;
+    padding: 0 16px 0 8px; gap: 10px;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(12, 12, 14, 0.86);
+    backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.12);
+    color: #fff;
+    transition: width 0.5s cubic-bezier(0.32, 0.72, 0, 1), height 0.5s cubic-bezier(0.32, 0.72, 0, 1), top 0.5s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.3s;
+  }
+  .topbar.insel .burger { padding: 8px 8px; border-radius: 999px; }
+  .topbar.insel .burger span { background: #fff; }
+  .topbar.insel .wortmarke { color: #fff; font-size: 1.05rem; gap: 8px; padding: 0; min-width: 0; }
+  .topbar.insel .wortmarke em { color: rgba(255, 255, 255, 0.6); }
+  .topbar.insel .wortmarke > span { transition: opacity 0.25s, max-width 0.5s cubic-bezier(0.32, 0.72, 0, 1); max-width: 200px; overflow: hidden; white-space: nowrap; }
+  .topbar.insel .topbar-fall { color: rgba(255, 255, 255, 0.72); font-weight: 500; max-width: 40%; }
+  /* kompakt: schmaler und flacher, Schriftzug blendet aus, nur Logo + Seitentitel */
+  .topbar.insel.kompakt { width: min(calc(100% - 24px), 280px); height: 44px; top: calc(env(safe-area-inset-top) + 8px); }
+  .topbar.insel.kompakt .wortmarke > span { opacity: 0; max-width: 0; }
+  .topbar.insel.kompakt .topbar-fall { max-width: 60%; }
+  /* Puls bei Seitenwechsel, wie die Insel bei einer Benachrichtigung */
+  .topbar.insel.puls { animation: inselPuls 0.65s cubic-bezier(0.32, 0.72, 0, 1); }
+  @keyframes inselPuls { 0% { transform: translateX(-50%) scale(1); } 35% { transform: translateX(-50%) scale(1.045, 1.08); } 100% { transform: translateX(-50%) scale(1); } }
+  /* Platz für die schwebende Insel */
+  .inhalt { padding-top: calc(env(safe-area-inset-top) + 86px); }
+  .menu-offen .topbar.insel { width: min(calc(100% - 24px), 520px); }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .inhalt { padding-top: calc(env(safe-area-inset-top) + 92px); }
+}
