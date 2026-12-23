@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { schreibeEigenenFall } from "@/lib/speicher";
 import UpgradeHinweis from "../UpgradeHinweis";
 
@@ -105,6 +106,42 @@ function Pruefung({ titel, text, setText, ocr }: { titel: string; text: string; 
 }
 
 export default function Neu() {
+  // Upload nur mit Konto: Solange nicht feststeht, ob angemeldet, nichts anbieten.
+  const [zugang, setZugang] = useState<"pruefen" | "ja" | "nein">("pruefen");
+  useEffect(() => {
+    fetch("/api/auth/ich")
+      .then((r) => r.json())
+      .then((d: { angemeldet: boolean; loginPflicht?: boolean }) => setZugang(d.angemeldet || d.loginPflicht === false ? "ja" : "nein"))
+      .catch(() => setZugang("nein"));
+  }, []);
+  if (zugang !== "ja") return <NeuGesperrt pruefen={zugang === "pruefen"} />;
+  return <NeuFormular />;
+}
+
+function NeuGesperrt({ pruefen }: { pruefen: boolean }) {
+  return (
+    <>
+      <header className="seitenkopf">
+        <div className="eyebrow">Neu</div>
+        <h1>Eigene Aufgabe hochladen</h1>
+        <p className="lead">Lade Sachverhalt und Bearbeitung als Foto, PDF oder Word hoch und lass sie auswerten.</p>
+      </header>
+      {!pruefen && (
+        <div className="leer-box">
+          <p>
+            <b>Bitte melde dich an, um eigene Aufgaben hochzuladen.</b> Das Konto ist kostenlos – so bleiben deine Klausuren und dein Lernstand
+            bei dir und gehen auf keinem Gerät verloren.
+          </p>
+          <Link className="primaer" href="/anmelden?weiter=/neu">
+            Anmelden oder registrieren
+          </Link>
+        </div>
+      )}
+    </>
+  );
+}
+
+function NeuFormular() {
   const router = useRouter();
   const [schritt, setSchritt] = useState(1);
   const [aufgabe, setAufgabe] = useState("");
