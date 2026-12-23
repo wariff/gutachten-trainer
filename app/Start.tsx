@@ -39,7 +39,8 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
   const topFehler = FEHLERKATEGORIEN.filter((k) => profil[k]).sort(
     (a, b) => profil[b] - profil[a],
   )[0];
-  const neu = geladen && !profil.__versuche && !letzter;
+  // Vor dem Laden (Server, Suchmaschinen) als neu behandeln – die meisten Besucher sind neu.
+  const neu = !geladen || (!profil.__versuche && !letzter);
   const besten = Math.max(0, ...faelle.map((f) => bestwert(f.id) ?? 0));
 
   return (
