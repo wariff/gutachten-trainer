@@ -34,7 +34,6 @@ export async function POST(req: Request) {
   try {
     await verbrauche(userId, "auswertung");
   } catch (e) {
-    await erstatte(userId, "auswertung");
     return fehlerAntwort(e);
   }
   try {
@@ -46,6 +45,7 @@ export async function POST(req: Request) {
     });
     return NextResponse.json(k);
   } catch (e) {
+    await erstatte(userId, "auswertung");
     return fehlerAntwort(e);
   }
 }

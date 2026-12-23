@@ -23,7 +23,6 @@ export async function POST(req: Request) {
   try {
     await verbrauche(userId, "training");
   } catch (e) {
-    await erstatte(userId, "training");
     return fehlerAntwort(e);
   }
   try {
@@ -37,6 +36,7 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ analyseToken: versiegleAnalyse(analyse, ctx), analyse: oeffentlicheAnalyse(analyse) });
   } catch (e) {
+    await erstatte(userId, "training");
     return fehlerAntwort(e);
   }
 }
