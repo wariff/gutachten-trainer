@@ -62,7 +62,9 @@ npm run e2e                  # Klickpfad mit Playwright (API gemockt), App muss 
 
 ## Deploy (Vercel)
 
-Repo importieren → Umgebungsvariable `ANTHROPIC_API_KEY` setzen → Deploy.
+Repo importieren → Supabase-Integration verbinden (setzt `SUPABASE_*`/`NEXT_PUBLIC_SUPABASE_*`) → von Hand setzen:
+`ANTHROPIC_API_KEY`, `STRIPE_SECRET_KEY`, `ADMIN_SECRET` (≥ 24 Zeichen), später `STRIPE_WEBHOOK_SECRET` und `NEXT_PUBLIC_APP_URL`.
+Nie `AUTH_DEV_LINKS` setzen. Variablen greifen erst nach einem neuen Deployment (Redeploy oder Push).
 
 ## Seiten
 
