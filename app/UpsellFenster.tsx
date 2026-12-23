@@ -18,16 +18,35 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
   const [laedt, setLaedt] = useState<PreisKey | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const kaufRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetch("/api/abo").then((r) => r.json()).then(setAbo).catch(() => {});
+    const vorher = document.activeElement as HTMLElement | null;
     kaufRef.current?.focus({ preventScroll: true });
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && onSchliessen();
-    window.addEventListener("keydown", esc);
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onSchliessen();
+      if (e.key !== "Tab") return;
+      // Tastaturfokus im Fenster halten.
+      const knoepfe = [...(dialogRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [])];
+      if (!knoepfe.length) return;
+      const erster = knoepfe[0], letzter = knoepfe[knoepfe.length - 1];
+      const aktiv = document.activeElement;
+      const draussen = !dialogRef.current?.contains(aktiv);
+      if (e.shiftKey && (aktiv === erster || draussen)) {
+        e.preventDefault();
+        letzter.focus();
+      } else if (!e.shiftKey && (aktiv === letzter || draussen)) {
+        e.preventDefault();
+        erster.focus();
+      }
+    };
+    window.addEventListener("keydown", taste);
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", esc);
+      window.removeEventListener("keydown", taste);
       document.body.style.overflow = "";
+      vorher?.focus?.({ preventScroll: true });
     };
   }, [onSchliessen]);
 
@@ -87,16 +106,16 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
 
   return (
     <div className="upsell-schleier" onClick={onSchliessen}>
-      <div className="upsell" role="dialog" aria-modal="true" aria-labelledby="upsell-titel" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} className="upsell" role="dialog" aria-modal="true" aria-labelledby="upsell-titel" onClick={(e) => e.stopPropagation()}>
         <button className="upsell-zu" aria-label="Schließen" onClick={onSchliessen}>
           ×
         </button>
 
-        <div className="eyebrow">Willkommen zurück</div>
-        <h2 id="upsell-titel">Aus Üben wird Punkte holen.</h2>
+        <div className="eyebrow">Dein Free-Plan</div>
+        <h2 id="upsell-titel">Mehr Klausuren schreiben, mehr Feedback bekommen.</h2>
         <p className="upsell-lead">
-          Im Free-Plan hast du <b>{free.auswertung} Auswertungen</b> und <b>{free.rep} Fallbesprechung</b> pro Monat – genug zum Reinschnuppern, zu wenig für eine
-          echte Klausurvorbereitung. Wer regelmäßig schreibt und korrigiert bekommt, verbessert sich am schnellsten.
+          Im Free-Plan hast du <b>{free.auswertung} Auswertungen</b> und <b>{free.rep} Fallbesprechung</b> pro Monat – genug zum
+          Reinschnuppern. Mit Plus oder Examen übst du regelmäßig und bekommst zu deutlich mehr Bearbeitungen Feedback.
         </p>
 
         {abo && abo.plan === "free" && (
@@ -124,8 +143,8 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
             {zeile("Auswertungen / Monat", free.auswertung, PLAENE.plus.limits.auswertung, PLAENE.examen.limits.auswertung)}
             {zeile("Rep-Fallbesprechungen", free.rep, PLAENE.plus.limits.rep, PLAENE.examen.limits.rep)}
             {zeile("Geführte Trainings", free.training, PLAENE.plus.limits.training, PLAENE.examen.limits.training)}
-            {zeile("Eigene Sachverhalte (PDF/Word)", "–", "✓", "✓")}
-            {zeile("Handschrift-Erkennung", "–", "–", "✓")}
+            {zeile("Upload als PDF/Word", "–", "✓", "✓")}
+            {zeile("Handschrift-Erkennung", "–", "–", `${PLAENE.examen.limits.ocr_seiten} Seiten / Monat`)}
           </tbody>
         </table>
 
@@ -145,8 +164,8 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
         {fehler && <p className="fehler">{fehler}</p>}
 
         <ul className="upsell-vertrauen">
-          <li>Sichere Zahlung über Stripe – Karte, Apple Pay, Klarna u. a.</li>
-          <li>Kündigung jederzeit zum Ende der Laufzeit, direkt in deinen Einstellungen</li>
+          <li>Sichere Zahlung über Stripe; die verfügbaren Zahlungsarten siehst du dort vor dem Kauf</li>
+          <li>Endpreise. Verlängert sich automatisch, jederzeit zum Ende der Laufzeit in deinen Einstellungen kündbar</li>
           <li>Dein Lernstand bleibt erhalten – egal in welchem Plan</li>
         </ul>
 
