@@ -7,16 +7,29 @@ import type { OeffentlicherFall } from "@/lib/faelle";
 import type { Korrektur } from "@/lib/korrektur";
 import type { OeffentlicheAnalyse } from "@/lib/llm/analyse-token";
 import type { SchrittFeedback } from "@/lib/llm/schemas";
-import { lese, leseEigenenFall, schreibe, schreibeEigenenFall, useLernstand } from "@/lib/speicher";
+import {
+  lese,
+  leseEigenenFall,
+  schreibe,
+  schreibeEigenenFall,
+  useLernstand,
+} from "@/lib/speicher";
 import { SYNC_EVENT } from "@/lib/sync";
 import { findeFehler } from "@/lib/wissen/fehlerkatalog";
 import { eselsbrueckenFuer } from "@/lib/wissen/eselsbruecken";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
 import UpgradeHinweis from "../../UpgradeHinweis";
+import Vorlesen from "../../Vorlesen";
 
 type Hint = { stufe: 1 | 2 | 3 | 4; text: string; zeilen?: number[] };
-type SchrittStand = { text: string; feedback: SchrittFeedback | null; hints: Hint[]; versucht: boolean; erledigt: boolean };
+type SchrittStand = {
+  text: string;
+  feedback: SchrittFeedback | null;
+  hints: Hint[];
+  versucht: boolean;
+  erledigt: boolean;
+};
 type Stand = {
   token: string;
   analyse: OeffentlicheAnalyse;
@@ -27,17 +40,31 @@ type Stand = {
   nachbereitung: boolean;
 };
 
-const STUFEN = ["Eselsbrücke", "Leitfrage", "Norm & Fundstelle", "Satzgerüst"] as const;
-const standKey = (id: string, nb: boolean) => `gutachten-trainer:training:${id}${nb ? ":nachbereitung" : ""}`;
+const STUFEN = [
+  "Eselsbrücke",
+  "Leitfrage",
+  "Norm & Fundstelle",
+  "Satzgerüst",
+] as const;
+const standKey = (id: string, nb: boolean) =>
+  `gutachten-trainer:training:${id}${nb ? ":nachbereitung" : ""}`;
 
 async function post<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   const data = await res.json();
   if (!res.ok) throw new Error(data.fehler || "Fehler");
   return data as T;
 }
 
-export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | null }) {
+export default function SchrittTraining({
+  fall,
+}: {
+  fall: OeffentlicherFall | null;
+}) {
   const fallId = fall?.id ?? "eigen";
   const nachbereitung = useSearchParams().get("modus") === "nachbereitung";
   const router = useRouter();
@@ -68,7 +95,10 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
   }, [fallId, nachbereitung]);
 
   useEffect(() => {
-    const nachladen = () => setStand((x) => x ?? lese<Stand | null>(standKey(fallId, nachbereitung), null));
+    const nachladen = () =>
+      setStand(
+        (x) => x ?? lese<Stand | null>(standKey(fallId, nachbereitung), null),
+      );
     window.addEventListener(SYNC_EVENT, nachladen);
     return () => window.removeEventListener(SYNC_EVENT, nachladen);
   }, [fallId, nachbereitung]);
@@ -81,22 +111,43 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
   const gebiet = rechtsgebietVon(fall ? fall.rechtsgebiet : `${sv} ${frage}`);
   const schritt = stand?.schritte[stand.aktuell];
   const meta = stand?.analyse.schritte[stand.aktuell];
-  const hintsGesamt = stand?.schritte.reduce((s, x) => s + x.hints.length, 0) ?? 0;
+  const hintsGesamt =
+    stand?.schritte.reduce((s, x) => s + x.hints.length, 0) ?? 0;
   const erledigt = stand?.schritte.filter((s) => s.erledigt).length ?? 0;
   const trainingScore = stand ? Math.max(0, 100 - hintsGesamt * 6) : 100;
-  const markiert = useMemo(() => new Set(schritt?.hints.flatMap((h) => h.zeilen ?? []) ?? []), [schritt]);
-  const methodik = !!(stand?.analyse.istHausarbeit || stand?.analyse.istEchterRechtsfall);
+  const markiert = useMemo(
+    () => new Set(schritt?.hints.flatMap((h) => h.zeilen ?? []) ?? []),
+    [schritt],
+  );
+  const methodik = !!(
+    stand?.analyse.istHausarbeit || stand?.analyse.istEchterRechtsfall
+  );
 
   function aendere(f: (s: SchrittStand) => SchrittStand, idx = stand!.aktuell) {
-    setStand((st) => st && { ...st, schritte: st.schritte.map((s, i) => (i === idx ? f(s) : s)) });
+    setStand(
+      (st) =>
+        st && {
+          ...st,
+          schritte: st.schritte.map((s, i) => (i === idx ? f(s) : s)),
+        },
+    );
   }
 
   async function starten() {
     setLaedt("analyse");
     setFehler(null);
     try {
-      if (!fall) schreibeEigenenFall({ sachverhalt: sv, fallfrage: frage, hausarbeit, fokus });
-      const r = await post<{ analyseToken: string; analyse: OeffentlicheAnalyse }>("/api/analyse", {
+      if (!fall)
+        schreibeEigenenFall({
+          sachverhalt: sv,
+          fallfrage: frage,
+          hausarbeit,
+          fokus,
+        });
+      const r = await post<{
+        analyseToken: string;
+        analyse: OeffentlicheAnalyse;
+      }>("/api/analyse", {
         ...kontext,
         hausarbeit,
         fokus: nachbereitung ? fokus : undefined,
@@ -104,7 +155,13 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
       setStand({
         token: r.analyseToken,
         analyse: r.analyse,
-        schritte: r.analyse.schritte.map(() => ({ text: "", feedback: null, hints: [], versucht: false, erledigt: false })),
+        schritte: r.analyse.schritte.map(() => ({
+          text: "",
+          feedback: null,
+          hints: [],
+          versucht: false,
+          erledigt: false,
+        })),
         aktuell: 0,
         korrektur: null,
         eingereicht: "",
@@ -122,8 +179,18 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
     setLaedt("schritt");
     setFehler(null);
     try {
-      const fb = await post<SchrittFeedback>("/api/schritt", { ...kontext, analyseToken: stand.token, idx: stand.aktuell, text: schritt.text });
-      aendere((s) => ({ ...s, feedback: fb, versucht: true, erledigt: s.erledigt || fb.weiter }));
+      const fb = await post<SchrittFeedback>("/api/schritt", {
+        ...kontext,
+        analyseToken: stand.token,
+        idx: stand.aktuell,
+        text: schritt.text,
+      });
+      aendere((s) => ({
+        ...s,
+        feedback: fb,
+        versucht: true,
+        erledigt: s.erledigt || fb.weiter,
+      }));
     } catch (e) {
       setFehler(e instanceof Error ? e.message : "Fehler");
     } finally {
@@ -137,20 +204,29 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
     if (stufe > 4) return;
     if (stufe === 1) {
       const eb = eselsbrueckenFuer(meta.schema);
-      aendere((s) => ({ ...s, hints: [...s.hints, { stufe: 1, text: eb.join(" · ") }] }));
+      aendere((s) => ({
+        ...s,
+        hints: [...s.hints, { stufe: 1, text: eb.join(" · ") }],
+      }));
       return;
     }
     setLaedt("hinweis");
     setFehler(null);
     try {
-      const h = await post<{ text: string; markiereZeilen: number[] }>("/api/hinweis", {
-        ...kontext,
-        analyseToken: stand.token,
-        idx: stand.aktuell,
-        stufe,
-        text: schritt.text,
-      });
-      aendere((s) => ({ ...s, hints: [...s.hints, { stufe, text: h.text, zeilen: h.markiereZeilen }] }));
+      const h = await post<{ text: string; markiereZeilen: number[] }>(
+        "/api/hinweis",
+        {
+          ...kontext,
+          analyseToken: stand.token,
+          idx: stand.aktuell,
+          stufe,
+          text: schritt.text,
+        },
+      );
+      aendere((s) => ({
+        ...s,
+        hints: [...s.hints, { stufe, text: h.text, zeilen: h.markiereZeilen }],
+      }));
     } catch (e) {
       setFehler(e instanceof Error ? e.message : "Fehler");
     } finally {
@@ -161,21 +237,34 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
   async function auswerten() {
     if (!stand) return;
     const text = stand.schritte
-      .map((s, i) => (s.text.trim() ? `${stand.analyse.schritte[i].titel}\n${s.text.trim()}` : ""))
+      .map((s, i) =>
+        s.text.trim()
+          ? `${stand.analyse.schritte[i].titel}\n${s.text.trim()}`
+          : "",
+      )
       .filter(Boolean)
       .join("\n");
     setLaedt("auswertung");
     setFehler(null);
     try {
       const k = await post<Korrektur>("/api/korrektur", {
-        ...(fall ? { fallId } : { eigenerSachverhalt: sv, eigeneFallfrage: frage }),
+        ...(fall
+          ? { fallId }
+          : { eigenerSachverhalt: sv, eigeneFallfrage: frage }),
         loesung: text,
         analyseToken: stand.token,
         hausarbeit,
       });
       setStand({ ...stand, korrektur: k, eingereicht: text });
       speichereKorrektur(fallId, k);
-      setTimeout(() => auswertungRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      setTimeout(
+        () =>
+          auswertungRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          }),
+        60,
+      );
     } catch (e) {
       setFehler(e instanceof Error ? e.message : "Fehler");
     } finally {
@@ -190,7 +279,12 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
   }
 
   function nachbereiten(abschnitte: string[]) {
-    schreibeEigenenFall({ sachverhalt: fall?.sachverhalt ?? sv, fallfrage: fall?.fallfrage ?? frage, hausarbeit, fokus: abschnitte });
+    schreibeEigenenFall({
+      sachverhalt: fall?.sachverhalt ?? sv,
+      fallfrage: fall?.fallfrage ?? frage,
+      hausarbeit,
+      fokus: abschnitte,
+    });
     try {
       localStorage.removeItem(standKey(fallId, true));
     } catch {
@@ -201,7 +295,12 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
   }
 
   function neuStarten() {
-    if (!confirm("Training neu starten? Dein bisheriger Fortschritt in diesem Training geht verloren.")) return;
+    if (
+      !confirm(
+        "Training neu starten? Dein bisheriger Fortschritt in diesem Training geht verloren.",
+      )
+    )
+      return;
     try {
       localStorage.removeItem(standKey(fallId, nachbereitung));
     } catch {
@@ -213,9 +312,12 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
   const kopf = (
     <header className="seitenkopf">
       <nav className="krumen" aria-label="Brotkrumen">
-        <Link href="/faelle">Fallbibliothek</Link> <span>/</span> {fall ? fall.titel : "Eigener Sachverhalt"}
+        <Link href="/faelle">Fallbibliothek</Link> <span>/</span>{" "}
+        {fall ? fall.titel : "Eigener Sachverhalt"}
       </nav>
-      <div className="eyebrow">{nachbereitung ? "Nachbereitung" : "Schritt für Schritt"}</div>
+      <div className="eyebrow">
+        {nachbereitung ? "Nachbereitung" : "Schritt für Schritt"}
+      </div>
       <h1>{fall ? fall.titel : "Eigener Sachverhalt"}</h1>
       <div className="modus-zeile">
         {fall && (
@@ -246,6 +348,10 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
             {fall ? (
               <>
                 <h2 className="label">Sachverhalt</h2>
+                <Vorlesen
+                  sachverhalt={fall.sachverhalt}
+                  fallfrage={fall.fallfrage}
+                />
                 <p className="sv-text">{fall.sachverhalt}</p>
                 <div className="frage">
                   <span className="label">Fallfrage</span>
@@ -256,11 +362,20 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
               <>
                 <label>
                   Sachverhalt
-                  <textarea rows={8} value={sv} onChange={(e) => setSv(e.target.value)} placeholder="Sachverhalt einfügen – oder hochladen unter „Neu“." />
+                  <textarea
+                    rows={8}
+                    value={sv}
+                    onChange={(e) => setSv(e.target.value)}
+                    placeholder="Sachverhalt einfügen – oder hochladen unter „Neu“."
+                  />
                 </label>
                 <label>
                   Fallfrage
-                  <input value={frage} onChange={(e) => setFrage(e.target.value)} placeholder="z. B. Hat B gegen A einen Anspruch auf …?" />
+                  <input
+                    value={frage}
+                    onChange={(e) => setFrage(e.target.value)}
+                    placeholder="z. B. Hat B gegen A einen Anspruch auf …?"
+                  />
                 </label>
                 <Link className="textlink" href="/neu">
                   Aufgabe als Foto, PDF oder Word hochladen →
@@ -271,20 +386,42 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
           <aside className="erklaer">
             <h2 className="label">So läuft’s</h2>
             <ol>
-              <li>Der Fall wird in Prüfungsschritte zerlegt – die Titel bleiben verdeckt, bis du es selbst versucht hast.</li>
-              <li>Du schreibst jeden Schritt selbst und bekommst kurzes Feedback.</li>
-              <li>Hängst du fest, hilft die Hint-Leiter in vier Stufen – von der Eselsbrücke bis zum Satzgerüst. Nie die fertige Lösung.</li>
+              <li>
+                Der Fall wird in Prüfungsschritte zerlegt – die Titel bleiben
+                verdeckt, bis du es selbst versucht hast.
+              </li>
+              <li>
+                Du schreibst jeden Schritt selbst und bekommst kurzes Feedback.
+              </li>
+              <li>
+                Hängst du fest, hilft die Hint-Leiter in vier Stufen – von der
+                Eselsbrücke bis zum Satzgerüst. Nie die fertige Lösung.
+              </li>
               <li>Am Ende gibt es eine Auswertung mit Randbemerkungen.</li>
             </ol>
-            {nachbereitung && fokus.length > 0 && <p className="hinweis">Nachbereitung: Es werden nur deine {fokus.length} schwächsten Abschnitte neu trainiert.</p>}
+            {nachbereitung && fokus.length > 0 && (
+              <p className="hinweis">
+                Nachbereitung: Es werden nur deine {fokus.length} schwächsten
+                Abschnitte neu trainiert.
+              </p>
+            )}
             <label className="check">
-              <input type="checkbox" checked={hausarbeit} onChange={(e) => setHausarbeit(e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={hausarbeit}
+                onChange={(e) => setHausarbeit(e.target.checked)}
+              />
               Teil einer laufenden Hausarbeit
             </label>
-            <button className="primaer" onClick={starten} disabled={!!laedt || (!fall && sv.trim().length < 50)}>
+            <button
+              className="primaer"
+              onClick={starten}
+              disabled={!!laedt || (!fall && sv.trim().length < 50)}
+            >
               {laedt ? (
                 <>
-                  <span className="spinner" aria-hidden /> Fall wird vorbereitet …
+                  <span className="spinner" aria-hidden /> Fall wird vorbereitet
+                  …
                 </>
               ) : (
                 "Training starten"
@@ -298,7 +435,8 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
   }
 
   // ---------- Training ----------
-  const titelSichtbar = (i: number) => stand.schritte[i].versucht || stand.korrektur;
+  const titelSichtbar = (i: number) =>
+    stand.schritte[i].versucht || stand.korrektur;
 
   return (
     <>
@@ -306,9 +444,13 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
 
       {methodik && (
         <p className="hinweis">
-          Methodik-Modus: {stand.analyse.istHausarbeit ? "Für laufende Hausarbeiten" : "Für echte Rechtsfälle"} gibt es nur methodische
-          Hinweise, keine inhaltlichen Lösungsschritte.
-          {stand.analyse.istHausarbeit && " Bitte beachte deine Eigenständigkeitserklärung."}
+          Methodik-Modus:{" "}
+          {stand.analyse.istHausarbeit
+            ? "Für laufende Hausarbeiten"
+            : "Für echte Rechtsfälle"}{" "}
+          gibt es nur methodische Hinweise, keine inhaltlichen Lösungsschritte.
+          {stand.analyse.istHausarbeit &&
+            " Bitte beachte deine Eigenständigkeitserklärung."}
         </p>
       )}
 
@@ -320,7 +462,11 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
                 className={`schritt-pille ${i === stand.aktuell ? "an" : ""} ${s.erledigt ? "fertig" : s.versucht ? "versucht" : ""}`}
                 onClick={() => geheZu(i)}
                 aria-current={i === stand.aktuell ? "step" : undefined}
-                title={titelSichtbar(i) ? stand.analyse.schritte[i].titel : `Schritt ${i + 1}`}
+                title={
+                  titelSichtbar(i)
+                    ? stand.analyse.schritte[i].titel
+                    : `Schritt ${i + 1}`
+                }
               >
                 {s.erledigt ? "✓" : i + 1}
               </button>
@@ -331,22 +477,40 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
           <span>
             {erledigt}/{stand.schritte.length} Schritte
           </span>
-          <span title="Sinkt mit jedem genutzten Hinweis – beeinflusst nicht die Note">Training-Score {trainingScore}</span>
+          <span title="Sinkt mit jedem genutzten Hinweis – beeinflusst nicht die Note">
+            Training-Score {trainingScore}
+          </span>
         </div>
       </div>
 
       <div className="tabs" role="tablist">
         {(["sv", "schritt", "hilfe"] as const).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "an" : ""} onClick={() => setTab(t)}>
-            {t === "sv" ? "Sachverhalt" : t === "schritt" ? "Schritt" : `Hilfe (${schritt?.hints.length ?? 0}/4)`}
+          <button
+            key={t}
+            role="tab"
+            aria-selected={tab === t}
+            className={tab === t ? "an" : ""}
+            onClick={() => setTab(t)}
+          >
+            {t === "sv"
+              ? "Sachverhalt"
+              : t === "schritt"
+                ? "Schritt"
+                : `Hilfe (${schritt?.hints.length ?? 0}/4)`}
           </button>
         ))}
       </div>
 
       <div className="drei-spalten">
         {/* Sachverhalt */}
-        <aside className={`spalte sachverhalt-spalte ${tab === "sv" ? "mobil-an" : ""}`}>
+        <aside
+          className={`spalte sachverhalt-spalte ${tab === "sv" ? "mobil-an" : ""}`}
+        >
           <h2 className="label">Sachverhalt</h2>
+          <Vorlesen
+            sachverhalt={fall?.sachverhalt ?? sv}
+            fallfrage={fall?.fallfrage ?? (frage || stand.analyse.fallfrage)}
+          />
           <ol className="sv-zeilen">
             {(fall?.sachverhalt ?? sv).split("\n").map((z, i) => (
               <li key={i} className={markiert.has(i + 1) ? "markiert" : ""}>
@@ -359,18 +523,31 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
             {fall?.fallfrage ?? (frage || stand.analyse.fallfrage)}
           </div>
           {stand.analyse.beteiligte.length > 0 && (
-            <p className="hint">Beteiligte: {stand.analyse.beteiligte.map((b) => `${b.kuerzel} (${b.rolle})`).join(", ")}</p>
+            <p className="hint">
+              Beteiligte:{" "}
+              {stand.analyse.beteiligte
+                .map((b) => `${b.kuerzel} (${b.rolle})`)
+                .join(", ")}
+            </p>
           )}
         </aside>
 
         {/* Schritt */}
-        <section className={`spalte schritt-spalte ${tab === "schritt" ? "mobil-an" : ""}`} aria-live="polite">
+        <section
+          className={`spalte schritt-spalte ${tab === "schritt" ? "mobil-an" : ""}`}
+          aria-live="polite"
+        >
           {schritt && meta && (
             <>
               <div className="schritt-titel">
                 <span className="label">
                   Schritt {stand.aktuell + 1} von {stand.schritte.length}
-                  {titelSichtbar(stand.aktuell) && <em className={`sp-${meta.schwerpunkt}`}> · Schwerpunkt {meta.schwerpunkt}</em>}
+                  {titelSichtbar(stand.aktuell) && (
+                    <em className={`sp-${meta.schwerpunkt}`}>
+                      {" "}
+                      · Schwerpunkt {meta.schwerpunkt}
+                    </em>
+                  )}
                 </span>
                 <h2>
                   {titelSichtbar(stand.aktuell)
@@ -386,7 +563,14 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
                     key={b.label}
                     className="baustein"
                     title={b.tipp}
-                    onClick={() => aendere((s) => ({ ...s, text: s.text ? `${s.text}${s.text.endsWith("\n") ? "" : " "}${b.text}` : b.text }))}
+                    onClick={() =>
+                      aendere((s) => ({
+                        ...s,
+                        text: s.text
+                          ? `${s.text}${s.text.endsWith("\n") ? "" : " "}${b.text}`
+                          : b.text,
+                      }))
+                    }
                   >
                     {b.label}
                   </button>
@@ -396,18 +580,26 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
                 ref={editorRef}
                 className="editor schritt-editor"
                 value={schritt.text}
-                onChange={(e) => aendere((s) => ({ ...s, text: e.target.value }))}
+                onChange={(e) =>
+                  aendere((s) => ({ ...s, text: e.target.value }))
+                }
                 onKeyDown={(e) => {
-                  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") feedbackHolen();
+                  if ((e.metaKey || e.ctrlKey) && e.key === "Enter")
+                    feedbackHolen();
                 }}
                 placeholder="Schreib diesen Prüfungsschritt im Gutachtenstil …"
                 aria-label={`Text für Schritt ${stand.aktuell + 1}`}
               />
               <div className="aktion">
                 <span className="hint">
-                  {schritt.text.trim().length} Zeichen<span className="taste"> · Strg/⌘ + Enter</span>
+                  {schritt.text.trim().length} Zeichen
+                  <span className="taste"> · Strg/⌘ + Enter</span>
                 </span>
-                <button className="primaer" onClick={feedbackHolen} disabled={!!laedt || schritt.text.trim().length < 20}>
+                <button
+                  className="primaer"
+                  onClick={feedbackHolen}
+                  disabled={!!laedt || schritt.text.trim().length < 20}
+                >
                   {laedt === "schritt" ? (
                     <>
                       <span className="spinner" aria-hidden /> Prüfe …
@@ -422,8 +614,12 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
 
               {schritt.feedback && (
                 <div className="feedback">
-                  {schritt.feedback.lob && <p className="fb-lob">{schritt.feedback.lob}</p>}
-                  {schritt.feedback.hauptmangel && <p className="fb-mangel">{schritt.feedback.hauptmangel}</p>}
+                  {schritt.feedback.lob && (
+                    <p className="fb-lob">{schritt.feedback.lob}</p>
+                  )}
+                  {schritt.feedback.hauptmangel && (
+                    <p className="fb-mangel">{schritt.feedback.hauptmangel}</p>
+                  )}
                   {schritt.feedback.fehlerIds.map((id) => (
                     <p key={id} className="fb-katalog">
                       {findeFehler(id)?.rand}
@@ -431,15 +627,28 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
                   ))}
                   <div className="knopfreihe">
                     {stand.aktuell < stand.schritte.length - 1 ? (
-                      <button className={schritt.feedback.weiter ? "primaer" : "sekundaer"} onClick={() => geheZu(stand.aktuell + 1)}>
+                      <button
+                        className={
+                          schritt.feedback.weiter ? "primaer" : "sekundaer"
+                        }
+                        onClick={() => geheZu(stand.aktuell + 1)}
+                      >
                         Weiter zu Schritt {stand.aktuell + 2} →
                       </button>
                     ) : (
-                      <button className="primaer" onClick={auswerten} disabled={!!laedt}>
+                      <button
+                        className="primaer"
+                        onClick={auswerten}
+                        disabled={!!laedt}
+                      >
                         Zur Auswertung
                       </button>
                     )}
-                    {!schritt.feedback.weiter && <span className="hint">Tipp: erst nachbessern, dann weiter.</span>}
+                    {!schritt.feedback.weiter && (
+                      <span className="hint">
+                        Tipp: erst nachbessern, dann weiter.
+                      </span>
+                    )}
                   </div>
                 </div>
               )}
@@ -449,13 +658,24 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
         </section>
 
         {/* Hint-Leiter */}
-        <aside className={`spalte hilfe-spalte ${tab === "hilfe" ? "mobil-an" : ""}`}>
+        <aside
+          className={`spalte hilfe-spalte ${tab === "hilfe" ? "mobil-an" : ""}`}
+        >
           <h2 className="label">Hint-Leiter</h2>
           <ol className="leiter">
             {STUFEN.map((name, i) => {
               const h = schritt?.hints[i];
               return (
-                <li key={name} className={h ? "offen" : i === (schritt?.hints.length ?? 0) ? "naechste" : ""}>
+                <li
+                  key={name}
+                  className={
+                    h
+                      ? "offen"
+                      : i === (schritt?.hints.length ?? 0)
+                        ? "naechste"
+                        : ""
+                  }
+                >
                   <span className="sprosse">{i + 1}</span>
                   <div>
                     <strong>{name}</strong>
@@ -465,7 +685,11 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
               );
             })}
           </ol>
-          <button className="sekundaer voll" onClick={naechsterHinweis} disabled={!!laedt || (schritt?.hints.length ?? 0) >= 4}>
+          <button
+            className="sekundaer voll"
+            onClick={naechsterHinweis}
+            disabled={!!laedt || (schritt?.hints.length ?? 0) >= 4}
+          >
             {laedt === "hinweis" ? (
               <>
                 <span className="spinner" aria-hidden /> Denke nach …
@@ -476,10 +700,19 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
               `Hilfe Stufe ${(schritt?.hints.length ?? 0) + 1}: ${STUFEN[schritt?.hints.length ?? 0]}`
             )}
           </button>
-          <p className="hint">Jede Hilfe senkt den Training-Score, nicht die Note. Stufe 1 kostet nichts.</p>
+          <p className="hint">
+            Jede Hilfe senkt den Training-Score, nicht die Note. Stufe 1 kostet
+            nichts.
+          </p>
           <div className="abschluss">
-            <button className="textlink" onClick={auswerten} disabled={!!laedt || !stand.schritte.some((s) => s.text.trim())}>
-              {laedt === "auswertung" ? "Wird ausgewertet …" : "Jetzt auswerten lassen →"}
+            <button
+              className="textlink"
+              onClick={auswerten}
+              disabled={!!laedt || !stand.schritte.some((s) => s.text.trim())}
+            >
+              {laedt === "auswertung"
+                ? "Wird ausgewertet …"
+                : "Jetzt auswerten lassen →"}
             </button>
           </div>
         </aside>
@@ -490,7 +723,9 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
           <div className="skeleton w30" />
           <div className="skeleton w90" />
           <div className="skeleton w70" />
-          <p className="hint">Die Auswertung wird erstellt – meist 20–40 Sekunden.</p>
+          <p className="hint">
+            Die Auswertung wird erstellt – meist 20–40 Sekunden.
+          </p>
         </section>
       )}
 
@@ -501,7 +736,11 @@ export default function SchrittTraining({ fall }: { fall: OeffentlicherFall | nu
             text={stand.eingereicht}
             verlauf={(verlauf[fallId] ?? []).map((v) => v.punkte)}
             onNachbereiten={nachbereiten}
-            kopf={<p className="hint">Training-Score: {trainingScore} · {hintsGesamt} Hinweise genutzt</p>}
+            kopf={
+              <p className="hint">
+                Training-Score: {trainingScore} · {hintsGesamt} Hinweise genutzt
+              </p>
+            }
           />
         </div>
       )}
