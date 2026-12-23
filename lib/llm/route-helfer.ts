@@ -3,7 +3,7 @@ import { clientIp, pruefeRateLimit } from "../ratelimit";
 import { budgetStatus } from "./kosten";
 import { GuardFehler } from "./guard";
 import { LLMFehler, MODELLE } from "./client";
-import { KontingentFehler } from "../kontingent";
+import { KontingentFehler, LoginFehler } from "../kontingent";
 
 export const LIMITS = {
   auswertung: Number(process.env.RATE_LIMIT_PRO_STUNDE || 10),
@@ -42,6 +42,7 @@ export async function vorbereiten<B>(req: Request, bereich: keyof typeof LIMITS)
 }
 
 export function fehlerAntwort(e: unknown) {
+  if (e instanceof LoginFehler) return NextResponse.json({ fehler: e.message, login: true }, { status: 401 });
   if (e instanceof KontingentFehler) return NextResponse.json({ fehler: e.message, upgrade: true, plan: e.plan }, { status: 402 });
   if (e instanceof GuardFehler) return fehler("Die Antwort enthielt zu viel ausformulierten Text und wurde verworfen. Bitte erneut versuchen.", 502);
   if (e instanceof LLMFehler) return fehler(e.message, e.status);
