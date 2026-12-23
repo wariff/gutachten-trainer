@@ -8,6 +8,7 @@ import type { LoeserAusgabe, TutorAusgabe } from "@/lib/agenten/schemas";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import type { Korrektur } from "@/lib/korrektur";
 import { KEYS, lese, leseEigenenFall, meldeEntwurf, schreibe, schreibeEigenenFall, useLernstand } from "@/lib/speicher";
+import { SYNC_EVENT } from "@/lib/sync";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
 import UpgradeHinweis from "../../UpgradeHinweis";
@@ -69,6 +70,20 @@ export default function Training({ fall, vorher, nachher }: Props) {
     // Musterlösung für Bibliotheksfälle im Hintergrund vorbereiten (einmal pro Fall, serverseitig gecacht).
     if (fall) fetch("/api/fall/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ caseId: fall.id }) }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fallId]);
+
+  // Stand aus dem Konto nachladen (anderes Gerät), ohne Getipptes zu überschreiben.
+  useEffect(() => {
+    const nachladen = () => {
+      setLoesung((x) => (x.trim() ? x : lese(KEYS.entwurf(fallId), "")));
+      setGliederung((x) => {
+        const gl = x.trim() ? x : lese(GLIEDERUNG_KEY(fallId), "");
+        if (gl.trim().length >= 20) setPhase((ph) => (ph === "gliederung" ? "text" : ph));
+        return gl;
+      });
+    };
+    window.addEventListener(SYNC_EVENT, nachladen);
+    return () => window.removeEventListener(SYNC_EVENT, nachladen);
   }, [fallId]);
 
   useEffect(() => {

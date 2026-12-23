@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Über & Datenschutz · Gutachten-Tra
 const FAQ = [
   ["Schreibt die KI mir eine Musterlösung?", "Nein. Der Trainer gibt bewusst nur Hinweise, welche Punkte fehlen oder unsauber sind. Ausformulieren musst du selbst – nur so lernst du den Stil."],
   ["Wie verlässlich sind die Punkte?", "Sie sind eine Schätzung. Bei Fällen aus der Bibliothek dient eine Lösungsskizze als Maßstab, bei eigenen Sachverhalten bewertet die KI nach eigenem Fachwissen und ist dort unsicherer."],
-  ["Wo werden meine Daten gespeichert?", "Entwürfe, Fehlerprofil und Verlauf liegen nur in deinem Browser (localStorage). Wechselst du Gerät oder Browser oder löschst die Websitedaten, sind sie weg."],
+  ["Wo werden meine Daten gespeichert?", "Mit Konto werden Entwürfe, Fehlerprofil, Verlauf und laufende Trainings in deinem Konto gespeichert (Server in Frankfurt am Main) und auf all deinen Geräten abgeglichen. Ohne Anmeldung liegen sie nur in deinem Browser – wechselst du Gerät oder Browser oder löschst die Websitedaten, sind sie dann weg."],
   ["Was passiert mit meiner Lösung beim Korrigieren?", "Sachverhalt, Fallfrage und deine Lösung werden zur Korrektur an die Claude-API von Anthropic gesendet. Bitte füge keine personenbezogenen Daten ein."],
   ["Wie viele Korrekturen kann ich machen?", "Aktuell bis zu 10 pro Stunde. Teilst du dir ein Netzwerk (z. B. Uni-WLAN), kann das Limit früher greifen."],
   ["Darf ich das für Hausarbeiten oder Prüfungen nutzen?", "Nein. Der Trainer ist ein Lernwerkzeug für Übungsfälle und keine Rechtsberatung."],

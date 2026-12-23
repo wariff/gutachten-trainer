@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { gebiet, unterGebiet } from "@/lib/format";
 import { hatEntwurf, KEYS, lese, schreibe, useLernstand } from "@/lib/speicher";
+import { abgleich, syncStarten } from "@/lib/sync";
 import Icon, { IconName } from "./Icon";
 import Logo from "./Logo";
 
@@ -31,10 +32,17 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
   const [entwuerfe, setEntwuerfe] = useState<Record<string, boolean>>({});
   const sucheRef = useRef<HTMLInputElement>(null);
   const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null } | null>(null);
+  // Lernstand mit dem Konto abgleichen (geräteübergreifend); nach dem Login sofort.
+  useEffect(() => syncStarten(), []);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("login") === "ok") void abgleich();
+  }, [pfad]);
+
   useEffect(() => {
     fetch("/api/auth/ich").then((r) => r.json()).then(setKonto).catch(() => {});
   }, [pfad]);
   async function abmelden() {
+    await abgleich().catch(() => {}); // offene Änderungen vorher ins Konto sichern
     await fetch("/api/auth/abmelden", { method: "POST" });
     window.location.href = "/";
   }

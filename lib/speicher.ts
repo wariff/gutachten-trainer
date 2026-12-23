@@ -23,9 +23,13 @@ export function lese<T>(key: string, fallback: T): T {
     return fallback;
   }
 }
+/** Signal an den Konto-Abgleich: etwas wurde gespeichert (Upload kurz danach). */
+export const GESCHRIEBEN = "gutachten-trainer:geschrieben";
+
 export function schreibe(key: string, wert: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(wert));
+    window.dispatchEvent(new Event(GESCHRIEBEN));
   } catch {
     /* Speicher nicht verfügbar */
   }
@@ -120,7 +124,7 @@ export function exportiereAlles(): Record<string, unknown> {
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i)!;
-      if (k.startsWith(PREFIX)) daten[k.slice(PREFIX.length)] = lese(k, null);
+      if (k.startsWith(PREFIX) && !k.startsWith(`${PREFIX}__`)) daten[k.slice(PREFIX.length)] = lese(k, null);
     }
   } catch {
     /* nicht verfügbar */
@@ -130,8 +134,10 @@ export function exportiereAlles(): Record<string, unknown> {
 
 export function loescheAlles() {
   try {
-    Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k));
+    // Abgleich-Notizen behalten: So erkennt der Abgleich die Löschung und entfernt die Daten auch im Konto.
+    Object.keys(localStorage).filter((k) => k.startsWith(PREFIX) && k !== `${PREFIX}__sync`).forEach((k) => localStorage.removeItem(k));
     sessionStorage.removeItem(EIGEN_KEY);
+    melde();
   } catch {
     /* nicht verfügbar */
   }

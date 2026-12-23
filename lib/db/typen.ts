@@ -68,6 +68,8 @@ export type RepSitzung = {
   abgeschlossen: boolean; selbstkorrekturen: number; erstelltAm: string; aktualisiertAm: string;
 };
 
+export type NutzerDatum = { schluessel: string; wert: unknown; aktualisiertAm: string };
+
 export type QualitaetEintrag = {
   id?: string;
   erstelltAm?: string;
@@ -134,6 +136,9 @@ export interface Store {
   apiKeySetzen(userId: string, hash: string): Promise<void>;
   nutzerPerApiKey(hash: string): Promise<string | null>;
   normen(gesetz: string, paragraph: string): Promise<Norm[]>;
+  // Lernstand pro Konto (geräteübergreifend)
+  datenLesen(userId: string): Promise<NutzerDatum[]>;
+  datenSchreiben(userId: string, setzen: Record<string, unknown>, loeschen: string[]): Promise<string>;
   // Qualitätsprotokoll
   protokollieren(e: QualitaetEintrag): Promise<void>;
   protokoll(limit: number): Promise<QualitaetEintrag[]>;
