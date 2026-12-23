@@ -12,6 +12,7 @@ import { agentLauf, type Werkzeug } from "./laufen";
 import { fallDaten, musterloesungAlsText, musterloesungSichern } from "./orchestrator";
 import { GEMEINSAM } from "./prompts";
 import { merksatzSuchen, normLookup } from "./werkzeuge";
+import { alleTexte, befundText, normenPruefen, objektBereinigen, protokollieren } from "../qualitaet";
 
 export const REP_MODELLE = {
   repetitor: process.env.AGENT_MODEL_REPETITOR || "claude-sonnet-5-5",
@@ -184,12 +185,22 @@ async function zug(o: {
     maxRunden: 0,
   });
   probleme.push(...k.probleme);
+  // Normen-Check im Code: erfundene oder falsch zitierte Normen.
+  const normen = await normenPruefen(alleTexte(entwurf));
+  probleme.push(...normen.fehlerhaft.map((b) => ({ art: "falsche_norm", beschreibung: befundText(b) })));
+  if (probleme.length) await protokollieren({ agent: "repetitor", pruefung: "rep_kritik", bezug: o.r.id, befunde: probleme, korrigiert: true, entfernt: false });
 
   let korrigiert = false;
   if (probleme.length) {
     korrigiert = true;
     entwurf = await entwurfErstellen(`DEIN ERSTER ENTWURF WURDE VON DER KRITIK BEANSTANDET. Überarbeite ihn:\n${probleme.map((p) => `- [${p.art}] ${p.beschreibung}`).join("\n")}`);
     if (!o.erklaerenErlaubt) entwurf.erklaerung = null;
+    // Sicherheitsnetz: Sätze mit weiterhin falschen Normzitaten entfernen.
+    const rest = (await normenPruefen(alleTexte(entwurf))).fehlerhaft;
+    if (rest.length) {
+      entwurf = objektBereinigen(entwurf, rest);
+      await protokollieren({ agent: "repetitor", pruefung: "normen", bezug: o.r.id, befunde: rest.map(befundText), korrigiert: false, entfernt: true });
+    }
   }
 
   const sauber: RepZug = {

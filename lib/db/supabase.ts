@@ -211,6 +211,14 @@ export function supabaseStore(url: string, serviceKey: string): Store {
       const r = ok(await db.from("users").select("id").eq("api_key_hash", h).maybeSingle());
       return r?.id ?? null;
     },
+    async protokollieren(e) {
+      ok(await db.from("qualitaet_protokoll").insert({ agent: e.agent, pruefung: e.pruefung, bezug: e.bezug, befunde: e.befunde, korrigiert: e.korrigiert, entfernt: e.entfernt }));
+    },
+    async protokoll(limit) {
+      return (ok(await db.from("qualitaet_protokoll").select("*").order("erstellt_am", { ascending: false }).limit(limit)) ?? []).map((r) => ({
+        id: r.id, erstelltAm: r.erstellt_am, agent: r.agent, pruefung: r.pruefung, bezug: r.bezug, befunde: r.befunde, korrigiert: r.korrigiert, entfernt: r.entfernt,
+      }));
+    },
     async normen(g, p) {
       return (ok(await db.from("norms").select("*").ilike("gesetz", g).eq("paragraph", p)) ?? []).map((r) => ({
         gesetz: r.gesetz, paragraph: r.paragraph, absatz: r.absatz, titel: r.titel, text: r.text, stand: r.stand,
