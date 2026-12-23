@@ -7,8 +7,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SEITE_URL),
-  title: "Gutachten-Trainer",
-  description: "KI-Korrektur für den juristischen Gutachtenstil",
+  title: "Gutachtenstil üben mit KI-Korrektur · Gutachten-Trainer",
+  description: "Jura-Klausuren im Gutachtenstil üben: Fälle lösen, eigene Klausuren hochladen und eine zeilengenaue KI-Korrektur mit Punkteschätzung und Hinweisen erhalten.",
+  openGraph: { siteName: "Gutachten-Trainer", locale: "de_DE", type: "website" },
   appleWebApp: { capable: true, title: "Gutachten", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };

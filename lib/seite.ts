@@ -13,3 +13,13 @@ export function konfigurierteUrl(): string | null {
 
 /** Öffentliche Basisadresse für Sitemap, Canonical-Links und strukturierte Daten. */
 export const SEITE_URL = konfigurierteUrl() ?? HAUPTADRESSE;
+
+/** Einheitliche Metadaten: Titel, Beschreibung, Canonical-Link und Open Graph. */
+export function seiteMeta(titel: string, beschreibung: string, pfad: string) {
+  return {
+    title: titel,
+    description: beschreibung,
+    alternates: { canonical: pfad },
+    openGraph: { title: titel, description: beschreibung, url: pfad, siteName: "Gutachten-Trainer", locale: "de_DE", type: "website" as const },
+  };
+}

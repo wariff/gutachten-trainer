@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import JsonLd from "../JsonLd";
+import { seiteMeta } from "@/lib/seite";
 
-export const metadata: Metadata = { title: "Über & Datenschutz · Gutachten-Trainer" };
+export const metadata: Metadata = seiteMeta(
+  "Über den Gutachten-Trainer: So funktioniert die KI-Korrektur",
+  "Wie der Gutachten-Trainer Jura-Klausuren im Gutachtenstil korrigiert, was mit deinen Daten passiert und wofür du ihn nutzen darfst – Antworten auf häufige Fragen.",
+  "/ueber"
+);
 
 const FAQ = [
   ["Schreibt die KI mir eine Musterlösung?", "Nein. Der Trainer gibt bewusst nur Hinweise, welche Punkte fehlen oder unsauber sind. Ausformulieren musst du selbst – nur so lernst du den Stil."],
@@ -14,6 +20,13 @@ const FAQ = [
 export default function Ueber() {
   return (
     <>
+      <JsonLd
+        daten={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map(([f, a]) => ({ "@type": "Question", name: f, acceptedAnswer: { "@type": "Answer", text: a } })),
+        }}
+      />
       <header className="seitenkopf">
         <div className="eyebrow">Über</div>
         <h1>Über den Gutachten-Trainer</h1>

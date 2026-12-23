@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { seiteMeta } from "@/lib/seite";
 import { BETREIBER as B } from "@/lib/betreiber";
 import { PLAENE, euro } from "@/lib/plaene";
 import RechtsSeite from "../RechtsSeite";
 
-export const metadata: Metadata = { title: "AGB · Gutachten-Trainer" };
+export const metadata: Metadata = seiteMeta(
+  "AGB · Gutachten-Trainer",
+  "Allgemeine Geschäftsbedingungen des Gutachten-Trainers.",
+  "/agb"
+);
 
 export default function Agb() {
   return (

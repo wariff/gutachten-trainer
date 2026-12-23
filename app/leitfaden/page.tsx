@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { seiteMeta } from "@/lib/seite";
 import Link from "next/link";
 import { KATEGORIE_LABEL, FEHLERKATEGORIEN } from "@/lib/korrektur";
 
-export const metadata: Metadata = { title: "Leitfaden Gutachtenstil · Gutachten-Trainer" };
+export const metadata: Metadata = seiteMeta(
+  "Gutachtenstil-Leitfaden: Obersatz, Definition, Subsumtion",
+  "Der Gutachtenstil Schritt für Schritt: Obersatz, Definition, Subsumtion und Ergebnis – mit Formulierungshilfen, typischen Fehlern und Übungsfällen.",
+  "/leitfaden"
+);
 
 const SCHRITTE = [
   ["Obersatz", "Formuliere die zu prüfende Hypothese im Konjunktiv: Wer will was von wem woraus?", "„B könnte gegen A einen Anspruch auf … aus § 433 I 1 BGB haben.“"],
