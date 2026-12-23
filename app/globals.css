@@ -1,8 +1,3 @@
-@font-face { font-family: "Inter Tight"; font-weight: 400; font-display: swap; src: url("/fonts/inter-tight-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter Tight"; font-weight: 500; font-display: swap; src: url("/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter Tight"; font-weight: 600; font-display: swap; src: url("/fonts/inter-tight-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "EB Garamond"; font-weight: 500; font-display: swap; src: url("/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; font-display: swap; src: url("/fonts/eb-garamond-latin-500-italic.woff2") format("woff2"); }
 
 /* Klar & modern: Weiß und kühles Grau, ein kräftiges Blau als einziger Akzent. */
 :root {
@@ -24,8 +19,9 @@
   --rot-soft: #fef2f2;
   --gruen: #16a34a;
   --gruen-soft: #f0fdf4;
-  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "EB Garamond", Georgia, serif;
+  /* Apple-Stil: Systemschrift (SF Pro auf Apple, Segoe UI auf Windows, Roboto auf Android) */
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --r-sm: 8px;
   --r-md: 12px;
   --side-w: 264px;
@@ -907,3 +903,83 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .primaer, .sekundaer, .chip, .google-knopf { transition: none; }
   .primaer:not(:disabled):hover, .sekundaer:hover, .chip:hover, .google-knopf:hover { transform: none; }
 }
+
+/* ===== Liquid Glass: hellblaue Flächen, dynamisch =====
+   Bewegte Farbwolken hinter dem Inhalt geben dem Glas etwas zum Brechen;
+   GlasLicht.tsx setzt --mx/--my/--licht für den Lichtreflex unter Maus/Finger. */
+.glas-hintergrund { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.glas-hintergrund span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.38; will-change: transform; }
+.glas-hintergrund span:nth-child(1) { width: 46vw; height: 46vw; left: 30vw; top: -14vw; background: #93c5fd; animation: wolke1 26s ease-in-out infinite alternate; }
+.glas-hintergrund span:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 34vh; background: #a5b4fc; animation: wolke2 32s ease-in-out infinite alternate; }
+.glas-hintergrund span:nth-child(3) { width: 34vw; height: 34vw; left: 18vw; bottom: -16vw; background: #7dd3fc; animation: wolke3 38s ease-in-out infinite alternate; }
+@keyframes wolke1 { to { transform: translate(-12vw, 10vh) scale(1.15); } }
+@keyframes wolke2 { to { transform: translate(-16vw, -12vh) scale(0.9); } }
+@keyframes wolke3 { to { transform: translate(18vw, -8vh) scale(1.2); } }
+html, body { background: transparent; }
+html { background: var(--bg); }
+.seitenleiste { background: rgba(248, 250, 252, 0.72); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
+
+.glas, .next, .hinweis, .fokus, .blase.tutor, .spam-hinweis, .einstellung.hervor, .upsell-nutzung, .abo-schloss,
+.artikel-cta, .upsell-plan.empfohlen, .niveau.an, .nav-item.an, .schritt-pille.fertig, .dropzone.ziehen, .dropzone:hover {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.62) 0%, rgba(239, 246, 255, 0.38) 55%, rgba(224, 231, 255, 0.5) 100%);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(37, 99, 235, 0.08), 0 8px 24px rgba(37, 99, 235, 0.08);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+/* Lichtreflex, folgt dem Zeiger */
+.glas::after, .next::after, .hinweis::after, .fokus::after, .blase.tutor::after, .spam-hinweis::after, .einstellung.hervor::after,
+.upsell-nutzung::after, .abo-schloss::after, .artikel-cta::after, .upsell-plan.empfohlen::after, .niveau.an::after,
+.nav-item.an::after, .schritt-pille.fertig::after, .kachel.gross::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.75), transparent 65%);
+  opacity: calc(var(--licht, 0) * 0.9); transition: opacity 0.35s;
+}
+.fokus:hover, .next:hover, .upsell-plan.empfohlen:hover { box-shadow: inset 0 1px 0 #fff, 0 14px 34px rgba(37, 99, 235, 0.14); }
+.schritt-pille.fertig { border-color: rgba(37, 99, 235, 0.35); }
+.upsell-plan.empfohlen, .einstellung.hervor { border: 2px solid rgba(37, 99, 235, 0.55); }
+
+/* Große Kachel: tiefblaues Glas mit wanderndem Schimmer */
+.kachel.gross {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.94) 0%, rgba(37, 99, 235, 0.96) 50%, rgba(79, 70, 229, 0.94) 100%);
+  background-size: 200% 200%; animation: schimmer 14s ease-in-out infinite alternate;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 36px rgba(37, 99, 235, 0.28);
+}
+.kachel.gross::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.28), transparent 60%); }
+.kachel.gross:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 20px 44px rgba(37, 99, 235, 0.36); }
+@keyframes schimmer { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .glas-hintergrund span, .kachel.gross { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glas-hintergrund { display: none; }
+  .seitenleiste { background: var(--side); backdrop-filter: none; }
+  .glas, .next, .hinweis, .fokus, .blase.tutor, .spam-hinweis, .einstellung.hervor, .upsell-nutzung, .abo-schloss,
+  .artikel-cta, .upsell-plan.empfohlen, .niveau.an, .nav-item.an, .schritt-pille.fertig { background: var(--navy-soft); backdrop-filter: none; }
+}
+@media (max-width: 900px) {
+  /* Ausgeklapptes Menü auf dem Handy bleibt deckend */
+  .seitenleiste { background: rgba(255, 255, 255, 0.92); }
+}
+.nav-item.an { border: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #fff, 0 4px 14px rgba(37, 99, 235, 0.1); }
+.kachel.gross .kachel-pfeil { color: #fff; }
+
+/* ===== Typografie Apple-Stil =====
+   --serif ist jetzt die Display-Variante der Systemschrift: Überschriften kräftig und eng,
+   Lesetexte (Sachverhalt, Musterlösung) normal statt Display. */
+h1 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+.wortmarke { font-weight: 700; letter-spacing: -0.025em; font-size: 1.22rem; }
+.wortmarke em { font-style: normal; font-weight: 400; }
+.kachel strong, .fallkarte strong, .fokus strong, .schritt-titel h2, .modus-karte strong, .preiskarte h2,
+.rep-ende h2, .blog-karte h2, .prosa h2, .artikel-cta h2, .note { font-weight: 650; letter-spacing: -0.02em; }
+.ring strong, .kennzahlen strong, .preis strong, .nummer { font-weight: 700; letter-spacing: -0.03em; }
+.sv-text, .sv-zeilen, .muster-punkt p, .erklaerung p { font-family: var(--sans); font-weight: 400; letter-spacing: 0; }
+.sv-text { font-size: 1.06rem; }
+.sv-zeilen, .muster-punkt p { font-size: 0.98rem; }
+.beispiel, .geruest, .prosa blockquote { font-family: var(--sans); }

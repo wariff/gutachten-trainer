@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { oeffentlicheFaelle } from "@/lib/faelle";
 import { SEITE_URL } from "@/lib/seite";
 import Shell from "./Shell";
+import GlasLicht from "./GlasLicht";
 import Zaehler from "./Zaehler";
 import "./globals.css";
 
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de">
       <body>
         <Zaehler />
+        <GlasLicht />
         <Shell faelle={oeffentlicheFaelle()}>{children}</Shell>
       </body>
     </html>
