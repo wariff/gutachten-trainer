@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { clientIp, pruefeRateLimit } from "../ratelimit";
 import { budgetStatus } from "./kosten";
 import { GuardFehler } from "./guard";
-import { LLMFehler, MODELLE } from "./client";
+import { kiFehler, LLMFehler, MODELLE } from "./client";
 import { KontingentFehler, LoginFehler } from "../kontingent";
 
 export const LIMITS = {
@@ -47,6 +47,8 @@ export function fehlerAntwort(e: unknown) {
   if (e instanceof GuardFehler) return fehler("Die Antwort enthielt zu viel ausformulierten Text und wurde verworfen. Bitte erneut versuchen.", 502);
   if (e instanceof LLMFehler) return fehler(e.message, e.status);
   console.error(e);
+  const ki = kiFehler(e);
+  if (ki) return fehler(ki.message, ki.status);
   return fehler("Anfrage fehlgeschlagen. Bitte später erneut versuchen.", 502);
 }
 

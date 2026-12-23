@@ -11,8 +11,26 @@ export const MODELLE = {
 /** Server-seitige Fallbacks bei Ablehnung gibt es nur für die großen Modelle (nicht Haiku). */
 const hatFallback = (m: string) => /^claude-(opus-5|sonnet-5-5|fable-5)/.test(m);
 
+/**
+ * Fester Timeout knapp unter dem Vercel-Limit (300 s). Ohne expliziten Timeout verweigert das SDK
+ * Anfragen ohne Streaming mit großem max_tokens (> ~21k) schon lokal („Streaming is required …“) –
+ * das hat Musterlösung/Repetitor und die Handschrift-Erkennung (32k) blockiert.
+ */
+export const KI_TIMEOUT_MS = 280_000;
 let _client: Anthropic | null = null;
-export const client = () => (_client ??= new Anthropic());
+export const client = () => (_client ??= new Anthropic({ timeout: KI_TIMEOUT_MS, maxRetries: 1 }));
+
+/** Fehler der KI-Schnittstelle in eine verständliche Meldung übersetzen (Details nur ins Log). */
+export function kiFehler(e: unknown): LLMFehler | null {
+  if (e instanceof Anthropic.APIConnectionTimeoutError) return new LLMFehler("Die KI hat zu lange gebraucht. Bitte versuche es erneut.", 504);
+  if (e instanceof Anthropic.RateLimitError) return new LLMFehler("Die KI ist gerade stark ausgelastet. Bitte versuche es in einer Minute erneut.", 503);
+  if (e instanceof Anthropic.APIError) {
+    if (e.status === 529 || (e.status ?? 0) >= 500) return new LLMFehler("Die KI ist gerade überlastet. Bitte versuche es gleich erneut.", 503);
+    return new LLMFehler(`Die KI-Anfrage wurde abgelehnt (Fehler ${e.status ?? "?"}). Wir sehen uns das an.`, 502);
+  }
+  if (e instanceof Anthropic.AnthropicError) return new LLMFehler("Die KI-Anfrage konnte nicht gestellt werden. Wir sehen uns das an.", 502);
+  return null;
+}
 
 export class LLMFehler extends Error {
   constructor(message: string, public status = 502) {
