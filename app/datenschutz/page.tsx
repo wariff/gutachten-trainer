@@ -26,7 +26,7 @@ export default function Datenschutz() {
           <b>Abo und Zahlung:</b> Über Stripe; wir erhalten Abo-Status und Kundennummer, keine vollständigen Zahlungsdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und c DSGVO.
         </li>
         <li>
-          <b>Missbrauchsschutz:</b> IP-Adresse für Nutzungslimits, kurzzeitig im Arbeitsspeicher. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+          <b>Missbrauchsschutz:</b> IP-Adresse für Nutzungslimits, kurzzeitig im Arbeitsspeicher. Für die Begrenzung kostenloser KI-Auswertungen pro Gerät bilden wir aus IP-Adresse und Browserkennung eine verschlüsselte Tageskennung (die IP-Adresse selbst speichern wir nicht) und löschen sie nach spätestens drei Tagen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
         </li>
         <li>
           <b>Besucherstatistik:</b> Wir zählen Besuche ohne Cookies und ohne Speicherung im Browser. Aus IP-Adresse und Browserkennung bilden wir eine verschlüsselte Tageskennung, um Mehrfachaufrufe zu erkennen; IP-Adressen speichern wir dafür nicht. Kennungen früherer Tage löschen wir beim nächsten Seitenaufruf, übrig bleiben nur Summen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Reichweitenmessung).

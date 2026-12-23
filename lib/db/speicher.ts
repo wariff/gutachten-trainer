@@ -17,6 +17,7 @@ export function speicherStore(): Store {
   let normCache: Norm[] | null = null;
   const protokollListe: QualitaetEintrag[] = [];
   const daten = new Map<string, Map<string, { wert: unknown; t: string }>>();
+  const allgemein = new Map<string, number>();
   const besuchTage = new Map<string, { kennungen: Set<string>; aufrufe: number; seiten: Map<string, number> }>();
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
@@ -122,6 +123,12 @@ export function speicherStore(): Store {
     },
     async protokollieren(e) { protokollListe.unshift({ ...e, id: crypto.randomUUID(), erstelltAm: new Date().toISOString() }); protokollListe.splice(500); },
     async protokoll(limit) { return protokollListe.slice(0, limit); },
+    async zaehlerErhoehen(schluessel, zeitraum, menge) {
+      const k = `${schluessel}|${zeitraum}`;
+      const n = Math.max(0, (allgemein.get(k) ?? 0) + menge);
+      allgemein.set(k, n);
+      return n;
+    },
     async besuchZaehlen(tag, kennung, pfad) {
       const t = besuchTage.get(tag) ?? { kennungen: new Set<string>(), aufrufe: 0, seiten: new Map<string, number>() };
       t.kennungen.add(kennung); t.aufrufe++; t.seiten.set(pfad, (t.seiten.get(pfad) ?? 0) + 1);

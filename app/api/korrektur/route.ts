@@ -5,6 +5,7 @@ import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
 import { erstatte, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
+import { istFree, kurzKorrektur } from "@/lib/vorschau";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -31,11 +32,11 @@ export async function POST(req: Request) {
   if (typeof ctx === "string") return fehler(ctx);
 
   const userId = await nutzerId();
+  let plan;
   try {
-    await verbrauche(userId, "auswertung");
+    plan = (await verbrauche(userId, "auswertung")).plan;
   } catch (e) {
-    await erstatte(userId, "auswertung");
-    return fehlerAntwort(e);
+    return fehlerAntwort(e); // nichts verbraucht → nichts erstatten
   }
   try {
     const k = await werteAus(ctx, loesung, {
@@ -44,8 +45,9 @@ export async function POST(req: Request) {
       analyse: oeffneAnalyse(body.analyseToken, ctx),
       hausarbeit: !!body.hausarbeit,
     });
-    return NextResponse.json(k);
+    return NextResponse.json(istFree(plan) ? kurzKorrektur(k) : k);
   } catch (e) {
+    await erstatte(userId, "auswertung");
     return fehlerAntwort(e);
   }
 }

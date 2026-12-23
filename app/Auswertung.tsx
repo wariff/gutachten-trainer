@@ -44,6 +44,8 @@ export default function Auswertung({
   const zaehler = useMemo(() => {
     const z = { gravierend: 0, mittel: 0, gering: 0, positiv: 0 };
     k.randbemerkungen.forEach((r) => z[r.schwere]++);
+    // Free: Zahlen der vollständigen Korrektur zeigen, auch wenn nur ein Teil sichtbar ist.
+    if (k.vorschau) Object.assign(z, k.vorschau.schwere);
     return z;
   }, [k]);
   const stufe = notenstufe(k.punkte);
@@ -138,6 +140,8 @@ export default function Auswertung({
         })}
       </div>
 
+      {k.vorschau && k.vorschau.versteckt > 0 && <VorschauGesperrt anzahl={k.vorschau.versteckt} />}
+
       <button className="textlink abstand-oben" onClick={() => setRasterOffen(!rasterOffen)} aria-expanded={rasterOffen}>
         {rasterOffen ? "Bewertungsraster ausblenden" : "Bewertungsraster anzeigen"}
       </button>
@@ -184,5 +188,23 @@ export default function Auswertung({
         und keine Rechtsberatung.
       </p>
     </section>
+  );
+}
+
+/** Free-Plan: zeigt, wie viel der vollständigen Korrektur ausgeblendet ist. Die Platzhalter sind kein echter Text. */
+export function VorschauGesperrt({ anzahl }: { anzahl: number }) {
+  return (
+    <div className="vorschau-gesperrt">
+      <div className="vorschau-zeilen" aria-hidden>
+        {["Zeile 4 · Aufbau: Obersatz nennt die Anspruchsgrundlage nicht vollständig …", "Zeile 9 · Subsumtion: Hier fehlt die Auseinandersetzung mit dem Sachverhalt …", "Zeile 15 · Definition: Die verwendete Definition ist unpräzise, besser …"].map((t, i) => (
+          <p key={i}>{t}</p>
+        ))}
+      </div>
+      <div className="vorschau-inhalt">
+        <strong>+ {anzahl} weitere Anmerkungen zu deiner Lösung</strong>
+        <p>Du siehst die drei wichtigsten Punkte. Mit einem Abo bekommst du die vollständige Randkorrektur, alle Hinweise des Tutors, Rückfragen und die Musterlösung zum Vergleich.</p>
+        <a className="primaer" href="/preise">Vollständige Korrektur freischalten</a>
+      </div>
+    </div>
   );
 }

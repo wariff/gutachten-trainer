@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { tutorGespraech } from "@/lib/agenten/orchestrator";
 import { fehler, fehlerAntwort, vorbereiten } from "@/lib/llm/route-helfer";
+import { aboSicherstellen } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 
 export const runtime = "nodejs";
@@ -17,7 +18,9 @@ export async function POST(req: Request) {
     .filter((x) => (x.rolle === "ich" || x.rolle === "tutor") && typeof x.text === "string")
     .map((x) => ({ rolle: x.rolle, text: x.text.slice(0, 1500) }));
   try {
-    const antwort = await tutorGespraech({ userId: await nutzerId(), schluessel: v.schluessel, abgabeId: v.body.abgabeId, verlauf, nachricht });
+    const userId = await nutzerId();
+    await aboSicherstellen(userId, "Rückfragen an den Tutor");
+    const antwort = await tutorGespraech({ userId, schluessel: v.schluessel, abgabeId: v.body.abgabeId, verlauf, nachricht });
     return NextResponse.json(antwort);
   } catch (e) {
     return fehlerAntwort(e);

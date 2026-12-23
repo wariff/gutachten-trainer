@@ -231,6 +231,9 @@ export function supabaseStore(url: string, serviceKey: string): Store {
         id: r.id, erstelltAm: r.erstellt_am, agent: r.agent, pruefung: r.pruefung, bezug: r.bezug, befunde: r.befunde, korrigiert: r.korrigiert, entfernt: r.entfernt,
       }));
     },
+    async zaehlerErhoehen(schluessel, zeitraum, menge) {
+      return ok(await db.rpc("zaehler_erhoehen", { p_schluessel: schluessel, p_zeitraum: zeitraum, p_menge: menge })) as number;
+    },
     async besuchZaehlen(tag, kennung, pfad) {
       ok(await db.rpc("besuch_zaehlen", { p_tag: tag, p_kennung: kennung, p_pfad: pfad }));
     },

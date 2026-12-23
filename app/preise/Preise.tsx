@@ -39,6 +39,10 @@ export default function Preise() {
     else setFehler(d.fehler);
   }
 
+  const spar = (p: "plus" | "examen") => Math.round((1 - PLAENE[p].preisJahr! / (PLAENE[p].preisMonat! * 12)) * 100);
+  const maxSpar = Math.max(spar("plus"), spar("examen"));
+  const aufpreis = (jaehrlich ? (PLAENE.examen.preisJahr! - PLAENE.plus.preisJahr!) / 12 : PLAENE.examen.preisMonat! - PLAENE.plus.preisMonat!);
+
   return (
     <>
       <header className="seitenkopf">
@@ -53,7 +57,7 @@ export default function Preise() {
           Monatlich
         </button>
         <button role="tab" aria-selected={jaehrlich} className={`chip ${jaehrlich ? "an" : ""}`} onClick={() => setJaehrlich(true)}>
-          Jährlich <span className="spar">bis −42 %</span>
+          Jährlich <span className="spar">bis −{maxSpar} %</span>
         </button>
       </div>
 
@@ -71,6 +75,7 @@ export default function Preise() {
                 <strong>{preis === null ? "0 €" : euro(preis)}</strong>
                 <span>{preis === null ? "für immer" : jaehrlich ? `pro Jahr · ${euro(Math.round((preis / 12) * 100) / 100)}/Monat` : "pro Monat"}</span>
               </div>
+              {p === "examen" && <p className="aufpreis">Nur {euro(Math.round(aufpreis * 100) / 100)} im Monat mehr als Plus – für das Dreifache an Korrekturen und Handschrift-Erkennung.</p>}
               <ul>
                 {plan.vorteile.map((v) => (
                   <li key={v}>{v}</li>

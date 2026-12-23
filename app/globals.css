@@ -834,3 +834,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .upsell-vergleich th, .upsell-vergleich td { padding: 7px 5px; }
   .upsell-nutzung { grid-template-columns: 1fr; }
 }
+
+/* Free-Plan: Vorschau auf die vollständige Korrektur */
+.vorschau-gesperrt { position: relative; display: grid; margin: 20px 0; border: 1px solid var(--hair-strong); border-radius: 14px; overflow: hidden; }
+.vorschau-zeilen { grid-area: 1 / 1; padding: 16px 20px; filter: blur(5px); user-select: none; pointer-events: none; color: var(--ink-soft); font-size: 0.92rem; }
+.vorschau-zeilen p { margin: 0 0 10px; }
+.vorschau-inhalt { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 18px 22px; background: linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.9) 70%, rgba(255,255,255,0.7) 100%); }
+.vorschau-inhalt strong { font-size: 1.05rem; color: var(--ink); }
+.vorschau-inhalt p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); max-width: 60ch; }
+.vorschau-inhalt .primaer { margin-top: 4px; text-decoration: none; }
+.abo-schloss { padding: 12px 14px; border-radius: 10px; background: var(--navy-soft); color: var(--ink-soft); font-size: 0.9rem; margin: 8px 0 0; }
+@media (max-width: 640px) {
+  .vorschau-inhalt { background: rgba(255, 255, 255, 0.94); }
+}
+.aufpreis { margin: 4px 0 10px; font-size: 0.85rem; color: #2f7d4f; font-weight: 600; }

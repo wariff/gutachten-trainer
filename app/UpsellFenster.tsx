@@ -95,8 +95,8 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
         <div className="eyebrow">Willkommen zurück</div>
         <h2 id="upsell-titel">Aus Üben wird Punkte holen.</h2>
         <p className="upsell-lead">
-          Im Free-Plan hast du <b>{free.auswertung} Auswertungen</b> und <b>{free.rep} Fallbesprechung</b> pro Monat – genug zum Reinschnuppern, zu wenig für eine
-          echte Klausurvorbereitung. Wer regelmäßig schreibt und korrigiert bekommt, verbessert sich am schnellsten.
+          Im Free-Plan siehst du nur die drei wichtigsten Anmerkungen zu deiner Lösung – der Rest der Korrektur, die Musterlösung und der Tutor bleiben
+          gesperrt. Wer regelmäßig schreibt und vollständig korrigiert bekommt, verbessert sich am schnellsten.
         </p>
 
         {abo && abo.plan === "free" && (
@@ -106,7 +106,7 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
               <span style={{ width: `${Math.min(100, (genutzt / free.auswertung) * 100)}%` }} />
             </span>
             <b>
-              {genutzt} von {free.auswertung} Auswertungen
+              {genutzt} von {free.auswertung} Kurzkorrekturen
             </b>
           </div>
         )}
@@ -121,7 +121,9 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
             </tr>
           </thead>
           <tbody>
-            {zeile("Auswertungen / Monat", free.auswertung, PLAENE.plus.limits.auswertung, PLAENE.examen.limits.auswertung)}
+            {zeile("Korrekturen / Monat", free.auswertung, PLAENE.plus.limits.auswertung, PLAENE.examen.limits.auswertung)}
+            {zeile("Vollständige Randkorrektur", "Top 3", "✓", "✓")}
+            {zeile("Musterlösung & Tutor-Rückfragen", "–", "✓", "✓")}
             {zeile("Rep-Fallbesprechungen", free.rep, PLAENE.plus.limits.rep, PLAENE.examen.limits.rep)}
             {zeile("Geführte Trainings", free.training, PLAENE.plus.limits.training, PLAENE.examen.limits.training)}
             {zeile("Eigene Sachverhalte (PDF/Word)", "–", "✓", "✓")}
@@ -131,7 +133,7 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
 
         <div className="upsell-umschalter" role="group" aria-label="Abrechnung">
           <button className={jaehrlich ? "an" : ""} onClick={() => setJaehrlich(true)}>
-            Jährlich <span className="upsell-spar">bis {ersparnis(PLAENE.plus.preisMonat!, PLAENE.plus.preisJahr!)} % günstiger</span>
+            Jährlich <span className="upsell-spar">bis {Math.max(ersparnis(PLAENE.plus.preisMonat!, PLAENE.plus.preisJahr!), ersparnis(PLAENE.examen.preisMonat!, PLAENE.examen.preisJahr!))} % günstiger</span>
           </button>
           <button className={!jaehrlich ? "an" : ""} onClick={() => setJaehrlich(false)}>
             Monatlich
