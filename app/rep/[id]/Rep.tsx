@@ -8,24 +8,60 @@ import type { OeffentlicherFall } from "@/lib/faelle";
 import { lese, schreibe, useLernstand } from "@/lib/speicher";
 import { SYNC_EVENT } from "@/lib/sync";
 import UpgradeHinweis from "../../UpgradeHinweis";
+import Vorlesen from "../../Vorlesen";
 
 type Niveau = "grundlagen" | "fortgeschritten" | "examen";
-const NIVEAUS: { id: Niveau; label: string; zielgruppe: string; text: string }[] = [
-  { id: "grundlagen", label: "Grundlagen", zielgruppe: "1.–4. Semester", text: "Begriffe werden erklärt, kleine Schritte, viel Hilfe beim Formulieren." },
-  { id: "fortgeschritten", label: "Fortgeschritten", zielgruppe: "5.–7. Semester", text: "Grundbegriffe sitzen. Fokus auf Probleme, Aufbau und Argumente." },
-  { id: "examen", label: "Examen", zielgruppe: "Staatsexamen", text: "Definitionen auswendig, Schwerpunkte und Meinungsstreit wie in der mündlichen Prüfung." },
+const NIVEAUS: {
+  id: Niveau;
+  label: string;
+  zielgruppe: string;
+  text: string;
+}[] = [
+  {
+    id: "grundlagen",
+    label: "Grundlagen",
+    zielgruppe: "1.–4. Semester",
+    text: "Begriffe werden erklärt, kleine Schritte, viel Hilfe beim Formulieren.",
+  },
+  {
+    id: "fortgeschritten",
+    label: "Fortgeschritten",
+    zielgruppe: "5.–7. Semester",
+    text: "Grundbegriffe sitzen. Fokus auf Probleme, Aufbau und Argumente.",
+  },
+  {
+    id: "examen",
+    label: "Examen",
+    zielgruppe: "Staatsexamen",
+    text: "Definitionen auswendig, Schwerpunkte und Meinungsstreit wie in der mündlichen Prüfung.",
+  },
 ];
 const NIVEAU_KEY = "gutachten-trainer:niveau";
 const SITZUNG_KEY = (fall: string) => `gutachten-trainer:rep:${fall}`;
 
 async function anfrage<T>(url: string, body?: unknown): Promise<T> {
-  const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
+  const r = await fetch(
+    url,
+    body
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }
+      : undefined,
+  );
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.fehler || "Anfrage fehlgeschlagen");
   return d as T;
 }
 
-export default function Rep({ fall, experte }: { fall: OeffentlicherFall; experte: string }) {
+export default function Rep({
+  fall,
+  experte,
+}: {
+  fall: OeffentlicherFall;
+  experte: string;
+}) {
   const { merkeLetzten } = useLernstand();
   const [niveau, setNiveau] = useState<Niveau>("fortgeschritten");
   const [sitzung, setSitzung] = useState<RepSicht | null>(null);
@@ -39,8 +75,15 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
     setNiveau(lese<Niveau>(NIVEAU_KEY, "fortgeschritten"));
     merkeLetzten(fall.id);
     const id = lese<string | null>(SITZUNG_KEY(fall.id), null);
-    if (id) anfrage<RepSicht>(`/api/rep?id=${id}`).then(setSitzung).catch(() => schreibe(SITZUNG_KEY(fall.id), null));
-    fetch("/api/fall/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ caseId: fall.id }) }).catch(() => {});
+    if (id)
+      anfrage<RepSicht>(`/api/rep?id=${id}`)
+        .then(setSitzung)
+        .catch(() => schreibe(SITZUNG_KEY(fall.id), null));
+    fetch("/api/fall/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ caseId: fall.id }),
+    }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fall.id]);
 
@@ -50,7 +93,10 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
       setSitzung((s) => {
         if (s) return s;
         const id = lese<string | null>(SITZUNG_KEY(fall.id), null);
-        if (id) anfrage<RepSicht>(`/api/rep?id=${id}`).then((x) => setSitzung((y) => y ?? x)).catch(() => {});
+        if (id)
+          anfrage<RepSicht>(`/api/rep?id=${id}`)
+            .then((x) => setSitzung((y) => y ?? x))
+            .catch(() => {});
         return s;
       });
       setNiveau(lese<Niveau>(NIVEAU_KEY, "fortgeschritten"));
@@ -68,7 +114,10 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
     setFehler(null);
     schreibe(NIVEAU_KEY, niveau);
     try {
-      const s = await anfrage<RepSicht>("/api/rep/start", { fallId: fall.id, niveau });
+      const s = await anfrage<RepSicht>("/api/rep/start", {
+        fallId: fall.id,
+        niveau,
+      });
       setSitzung(s);
       schreibe(SITZUNG_KEY(fall.id), s.id);
     } catch (e) {
@@ -83,10 +132,28 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
     const eingabe = text.trim();
     setLaedt("antwort");
     setFehler(null);
-    setSitzung({ ...sitzung, verlauf: [...sitzung.verlauf, { rolle: "ich", text: hilfe ? "Ich komme nicht weiter – kannst du mir helfen?" : eingabe, zeit: new Date().toISOString() }] });
+    setSitzung({
+      ...sitzung,
+      verlauf: [
+        ...sitzung.verlauf,
+        {
+          rolle: "ich",
+          text: hilfe
+            ? "Ich komme nicht weiter – kannst du mir helfen?"
+            : eingabe,
+          zeit: new Date().toISOString(),
+        },
+      ],
+    });
     setText("");
     try {
-      setSitzung(await anfrage<RepSicht>("/api/rep/antwort", { id: sitzung.id, text: eingabe, hilfe }));
+      setSitzung(
+        await anfrage<RepSicht>("/api/rep/antwort", {
+          id: sitzung.id,
+          text: eingabe,
+          hilfe,
+        }),
+      );
     } catch (e) {
       setFehler(e instanceof Error ? e.message : "Fehler");
       setText(eingabe);
@@ -97,7 +164,12 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
   }
 
   async function neu() {
-    if (!confirm("Neue Besprechung starten? Die bisherige bleibt gespeichert, wird aber hier nicht mehr angezeigt.")) return;
+    if (
+      !confirm(
+        "Neue Besprechung starten? Die bisherige bleibt gespeichert, wird aber hier nicht mehr angezeigt.",
+      )
+    )
+      return;
     schreibe(SITZUNG_KEY(fall.id), null);
     setSitzung(null);
     setMuster(null);
@@ -134,6 +206,10 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
         <div className="start-training">
           <div>
             <h2 className="label">Sachverhalt</h2>
+            <Vorlesen
+              sachverhalt={fall.sachverhalt}
+              fallfrage={fall.fallfrage}
+            />
             <p className="sv-text">{fall.sachverhalt}</p>
             <div className="frage">
               <span className="label">Fallfrage</span>
@@ -143,14 +219,32 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
           <aside className="erklaer">
             <h2 className="label">So läuft die Besprechung</h2>
             <ol>
-              <li>Dein Repetitor geht den Fall Punkt für Punkt mit dir durch – mit Fragen, nicht mit Vorträgen.</li>
-              <li>Fachlich steht die {experte} dahinter; jede Antwort prüft vorher die Kritik-Instanz.</li>
-              <li>Hängst du fest, hilft er stufenweise. Erklärt wird erst, wenn du es selbst versucht hast.</li>
-              <li>Am Ende: Musterlösung auf Examensniveau und der Fall als Klausur.</li>
+              <li>
+                Dein Repetitor geht den Fall Punkt für Punkt mit dir durch – mit
+                Fragen, nicht mit Vorträgen.
+              </li>
+              <li>
+                Fachlich steht die {experte} dahinter; jede Antwort prüft vorher
+                die Kritik-Instanz.
+              </li>
+              <li>
+                Hängst du fest, hilft er stufenweise. Erklärt wird erst, wenn du
+                es selbst versucht hast.
+              </li>
+              <li>
+                Am Ende: Musterlösung auf Examensniveau und der Fall als
+                Klausur.
+              </li>
             </ol>
             <div className="niveau-wahl" role="radiogroup" aria-label="Niveau">
               {NIVEAUS.map((n) => (
-                <button key={n.id} role="radio" aria-checked={niveau === n.id} className={`niveau ${niveau === n.id ? "an" : ""}`} onClick={() => setNiveau(n.id)}>
+                <button
+                  key={n.id}
+                  role="radio"
+                  aria-checked={niveau === n.id}
+                  className={`niveau ${niveau === n.id ? "an" : ""}`}
+                  onClick={() => setNiveau(n.id)}
+                >
                   <strong>{n.label}</strong>
                   <span className="label">{n.zielgruppe}</span>
                   <span className="hint">{n.text}</span>
@@ -160,13 +254,19 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
             <button className="primaer" onClick={starten} disabled={!!laedt}>
               {laedt ? (
                 <>
-                  <span className="spinner" aria-hidden /> Die {experte} bereitet den Fall vor …
+                  <span className="spinner" aria-hidden /> Die {experte}{" "}
+                  bereitet den Fall vor …
                 </>
               ) : (
                 "Besprechung starten"
               )}
             </button>
-            {laedt && <p className="hint">Beim ersten Mal pro Fall entsteht die geprüfte Musterlösung – das kann 1–3 Minuten dauern.</p>}
+            {laedt && (
+              <p className="hint">
+                Beim ersten Mal pro Fall entsteht die geprüfte Musterlösung –
+                das kann 1–3 Minuten dauern.
+              </p>
+            )}
             {fehler && <UpgradeHinweis text={fehler} />}
           </aside>
         </div>
@@ -182,6 +282,7 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
       <div className="rep-layout">
         <aside className="spalte sachverhalt-spalte">
           <h2 className="label">Sachverhalt</h2>
+          <Vorlesen sachverhalt={fall.sachverhalt} fallfrage={fall.fallfrage} />
           <p className="sv-text klein">{fall.sachverhalt}</p>
           <div className="frage">
             <span className="label">Fallfrage</span>
@@ -191,7 +292,10 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
 
         <section className="rep-chat" aria-live="polite">
           {sitzung.verlauf.map((n, i) => (
-            <div key={i} className={`blase ${n.rolle === "ich" ? "ich" : "tutor"} ${n.bewertung ? `b-${n.bewertung}` : ""}`}>
+            <div
+              key={i}
+              className={`blase ${n.rolle === "ich" ? "ich" : "tutor"} ${n.bewertung ? `b-${n.bewertung}` : ""}`}
+            >
               {n.erklaerung && (
                 <div className="erklaerung">
                   <span className="label">Erklärung</span>
@@ -205,7 +309,8 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
           ))}
           {laedt === "antwort" && (
             <div className="blase tutor denkt">
-              <span className="spinner" aria-hidden /> Repetitor denkt nach, Kritik prüft …
+              <span className="spinner" aria-hidden /> Repetitor denkt nach,
+              Kritik prüft …
             </div>
           )}
           <div ref={endeRef} />
@@ -215,7 +320,9 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
             <div className="rep-ende">
               <h2>Fall besprochen</h2>
               <p className="hint">
-                {erledigt} Prüfungspunkte · {sitzung.punkte.reduce((s, p) => s + p.hilfen, 0)} Hilfen · Dein Lernermodell wurde aktualisiert.
+                {erledigt} Prüfungspunkte ·{" "}
+                {sitzung.punkte.reduce((s, p) => s + p.hilfen, 0)} Hilfen · Dein
+                Lernermodell wurde aktualisiert.
               </p>
               <div className="knopfreihe">
                 <Link className="primaer" href={`/fall/${fall.id}`}>
@@ -224,9 +331,13 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
                 <button
                   className="sekundaer"
                   onClick={() =>
-                    anfrage<{ inhalt: LoeserAusgabe }>(`/api/musterloesung?caseId=${encodeURIComponent(fall.id)}`)
+                    anfrage<{ inhalt: LoeserAusgabe }>(
+                      `/api/musterloesung?caseId=${encodeURIComponent(fall.id)}`,
+                    )
                       .then((m) => setMuster(m.inhalt))
-                      .catch((e) => setFehler(e instanceof Error ? e.message : "Fehler"))
+                      .catch((e) =>
+                        setFehler(e instanceof Error ? e.message : "Fehler"),
+                      )
                   }
                 >
                   Musterlösung ansehen
@@ -234,7 +345,9 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
               </div>
               {muster && (
                 <div className="muster abstand-oben">
-                  <p className="hint">Verfasst von der {experte}, geprüft von der Kritik-Instanz.</p>
+                  <p className="hint">
+                    Verfasst von der {experte}, geprüft von der Kritik-Instanz.
+                  </p>
                   {muster.pruefungspunkte.map((p, i) => (
                     <div key={i} className="muster-punkt">
                       <h3>
@@ -279,7 +392,12 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
                 <button className="primaer" disabled={!text.trim() || !!laedt}>
                   Antworten
                 </button>
-                <button type="button" className="sekundaer" onClick={() => senden(true)} disabled={!!laedt}>
+                <button
+                  type="button"
+                  className="sekundaer"
+                  onClick={() => senden(true)}
+                  disabled={!!laedt}
+                >
                   Ich komme nicht weiter
                 </button>
               </div>
@@ -291,14 +409,31 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
           <h2 className="label">Besprechungsplan</h2>
           <ol className="leiter">
             {sitzung.punkte.map((p) => (
-              <li key={p.nr} className={p.status === "erledigt" ? "offen" : p.status === "aktiv" ? "naechste" : ""}>
-                <span className="sprosse">{p.status === "erledigt" ? "✓" : p.nr}</span>
+              <li
+                key={p.nr}
+                className={
+                  p.status === "erledigt"
+                    ? "offen"
+                    : p.status === "aktiv"
+                      ? "naechste"
+                      : ""
+                }
+              >
+                <span className="sprosse">
+                  {p.status === "erledigt" ? "✓" : p.nr}
+                </span>
                 <div>
-                  <strong>{p.titel ?? (p.status === "aktiv" ? "Aktueller Punkt" : "Noch verdeckt")}</strong>
+                  <strong>
+                    {p.titel ??
+                      (p.status === "aktiv"
+                        ? "Aktueller Punkt"
+                        : "Noch verdeckt")}
+                  </strong>
                   {p.status !== "offen" && (
                     <p>
                       {p.schwerpunkt === "hoch" ? "Schwerpunkt · " : ""}
-                      {p.versuche} Versuche{p.hilfen ? ` · ${p.hilfen} Hilfen` : ""}
+                      {p.versuche} Versuche
+                      {p.hilfen ? ` · ${p.hilfen} Hilfen` : ""}
                     </p>
                   )}
                 </div>
@@ -306,8 +441,11 @@ export default function Rep({ fall, experte }: { fall: OeffentlicherFall; expert
             ))}
           </ol>
           <p className="hint">
-            Niveau: {NIVEAUS.find((n) => n.id === sitzung.niveau)?.label} · Fachlich: {experte}
-            {sitzung.selbstkorrekturen ? ` · ${sitzung.selbstkorrekturen}× selbst korrigiert` : ""}
+            Niveau: {NIVEAUS.find((n) => n.id === sitzung.niveau)?.label} ·
+            Fachlich: {experte}
+            {sitzung.selbstkorrekturen
+              ? ` · ${sitzung.selbstkorrekturen}× selbst korrigiert`
+              : ""}
           </p>
         </aside>
       </div>

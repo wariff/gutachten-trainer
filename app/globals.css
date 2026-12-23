@@ -1089,3 +1089,23 @@ strong, b { font-weight: 600; }
 h1 { font-weight: 500; }
 .wortmarke { font-weight: 500; }
 .wortmarke em { font-weight: 400; }
+
+/* ===== Echte Lichtbrechung (nur Chrome/Edge, siehe GlasBrechung.tsx): Glas durchsichtiger, damit die Brechung sichtbar wird ===== */
+.brechung .topbar.insel { background: rgba(255, 255, 255, 0.55); }
+.brechung .sekundaer, .brechung .chip:not(.an), .brechung .google-knopf { background-color: rgba(255, 255, 255, 0.32); }
+.brechung .kachel.gross { background: linear-gradient(135deg, rgba(222, 231, 245, 0.55) 0%, rgba(238, 242, 248, 0.4) 50%, rgba(214, 224, 240, 0.55) 100%); }
+
+/* ===== Vorlesen ===== */
+.vorlesen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.vorlesen .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; font-size: 0.86rem; }
+.vorlesen-icon { display: inline-flex; color: var(--navy); }
+.vorlesen.an .vorlesen-knopf { border-color: rgba(74, 111, 165, 0.45); }
+.vorlesen-welle { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 2px; }
+.vorlesen-welle i { width: 2.5px; height: 100%; border-radius: 2px; background: var(--navy); animation: welle 0.9s ease-in-out infinite; }
+.vorlesen-welle i:nth-child(2) { animation-delay: 0.15s; }
+.vorlesen-welle i:nth-child(3) { animation-delay: 0.3s; }
+.vorlesen:not(.an) .vorlesen-welle i, .vorlesen-knopf[aria-label^="Sachverhalt"] .vorlesen-welle i { animation-play-state: paused; }
+@keyframes welle { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.vorlesen-welle i { transform-origin: bottom; }
+.vorlesen-balken { flex: 1 1 80px; min-width: 60px; height: 4px; border-radius: 4px; background: var(--hair); overflow: hidden; }
+.vorlesen-balken span { display: block; height: 100%; background: var(--navy); transition: width 0.4s; }
