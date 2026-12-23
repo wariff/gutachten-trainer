@@ -27,7 +27,7 @@ export async function GET(req: Request) {
   }
   return NextResponse.json({
     supabase: { urlQuelle: quelle(...NAMEN.url), host: url ? new URL(url).host : null, keyQuelle: quelle(...NAMEN.service), keyArt: art(key), db },
-    gesetzt: ["ANTHROPIC_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "NEXT_PUBLIC_APP_URL", "AUTH_DEV_LINKS"].filter((n) => !!process.env[n]),
+    gesetzt: ["ANTHROPIC_API_KEY", "ADMIN_SECRET", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "NEXT_PUBLIC_APP_URL", "AUTH_DEV_LINKS"].filter((n) => !!process.env[n]),
     stripeModus: process.env.STRIPE_SECRET_KEY?.startsWith("sk_live_") ? "live" : process.env.STRIPE_SECRET_KEY ? "test" : null,
   });
 }
