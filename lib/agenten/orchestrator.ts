@@ -19,7 +19,7 @@ import {
   DiagnoseKritikSchema, DiagnoseSchema, type DiagnoseAusgabe, type Fehlerursache, KritikerSchema, type KritikerMangel, LoeserSchema,
   type LoeserAusgabe, TutorSchema, type TutorAusgabe, URSACHE_LABEL,
 } from "./schemas";
-import { lernermodellLesen, lernermodellSchreiben, merksatzSuchen, normLookup, skizzeLesen } from "./werkzeuge";
+import { lernermodellLesen, lernermodellSchreiben, merksatzSuchen, normLookup, skizzeLesen, wissenSuchen } from "./werkzeuge";
 
 /** Modelle laut Bauplan: Löser/Kritiker Opus, Diagnose/Tutor Sonnet. */
 export const AGENT_MODELLE = {
@@ -72,14 +72,14 @@ async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise
       nutzer: fallDaten(fall) + (maengel.length
         ? `\n\nDer Kritiker hat deine vorige Fassung zurückgegeben. Behebe diese Mängel:\n${alsDaten("maengel", maengel.map((m) => `- [${m.art}] ${m.pruefpunkt}: ${m.beschreibung}`).join("\n"))}\n\nVorige Fassung:\n${alsDaten("musterloesung", musterloesungAlsText(loesung!))}`
         : ""),
-      werkzeuge: [skizzeLesen(caseId), normLookup],
+      werkzeuge: [skizzeLesen(caseId), normLookup, wissenSuchen],
       maxRunden: 10,
     });
     const k = await agentLauf({
       agent: "kritik", schluessel, modell: AGENT_MODELLE.kritiker, schema: KritikerSchema, effort: "medium", maxTokens: 12000,
       system: SYSTEM_KRITIKER,
       nutzer: `${fallDaten(fall)}\n\n${alsDaten("skizze", skizzeText)}\n\n${alsDaten("musterloesung", musterloesungAlsText(loesung))}`,
-      werkzeuge: [normLookup],
+      werkzeuge: [normLookup, wissenSuchen],
       maxRunden: 6,
     });
     runden = r + 1;
@@ -299,7 +299,7 @@ async function tutorLauf(o: {
     system: SYSTEM_TUTOR,
     systemDynamisch: `${alsDaten("diagnose", diagnoseText)}\n\n${alsDaten("lernermodell", lernermodell)}${zusatz ? `\n\n${zusatz}` : ""}`,
     nutzer: `${fallDaten(o.fall)}${o.verlauf?.length ? `\n\n${alsDaten("verlauf", o.verlauf.map((v) => `${v.rolle}: ${v.text}`).join("\n"))}` : ""}${o.nachricht ? `\n\n${alsDaten("nachricht", o.nachricht)}` : "\n\nGib dein erstes Feedback zur Abgabe."}`,
-    werkzeuge: [merksatzSuchen, lernermodellSchreiben(o.userId), normLookup],
+    werkzeuge: [merksatzSuchen, lernermodellSchreiben(o.userId), normLookup, wissenSuchen],
     maxRunden: 3,
   });
   const t = await normenSichern({ agent: "tutor", bezug: o.bezug ?? null, antwort: await lauf(), ueberarbeiten: (m) => lauf(`DEIN ENTWURF WURDE ZURÜCKGEGEBEN.\n${m}`) });
