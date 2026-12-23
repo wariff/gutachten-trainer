@@ -1,7 +1,10 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const ABSENDER = "login@gutachten-trainer.de";
+const WARTEN = 60; // Sekunden bis zum erneuten Senden (Supabase-Mindestabstand)
 
 export default function Anmelden() {
   const p = useSearchParams();
@@ -10,9 +13,18 @@ export default function Anmelden() {
   const [status, setStatus] = useState<"bereit" | "sendet" | "gesendet">("bereit");
   const [fehler, setFehler] = useState<string | null>(p.get("fehler") === "link" ? "Der Link ist ungültig oder abgelaufen. Fordere einfach einen neuen an." : null);
   const [devLink, setDevLink] = useState<string | null>(null);
+  const [rest, setRest] = useState(0);
+  const [erneut, setErneut] = useState(false);
 
-  async function senden(e: React.FormEvent) {
-    e.preventDefault();
+  useEffect(() => {
+    if (rest <= 0) return;
+    const t = setTimeout(() => setRest((r) => r - 1), 1000);
+    return () => clearTimeout(t);
+  }, [rest]);
+
+  async function senden(e?: React.FormEvent) {
+    e?.preventDefault();
+    setErneut(status === "gesendet");
     setStatus("sendet");
     setFehler(null);
     const r = await fetch("/api/auth/link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, weiter }) });
@@ -24,6 +36,7 @@ export default function Anmelden() {
     }
     setDevLink(d.devLink ?? null);
     setStatus("gesendet");
+    setRest(WARTEN);
   }
 
   return (
@@ -36,8 +49,19 @@ export default function Anmelden() {
       {status === "gesendet" ? (
         <div className="leer-box">
           <p>
-            Wir haben dir einen Link an <b>{email}</b> geschickt. Er ist 15 Minuten gültig – schau auch im Spam-Ordner nach.
+            {erneut ? "Neuer Link unterwegs" : "Wir haben dir einen Link"} an <b>{email}</b> geschickt. Er ist 15 Minuten gültig.
           </p>
+          <div className="spam-hinweis" role="note">
+            <b>Keine Mail im Posteingang?</b>
+            <ul>
+              <li>Sieh im Ordner <b>Spam</b>, <b>Junk</b> oder <b>Werbung</b> nach.</li>
+              <li>Absender ist <b>Gutachten-Trainer &lt;{ABSENDER}&gt;</b>. Markiere die Mail als „Kein Spam“, dann kommen künftige Mails direkt an.</li>
+              <li>Prüfe die Schreibweise deiner Adresse.</li>
+            </ul>
+            <button className="textlink" onClick={() => senden()} disabled={rest > 0 || status !== "gesendet"}>
+              {rest > 0 ? `Erneut senden in ${rest} s` : "Link erneut senden"}
+            </button>
+          </div>
           {devLink && (
             <p className="hinweis">
               Entwicklungsmodus (kein E-Mail-Versand eingerichtet):{" "}
@@ -46,7 +70,7 @@ export default function Anmelden() {
               </a>
             </p>
           )}
-          <button className="textlink" onClick={() => setStatus("bereit")}>
+          <button className="textlink" onClick={() => { setStatus("bereit"); setRest(0); }}>
             Andere Adresse verwenden
           </button>
         </div>

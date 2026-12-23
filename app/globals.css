@@ -754,3 +754,6 @@ code.code { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; paddin
 .artikel-cta .primaer { display: inline-block; text-decoration: none; }
 .artikel-hinweis { font-size: 0.82rem; color: var(--muted); margin: 8px 0 32px; }
 .artikel-weitere ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.spam-hinweis { width: 100%; padding: 16px 18px; border-radius: var(--r-sm); background: var(--gold-soft); color: var(--ink); font-size: 0.9rem; line-height: 1.55; }
+.spam-hinweis ul { margin: 6px 0 10px; padding-left: 1.2em; color: var(--ink-soft); }
+.spam-hinweis li { margin: 3px 0; }
