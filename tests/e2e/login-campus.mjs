@@ -35,7 +35,7 @@ await schritt("Anonym: kein Konto, Checkout verlangt Login", async () => {
 });
 
 await schritt("Login per Link: neue Sitzung, sichere Weiterleitung", async () => {
-  await prof.request.get(`${BASE}/api/abo`); // anonyme Sitzung entsteht
+  await prof.request.get(`${BASE}/api/lernstand`); // anonyme Sitzung entsteht
   const vorher = await sitzung(prof);
   const ziel = await login(prof, "Prof@Uni-Test.de", "//boese.example/");
   if (!ziel.includes("/einstellungen?login=ok")) throw new Error(`Weiterleitung ${ziel}`);
