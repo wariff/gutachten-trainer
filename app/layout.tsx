@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { oeffentlicheFaelle } from "@/lib/faelle";
+import { SEITE_URL } from "@/lib/seite";
 import Shell from "./Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SEITE_URL),
   title: "Gutachten-Trainer",
   description: "KI-Korrektur für den juristischen Gutachtenstil",
 };

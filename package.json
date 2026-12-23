@@ -13,7 +13,8 @@
     "normen:import": "node scripts/normen-import.mts",
     "seed:sql": "node scripts/seed-sql.mts",
     "stripe:setup": "node scripts/stripe-setup.mts",
-    "db:migrate": "node scripts/db-migrate.mts"
+    "db:migrate": "node scripts/db-migrate.mts",
+    "blog:entwurf": "esbuild scripts/blog-entwurf.mts --bundle --platform=node --format=esm --packages=external --log-level=warning --outfile=node_modules/.cache/blog-entwurf.mjs && node node_modules/.cache/blog-entwurf.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -21,6 +22,7 @@
     "fast-xml-parser": "^5.12.1",
     "fflate": "^0.8.4",
     "mammoth": "^1.13.0",
+    "marked": "^15.0.12",
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

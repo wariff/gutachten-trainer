@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { artikelListe, datumDE, lesezeit } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  title: "Blog: Gutachtenstil, Prüfungsschemata & Klausurtipps · Gutachten-Trainer",
+  description: "Prüfungsschemata, Gutachtenstil und Klausurtipps für Jurastudium und Staatsexamen – mit passenden Übungsfällen.",
+  alternates: { canonical: "/blog" },
+};
+
+export default function Blog() {
+  const liste = artikelListe();
+  return (
+    <>
+      <header className="seitenkopf">
+        <div className="eyebrow">Blog</div>
+        <h1>Schemata, Stil & Klausurtipps</h1>
+        <p className="lead">Kompakt erklärt für Studium und Examen. Zu jedem Thema gibt es einen passenden Fall zum Üben.</p>
+      </header>
+      <ul className="blog-liste">
+        {liste.map((a) => (
+          <li key={a.slug}>
+            <Link href={`/blog/${a.slug}`} className="blog-karte">
+              <div className="blog-meta">
+                {a.rechtsgebiet} · {datumDE(a.datum)} · {lesezeit(a.inhalt)} Min.
+              </div>
+              <h2>{a.titel}</h2>
+              <p>{a.beschreibung}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
