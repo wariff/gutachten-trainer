@@ -15,6 +15,7 @@ const SEITEN: { href: string; label: string; icon: IconName }[] = [
   { href: "/faelle", label: "Fallbibliothek", icon: "bibliothek" },
   { href: "/profil", label: "Fehlerprofil", icon: "profil" },
   { href: "/leitfaden", label: "Leitfaden", icon: "buch" },
+  { href: "/blog", label: "Blog", icon: "info" },
   { href: "/preise", label: "Preise & Abo", icon: "stern" },
   { href: "/campus", label: "Campus", icon: "uni" },
 ];
@@ -130,7 +131,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
       ? "Eigener Fall"
       : aktiverFall
         ? faelle.find((f) => f.id === aktiverFall)?.titel
-        : SEITEN.find((s) => s.href === pfad)?.label ?? (pfad === "/ueber" ? "Über" : pfad === "/einstellungen" ? "Einstellungen" : "");
+        : SEITEN.find((s) => s.href === pfad || (s.href === "/blog" && pfad.startsWith("/blog/")))?.label ?? (pfad === "/ueber" ? "Über" : pfad === "/einstellungen" ? "Einstellungen" : "");
 
   return (
     <div className={`app ${menuOffen ? "menu-offen" : ""} ${eingeklappt ? "eingeklappt" : ""}`}>
@@ -187,7 +188,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
 
         <div className="nav-gruppe">
           {SEITEN.map((s) => (
-            <Link key={s.href} href={s.href} className={`nav-item ${pfad === s.href ? "an" : ""}`} data-tip={s.label} aria-current={pfad === s.href ? "page" : undefined}>
+            <Link key={s.href} href={s.href} className={`nav-item ${pfad === s.href || (s.href === "/blog" && pfad.startsWith("/blog/")) ? "an" : ""}`} data-tip={s.label} aria-current={pfad === s.href ? "page" : undefined}>
               <Icon name={s.icon} /> <span className="nav-text">{s.label}</span>
               {s.href === "/profil" && profil.__versuche ? <span className="zahl">{profil.__versuche}</span> : null}
             </Link>
