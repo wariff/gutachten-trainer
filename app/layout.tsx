@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { oeffentlicheFaelle } from "@/lib/faelle";
+import Shell from "./Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +11,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de">
-      <body>{children}</body>
+      <head>
+        <meta name="theme-color" content="#ffffff" />
+      </head>
+      <body>
+        <Shell faelle={oeffentlicheFaelle()}>{children}</Shell>
+      </body>
     </html>
   );
 }

@@ -1,0 +1,272 @@
+import { randomUUID } from "node:crypto";
+import { store } from "../db";
+import { fallZugriff } from "../campus";
+import type { Abgabe, DiagnoseDB, FallDB, Musterloesung } from "../db/typen";
+import type { Fehlerkategorie, Korrektur, Randbemerkung } from "../korrektur";
+import { nummeriere } from "../korrektur";
+import { aktualisiere, empfehleFall } from "../lernermodell";
+import { LLMFehler } from "../llm/client";
+import { alsDaten, kuerzeAufWoerter, pruefeKeinGutachten } from "../llm/guard";
+import { notenSpanne } from "../noten";
+import { rechtsgebietVon } from "../wissen/bausteine";
+import { findeFehler } from "../wissen/fehlerkatalog";
+import { RASTER, type RasterId } from "../wissen/raster";
+import { agentLauf } from "./laufen";
+import { SYSTEM_DIAGNOSE, SYSTEM_KRITIKER, SYSTEM_TUTOR } from "./prompts";
+import { EXPERTEN, fachgebietVon, systemExperteLoesung } from "./experten";
+import {
+  DiagnoseSchema, type DiagnoseAusgabe, type Fehlerursache, KritikerSchema, type KritikerMangel, LoeserSchema,
+  type LoeserAusgabe, TutorSchema, type TutorAusgabe, URSACHE_LABEL,
+} from "./schemas";
+import { lernermodellLesen, lernermodellSchreiben, merksatzSuchen, normLookup, skizzeLesen } from "./werkzeuge";
+
+/** Modelle laut Bauplan: Löser/Kritiker Opus, Diagnose/Tutor Sonnet. */
+export const AGENT_MODELLE = {
+  loeser: process.env.AGENT_MODEL_LOESER || "claude-opus-5-5",
+  kritiker: process.env.AGENT_MODEL_KRITIKER || "claude-opus-5-5",
+  diagnose: process.env.AGENT_MODEL_DIAGNOSE || "claude-sonnet-5-5",
+  tutor: process.env.AGENT_MODEL_TUTOR || "claude-sonnet-5-5",
+};
+const MAX_KRITIKER_RUECKGABEN = 2;
+
+export const fallDaten = (f: FallDB) => `${alsDaten("sachverhalt", nummeriere(f.sachverhalt))}\n\n${alsDaten("fallfrage", f.fallfrage)}`;
+export const musterloesungAlsText = (m: LoeserAusgabe) =>
+  m.pruefungspunkte
+    .map((p) => [`${p.gliederung} ${p.titel}`, p.obersatz, p.definition, p.subsumtion, p.ergebnis].filter(Boolean).join("\n"))
+    .join("\n\n") + `\n\nErgebnis: ${m.gesamtergebnis}`;
+
+/* ---------------- Ablauf 1: Musterlösung (Löser ↔ Kritiker), einmal pro Fall ---------------- */
+
+const laufend = new Map<string, Promise<Musterloesung>>();
+
+export async function musterloesungSichern(caseId: string, schluessel: string): Promise<Musterloesung> {
+  const vorhanden = await store().musterloesung(caseId);
+  if (vorhanden) return vorhanden;
+  if (laufend.has(caseId)) return laufend.get(caseId)!;
+  const p = erzeugeMusterloesung(caseId, schluessel).finally(() => laufend.delete(caseId));
+  laufend.set(caseId, p);
+  return p;
+}
+
+async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise<Musterloesung> {
+  const fall = await store().fall(caseId);
+  if (!fall) throw new LLMFehler("Fall nicht gefunden.", 404);
+  const skizze = await store().skizze(caseId);
+  const skizzeText = skizze?.gliederung ?? "Keine geprüfte Lösungsskizze vorhanden – nach Fachwissen lösen, Unsicherheiten zurückhaltend formulieren.";
+
+  const fachgebiet = fachgebietVon(fall);
+  let loesung: LoeserAusgabe | null = null;
+  let maengel: KritikerMangel[] = [];
+  let freigabe = false;
+  let runden = 0;
+
+  for (let r = 0; r <= MAX_KRITIKER_RUECKGABEN; r++) {
+    loesung = await agentLauf({
+      agent: `experte:${fachgebiet}`, schluessel, modell: AGENT_MODELLE.loeser, schema: LoeserSchema, effort: "high", maxTokens: 32000,
+      system: systemExperteLoesung(fachgebiet),
+      nutzer: fallDaten(fall) + (maengel.length
+        ? `\n\nDer Kritiker hat deine vorige Fassung zurückgegeben. Behebe diese Mängel:\n${alsDaten("maengel", maengel.map((m) => `- [${m.art}] ${m.pruefpunkt}: ${m.beschreibung}`).join("\n"))}\n\nVorige Fassung:\n${alsDaten("musterloesung", musterloesungAlsText(loesung!))}`
+        : ""),
+      werkzeuge: [skizzeLesen(caseId), normLookup],
+      maxRunden: 10,
+    });
+    const k = await agentLauf({
+      agent: "kritik", schluessel, modell: AGENT_MODELLE.kritiker, schema: KritikerSchema, effort: "medium", maxTokens: 12000,
+      system: SYSTEM_KRITIKER,
+      nutzer: `${fallDaten(fall)}\n\n${alsDaten("skizze", skizzeText)}\n\n${alsDaten("musterloesung", musterloesungAlsText(loesung))}`,
+      werkzeuge: [normLookup],
+      maxRunden: 6,
+    });
+    runden = r + 1;
+    maengel = k.maengel;
+    if (k.freigabe) {
+      freigabe = true;
+      break;
+    }
+  }
+
+  const m: Musterloesung = {
+    caseId, inhalt: loesung!, kritikerFreigabe: freigabe, kritikerRunden: runden,
+    kritikerMaengel: freigabe ? [] : maengel, version: 1, modell: `${AGENT_MODELLE.loeser} · ${EXPERTEN[fachgebiet].titel}`,
+  };
+  await store().musterloesungSpeichern(m);
+  return m;
+}
+
+/* ---------------- Ablauf 2: Abgabe → Diagnose → Tutor → Lernermodell ---------------- */
+
+export type AbgabeErgebnis = {
+  abgabeId: string;
+  korrektur: Korrektur;
+  fehler: (DiagnoseAusgabe["fehler"][number] & { label: string })[];
+  tutor: TutorAusgabe;
+  musterloesungVerfuegbar: boolean;
+  kritikerFreigabe: boolean;
+  empfehlung: { id: string; titel: string } | null;
+};
+
+const TYP_ZU_KATEGORIE: Record<Fehlerursache, Fehlerkategorie> = {
+  wissensluecke: "definition",
+  problem_nicht_erkannt: "schwerpunkt",
+  denkfehler_subsumtion: "subsumtion",
+  aufbaufehler: "aufbau",
+  formulierungsfehler: "sprache",
+  schwerpunkt_verfehlt: "schwerpunkt",
+};
+
+export async function eigenenFallAnlegen(userId: string, sachverhalt: string, fallfrage: string): Promise<FallDB> {
+  const f: FallDB = {
+    id: `eigen-${randomUUID()}`, titel: "Eigener Sachverhalt", rechtsgebiet: rechtsgebietVon(`${sachverhalt} ${fallfrage}`),
+    rechtsgebietDetail: "Eigener Fall", schwierigkeit: "fortgeschritten", sachverhalt, fallfrage, konzepte: [], ownerId: userId, isPublic: false,
+  };
+  return store().fallAnlegen(f);
+}
+
+export async function abgabeVerarbeiten(o: {
+  userId: string; schluessel: string; caseId: string; gliederung: string; text: string; ocrQuelle?: string | null;
+}): Promise<AbgabeErgebnis> {
+  const s = store();
+  await s.nutzerSichern(o.userId);
+  const fall = await s.fall(o.caseId);
+  if (!fall) throw new LLMFehler("Fall nicht gefunden.", 404);
+  if (!(await fallZugriff(o.userId, fall))) throw new LLMFehler("Kein Zugriff auf diesen Fall.", 403);
+
+  // Erst speichern: Musterlösung zu eigenen Sachverhalten entsteht nur NACH einer Abgabe.
+  const abgabe = await s.abgabeSpeichern({ userId: o.userId, caseId: o.caseId, gliederung: o.gliederung, text: o.text, ocrQuelle: o.ocrQuelle ?? null });
+  const muster = await musterloesungSichern(o.caseId, o.schluessel);
+
+  const diagnose = await agentLauf({
+    agent: "diagnose", schluessel: o.schluessel, modell: AGENT_MODELLE.diagnose, schema: DiagnoseSchema, effort: "medium",
+    system: SYSTEM_DIAGNOSE,
+    nutzer: `${fallDaten(fall)}\n\n${alsDaten("musterloesung", musterloesungAlsText(muster.inhalt))}\n\n${alsDaten("gliederung", o.gliederung)}\n\n${alsDaten("bearbeitung", nummeriere(o.text))}`,
+    werkzeuge: [lernermodellLesen(o.userId)],
+    maxRunden: 3,
+  });
+  const ergebnis = await diagnoseAuswerten({ userId: o.userId, schluessel: o.schluessel, fall, abgabe, diagnose, muster });
+  return ergebnis;
+}
+
+async function diagnoseAuswerten(o: {
+  userId: string; schluessel: string; fall: FallDB; abgabe: Abgabe; diagnose: DiagnoseAusgabe; muster: Musterloesung;
+}): Promise<AbgabeErgebnis> {
+  const s = store();
+  const zeilen = o.abgabe.text.split("\n").length;
+  const fehler = o.diagnose.fehler.slice(0, 12).map((f) => ({
+    ...f,
+    ursache: kuerzeAufWoerter(f.ursache, 40),
+    zeile: f.zeile && f.zeile >= 1 && f.zeile <= zeilen ? f.zeile : null,
+    fehlerId: findeFehler(f.fehlerId ?? undefined) ? f.fehlerId : null,
+    label: URSACHE_LABEL[f.typ],
+  }));
+
+  // Punkte deterministisch im Code.
+  const rohpunkte = {} as Korrektur["rohpunkte"];
+  let summe = 0;
+  for (const r of RASTER) {
+    const e = o.diagnose.rohpunkte[r.id as RasterId];
+    const p = Math.max(0, Math.min(r.max, Math.round(e?.punkte ?? 0)));
+    rohpunkte[r.id] = { punkte: p, begruendung: kuerzeAufWoerter(e?.begruendung ?? "", 30) };
+    summe += p;
+  }
+  const spanne = notenSpanne(summe);
+
+  // Lernermodell aktualisieren (Code, nicht LLM).
+  const alt = await s.lernerKonzepte(o.userId);
+  const fallKonzepte = o.fall.konzepte.length ? o.fall.konzepte : [...new Set(o.muster.inhalt.pruefungspunkte.flatMap((p) => p.konzepte))];
+  for (const k of aktualisiere(alt, fallKonzepte, fehler, o.diagnose.richtig)) await s.lernerKonzeptSetzen(o.userId, k);
+  for (const f of fehler) await s.lernerMusterZaehlen(o.userId, f.typ);
+
+  // Tutor sieht nur Diagnose + Lernermodell, nie die Musterlösung.
+  const tutor = await tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall: o.fall, fehler, staerken: o.diagnose.staerken });
+
+  const diagnoseDB: DiagnoseDB = {
+    submissionId: o.abgabe.id, fehler, richtig: o.diagnose.richtig, rohpunkte, punkteSchaetzung: spanne.mitte,
+    punkteMin: spanne.min, punkteMax: spanne.max, tutorFeedback: tutor, modell: AGENT_MODELLE.diagnose,
+  };
+  await s.diagnoseSpeichern(diagnoseDB);
+
+  const randbemerkungen: Randbemerkung[] = fehler
+    .filter((f) => f.zeile)
+    .map((f) => ({
+      zeile: f.zeile!, kategorie: TYP_ZU_KATEGORIE[f.typ], schwere: f.schwere, fehlerId: f.fehlerId,
+      kommentar: `${f.label}: ${f.ursache}`, vertretbar: false, formulierungsgeruest: null,
+    }));
+  const ohneZeile = fehler.filter((f) => !f.zeile).map((f) => `${f.label}${f.gliederungspunkt ? ` (${f.gliederungspunkt})` : ""}: ${f.ursache}`);
+
+  const naechster = empfehleFall(await s.faelle(), await s.lernerKonzepte(o.userId), [o.fall.id]);
+  return {
+    abgabeId: o.abgabe.id,
+    fehler,
+    tutor,
+    musterloesungVerfuegbar: !o.fall.ownerId,
+    kritikerFreigabe: o.muster.kritikerFreigabe,
+    empfehlung: naechster ? { id: naechster.id, titel: naechster.titel } : null,
+    korrektur: {
+      rohpunkte, rohpunkteSumme: summe, punkte: spanne.mitte, spanne: { min: spanne.min, max: spanne.max },
+      votum: tutor.feedback, staerken: o.diagnose.staerken.slice(0, 3), randbemerkungen, uebersehen: ohneZeile.slice(0, 5),
+      empfehlungen: tutor.merksaetze.slice(0, 3), erwartungshorizontUnsicher: !o.muster.kritikerFreigabe || !o.fall.konzepte.length,
+      methodikModus: false,
+    },
+  };
+}
+
+async function tutorLauf(o: {
+  userId: string; schluessel: string; fall: FallDB; fehler: AbgabeErgebnis["fehler"]; staerken: string[]; verlauf?: { rolle: "ich" | "tutor"; text: string }[]; nachricht?: string;
+}): Promise<TutorAusgabe> {
+  const lernermodell = await lernermodellLesen(o.userId).ausfuehren({});
+  const diagnoseText = [
+    `Stärken: ${o.staerken.join("; ") || "–"}`,
+    ...o.fehler.map((f) => `- [${f.label}, ${f.schwere}${f.konzept ? `, Konzept ${f.konzept}` : ""}${f.zeile ? `, Zeile ${f.zeile}` : ""}] ${f.ursache}`),
+  ].join("\n");
+  const t = await agentLauf({
+    agent: "tutor", schluessel: o.schluessel, modell: AGENT_MODELLE.tutor, schema: TutorSchema, effort: "low", maxTokens: 6000,
+    system: SYSTEM_TUTOR,
+    systemDynamisch: `${alsDaten("diagnose", diagnoseText)}\n\n${alsDaten("lernermodell", lernermodell)}`,
+    nutzer: `${fallDaten(o.fall)}${o.verlauf?.length ? `\n\n${alsDaten("verlauf", o.verlauf.map((v) => `${v.rolle}: ${v.text}`).join("\n"))}` : ""}${o.nachricht ? `\n\n${alsDaten("nachricht", o.nachricht)}` : "\n\nGib dein erstes Feedback zur Abgabe."}`,
+    werkzeuge: [merksatzSuchen, lernermodellSchreiben(o.userId)],
+    maxRunden: 3,
+  });
+  const sauber: TutorAusgabe = {
+    feedback: kuerzeAufWoerter(t.feedback, 120),
+    rueckfragen: t.rueckfragen.slice(0, 2).map((x) => kuerzeAufWoerter(x, 40)),
+    hinweise: t.hinweise.filter((h) => h.stufe >= 1 && h.stufe <= 3).slice(0, 3).map((h) => ({ stufe: h.stufe, text: kuerzeAufWoerter(h.text, 45) })),
+    merksaetze: t.merksaetze.slice(0, 3).map((x) => kuerzeAufWoerter(x, 30)),
+    naechsterFokus: t.naechsterFokus,
+  };
+  pruefeKeinGutachten({ ...sauber, feedback: "" });
+  return sauber;
+}
+
+/** Gespräch mit dem Tutor zu einer Abgabe. */
+export async function tutorGespraech(o: {
+  userId: string; schluessel: string; abgabeId: string; verlauf: { rolle: "ich" | "tutor"; text: string }[]; nachricht: string;
+}) {
+  const s = store();
+  const abgabe = await s.abgabe(o.abgabeId);
+  if (!abgabe || abgabe.userId !== o.userId) throw new LLMFehler("Abgabe nicht gefunden.", 404);
+  const [fall, d] = await Promise.all([s.fall(abgabe.caseId), s.diagnose(abgabe.id)]);
+  if (!fall || !d) throw new LLMFehler("Diagnose fehlt.", 404);
+  const fehler = d.fehler.map((f) => ({ ...f, label: URSACHE_LABEL[f.typ] }));
+  return tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall, fehler, staerken: [], verlauf: o.verlauf.slice(-10), nachricht: o.nachricht });
+}
+
+/** Musterlösung erst nach eigenem Versuch. */
+export async function musterloesungFuerNutzer(userId: string, caseId: string) {
+  const s = store();
+  const fall = await s.fall(caseId);
+  // Eigene Sachverhalte: Musterlösung bleibt intern (sonst Abschreibhilfe für Hausarbeiten).
+  if (!fall || fall.ownerId) throw new LLMFehler("Musterlösungen gibt es nur für Fälle aus der Bibliothek.", 403);
+  if (!(await fallZugriff(userId, fall))) throw new LLMFehler("Kein Zugriff auf diesen Fall.", 403);
+  const abgaben = await s.abgaben(userId, caseId);
+  if (!abgaben.length && !(await s.repAbgeschlossen(userId, caseId))) throw new LLMFehler("Die Musterlösung gibt es erst nach deiner eigenen Abgabe.", 403);
+  const m = await s.musterloesung(caseId);
+  if (!m) throw new LLMFehler("Musterlösung wird noch erstellt.", 409);
+  return { inhalt: m.inhalt, kritikerFreigabe: m.kritikerFreigabe };
+}
+
+export async function lernstand(userId: string) {
+  const s = store();
+  const [konzepte, muster, faelle] = await Promise.all([s.lernerKonzepte(userId), s.lernerMuster(userId), s.faelle()]);
+  const e = empfehleFall(faelle, konzepte);
+  return { konzepte, muster, empfehlung: e ? { id: e.id, titel: e.titel } : null };
+}

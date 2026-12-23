@@ -1,0 +1,126 @@
+import type { LoeserAusgabe, KritikerMangel } from "../agenten/schemas";
+import type { DiagnoseFehler } from "../agenten/schemas";
+import type { RasterId } from "../wissen/raster";
+
+export type Gebiet = "zivil" | "straf" | "oeffentlich";
+
+export type FallDB = {
+  id: string;
+  titel: string;
+  rechtsgebiet: Gebiet;
+  rechtsgebietDetail: string;
+  schwierigkeit: string;
+  sachverhalt: string;
+  fallfrage: string;
+  konzepte: string[];
+  ownerId: string | null;
+  isPublic: boolean;
+  orgId?: string | null;
+};
+
+export type Skizze = { caseId: string; gliederung: string; schwerpunkte: string[]; geprueftVon: string | null; geprueftAm: string | null };
+
+export type Musterloesung = {
+  caseId: string;
+  inhalt: LoeserAusgabe;
+  kritikerFreigabe: boolean;
+  kritikerRunden: number;
+  kritikerMaengel: KritikerMangel[];
+  version: number;
+  modell: string;
+};
+
+export type Abgabe = { id: string; userId: string; caseId: string; gliederung: string; text: string; ocrQuelle: string | null; erstelltAm: string };
+
+export type DiagnoseDB = {
+  submissionId: string;
+  fehler: DiagnoseFehler[];
+  richtig: string[];
+  rohpunkte: Record<RasterId, { punkte: number; begruendung: string }>;
+  punkteSchaetzung: number;
+  punkteMin: number;
+  punkteMax: number;
+  tutorFeedback: unknown;
+  modell: string;
+};
+
+export type LernerKonzept = { conceptId: string; beherrschung: number; letztePruefung: string | null; fehleranzahl: number; notiz: string | null };
+export type LernerMuster = { fehlertyp: string; haeufigkeit: number; letzteBeobachtung: string | null };
+export type Norm = { gesetz: string; paragraph: string; absatz: string; titel: string | null; text: string; stand: string | null };
+
+export type Konto = { userId: string; authId: string | null; email: string | null };
+export type Rolle = "studierende" | "lehrende" | "admin";
+export type Organisation = {
+  id: string; name: string; typ: "uni" | "fh_verwaltung" | "repetitorium" | "sonstige";
+  domains: string[]; plaetze: number; laufzeitEnde: string; stripeCustomerId: string | null;
+};
+export type Mitgliedschaft = { orgId: string; userId: string; rolle: Rolle; beigetretenAm: string };
+export type Einladung = { code: string; orgId: string; rolle: Exclude<Rolle, "admin">; maxNutzungen: number; genutzt: number; ablauf: string | null };
+
+export type Abo = { plan: "free" | "plus" | "examen"; stripeCustomerId: string | null; periodeEnde: string | null; email: string | null };
+
+export type RepNiveau = "grundlagen" | "fortgeschritten" | "examen";
+export type RepPunkt = { titel: string; schwerpunkt: "hoch" | "mittel" | "gering"; status: "offen" | "aktiv" | "erledigt"; versuche: number; hilfen: number; konzepte: string[] };
+export type RepNachricht = { rolle: "repetitor" | "ich"; text: string; zeit: string; bewertung?: string; erklaerung?: string | null };
+export type RepSitzung = {
+  id: string; userId: string; caseId: string; niveau: RepNiveau;
+  punkte: RepPunkt[]; aktuell: number; verlauf: RepNachricht[];
+  abgeschlossen: boolean; selbstkorrekturen: number; erstelltAm: string; aktualisiertAm: string;
+};
+
+export interface Store {
+  repSitzung(id: string): Promise<RepSitzung | null>;
+  repSitzungSpeichern(r: RepSitzung): Promise<void>;
+  repAbgeschlossen(userId: string, caseId: string): Promise<boolean>;
+  // Konto & Sitzungen
+  konto(userId: string): Promise<Konto>;
+  kontoPerEmail(email: string): Promise<Konto | null>;
+  kontoVerknuepfen(userId: string, authId: string | null, email: string): Promise<void>;
+  sitzungAnlegen(tokenHash: string, userId: string, ablauf: string): Promise<void>;
+  sitzungNutzer(tokenHash: string): Promise<string | null>;
+  sitzungLoeschen(tokenHash: string): Promise<void>;
+  // Campus
+  orgAnlegen(o: Omit<Organisation, "id">): Promise<Organisation>;
+  org(id: string): Promise<Organisation | null>;
+  orgsPerDomain(domain: string): Promise<Organisation[]>;
+  mitgliedschaften(userId: string): Promise<Mitgliedschaft[]>;
+  mitglieder(orgId: string): Promise<Mitgliedschaft[]>;
+  mitgliedSetzen(m: Mitgliedschaft): Promise<void>;
+  mitgliedEntfernen(orgId: string, userId: string): Promise<void>;
+  einladungAnlegen(e: Einladung): Promise<void>;
+  einladung(code: string): Promise<Einladung | null>;
+  einladungen(orgId: string): Promise<Einladung[]>;
+  einladungGenutzt(code: string): Promise<void>;
+  orgFaelle(orgId: string): Promise<FallDB[]>;
+  skizzeSpeichern(s: Skizze & { erstelltVon: string | null }): Promise<void>;
+  orgSetzen(id: string, o: Partial<Omit<Organisation, "id">>): Promise<void>;
+  /** Diagnosen aller Abgaben der angegebenen Nutzer:innen (für anonymisierte Kursstatistik). */
+  diagnosenVon(userIds: string[], seit: string): Promise<{ caseId: string; diagnose: DiagnoseDB }[]>;
+  abo(userId: string): Promise<Abo>;
+  aboSetzen(userId: string, a: Partial<Abo>): Promise<void>;
+  nutzerPerStripeKunde(customerId: string): Promise<string | null>;
+  /** true, wenn das Ereignis neu ist (und jetzt als verarbeitet markiert wurde). */
+  stripeEreignisNeu(id: string, typ: string): Promise<boolean>;
+  nutzung(userId: string, monat: string): Promise<Record<string, number>>;
+  nutzungErhoehen(userId: string, monat: string, art: string, menge: number): Promise<number>;
+  art: "supabase" | "speicher";
+  fall(id: string): Promise<FallDB | null>;
+  faelle(): Promise<FallDB[]>;
+  fallAnlegen(f: FallDB): Promise<FallDB>;
+  skizze(caseId: string): Promise<Skizze | null>;
+  musterloesung(caseId: string): Promise<Musterloesung | null>;
+  musterloesungSpeichern(m: Musterloesung): Promise<void>;
+  abgabeSpeichern(a: Omit<Abgabe, "id" | "erstelltAm">): Promise<Abgabe>;
+  abgabe(id: string): Promise<Abgabe | null>;
+  abgaben(userId: string, caseId: string): Promise<Abgabe[]>;
+  diagnoseSpeichern(d: DiagnoseDB): Promise<void>;
+  diagnose(submissionId: string): Promise<DiagnoseDB | null>;
+  lernerKonzepte(userId: string): Promise<LernerKonzept[]>;
+  lernerKonzeptSetzen(userId: string, k: LernerKonzept): Promise<void>;
+  lernerMuster(userId: string): Promise<LernerMuster[]>;
+  lernerMusterZaehlen(userId: string, fehlertyp: string): Promise<void>;
+  nutzerSichern(userId: string): Promise<void>;
+  apiKeySetzen(userId: string, hash: string): Promise<void>;
+  nutzerPerApiKey(hash: string): Promise<string | null>;
+  normen(gesetz: string, paragraph: string): Promise<Norm[]>;
+}

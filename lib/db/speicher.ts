@@ -1,0 +1,114 @@
+import { randomUUID } from "node:crypto";
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import path from "node:path";
+import { bibliothek, bibliotheksFall, bibliotheksSkizze } from "./bibliothek";
+import type { RepSitzung, Abgabe, Abo, DiagnoseDB, Einladung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, Skizze, Store } from "./typen";
+
+/** In-Memory-Speicher für Entwicklung und Tests (ohne Supabase). Daten gehen beim Neustart verloren. */
+export function speicherStore(): Store {
+  const eigeneFaelle = new Map<string, FallDB>();
+  const loesungen = new Map<string, Musterloesung>();
+  const abgaben = new Map<string, Abgabe>();
+  const diagnosen = new Map<string, DiagnoseDB>();
+  const konzepte = new Map<string, Map<string, LernerKonzept>>();
+  const muster = new Map<string, Map<string, LernerMuster>>();
+  const nutzer = new Set<string>();
+  const keys = new Map<string, string>();
+  let normCache: Norm[] | null = null;
+  const abos = new Map<string, Abo>();
+  const ereignisse = new Set<string>();
+  const zaehler = new Map<string, number>();
+  const konten = new Map<string, Konto>();
+  const sitzungen = new Map<string, { userId: string; ablauf: string }>();
+  const orgs = new Map<string, Organisation>();
+  const mitglieder = new Map<string, Mitgliedschaft>(); // key org|user
+  const einladungen = new Map<string, Einladung>();
+  const skizzen = new Map<string, Skizze>();
+  const repSitzungen = new Map<string, RepSitzung>();
+
+  const ladeNormen = (): Norm[] => {
+    if (normCache) return normCache;
+    const dir = path.join(process.cwd(), "data", "normen");
+    normCache = existsSync(dir)
+      ? readdirSync(dir).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Norm[])
+      : [];
+    return normCache;
+  };
+
+  return {
+    art: "speicher",
+    async repSitzung(id) { const r = repSitzungen.get(id); return r ? structuredClone(r) : null; },
+    async repSitzungSpeichern(r) { repSitzungen.set(r.id, structuredClone(r)); },
+    async repAbgeschlossen(u, c) { return [...repSitzungen.values()].some((r) => r.userId === u && r.caseId === c && r.abgeschlossen); },
+    async abo(u) { return abos.get(u) ?? { plan: "free", stripeCustomerId: null, periodeEnde: null, email: null }; },
+    async aboSetzen(u, a) { abos.set(u, { ...(await this.abo(u)), ...a }); },
+    async nutzerPerStripeKunde(c) { for (const [u, a] of abos) if (a.stripeCustomerId === c) return u; return null; },
+    async stripeEreignisNeu(id) { if (ereignisse.has(id)) return false; ereignisse.add(id); return true; },
+    async nutzung(u, m) {
+      const r: Record<string, number> = {};
+      for (const [k, v] of zaehler) { const [uu, mm, art] = k.split("|"); if (uu === u && mm === m) r[art] = v; }
+      return r;
+    },
+    async nutzungErhoehen(u, m, art, menge) { const k = `${u}|${m}|${art}`; const n = (zaehler.get(k) ?? 0) + menge; zaehler.set(k, n); return n; },
+    async fall(id) { return bibliotheksFall(id) ?? eigeneFaelle.get(id) ?? null; },
+    async konto(u) { return konten.get(u) ?? { userId: u, authId: null, email: null }; },
+    async kontoPerEmail(e) { for (const k of konten.values()) if (k.email === e.toLowerCase()) return k; return null; },
+    async kontoVerknuepfen(u, authId, email) { konten.set(u, { userId: u, authId, email: email.toLowerCase() }); },
+    async sitzungAnlegen(h, u, ablauf) { sitzungen.set(h, { userId: u, ablauf }); },
+    async sitzungNutzer(h) { const s = sitzungen.get(h); return s && s.ablauf > new Date().toISOString() ? s.userId : null; },
+    async sitzungLoeschen(h) { sitzungen.delete(h); },
+    async orgAnlegen(o) { const neu = { ...o, id: randomUUID() }; orgs.set(neu.id, neu); return neu; },
+    async org(id) { return orgs.get(id) ?? null; },
+    async orgsPerDomain(d) { return [...orgs.values()].filter((o) => o.domains.includes(d.toLowerCase())); },
+    async orgSetzen(id, o) { const alt = orgs.get(id); if (alt) orgs.set(id, { ...alt, ...o }); },
+    async mitgliedschaften(u) { return [...mitglieder.values()].filter((m) => m.userId === u); },
+    async mitglieder(o) { return [...mitglieder.values()].filter((m) => m.orgId === o); },
+    async mitgliedSetzen(m) { mitglieder.set(`${m.orgId}|${m.userId}`, m); },
+    async mitgliedEntfernen(o, u) { mitglieder.delete(`${o}|${u}`); },
+    async einladungAnlegen(e) { einladungen.set(e.code, e); },
+    async einladung(c) { return einladungen.get(c) ?? null; },
+    async einladungen(o) { return [...einladungen.values()].filter((e) => e.orgId === o); },
+    async einladungGenutzt(c) { const e = einladungen.get(c); if (e) e.genutzt++; },
+    async orgFaelle(o) { return [...eigeneFaelle.values()].filter((f) => f.orgId === o); },
+    async skizzeSpeichern(s) { skizzen.set(s.caseId, { caseId: s.caseId, gliederung: s.gliederung, schwerpunkte: s.schwerpunkte, geprueftVon: s.geprueftVon, geprueftAm: s.geprueftAm }); },
+    async diagnosenVon(ids, seit) {
+      const set = new Set(ids);
+      return [...abgaben.values()]
+        .filter((a) => set.has(a.userId) && a.erstelltAm >= seit && diagnosen.has(a.id))
+        .map((a) => ({ caseId: a.caseId, diagnose: diagnosen.get(a.id)! }));
+    },
+    async faelle() { return bibliothek(); },
+    async fallAnlegen(f) { eigeneFaelle.set(f.id, f); return f; },
+    async skizze(id) { return bibliotheksSkizze(id) ?? skizzen.get(id) ?? null; },
+    async musterloesung(id) { return loesungen.get(id) ?? null; },
+    async musterloesungSpeichern(m) { loesungen.set(m.caseId, m); },
+    async abgabeSpeichern(a) {
+      const neu = { ...a, id: randomUUID(), erstelltAm: new Date().toISOString() };
+      abgaben.set(neu.id, neu);
+      return neu;
+    },
+    async abgabe(id) { return abgaben.get(id) ?? null; },
+    async abgaben(u, c) { return [...abgaben.values()].filter((a) => a.userId === u && a.caseId === c); },
+    async diagnoseSpeichern(d) { diagnosen.set(d.submissionId, d); },
+    async diagnose(id) { return diagnosen.get(id) ?? null; },
+    async lernerKonzepte(u) { return [...(konzepte.get(u)?.values() ?? [])]; },
+    async lernerKonzeptSetzen(u, k) {
+      if (!konzepte.has(u)) konzepte.set(u, new Map());
+      konzepte.get(u)!.set(k.conceptId, k);
+    },
+    async lernerMuster(u) { return [...(muster.get(u)?.values() ?? [])]; },
+    async lernerMusterZaehlen(u, typ) {
+      if (!muster.has(u)) muster.set(u, new Map());
+      const m = muster.get(u)!;
+      const alt = m.get(typ);
+      m.set(typ, { fehlertyp: typ, haeufigkeit: (alt?.haeufigkeit ?? 0) + 1, letzteBeobachtung: new Date().toISOString() });
+    },
+    async nutzerSichern(u) { nutzer.add(u); },
+    async apiKeySetzen(u, h) { for (const [k, v] of keys) if (v === u) keys.delete(k); keys.set(h, u); },
+    async nutzerPerApiKey(h) { return keys.get(h) ?? null; },
+    async normen(g, p) {
+      const gesetz = g.toUpperCase();
+      return ladeNormen().filter((n) => n.gesetz.toUpperCase() === gesetz && n.paragraph === p);
+    },
+  };
+}
