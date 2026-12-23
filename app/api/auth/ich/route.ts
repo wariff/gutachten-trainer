@@ -8,9 +8,9 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const id = await aktuelleNutzerId();
-  if (!id) return NextResponse.json({ angemeldet: false, email: null, plan: "free", campus: [] });
+  if (!id) return NextResponse.json({ angemeldet: false, email: null, plan: "free", campus: [], passwortMoeglich: false });
   const s = store();
   const [konto, plan, ms] = await Promise.all([s.konto(id), effektiverPlan(id), s.mitgliedschaften(id)]);
   const campus = await Promise.all(ms.map(async (m) => ({ orgId: m.orgId, name: (await s.org(m.orgId))?.name ?? "", rolle: m.rolle })));
-  return NextResponse.json({ angemeldet: !!konto.email, email: konto.email, plan, campus });
+  return NextResponse.json({ angemeldet: !!konto.email, email: konto.email, plan, campus, passwortMoeglich: !!konto.authId });
 }
