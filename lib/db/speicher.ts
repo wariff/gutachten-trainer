@@ -17,6 +17,7 @@ export function speicherStore(): Store {
   let normCache: Norm[] | null = null;
   const protokollListe: QualitaetEintrag[] = [];
   const daten = new Map<string, Map<string, { wert: unknown; t: string }>>();
+  const besuchTage = new Map<string, { kennungen: Set<string>; aufrufe: number; seiten: Map<string, number> }>();
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
   const zaehler = new Map<string, number>();
@@ -121,6 +122,19 @@ export function speicherStore(): Store {
     },
     async protokollieren(e) { protokollListe.unshift({ ...e, id: crypto.randomUUID(), erstelltAm: new Date().toISOString() }); protokollListe.splice(500); },
     async protokoll(limit) { return protokollListe.slice(0, limit); },
+    async besuchZaehlen(tag, kennung, pfad) {
+      const t = besuchTage.get(tag) ?? { kennungen: new Set<string>(), aufrufe: 0, seiten: new Map<string, number>() };
+      t.kennungen.add(kennung); t.aufrufe++; t.seiten.set(pfad, (t.seiten.get(pfad) ?? 0) + 1);
+      besuchTage.set(tag, t);
+    },
+    async besuche(tageAb, seitenAb) {
+      const summe = new Map<string, number>();
+      for (const [tag, t] of besuchTage) if (tag >= seitenAb) for (const [p, n] of t.seiten) summe.set(p, (summe.get(p) ?? 0) + n);
+      return {
+        tage: [...besuchTage].filter(([tag]) => tag >= tageAb).map(([tag, t]) => ({ tag, besucher: t.kennungen.size, aufrufe: t.aufrufe })),
+        seiten: [...summe].map(([pfad, aufrufe]) => ({ pfad, aufrufe })),
+      };
+    },
     async normen(g, p) {
       const gesetz = g.toUpperCase();
       return ladeNormen().filter((n) => n.gesetz.toUpperCase() === gesetz && n.paragraph === p);
