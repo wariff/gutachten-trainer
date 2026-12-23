@@ -848,3 +848,61 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .vorschau-inhalt { background: rgba(255, 255, 255, 0.94); }
 }
 .aufpreis { margin: 4px 0 10px; font-size: 0.85rem; color: #2f7d4f; font-weight: 600; }
+
+/* ── Liquid Glass: Buttons ─────────────────────────────────────────────
+   Durchscheinend mit Hintergrund-Unschärfe, Lichtkante oben, Glanz und weichem Schatten. */
+.primaer, .sekundaer, .chip, .google-knopf, .upsell-umschalter button {
+  position: relative; isolation: isolate; overflow: hidden;
+  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  transition: transform 0.18s cubic-bezier(.2,.8,.2,1), box-shadow 0.18s, background-color 0.18s, border-color 0.18s, filter 0.18s;
+}
+/* Glanz: weiche Spiegelung in der oberen Hälfte */
+.primaer::before, .sekundaer::before, .chip::before, .google-knopf::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.08) 46%, rgba(255,255,255,0) 52%, rgba(255,255,255,0.06) 100%);
+}
+.primaer {
+  background: linear-gradient(180deg, rgba(48, 55, 88, 0.96) 0%, rgba(29, 33, 51, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(0,0,0,0.3), 0 1px 2px rgba(29,33,51,0.2), 0 6px 16px -6px rgba(29,33,51,0.4);
+}
+.primaer::before { background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0) 52%); }
+.primaer:not(:disabled):hover {
+  background: linear-gradient(180deg, rgba(56, 64, 102, 0.97) 0%, rgba(33, 38, 60, 0.98) 100%);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.3), 0 2px 4px rgba(29,33,51,0.2), 0 10px 22px -8px rgba(29,33,51,0.45);
+}
+.primaer:not(:disabled):active { transform: translateY(0) scale(0.98); filter: brightness(0.96); }
+.sekundaer, .chip, .google-knopf {
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(35, 41, 65, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 0 0 1px rgba(255,255,255,0.35), 0 1px 2px rgba(35,41,65,0.06), 0 6px 18px -8px rgba(35,41,65,0.22);
+}
+.sekundaer:hover, .chip:hover, .google-knopf:hover {
+  background-color: rgba(255, 255, 255, 0.75); border-color: rgba(35, 41, 65, 0.2); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,0.5), 0 2px 4px rgba(35,41,65,0.08), 0 12px 26px -10px rgba(35,41,65,0.3);
+}
+.sekundaer:active, .chip:active, .google-knopf:active { transform: translateY(0) scale(0.98); }
+.sekundaer.gefahr:hover { border-color: rgba(178, 59, 59, 0.45); }
+.chip.an {
+  background: linear-gradient(180deg, rgba(48, 55, 88, 0.96) 0%, rgba(29, 33, 51, 0.98) 100%);
+  border-color: rgba(255,255,255,0.22); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 16px -6px rgba(29,33,51,0.45);
+}
+.upsell-umschalter, .intervall { -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); }
+.upsell-umschalter { background: rgba(244, 245, 249, 0.6); box-shadow: inset 0 1px 2px rgba(35,41,65,0.08); }
+.upsell-umschalter button.an { background: rgba(255,255,255,0.8); box-shadow: inset 0 1px 0 #fff, 0 2px 8px -2px rgba(35,41,65,0.25); }
+.primaer:disabled, .sekundaer:disabled { box-shadow: none; transform: none; filter: saturate(0.6); }
+.primaer:focus-visible, .sekundaer:focus-visible, .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Wer Transparenz oder Bewegung reduziert, bekommt die ruhige Variante. */
+@media (prefers-reduced-transparency: reduce) {
+  .primaer, .sekundaer, .chip, .google-knopf, .upsell-umschalter button, .upsell-umschalter, .intervall { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .primaer { background: var(--navy); }
+  .sekundaer, .chip, .google-knopf { background-color: #fff; }
+  .primaer::before, .sekundaer::before, .chip::before, .google-knopf::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primaer, .sekundaer, .chip, .google-knopf { transition: none; }
+  .primaer:not(:disabled):hover, .sekundaer:hover, .chip:hover, .google-knopf:hover { transform: none; }
+}
