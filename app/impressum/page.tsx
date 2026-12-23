@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { seiteMeta } from "@/lib/seite";
 import { BETREIBER as B } from "@/lib/betreiber";
 import RechtsSeite from "../RechtsSeite";
 
-export const metadata: Metadata = { title: "Impressum · Gutachten-Trainer" };
+export const metadata: Metadata = seiteMeta(
+  "Impressum · Gutachten-Trainer",
+  "Impressum und Anbieterkennzeichnung des Gutachten-Trainers.",
+  "/impressum"
+);
 
 export default function Impressum() {
   return (

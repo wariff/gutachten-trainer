@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { seiteMeta } from "@/lib/seite";
 import { BETREIBER as B } from "@/lib/betreiber";
 import RechtsSeite from "../RechtsSeite";
 
-export const metadata: Metadata = { title: "Datenschutz · Gutachten-Trainer" };
+export const metadata: Metadata = seiteMeta(
+  "Datenschutz · Gutachten-Trainer",
+  "Datenschutzerklärung des Gutachten-Trainers: welche Daten wir verarbeiten, wozu und wie lange.",
+  "/datenschutz"
+);
 
 export default function Datenschutz() {
   return (

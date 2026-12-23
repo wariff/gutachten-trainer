@@ -48,7 +48,7 @@ export default function Preise() {
       <header className="seitenkopf">
         <div className="eyebrow">Preise</div>
         <h1>Weniger als eine korrigierte Übungsklausur im Rep.</h1>
-        <p className="lead">Sofortiges Feedback, so oft du willst – statt Wochen auf eine Korrektur zu warten. Monatlich kündbar.</p>
+        <p className="lead">Feedback in Minuten, statt wochenlang auf eine Korrektur zu warten. Kostenlos starten, Monatsabos jederzeit zum Monatsende kündbar.</p>
         {abgebrochen && <p className="hinweis abstand-oben">Bezahlung abgebrochen – es wurde nichts berechnet.</p>}
       </header>
 

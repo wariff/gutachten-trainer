@@ -95,6 +95,6 @@ export const wissenSuchen: Werkzeug = {
   eingabe: { stichwort: { type: "string", description: "Stichwort, z. B. 'obersatz', 'kaufvertrag zugang', 'notwehr gebotenheit'" } },
   async ausfuehren(e) {
     const t = wissenFinden(String(e.stichwort ?? ""));
-    return t.length ? t.map((x) => `[${x.thema}] ${x.text} (Quelle: ${x.quelle.titel}, ${x.quelle.url})`).join("\n") : "Kein Eintrag gefunden.";
+    return t.length ? t.map((x) => `[${x.thema}] ${x.text} (Quelle: ${x.quelle.titel}${x.lizenz ? `, ${x.lizenz}` : ""}, ${x.quelle.url})`).join("\n") : "Kein Eintrag gefunden.";
   },
 };

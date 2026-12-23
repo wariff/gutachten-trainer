@@ -55,7 +55,15 @@ export default function Campus() {
     laden();
   }
 
-  if (!ich || !kurse) return <p className="hint">Lädt …</p>;
+  if (!ich || !kurse)
+    return (
+      <header className="seitenkopf">
+        <div className="eyebrow">Campus</div>
+        <h1>Campus-Lizenz deiner Hochschule</h1>
+        <p className="lead">Fakultäten und Lehrstühle stellen ihren Studierenden den Gutachten-Trainer im vollen Umfang zur Verfügung – mit eigenen Kursfällen und anonymisierten Statistiken.</p>
+        <p className="hint">Lädt …</p>
+      </header>
+    );
   const weiter = `/campus${code ? `?code=${encodeURIComponent(code)}` : ""}`;
 
   return (
