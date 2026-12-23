@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { gebiet, unterGebiet } from "@/lib/format";
 import { hatEntwurf, KEYS, lese, schreibe, useLernstand } from "@/lib/speicher";
 import { abgleich, syncStarten } from "@/lib/sync";
 import Icon, { IconName } from "./Icon";
+import UpsellFenster from "./UpsellFenster";
 import Logo from "./Logo";
 
 const SEITEN: { href: string; label: string; icon: IconName }[] = [
@@ -31,7 +32,25 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
   const [zu, setZu] = useState<Record<string, boolean>>({});
   const [entwuerfe, setEntwuerfe] = useState<Record<string, boolean>>({});
   const sucheRef = useRef<HTMLInputElement>(null);
-  const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null } | null>(null);
+  const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null; plan?: string } | null>(null);
+  const [upsell, setUpsell] = useState(false);
+  const schliesseUpsell = useCallback(() => setUpsell(false), []);
+  // Nach jedem Login im Free-Plan: Upgrade-Angebot (einmal pro Login; Parameter danach entfernen).
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get("login") !== "ok") return;
+    fetch("/api/auth/ich")
+      .then((r) => r.json())
+      .then((d: { angemeldet: boolean; plan?: string }) => {
+        if (d.angemeldet && d.plan === "free") setUpsell(true);
+      })
+      .catch(() => {})
+      .finally(() => {
+        p.delete("login");
+        const q = p.toString();
+        window.history.replaceState(null, "", window.location.pathname + (q ? `?${q}` : "") + window.location.hash);
+      });
+  }, [pfad]);
   // Lernstand mit dem Konto abgleichen (geräteübergreifend); nach dem Login sofort.
   useEffect(() => syncStarten(), []);
   useEffect(() => {
@@ -143,6 +162,7 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
 
   return (
     <div className={`app ${menuOffen ? "menu-offen" : ""} ${eingeklappt ? "eingeklappt" : ""}`}>
+      {upsell && <UpsellFenster onSchliessen={schliesseUpsell} />}
       <div className="topbar">
         <button className="burger" aria-label={menuOffen ? "Menü schließen" : "Menü öffnen"} aria-expanded={menuOffen} onClick={() => setMenuOffen(!menuOffen)}>
           <span />
