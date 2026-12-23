@@ -4,25 +4,26 @@
 @font-face { font-family: "EB Garamond"; font-weight: 500; font-display: swap; src: url("/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; font-display: swap; src: url("/fonts/eb-garamond-latin-500-italic.woff2") format("woff2"); }
 
-/* Valtix-inspiriert, aber weiß: Navy-Tinte, Gold als seltener Akzent, feine Haarlinien. */
+/* Klar & modern: Weiß und kühles Grau, ein kräftiges Blau als einziger Akzent. */
 :root {
   --bg: #ffffff;
-  --side: #fcfcfd;
-  --sunk: #f6f7f9;
-  --ink: #232941;
-  --ink-soft: #565d73;
-  --muted: #8a8fa3;
-  --navy: #232941;
-  --navy-soft: #eef0f5;
-  --gold: #a6813f;
-  --gold-soft: #f7f1e6;
-  --hair: rgba(35, 41, 65, 0.1);
-  --hair-strong: rgba(35, 41, 65, 0.18);
-  --mark: #fdf6e6;
-  --rot: #a32c2c;
-  --rot-soft: #fbf0f0;
-  --gruen: #0a7a0a;
-  --gruen-soft: #eef7ee;
+  --side: #f8fafc;
+  --sunk: #f1f5f9;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --muted: #64748b;
+  /* --navy = Hauptfarbe (Buttons, aktive Elemente), --gold = Akzent (Auszeichnungen, Fortschritt) – beide Blau */
+  --navy: #2563eb;
+  --navy-soft: #eff6ff;
+  --gold: #2563eb;
+  --gold-soft: #eff6ff;
+  --hair: rgba(15, 23, 42, 0.08);
+  --hair-strong: rgba(15, 23, 42, 0.16);
+  --mark: #eff6ff;
+  --rot: #dc2626;
+  --rot-soft: #fef2f2;
+  --gruen: #16a34a;
+  --gruen-soft: #f0fdf4;
   --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "EB Garamond", Georgia, serif;
   --r-sm: 8px;
@@ -126,7 +127,7 @@ kbd {
 .punkt { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--hair-strong); transition: transform 0.2s; }
 .nav-item:hover .punkt { transform: scale(1.3); }
 .punkt.gut { background: var(--gruen); border-color: var(--gruen); }
-.punkt.mittel { background: var(--gold); border-color: var(--gold); }
+.punkt.mittel { background: var(--orange); border-color: var(--orange); }
 .punkt.entwurf { border-color: var(--gold); border-style: dashed; }
 .icon { flex: none; }
 .nav-fuss { margin-top: auto; padding: 0; font-size: 0.74rem; color: var(--muted); line-height: 1.5; display: flex; flex-direction: column; gap: 8px; }
@@ -217,7 +218,7 @@ textarea:focus, input:focus { outline: none; border-color: var(--navy); box-shad
   background: var(--navy); color: #fff; border-radius: 999px; padding: 11px 24px;
   font-weight: 500; font-size: 0.92rem; transition: background 0.15s, transform 0.1s;
 }
-.primaer:not(:disabled):hover { background: #171b2c; }
+.primaer:not(:disabled):hover { background: #1d4ed8; }
 .primaer:not(:disabled):active { transform: translateY(1px); }
 .fehler { margin-top: 14px; color: var(--rot); background: var(--rot-soft); padding: 10px 14px; border-radius: var(--r-sm); font-size: 0.9rem; }
 .spinner { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: drehen 0.8s linear infinite; }
@@ -313,8 +314,8 @@ textarea:focus, input:focus { outline: none; border-color: var(--navy); box-shad
     position: fixed; z-index: 40; left: 0; top: 0; width: min(84vw, 300px);
     transform: translateX(-100%); transition: transform 0.25s ease, box-shadow 0.25s; background: #fff;
   }
-  .menu-offen .seitenleiste { transform: none; box-shadow: 0 0 40px rgba(35, 41, 65, 0.12); }
-  .schleier { position: fixed; inset: 0; z-index: 30; background: rgba(35, 41, 65, 0.2); }
+  .menu-offen .seitenleiste { transform: none; box-shadow: 0 0 40px rgba(15, 23, 42, 0.12); }
+  .schleier { position: fixed; inset: 0; z-index: 30; background: rgba(15, 23, 42, 0.2); }
   .menu-offen .schleier { display: block; }
   .nav-item.an::before { display: none; }
   .app.eingeklappt { grid-template-columns: 1fr; }
@@ -379,10 +380,10 @@ a.primaer { align-self: flex-start; }
   border: 1px solid var(--hair); border-radius: var(--r-md); background: #fff;
   transition: border-color 0.15s, box-shadow 0.2s, transform 0.2s;
 }
-.kachel:hover { border-color: var(--hair-strong); box-shadow: 0 10px 30px rgba(35, 41, 65, 0.07); transform: translateY(-2px); }
+.kachel:hover { border-color: var(--hair-strong); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07); transform: translateY(-2px); }
 .kachel strong { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2; }
 .kachel.gross { background: var(--navy); border-color: var(--navy); color: #fff; }
-.kachel.gross .label { color: #d8c194; }
+.kachel.gross .label { color: #bfdbfe; }
 .kachel.gross .kachel-meta { color: rgba(255, 255, 255, 0.7); }
 .kachel-meta { font-size: 0.84rem; color: var(--muted); margin-top: auto; }
 .kachel-pfeil { position: absolute; right: 22px; top: 20px; color: var(--gold); transition: transform 0.2s; }
@@ -413,7 +414,7 @@ a.primaer { align-self: flex-start; }
   display: flex; flex-direction: column; gap: 4px; padding: 20px 22px; border: 1px solid var(--hair);
   border-radius: var(--r-md); background: #fff; transition: border-color 0.15s, box-shadow 0.2s, transform 0.2s;
 }
-.fallkarte:hover { border-color: var(--hair-strong); box-shadow: 0 10px 30px rgba(35, 41, 65, 0.07); transform: translateY(-2px); }
+.fallkarte:hover { border-color: var(--hair-strong); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07); transform: translateY(-2px); }
 .fallkarte strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.2; margin-top: 6px; }
 .fk-kopf { display: flex; justify-content: space-between; align-items: center; }
 .fk-unter { font-size: 0.8rem; color: var(--gold); }
@@ -422,7 +423,7 @@ a.primaer { align-self: flex-start; }
 .fk-fuss .kachel-pfeil { top: 14px; right: 0; }
 .status { font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--sunk); color: var(--muted); }
 .status.gut { background: var(--gruen-soft); color: var(--gruen); }
-.status.mittel { background: var(--gold-soft); color: var(--gold); }
+.status.mittel { background: var(--orange-soft); color: var(--orange); }
 .status.entwurf { background: #fff; border: 1px dashed var(--gold); color: var(--gold); }
 .fallkarte.eigen { border-style: dashed; background: var(--side); }
 
@@ -481,7 +482,7 @@ a.primaer { align-self: flex-start; }
 .modus-zeile .textlink { margin: 0 0 0 auto; }
 
 /* Schweregrad-Farben: rot gravierend, orange mittel, grau gering, grün positiv */
-:root { --orange: #b25e09; --orange-soft: #fdf1e3; --grau-soft: #f3f4f6; }
+:root { --orange: #d97706; --orange-soft: #fffbeb; --grau-soft: #f1f5f9; }
 .schwere-leiste { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
 .tag { font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
 .tag.gravierend { background: var(--rot-soft); color: var(--rot); }
@@ -578,7 +579,7 @@ a.primaer { align-self: flex-start; }
   display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 22px 24px; border: 1px solid var(--hair);
   border-radius: var(--r-md); background: #fff; transition: all 0.2s;
 }
-.modus-karte:not(:disabled):hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(35, 41, 65, 0.07); }
+.modus-karte:not(:disabled):hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07); }
 .modus-karte strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
 .modus-karte span:last-child { color: var(--ink-soft); font-size: 0.9rem; }
 .modus-karte .label { color: var(--gold); }
@@ -634,7 +635,7 @@ a.primaer { align-self: flex-start; }
 .konzepte li { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
 .konzepte .raster-kopf span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.82rem; }
 .balken.niedrig span { background: var(--rot); }
-.balken.mittel span { background: var(--gold); }
+.balken.mittel span { background: var(--orange); }
 .balken.hoch span { background: var(--gruen); }
 .schluessel { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 .schluessel code { font-size: 0.82rem; padding: 6px 10px; background: var(--sunk); border-radius: 6px; word-break: break-all; }
@@ -647,10 +648,10 @@ a.primaer { align-self: flex-start; }
 /* ---------- Preise & Abo ---------- */
 .intervall { display: flex; gap: 6px; margin-bottom: 20px; }
 .spar { font-size: 0.72rem; margin-left: 4px; color: var(--gold); font-weight: 600; }
-.chip.an .spar { color: #e6cf9c; }
+.chip.an .spar { color: #bfdbfe; }
 .preise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
 .preiskarte { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px; border: 1px solid var(--hair); border-radius: var(--r-md); background: #fff; }
-.preiskarte.hervor { border-color: var(--navy); box-shadow: 0 14px 40px rgba(35, 41, 65, 0.1); }
+.preiskarte.hervor { border-color: var(--navy); box-shadow: 0 14px 40px rgba(15, 23, 42, 0.1); }
 .preiskarte .empfohlen { color: var(--gold); }
 .preiskarte h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; }
 .preis strong { font-family: var(--serif); font-size: 2.4rem; font-weight: 500; line-height: 1; display: block; }
@@ -785,45 +786,45 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .oder::before, .oder::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 .anmelde-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--side); border: 1px solid var(--hair); }
 .anmelde-tabs button { flex: 1; padding: 8px 10px; border-radius: 999px; font-size: 0.88rem; color: var(--ink-soft); }
-.anmelde-tabs button.an { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(35, 41, 65, 0.12); font-weight: 600; }
+.anmelde-tabs button.an { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); font-weight: 600; }
 .passwort-feld { position: relative; display: block; }
 .passwort-feld input { padding-right: 96px; }
 .passwort-feld .textlink { position: absolute; right: 12px; top: 50%; transform: translateY(calc(-50% + 3px)); margin: 0; font-size: 0.84rem; }
 .anmelde-form > .textlink { align-self: flex-start; font-size: 0.88rem; }
-.einstellung.hervor { border: 1px solid var(--gold); border-radius: var(--r-md); padding: 20px; background: #fffdf8; }
+.einstellung.hervor { border: 1px solid var(--gold); border-radius: var(--r-md); padding: 20px; background: #f8fbff; }
 .passwort-zeile { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 10px; }
 .passwort-zeile label { flex: 1 1 220px; }
 
 /* Upgrade-Angebot nach dem Login (Free-Plan) */
-.upsell-schleier { position: fixed; inset: 0; z-index: 100; background: rgba(29, 33, 51, 0.45); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; overflow-y: auto; animation: upsell-ein 0.2s ease; }
-.upsell { position: relative; width: min(680px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: #fff; border-radius: 20px; padding: 36px 36px 24px; box-shadow: 0 24px 80px rgba(29, 33, 51, 0.28); }
+.upsell-schleier { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; overflow-y: auto; animation: upsell-ein 0.2s ease; }
+.upsell { position: relative; width: min(680px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: #fff; border-radius: 20px; padding: 36px 36px 24px; box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28); }
 .upsell h2 { font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 2rem; line-height: 1.15; margin: 6px 0 12px; color: var(--ink); }
 .upsell-lead { color: var(--ink-soft); line-height: 1.6; margin: 0 0 18px; }
 .upsell-zu { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; font-size: 1.6rem; color: var(--muted); border-radius: 999px; }
 .upsell-zu:hover { background: var(--side); color: var(--ink); }
-.upsell-nutzung { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; font-size: 0.86rem; color: var(--ink-soft); padding: 12px 14px; background: #fff7ea; border: 1px solid #f0dcb4; border-radius: 12px; margin-bottom: 18px; }
-.upsell-nutzung .balken { height: 6px; background: #f0e3cb; border-radius: 6px; overflow: hidden; }
+.upsell-nutzung { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; font-size: 0.86rem; color: var(--ink-soft); padding: 12px 14px; background: var(--navy-soft); border: 1px solid #bfdbfe; border-radius: 12px; margin-bottom: 18px; }
+.upsell-nutzung .balken { height: 6px; background: #dbeafe; border-radius: 6px; overflow: hidden; }
 .upsell-nutzung .balken span { display: block; height: 100%; background: var(--gold); }
 .upsell-vergleich { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 20px; }
 .upsell-vergleich th, .upsell-vergleich td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--hair); }
 .upsell-vergleich th[scope="row"] { text-align: left; font-weight: 400; color: var(--ink-soft); }
 .upsell-vergleich thead th { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-.upsell-vergleich .hervor { background: var(--navy-soft, #eef0f6); font-weight: 600; color: var(--ink); }
+.upsell-vergleich .hervor { background: var(--navy-soft); font-weight: 600; color: var(--ink); }
 .upsell-umschalter { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--side); border: 1px solid var(--hair); width: fit-content; margin: 0 auto 16px; }
 .upsell-umschalter button { padding: 8px 16px; border-radius: 999px; font-size: 0.88rem; color: var(--ink-soft); }
-.upsell-umschalter button.an { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(35, 41, 65, 0.12); }
-.upsell-spar { color: #2f7d4f; font-weight: 600; margin-left: 4px; font-size: 0.8rem; }
+.upsell-umschalter button.an { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+.upsell-spar { color: var(--gruen); font-weight: 600; margin-left: 4px; font-size: 0.8rem; }
 .upsell-plaene { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .upsell-plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 18px 18px; border: 1px solid var(--hair-strong); border-radius: 16px; }
-.upsell-plan.empfohlen { border: 2px solid var(--navy); background: #fbfbfd; }
+.upsell-plan.empfohlen { border: 2px solid var(--navy); background: #f8fbff; }
 .upsell-band { position: absolute; top: -11px; left: 18px; background: var(--gold); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
 .upsell-preis { font-size: 1.9rem; font-weight: 600; color: var(--ink); }
 .upsell-preis span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
 .upsell-klein { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
-.upsell-klein b { color: #2f7d4f; }
+.upsell-klein b { color: var(--gruen); }
 .upsell-plan button { width: 100%; margin-top: auto; }
 .upsell-vertrauen { list-style: none; padding: 0; margin: 18px 0 8px; display: grid; gap: 6px; font-size: 0.82rem; color: var(--ink-soft); }
-.upsell-vertrauen li::before { content: "✓"; color: #2f7d4f; font-weight: 700; margin-right: 8px; }
+.upsell-vertrauen li::before { content: "✓"; color: var(--gruen); font-weight: 700; margin-right: 8px; }
 .upsell-spaeter { display: block; margin: 8px auto 0; font-size: 0.88rem; color: var(--muted); }
 @keyframes upsell-ein { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 640px) {
@@ -847,7 +848,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 640px) {
   .vorschau-inhalt { background: rgba(255, 255, 255, 0.94); }
 }
-.aufpreis { margin: 4px 0 10px; font-size: 0.85rem; color: #2f7d4f; font-weight: 600; }
+.aufpreis { margin: 4px 0 10px; font-size: 0.85rem; color: var(--gruen); font-weight: 600; }
 
 /* ── Liquid Glass: Buttons ─────────────────────────────────────────────
    Durchscheinend mit Hintergrund-Unschärfe, Lichtkante oben, Glanz und weichem Schatten. */
@@ -862,36 +863,36 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   background: linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.08) 46%, rgba(255,255,255,0) 52%, rgba(255,255,255,0.06) 100%);
 }
 .primaer {
-  background: linear-gradient(180deg, rgba(48, 55, 88, 0.96) 0%, rgba(29, 33, 51, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.96) 0%, rgba(37, 99, 235, 0.98) 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(0,0,0,0.3), 0 1px 2px rgba(29,33,51,0.2), 0 6px 16px -6px rgba(29,33,51,0.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(0,0,0,0.3), 0 1px 2px rgba(15,23,42,0.2), 0 6px 16px -6px rgba(15,23,42,0.4);
 }
 .primaer::before { background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0) 52%); }
 .primaer:not(:disabled):hover {
-  background: linear-gradient(180deg, rgba(56, 64, 102, 0.97) 0%, rgba(33, 38, 60, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(79, 145, 249, 0.97) 0%, rgba(29, 78, 216, 0.98) 100%);
   transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.3), 0 2px 4px rgba(29,33,51,0.2), 0 10px 22px -8px rgba(29,33,51,0.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.3), 0 2px 4px rgba(15,23,42,0.2), 0 10px 22px -8px rgba(15,23,42,0.45);
 }
 .primaer:not(:disabled):active { transform: translateY(0) scale(0.98); filter: brightness(0.96); }
 .sekundaer, .chip, .google-knopf {
   background-color: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(35, 41, 65, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 0 0 1px rgba(255,255,255,0.35), 0 1px 2px rgba(35,41,65,0.06), 0 6px 18px -8px rgba(35,41,65,0.22);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 0 0 1px rgba(255,255,255,0.35), 0 1px 2px rgba(15,23,42,0.06), 0 6px 18px -8px rgba(15,23,42,0.22);
 }
 .sekundaer:hover, .chip:hover, .google-knopf:hover {
-  background-color: rgba(255, 255, 255, 0.75); border-color: rgba(35, 41, 65, 0.2); transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,0.5), 0 2px 4px rgba(35,41,65,0.08), 0 12px 26px -10px rgba(35,41,65,0.3);
+  background-color: rgba(255, 255, 255, 0.75); border-color: rgba(15, 23, 42, 0.2); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,0.5), 0 2px 4px rgba(15,23,42,0.08), 0 12px 26px -10px rgba(15,23,42,0.3);
 }
 .sekundaer:active, .chip:active, .google-knopf:active { transform: translateY(0) scale(0.98); }
 .sekundaer.gefahr:hover { border-color: rgba(178, 59, 59, 0.45); }
 .chip.an {
-  background: linear-gradient(180deg, rgba(48, 55, 88, 0.96) 0%, rgba(29, 33, 51, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.96) 0%, rgba(37, 99, 235, 0.98) 100%);
   border-color: rgba(255,255,255,0.22); color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 16px -6px rgba(29,33,51,0.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 16px -6px rgba(15,23,42,0.45);
 }
 .upsell-umschalter, .intervall { -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); }
-.upsell-umschalter { background: rgba(244, 245, 249, 0.6); box-shadow: inset 0 1px 2px rgba(35,41,65,0.08); }
-.upsell-umschalter button.an { background: rgba(255,255,255,0.8); box-shadow: inset 0 1px 0 #fff, 0 2px 8px -2px rgba(35,41,65,0.25); }
+.upsell-umschalter { background: rgba(244, 245, 249, 0.6); box-shadow: inset 0 1px 2px rgba(15,23,42,0.08); }
+.upsell-umschalter button.an { background: rgba(255,255,255,0.8); box-shadow: inset 0 1px 0 #fff, 0 2px 8px -2px rgba(15,23,42,0.25); }
 .primaer:disabled, .sekundaer:disabled { box-shadow: none; transform: none; filter: saturate(0.6); }
 .primaer:focus-visible, .sekundaer:focus-visible, .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
