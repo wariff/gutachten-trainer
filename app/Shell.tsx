@@ -22,7 +22,13 @@ const SEITEN: { href: string; label: string; icon: IconName }[] = [
   { href: "/campus", label: "Campus", icon: "uni" },
 ];
 
-export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[]; children: React.ReactNode }) {
+export default function Shell({
+  faelle,
+  children,
+}: {
+  faelle: OeffentlicherFall[];
+  children: React.ReactNode;
+}) {
   const pfad = usePathname();
   const router = useRouter();
   const { profil, verlauf, bestwert } = useLernstand();
@@ -32,8 +38,32 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
   const [zu, setZu] = useState<Record<string, boolean>>({});
   const [entwuerfe, setEntwuerfe] = useState<Record<string, boolean>>({});
   const sucheRef = useRef<HTMLInputElement>(null);
-  const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null; plan?: string } | null>(null);
+  const [konto, setKonto] = useState<{
+    angemeldet: boolean;
+    email: string | null;
+    plan?: string;
+  } | null>(null);
   const [upsell, setUpsell] = useState(false);
+  // Dynamic Island: beim Scrollen kompakter, bei Seitenwechsel kurzer Puls.
+  const [kompakt, setKompakt] = useState(false);
+  const [puls, setPuls] = useState(false);
+  useEffect(() => {
+    let an = false;
+    const pruefen = () => {
+      const y = window.scrollY;
+      // Hysterese, damit die Insel an der Schwelle nicht flackert
+      if (!an && y > 48) setKompakt((an = true));
+      else if (an && y < 16) setKompakt((an = false));
+    };
+    pruefen();
+    window.addEventListener("scroll", pruefen, { passive: true });
+    return () => window.removeEventListener("scroll", pruefen);
+  }, []);
+  useEffect(() => {
+    setPuls(true);
+    const t = setTimeout(() => setPuls(false), 650);
+    return () => clearTimeout(t);
+  }, [pfad]);
   const schliesseUpsell = useCallback(() => setUpsell(false), []);
   // Nach jedem Login im Free-Plan: Upgrade-Angebot (einmal pro Login; Parameter danach entfernen).
   useEffect(() => {
@@ -48,17 +78,25 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
       .finally(() => {
         p.delete("login");
         const q = p.toString();
-        window.history.replaceState(null, "", window.location.pathname + (q ? `?${q}` : "") + window.location.hash);
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + (q ? `?${q}` : "") + window.location.hash,
+        );
       });
   }, [pfad]);
   // Lernstand mit dem Konto abgleichen (geräteübergreifend); nach dem Login sofort.
   useEffect(() => syncStarten(), []);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("login") === "ok") void abgleich();
+    if (new URLSearchParams(window.location.search).get("login") === "ok")
+      void abgleich();
   }, [pfad]);
 
   useEffect(() => {
-    fetch("/api/auth/ich").then((r) => r.json()).then(setKonto).catch(() => {});
+    fetch("/api/auth/ich")
+      .then((r) => r.json())
+      .then(setKonto)
+      .catch(() => {});
   }, [pfad]);
   async function abmelden() {
     await abgleich().catch(() => {}); // offene Änderungen vorher ins Konto sichern
@@ -78,7 +116,9 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
   }, [zu]);
   useEffect(() => {
     setMenuOffen(false);
-    setEntwuerfe(Object.fromEntries(faelle.map((f) => [f.id, hatEntwurf(f.id)])));
+    setEntwuerfe(
+      Object.fromEntries(faelle.map((f) => [f.id, hatEntwurf(f.id)])),
+    );
   }, [pfad, verlauf, faelle]);
 
   const aktiverFall = pfad.startsWith("/fall/")
@@ -89,13 +129,21 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
   const modusPfad = pfad.startsWith("/fall/") ? "/fall" : "/training";
   const gruppen = useMemo(() => {
     const m = new Map<string, OeffentlicherFall[]>();
-    faelle.forEach((f) => m.set(gebiet(f.rechtsgebiet), [...(m.get(gebiet(f.rechtsgebiet)) || []), f]));
+    faelle.forEach((f) =>
+      m.set(gebiet(f.rechtsgebiet), [
+        ...(m.get(gebiet(f.rechtsgebiet)) || []),
+        f,
+      ]),
+    );
     return [...m.entries()];
   }, [faelle]);
   const bearbeitet = faelle.filter((f) => verlauf[f.id]?.length).length;
 
   const passt = (f: OeffentlicherFall) =>
-    !suche || `${f.titel} ${f.rechtsgebiet} ${f.sachverhalt}`.toLowerCase().includes(suche.toLowerCase());
+    !suche ||
+    `${f.titel} ${f.rechtsgebiet} ${f.sachverhalt}`
+      .toLowerCase()
+      .includes(suche.toLowerCase());
   const treffer = faelle.filter(passt);
 
   const mobil = () => window.matchMedia("(max-width: 900px)").matches;
@@ -111,8 +159,12 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
     else setTimeout(() => sucheRef.current?.focus(), 60);
   }
   function zufallsfall() {
-    const offen = faelle.filter((f) => !verlauf[f.id]?.length && f.id !== aktiverFall);
-    const pool = offen.length ? offen : faelle.filter((f) => f.id !== aktiverFall);
+    const offen = faelle.filter(
+      (f) => !verlauf[f.id]?.length && f.id !== aktiverFall,
+    );
+    const pool = offen.length
+      ? offen
+      : faelle.filter((f) => f.id !== aktiverFall);
     const f = pool[Math.floor(Math.random() * pool.length)];
     if (f) router.push(`${modusPfad}/${f.id}`);
   }
@@ -133,7 +185,8 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
         e.preventDefault();
         const i = faelle.findIndex((f) => f.id === aktiverFall);
         const n = faelle.length;
-        const j = i < 0 ? 0 : e.key === "ArrowDown" ? (i + 1) % n : (i - 1 + n) % n;
+        const j =
+          i < 0 ? 0 : e.key === "ArrowDown" ? (i + 1) % n : (i - 1 + n) % n;
         router.push(`${modusPfad}/${faelle[j].id}`);
       }
     }
@@ -158,25 +211,47 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
       ? "Eigener Fall"
       : aktiverFall
         ? faelle.find((f) => f.id === aktiverFall)?.titel
-        : SEITEN.find((s) => s.href === pfad || (s.href === "/blog" && pfad.startsWith("/blog/")))?.label ?? (pfad === "/ueber" ? "Über" : pfad === "/einstellungen" ? "Einstellungen" : "");
+        : (SEITEN.find(
+            (s) =>
+              s.href === pfad ||
+              (s.href === "/blog" && pfad.startsWith("/blog/")),
+          )?.label ??
+          (pfad === "/ueber"
+            ? "Über"
+            : pfad === "/einstellungen"
+              ? "Einstellungen"
+              : ""));
 
   return (
-    <div className={`app ${menuOffen ? "menu-offen" : ""} ${eingeklappt ? "eingeklappt" : ""}`}>
+    <div
+      className={`app ${menuOffen ? "menu-offen" : ""} ${eingeklappt ? "eingeklappt" : ""}`}
+    >
       {upsell && <UpsellFenster onSchliessen={schliesseUpsell} />}
-      <div className="topbar">
-        <button className="burger" aria-label={menuOffen ? "Menü schließen" : "Menü öffnen"} aria-expanded={menuOffen} onClick={() => setMenuOffen(!menuOffen)}>
+      <div
+        className={`topbar insel${kompakt && !menuOffen ? " kompakt" : ""}${puls ? " puls" : ""}`}
+      >
+        <button
+          className="burger"
+          aria-label={menuOffen ? "Menü schließen" : "Menü öffnen"}
+          aria-expanded={menuOffen}
+          onClick={() => setMenuOffen(!menuOffen)}
+        >
           <span />
           <span />
         </button>
         <Link href="/" className="wortmarke klein">
-          <Logo size={26} />
+          <Logo size={26} kachel />
           <span>
             Gutachten<em>trainer</em>
           </span>
         </Link>
         <span className="topbar-fall">{seitenTitel}</span>
       </div>
-      <div className="schleier" onClick={() => setMenuOffen(false)} aria-hidden />
+      <div
+        className="schleier"
+        onClick={() => setMenuOffen(false)}
+        aria-hidden
+      />
 
       <nav className="seitenleiste" aria-label="Hauptmenü">
         <div className="nav-kopf">
@@ -185,14 +260,22 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
             <span className="voll">
               Gutachten<em>trainer</em>
             </span>
-
           </Link>
-          <button className="nav-toggle" onClick={toggleMenu} aria-label={eingeklappt ? "Menü ausklappen" : "Menü einklappen"} data-tip={eingeklappt ? "Ausklappen · Strg B" : undefined} title="Strg/⌘ + B">
+          <button
+            className="nav-toggle"
+            onClick={toggleMenu}
+            aria-label={eingeklappt ? "Menü ausklappen" : "Menü einklappen"}
+            data-tip={eingeklappt ? "Ausklappen · Strg B" : undefined}
+            title="Strg/⌘ + B"
+          >
             <Icon name={eingeklappt ? "aus" : "ein"} />
           </button>
         </div>
 
-        <label className="suche" onClick={() => eingeklappt && ausklappenUndSuchen()}>
+        <label
+          className="suche"
+          onClick={() => eingeklappt && ausklappenUndSuchen()}
+        >
           <Icon name="lupe" />
           <input
             ref={sucheRef}
@@ -216,19 +299,34 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
 
         <div className="nav-gruppe">
           {SEITEN.map((s) => (
-            <Link key={s.href} href={s.href} className={`nav-item ${pfad === s.href || (s.href === "/blog" && pfad.startsWith("/blog/")) ? "an" : ""}`} data-tip={s.label} aria-current={pfad === s.href ? "page" : undefined}>
+            <Link
+              key={s.href}
+              href={s.href}
+              className={`nav-item ${pfad === s.href || (s.href === "/blog" && pfad.startsWith("/blog/")) ? "an" : ""}`}
+              data-tip={s.label}
+              aria-current={pfad === s.href ? "page" : undefined}
+            >
               <Icon name={s.icon} /> <span className="nav-text">{s.label}</span>
-              {s.href === "/profil" && profil.__versuche ? <span className="zahl">{profil.__versuche}</span> : null}
+              {s.href === "/profil" && profil.__versuche ? (
+                <span className="zahl">{profil.__versuche}</span>
+              ) : null}
             </Link>
           ))}
         </div>
 
         <div className="nav-gruppe faelle-nav">
           <div className="nav-titel">
-            Fälle <span>{bearbeitet}/{faelle.length}</span>
+            Fälle{" "}
+            <span>
+              {bearbeitet}/{faelle.length}
+            </span>
           </div>
           <div className="gesamt" aria-hidden>
-            <span style={{ width: `${(bearbeitet / Math.max(1, faelle.length)) * 100}%` }} />
+            <span
+              style={{
+                width: `${(bearbeitet / Math.max(1, faelle.length)) * 100}%`,
+              }}
+            />
           </div>
 
           {gruppen.map(([g, liste]) => {
@@ -238,7 +336,11 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
             const fertig = liste.filter((f) => verlauf[f.id]?.length).length;
             return (
               <div key={g} className={`nav-sub ${offen ? "offen" : ""}`}>
-                <button className="nav-subtitel" onClick={() => setZu({ ...zu, [g]: offen })} aria-expanded={offen}>
+                <button
+                  className="nav-subtitel"
+                  onClick={() => setZu({ ...zu, [g]: offen })}
+                  aria-expanded={offen}
+                >
                   <Icon name="pfeil" />
                   <span className="nav-text">{g}</span>
                   <span className="zahl">
@@ -260,12 +362,18 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
                           aria-current={an ? "page" : undefined}
                           onClick={() => setSuche("")}
                         >
-                          <span className={`punkt ${bw !== null ? (bw >= 7 ? "gut" : "mittel") : entwurf ? "entwurf" : ""}`} />
+                          <span
+                            className={`punkt ${bw !== null ? (bw >= 7 ? "gut" : "mittel") : entwurf ? "entwurf" : ""}`}
+                          />
                           <span className="nav-text">
                             {hervorheben(f.titel)}
                             <small>{unterGebiet(f.rechtsgebiet)}</small>
                           </span>
-                          {bw !== null ? <span className="zahl">{bw}</span> : entwurf ? <span className="zahl">Entwurf</span> : null}
+                          {bw !== null ? (
+                            <span className="zahl">{bw}</span>
+                          ) : entwurf ? (
+                            <span className="zahl">Entwurf</span>
+                          ) : null}
                         </Link>
                       );
                     })}
@@ -274,14 +382,26 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
               </div>
             );
           })}
-          {suche && !treffer.length && <p className="nav-leer">Kein Fall zu „{suche}“.</p>}
+          {suche && !treffer.length && (
+            <p className="nav-leer">Kein Fall zu „{suche}“.</p>
+          )}
 
           <div className="nav-aktionen">
-            <button className="nav-item" onClick={zufallsfall} data-tip="Zufälliger Fall">
-              <Icon name="zufall" /> <span className="nav-text">Zufälliger Fall</span>
+            <button
+              className="nav-item"
+              onClick={zufallsfall}
+              data-tip="Zufälliger Fall"
+            >
+              <Icon name="zufall" />{" "}
+              <span className="nav-text">Zufälliger Fall</span>
             </button>
-            <Link href="/neu" className={`nav-item eigen ${aktiverFall === "eigen" ? "an" : ""}`} data-tip="Eigener Sachverhalt">
-              <Icon name="plus" /> <span className="nav-text">Eigener Sachverhalt</span>
+            <Link
+              href="/neu"
+              className={`nav-item eigen ${aktiverFall === "eigen" ? "an" : ""}`}
+              data-tip="Eigener Sachverhalt"
+            >
+              <Icon name="plus" />{" "}
+              <span className="nav-text">Eigener Sachverhalt</span>
             </Link>
           </div>
         </div>
@@ -289,24 +409,41 @@ export default function Shell({ faelle, children }: { faelle: OeffentlicherFall[
         <div className="nav-fuss">
           {konto?.angemeldet ? (
             <div className="konto-zeile" data-tip={konto.email ?? ""}>
-              <Icon name="person" /> <span className="nav-text">{konto.email}</span>
+              <Icon name="person" />{" "}
+              <span className="nav-text">{konto.email}</span>
               <button className="textlink" onClick={abmelden}>
                 Abmelden
               </button>
             </div>
           ) : (
-            <Link href={`/anmelden?weiter=${encodeURIComponent(pfad)}`} className={`nav-item ${pfad === "/anmelden" ? "an" : ""}`} data-tip="Anmelden">
+            <Link
+              href={`/anmelden?weiter=${encodeURIComponent(pfad)}`}
+              className={`nav-item ${pfad === "/anmelden" ? "an" : ""}`}
+              data-tip="Anmelden"
+            >
               <Icon name="person" /> <span className="nav-text">Anmelden</span>
             </Link>
           )}
-          <Link href="/einstellungen" className={`nav-item ${pfad === "/einstellungen" ? "an" : ""}`} data-tip="Einstellungen & Daten">
-            <Icon name="zahnrad" /> <span className="nav-text">Einstellungen & Daten</span>
+          <Link
+            href="/einstellungen"
+            className={`nav-item ${pfad === "/einstellungen" ? "an" : ""}`}
+            data-tip="Einstellungen & Daten"
+          >
+            <Icon name="zahnrad" />{" "}
+            <span className="nav-text">Einstellungen & Daten</span>
           </Link>
-          <Link href="/ueber" className={`nav-item ${pfad === "/ueber" ? "an" : ""}`} data-tip="Über & Datenschutz">
-            <Icon name="info" /> <span className="nav-text">Über & Datenschutz</span>
+          <Link
+            href="/ueber"
+            className={`nav-item ${pfad === "/ueber" ? "an" : ""}`}
+            data-tip="Über & Datenschutz"
+          >
+            <Icon name="info" />{" "}
+            <span className="nav-text">Über & Datenschutz</span>
           </Link>
           <p className="rechtslinks">
-            <Link href="/impressum">Impressum</Link> · <Link href="/datenschutz">Datenschutz</Link> · <Link href="/agb">AGB</Link>
+            <Link href="/impressum">Impressum</Link> ·{" "}
+            <Link href="/datenschutz">Datenschutz</Link> ·{" "}
+            <Link href="/agb">AGB</Link>
           </p>
           <p className="tasten">
             <kbd>Strg</kbd>
