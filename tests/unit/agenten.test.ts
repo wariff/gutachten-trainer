@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { setzeStore } from "@/lib/db";
+import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
 import { RASTER } from "@/lib/wissen/raster";
 
@@ -8,6 +8,8 @@ const aufrufe: Aufruf[] = [];
 let kritikerFreigaben: boolean[] = [];
 
 const MUSTER_GEHEIM = "GEHEIMER-MUSTERLÖSUNGSTEXT";
+const diagnoseKritik: unknown[] = [];
+const tutorAntworten: unknown[] = [];
 
 vi.mock("@/lib/agenten/laufen", () => ({
   agentLauf: vi.fn(async (o: Aufruf) => {
@@ -29,7 +31,10 @@ vi.mock("@/lib/agenten/laufen", () => ({
           staerken: ["Klarer Obersatz"],
           rohpunkte: Object.fromEntries(RASTER.map((r) => [r.id, { punkte: Math.round(r.max * 0.6), begruendung: "ok" }])),
         };
+      case "kritik-diagnose":
+        return diagnoseKritik.shift() ?? { pruefungen: [{ nr: 1, urteil: "bestaetigt", begruendung: "ok" }, { nr: 2, urteil: "bestaetigt", begruendung: "ok" }], uebersehen: [] };
       case "tutor":
+        if (tutorAntworten.length) return tutorAntworten.shift();
         return { feedback: "Gut gemacht, aber …", rueckfragen: ["Was ist eine Willenserklärung?"], hinweise: [{ stufe: 1, text: "Merksatz" }, { stufe: 4, text: "zu viel" }], merksaetze: ["O-D-S-E"], naechsterFokus: "willenserklaerung" };
     }
     throw new Error("unbekannt");
@@ -97,6 +102,26 @@ describe("Orchestrator", () => {
     expect(r.tutor.hinweise.every((h) => h.stufe <= 3)).toBe(true);
     expect(r.korrektur.randbemerkungen).toHaveLength(1);
     expect(r.korrektur.uebersehen[0]).toContain("Problem nicht erkannt");
+  });
+
+  it("Zweitkorrektur: unbelegte Fehler fallen weg, vertretbare werden markiert", async () => {
+    diagnoseKritik.push({ pruefungen: [{ nr: 1, urteil: "vertretbar", begruendung: "andere Ansicht vertretbar" }, { nr: 2, urteil: "unbelegt", begruendung: "steht so nicht drin" }], uebersehen: ["Zugang der Annahme fehlt."] });
+    const r = await abgabeVerarbeiten(ABGABE);
+    expect(r.fehler).toHaveLength(0);
+    expect(r.korrektur.randbemerkungen).toEqual([expect.objectContaining({ zeile: 2, vertretbar: true })]);
+    expect(r.korrektur.uebersehen).toEqual(["Zweitkorrektur: Zugang der Annahme fehlt."]);
+    const p = await store().protokoll(10);
+    expect(p.some((e) => e.pruefung === "diagnose_kritik")).toBe(true);
+  });
+
+  it("Tutor: erfundene Norm führt zur Überarbeitung, Restfehler werden entfernt", async () => {
+    tutorAntworten.push(
+      { feedback: "Denk an § 9999 BGB. Prüfe den Zugang.", rueckfragen: [], hinweise: [], merksaetze: [], naechsterFokus: null },
+      { feedback: "Prüfe den Zugang nach § 130 BGB. Ferner § 8888 BGB.", rueckfragen: [], hinweise: [], merksaetze: [], naechsterFokus: null },
+    );
+    const r = await abgabeVerarbeiten(ABGABE);
+    expect(aufrufe.filter((a) => a.agent === "tutor")[1].systemDynamisch).toContain("§ 9999 BGB");
+    expect(r.tutor.feedback).toBe("Prüfe den Zugang nach § 130 BGB.");
   });
 
   it("aktualisiert das Lernermodell", async () => {

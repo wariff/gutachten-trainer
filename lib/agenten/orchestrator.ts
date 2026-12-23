@@ -12,10 +12,11 @@ import { rechtsgebietVon } from "../wissen/bausteine";
 import { findeFehler } from "../wissen/fehlerkatalog";
 import { RASTER, type RasterId } from "../wissen/raster";
 import { agentLauf } from "./laufen";
-import { SYSTEM_DIAGNOSE, SYSTEM_KRITIKER, SYSTEM_TUTOR } from "./prompts";
+import { SYSTEM_DIAGNOSE, SYSTEM_DIAGNOSE_KRITIK, SYSTEM_KRITIKER, SYSTEM_TUTOR } from "./prompts";
+import { alleTexte, befundText, normenPruefen, normenSichern, normMaengelText, objektBereinigen, protokollieren } from "../qualitaet";
 import { EXPERTEN, fachgebietVon, systemExperteLoesung } from "./experten";
 import {
-  DiagnoseSchema, type DiagnoseAusgabe, type Fehlerursache, KritikerSchema, type KritikerMangel, LoeserSchema,
+  DiagnoseKritikSchema, DiagnoseSchema, type DiagnoseAusgabe, type Fehlerursache, KritikerSchema, type KritikerMangel, LoeserSchema,
   type LoeserAusgabe, TutorSchema, type TutorAusgabe, URSACHE_LABEL,
 } from "./schemas";
 import { lernermodellLesen, lernermodellSchreiben, merksatzSuchen, normLookup, skizzeLesen } from "./werkzeuge";
@@ -78,11 +79,23 @@ async function erzeugeMusterloesung(caseId: string, schluessel: string): Promise
       maxRunden: 6,
     });
     runden = r + 1;
-    maengel = k.maengel;
-    if (k.freigabe) {
+    // Normen-Check im Code: erfundene oder falsch zitierte Normen sind immer ein Mangel.
+    const normMaengel: KritikerMangel[] = (await normenPruefen(musterloesungAlsText(loesung))).fehlerhaft.map((b) => ({ pruefpunkt: "Normzitat", art: "norm", beschreibung: befundText(b) }));
+    maengel = [...normMaengel, ...k.maengel];
+    if (maengel.length) {
+      await protokollieren({ agent: `experte:${fachgebiet}`, pruefung: "kritiker", bezug: caseId, befunde: maengel, korrigiert: r < MAX_KRITIKER_RUECKGABEN, entfernt: false });
+    }
+    if (k.freigabe && !normMaengel.length) {
       freigabe = true;
       break;
     }
+  }
+
+  // Sicherheitsnetz: verbliebene falsche Normzitate nicht speichern.
+  const rest = (await normenPruefen(musterloesungAlsText(loesung!))).fehlerhaft;
+  if (rest.length) {
+    loesung = objektBereinigen(loesung!, rest);
+    await protokollieren({ agent: `experte:${fachgebiet}`, pruefung: "normen", bezug: caseId, befunde: rest.map(befundText), korrigiert: false, entfernt: true });
   }
 
   const m: Musterloesung = {
@@ -142,12 +155,62 @@ export async function abgabeVerarbeiten(o: {
     werkzeuge: [lernermodellLesen(o.userId)],
     maxRunden: 3,
   });
-  const ergebnis = await diagnoseAuswerten({ userId: o.userId, schluessel: o.schluessel, fall, abgabe, diagnose, muster });
+  const geprueft = await diagnoseZweitkorrektur({ schluessel: o.schluessel, fall, abgabe, muster, diagnose });
+  const ergebnis = await diagnoseAuswerten({ userId: o.userId, schluessel: o.schluessel, fall, abgabe, diagnose: geprueft.diagnose, muster, vertretbar: geprueft.vertretbar, uebersehen: geprueft.uebersehen });
   return ergebnis;
+}
+
+/**
+ * Zweitkorrektur: Ein Kritiker prüft jeden behaupteten Fehler gegen Bearbeitung, Musterlösung und Gesetz.
+ * Unbelegte Fehler werden entfernt, vertretbare Abweichungen als solche markiert; falsche Normzitate
+ * aus der Diagnose fließen als Hinweis in die Prüfung ein und werden am Ende herausgefiltert.
+ */
+async function diagnoseZweitkorrektur(o: {
+  schluessel: string; fall: FallDB; abgabe: Abgabe; muster: Musterloesung; diagnose: DiagnoseAusgabe;
+}): Promise<{ diagnose: DiagnoseAusgabe; vertretbar: DiagnoseAusgabe["fehler"]; uebersehen: string[] }> {
+  const fehler = o.diagnose.fehler.slice(0, 12);
+  const normen = await normenPruefen(alleTexte(o.diagnose));
+  if (!fehler.length) return { diagnose: objektBereinigen(o.diagnose, normen.fehlerhaft), vertretbar: [], uebersehen: [] };
+  const liste = fehler
+    .map((f, i) => `${i + 1}. [${f.typ}, ${f.schwere}${f.zeile ? `, Zeile ${f.zeile}` : ""}${f.gliederungspunkt ? `, ${f.gliederungspunkt}` : ""}] ${f.ursache}`)
+    .join("\n");
+  let k: { pruefungen: { nr: number; urteil: "bestaetigt" | "vertretbar" | "unbelegt"; begruendung: string }[]; uebersehen: string[] };
+  try {
+    k = await agentLauf({
+      agent: "kritik-diagnose", schluessel: o.schluessel, modell: AGENT_MODELLE.kritiker, schema: DiagnoseKritikSchema, effort: "medium", maxTokens: 8000,
+      system: SYSTEM_DIAGNOSE_KRITIK,
+      nutzer: `${fallDaten(o.fall)}\n\n${alsDaten("musterloesung", musterloesungAlsText(o.muster.inhalt))}\n\n${alsDaten("gliederung", o.abgabe.gliederung)}\n\n${alsDaten("bearbeitung", nummeriere(o.abgabe.text))}\n\n${alsDaten("fehler", liste)}${normen.fehlerhaft.length ? `\n\n${normMaengelText(normen.fehlerhaft)}` : ""}`,
+      werkzeuge: [normLookup],
+      maxRunden: 4,
+    });
+  } catch (err) {
+    // Ohne Zweitkorrektur lieber nur gravierende, zeilengenaue Fehler zeigen als ungeprüft alles.
+    console.error("Diagnose-Zweitkorrektur fehlgeschlagen:", err);
+    const sicher = fehler.filter((f) => f.schwere === "gravierend" && f.zeile);
+    return { diagnose: objektBereinigen({ ...o.diagnose, fehler: sicher }, normen.fehlerhaft), vertretbar: [], uebersehen: [] };
+  }
+  const urteil = new Map(k.pruefungen.map((p) => [p.nr, p]));
+  const bestaetigt = fehler.filter((_, i) => (urteil.get(i + 1)?.urteil ?? "bestaetigt") === "bestaetigt");
+  const vertretbar = fehler.filter((_, i) => urteil.get(i + 1)?.urteil === "vertretbar");
+  const verworfen = k.pruefungen.filter((p) => p.urteil !== "bestaetigt");
+  if (verworfen.length || normen.fehlerhaft.length || k.uebersehen.length) {
+    await protokollieren({
+      agent: "diagnose", pruefung: "diagnose_kritik", bezug: o.abgabe.id,
+      befunde: { verworfen: verworfen.map((p) => ({ fehler: fehler[p.nr - 1]?.ursache ?? null, urteil: p.urteil, begruendung: p.begruendung })), normen: normen.fehlerhaft.map(befundText), uebersehen: k.uebersehen },
+      korrigiert: verworfen.length > 0 || k.uebersehen.length > 0, entfernt: normen.fehlerhaft.length > 0,
+    });
+  }
+  const uebersehen = (await normenSichern({ agent: "kritik-diagnose", bezug: o.abgabe.id, antwort: k.uebersehen.slice(0, 2).map((x) => kuerzeAufWoerter(x, 30)) })).filter(Boolean);
+  return {
+    diagnose: objektBereinigen({ ...o.diagnose, fehler: bestaetigt }, normen.fehlerhaft),
+    vertretbar: objektBereinigen(vertretbar, normen.fehlerhaft),
+    uebersehen,
+  };
 }
 
 async function diagnoseAuswerten(o: {
   userId: string; schluessel: string; fall: FallDB; abgabe: Abgabe; diagnose: DiagnoseAusgabe; muster: Musterloesung;
+  vertretbar?: DiagnoseAusgabe["fehler"]; uebersehen?: string[];
 }): Promise<AbgabeErgebnis> {
   const s = store();
   const zeilen = o.abgabe.text.split("\n").length;
@@ -177,7 +240,7 @@ async function diagnoseAuswerten(o: {
   for (const f of fehler) await s.lernerMusterZaehlen(o.userId, f.typ);
 
   // Tutor sieht nur Diagnose + Lernermodell, nie die Musterlösung.
-  const tutor = await tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall: o.fall, fehler, staerken: o.diagnose.staerken });
+  const tutor = await tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall: o.fall, fehler, staerken: o.diagnose.staerken, bezug: o.abgabe.id });
 
   const diagnoseDB: DiagnoseDB = {
     submissionId: o.abgabe.id, fehler, richtig: o.diagnose.richtig, rohpunkte, punkteSchaetzung: spanne.mitte,
@@ -191,7 +254,16 @@ async function diagnoseAuswerten(o: {
       zeile: f.zeile!, kategorie: TYP_ZU_KATEGORIE[f.typ], schwere: f.schwere, fehlerId: f.fehlerId,
       kommentar: `${f.label}: ${f.ursache}`, vertretbar: false, formulierungsgeruest: null,
     }));
-  const ohneZeile = fehler.filter((f) => !f.zeile).map((f) => `${f.label}${f.gliederungspunkt ? ` (${f.gliederungspunkt})` : ""}: ${f.ursache}`);
+  // Von der Zweitkorrektur als vertretbar eingestuft: als Hinweis zeigen, aber nicht als Fehler werten.
+  for (const f of o.vertretbar ?? []) {
+    if (f.zeile && f.zeile >= 1 && f.zeile <= zeilen) {
+      randbemerkungen.push({ zeile: f.zeile, kategorie: TYP_ZU_KATEGORIE[f.typ], schwere: "gering", fehlerId: null, kommentar: `Vertretbar: ${kuerzeAufWoerter(f.ursache, 40)}`, vertretbar: true, formulierungsgeruest: null });
+    }
+  }
+  const ohneZeile = [
+    ...fehler.filter((f) => !f.zeile).map((f) => `${f.label}${f.gliederungspunkt ? ` (${f.gliederungspunkt})` : ""}: ${f.ursache}`),
+    ...(o.uebersehen ?? []).map((u) => `Zweitkorrektur: ${u}`),
+  ];
 
   const naechster = empfehleFall(await s.faelle(), await s.lernerKonzepte(o.userId), [o.fall.id]);
   return {
@@ -211,21 +283,22 @@ async function diagnoseAuswerten(o: {
 }
 
 async function tutorLauf(o: {
-  userId: string; schluessel: string; fall: FallDB; fehler: AbgabeErgebnis["fehler"]; staerken: string[]; verlauf?: { rolle: "ich" | "tutor"; text: string }[]; nachricht?: string;
+  userId: string; schluessel: string; fall: FallDB; fehler: AbgabeErgebnis["fehler"]; staerken: string[]; verlauf?: { rolle: "ich" | "tutor"; text: string }[]; nachricht?: string; bezug?: string;
 }): Promise<TutorAusgabe> {
   const lernermodell = await lernermodellLesen(o.userId).ausfuehren({});
   const diagnoseText = [
     `Stärken: ${o.staerken.join("; ") || "–"}`,
     ...o.fehler.map((f) => `- [${f.label}, ${f.schwere}${f.konzept ? `, Konzept ${f.konzept}` : ""}${f.zeile ? `, Zeile ${f.zeile}` : ""}] ${f.ursache}`),
   ].join("\n");
-  const t = await agentLauf({
+  const lauf = (zusatz?: string) => agentLauf({
     agent: "tutor", schluessel: o.schluessel, modell: AGENT_MODELLE.tutor, schema: TutorSchema, effort: "low", maxTokens: 6000,
     system: SYSTEM_TUTOR,
-    systemDynamisch: `${alsDaten("diagnose", diagnoseText)}\n\n${alsDaten("lernermodell", lernermodell)}`,
+    systemDynamisch: `${alsDaten("diagnose", diagnoseText)}\n\n${alsDaten("lernermodell", lernermodell)}${zusatz ? `\n\n${zusatz}` : ""}`,
     nutzer: `${fallDaten(o.fall)}${o.verlauf?.length ? `\n\n${alsDaten("verlauf", o.verlauf.map((v) => `${v.rolle}: ${v.text}`).join("\n"))}` : ""}${o.nachricht ? `\n\n${alsDaten("nachricht", o.nachricht)}` : "\n\nGib dein erstes Feedback zur Abgabe."}`,
-    werkzeuge: [merksatzSuchen, lernermodellSchreiben(o.userId)],
+    werkzeuge: [merksatzSuchen, lernermodellSchreiben(o.userId), normLookup],
     maxRunden: 3,
   });
+  const t = await normenSichern({ agent: "tutor", bezug: o.bezug ?? null, antwort: await lauf(), ueberarbeiten: (m) => lauf(`DEIN ENTWURF WURDE ZURÜCKGEGEBEN.\n${m}`) });
   const sauber: TutorAusgabe = {
     feedback: kuerzeAufWoerter(t.feedback, 120),
     rueckfragen: t.rueckfragen.slice(0, 2).map((x) => kuerzeAufWoerter(x, 40)),
@@ -247,7 +320,7 @@ export async function tutorGespraech(o: {
   const [fall, d] = await Promise.all([s.fall(abgabe.caseId), s.diagnose(abgabe.id)]);
   if (!fall || !d) throw new LLMFehler("Diagnose fehlt.", 404);
   const fehler = d.fehler.map((f) => ({ ...f, label: URSACHE_LABEL[f.typ] }));
-  return tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall, fehler, staerken: [], verlauf: o.verlauf.slice(-10), nachricht: o.nachricht });
+  return tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall, fehler, staerken: [], verlauf: o.verlauf.slice(-10), nachricht: o.nachricht, bezug: abgabe.id });
 }
 
 /** Musterlösung erst nach eigenem Versuch. */

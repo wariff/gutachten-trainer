@@ -68,6 +68,17 @@ export type RepSitzung = {
   abgeschlossen: boolean; selbstkorrekturen: number; erstelltAm: string; aktualisiertAm: string;
 };
 
+export type QualitaetEintrag = {
+  id?: string;
+  erstelltAm?: string;
+  agent: string;
+  pruefung: "normen" | "kritiker" | "diagnose_kritik" | "rep_kritik" | "tutor_kritik";
+  bezug: string | null;
+  befunde: unknown;
+  korrigiert: boolean;
+  entfernt: boolean;
+};
+
 export interface Store {
   repSitzung(id: string): Promise<RepSitzung | null>;
   repSitzungSpeichern(r: RepSitzung): Promise<void>;
@@ -123,4 +134,7 @@ export interface Store {
   apiKeySetzen(userId: string, hash: string): Promise<void>;
   nutzerPerApiKey(hash: string): Promise<string | null>;
   normen(gesetz: string, paragraph: string): Promise<Norm[]>;
+  // Qualitätsprotokoll
+  protokollieren(e: QualitaetEintrag): Promise<void>;
+  protokoll(limit: number): Promise<QualitaetEintrag[]>;
 }

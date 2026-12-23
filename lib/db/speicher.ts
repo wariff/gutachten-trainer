@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { bibliothek, bibliotheksFall, bibliotheksSkizze } from "./bibliothek";
-import type { RepSitzung, Abgabe, Abo, DiagnoseDB, Einladung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, Skizze, Store } from "./typen";
+import type { RepSitzung, Abgabe, Abo, DiagnoseDB, Einladung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, QualitaetEintrag, Skizze, Store } from "./typen";
 
 /** In-Memory-Speicher für Entwicklung und Tests (ohne Supabase). Daten gehen beim Neustart verloren. */
 export function speicherStore(): Store {
@@ -15,6 +15,7 @@ export function speicherStore(): Store {
   const nutzer = new Set<string>();
   const keys = new Map<string, string>();
   let normCache: Norm[] | null = null;
+  const protokollListe: QualitaetEintrag[] = [];
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
   const zaehler = new Map<string, number>();
@@ -106,6 +107,8 @@ export function speicherStore(): Store {
     async nutzerSichern(u) { nutzer.add(u); },
     async apiKeySetzen(u, h) { for (const [k, v] of keys) if (v === u) keys.delete(k); keys.set(h, u); },
     async nutzerPerApiKey(h) { return keys.get(h) ?? null; },
+    async protokollieren(e) { protokollListe.unshift({ ...e, id: crypto.randomUUID(), erstelltAm: new Date().toISOString() }); protokollListe.splice(500); },
+    async protokoll(limit) { return protokollListe.slice(0, limit); },
     async normen(g, p) {
       const gesetz = g.toUpperCase();
       return ladeNormen().filter((n) => n.gesetz.toUpperCase() === gesetz && n.paragraph === p);

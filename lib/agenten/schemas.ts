@@ -74,3 +74,16 @@ export const TutorSchema = z.object({
   naechsterFokus: z.string().nullable(),
 });
 export type TutorAusgabe = z.infer<typeof TutorSchema>;
+
+/** Diagnose-Kritiker: prüft jeden behaupteten Fehler, bevor Studierende ihn sehen. */
+export const DiagnoseKritikSchema = z.object({
+  pruefungen: z.array(
+    z.object({
+      nr: z.number().int(),
+      urteil: z.enum(["bestaetigt", "vertretbar", "unbelegt"]),
+      begruendung: z.string(),
+    })
+  ),
+  uebersehen: z.array(z.string()),
+});
+export type DiagnoseKritikAusgabe = z.infer<typeof DiagnoseKritikSchema>;
