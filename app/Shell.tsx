@@ -10,6 +10,7 @@ import { abgleich, syncStarten } from "@/lib/sync";
 import Icon, { IconName } from "./Icon";
 import UpsellFenster from "./UpsellFenster";
 import Logo from "./Logo";
+import { SPRUECHE } from "@/lib/sprueche";
 
 const SEITEN: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Start", icon: "start" },
@@ -47,6 +48,17 @@ export default function Shell({
   // Dynamic Island: beim Scrollen kompakter, bei Seitenwechsel kurzer Puls.
   const [kompakt, setKompakt] = useState(false);
   const [puls, setPuls] = useState(false);
+  // Easter Egg: bei jedem Einklappen der Insel ein neuer Spruch (nie zweimal hintereinander derselbe)
+  const [spruch, setSpruch] = useState("");
+  useEffect(() => {
+    if (!kompakt) return;
+    setSpruch((alt) => {
+      let neu = alt;
+      while (neu === alt)
+        neu = SPRUECHE[Math.floor(Math.random() * SPRUECHE.length)];
+      return neu;
+    });
+  }, [kompakt]);
   useEffect(() => {
     let an = false;
     const pruefen = () => {
@@ -234,7 +246,13 @@ export default function Shell({
           className="burger"
           aria-label={menuOffen ? "Menü schließen" : "Menü öffnen"}
           aria-expanded={menuOffen}
-          onClick={() => setMenuOffen(!menuOffen)}
+          title="Menü · Strg/⌘ + B"
+          // Desktop/iPad quer: Seitenleiste ein-/ausklappen; Handy/iPad hochkant: Menü öffnen
+          onClick={() =>
+            window.matchMedia("(min-width: 901px)").matches
+              ? toggleMenu()
+              : setMenuOffen(!menuOffen)
+          }
         >
           <span />
           <span />
@@ -246,6 +264,9 @@ export default function Shell({
           </span>
         </Link>
         <span className="topbar-fall">{seitenTitel}</span>
+        <span className="insel-spruch" aria-hidden>
+          {spruch}
+        </span>
       </div>
       <div
         className="schleier"
