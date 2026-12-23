@@ -22,6 +22,11 @@ export class LoginFehler extends Error {
 /** Login-Pflicht: LOGIN_PFLICHT=1/0 erzwingt; sonst an auf Vercel (Produktion), aus in der Entwicklung. */
 export const loginPflicht = () => (process.env.LOGIN_PFLICHT ? process.env.LOGIN_PFLICHT === "1" : !!process.env.VERCEL);
 
+/** Wirft LoginFehler, wenn Login Pflicht ist und die Sitzung zu keinem Konto gehört. */
+export async function loginSicherstellen(userId: string) {
+  if (loginPflicht() && !(await store().konto(userId)).email) throw new LoginFehler();
+}
+
 const TEXT: Record<Kontingentart, string> = {
   auswertung: "Auswertungen",
   training: "geführte Trainings",
@@ -32,7 +37,7 @@ const TEXT: Record<Kontingentart, string> = {
 /** Prüft das Monatskontingent und zählt bei Erfolg hoch. Wirft KontingentFehler (HTTP 402). */
 export async function verbrauche(userId: string, art: Kontingentart, menge = 1): Promise<{ plan: Plan; verbraucht: number; limit: number }> {
   const s = store();
-  if (loginPflicht() && !(await s.konto(userId)).email) throw new LoginFehler();
+  await loginSicherstellen(userId);
   const plan = await effektiverPlan(userId);
   const limit = PLAENE[plan].limits[art];
   const vorher = (await s.nutzung(userId, monat()))[art] ?? 0;

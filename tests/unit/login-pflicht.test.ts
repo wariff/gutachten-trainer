@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
-import { LoginFehler, verbrauche } from "@/lib/kontingent";
+import { LoginFehler, loginSicherstellen, verbrauche } from "@/lib/kontingent";
+import { POST as ocrPost } from "@/app/api/ocr/route";
+import { vi } from "vitest";
+vi.mock("@/lib/nutzer", () => ({ nutzerId: async () => "00000000-0000-4000-8000-0000000000a9" }));
 import { fehlerAntwort } from "@/lib/llm/route-helfer";
 
 const uid = "00000000-0000-4000-8000-0000000000a1";
@@ -38,5 +41,15 @@ describe("Login-Pflicht für KI-Funktionen", () => {
     await store().nutzerSichern(uid);
     await expect(verbrauche(uid, "auswertung")).resolves.toMatchObject({ verbraucht: 1 });
     if (vercel) process.env.VERCEL = vercel;
+  });
+
+  it("Upload (OCR) ohne Konto: 401 mit login-Flag, bevor die Datei gelesen wird", async () => {
+    process.env.ANTHROPIC_API_KEY ??= "test";
+    await expect(loginSicherstellen("00000000-0000-4000-8000-0000000000a9")).rejects.toBeInstanceOf(LoginFehler);
+    const fd = new FormData();
+    fd.append("datei", new File(["Sachverhalt"], "a.txt", { type: "text/plain" }));
+    const r = await ocrPost(new Request("http://localhost/api/ocr", { method: "POST", body: fd }));
+    expect(r.status).toBe(401);
+    expect(await r.json()).toMatchObject({ login: true });
   });
 });

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { erkenne, MAX_BYTES, OcrFehler } from "@/lib/ocr";
 import { fehler, fehlerAntwort, LIMITS } from "@/lib/llm/route-helfer";
 import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
-import { planVon, verbrauche } from "@/lib/kontingent";
+import { loginSicherstellen, planVon, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 import { PLAENE } from "@/lib/plaene";
 
@@ -15,6 +15,12 @@ export const maxDuration = 120;
  */
 export async function POST(req: Request) {
   if (!process.env.ANTHROPIC_API_KEY && !process.env.MISTRAL_API_KEY) return fehler("Keine OCR-Engine konfiguriert.", 500);
+  const userId = await nutzerId();
+  try {
+    await loginSicherstellen(userId); // Uploads nur mit Konto
+  } catch (e) {
+    return fehlerAntwort(e);
+  }
   const ip = clientIp(req);
   const rl = await pruefeRateLimit(`ocr:${ip}`, LIMITS.ocr);
   if (!rl.ok) return fehler("Limit für Uploads erreicht. Bitte später erneut versuchen.", 429);
@@ -30,7 +36,6 @@ export async function POST(req: Request) {
   if (!datei) return fehler("Keine Datei erhalten.");
   if (datei.size > MAX_BYTES) return fehler("Datei zu groß (max. 20 MB).");
 
-  const userId = await nutzerId();
   const plan = await planVon(userId);
   if (PLAENE[plan].uploads === "keine") return NextResponse.json({ fehler: "Datei-Uploads sind ab dem Plan Plus enthalten. Text kannst du jederzeit einfügen.", upgrade: true }, { status: 402 });
   try {

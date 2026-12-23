@@ -92,3 +92,137 @@ export async function anmeldungAbschliessen(authId: string | null, email: string
   await domainBeitritt(userId, email);
   return userId;
 }
+
+/* ---------------- Passwort ---------------- */
+
+export const PASSWORT_MIN = 8;
+/** Fehlermeldung oder null. Obergrenze 72 Zeichen (bcrypt). */
+export function passwortFehler(p: string): string | null {
+  if (p.length < PASSWORT_MIN) return `Das Passwort braucht mindestens ${PASSWORT_MIN} Zeichen.`;
+  if (p.length > 72) return "Das Passwort darf höchstens 72 Zeichen haben.";
+  if (/^\s|\s$/.test(p)) return "Das Passwort darf nicht mit Leerzeichen beginnen oder enden.";
+  return null;
+}
+
+export const NEUES_PASSWORT_ZIEL = "/einstellungen?passwort=neu";
+const bestaetigenUrl = (basisUrl: string, weiter: string) => `${basisUrl}/auth/bestaetigen?weiter=${encodeURIComponent(sichererPfad(weiter))}`;
+
+const nurSupabase = () => {
+  if (authModus() !== "supabase") throw new AuthFehler("Diese Anmeldeart ist hier nicht eingerichtet.", 503);
+};
+
+export class AuthFehler extends Error {
+  constructor(message: string, public status = 400) {
+    super(message);
+  }
+}
+
+/**
+ * Registrierung mit Passwort. Die Adresse muss per Mail bestätigt werden (sonst könnte jemand
+ * mit fremder Adresse ein bestehendes Konto übernehmen). Gibt es die Adresse schon, bekommt sie
+ * stattdessen eine Mail zum Festlegen des Passworts – die Antwort ist in beiden Fällen gleich,
+ * damit man nicht ausprobieren kann, wer ein Konto hat.
+ */
+export async function registrieren(email: string, passwort: string, basisUrl: string, weiter: string) {
+  nurSupabase();
+  const f = passwortFehler(passwort);
+  if (f) throw new AuthFehler(f);
+  const { data, error } = await anon().auth.signUp({ email, password: passwort, options: { emailRedirectTo: bestaetigenUrl(basisUrl, weiter) } });
+  if (error) {
+    if (/weak|pwned|leaked/i.test(error.message)) throw new AuthFehler("Dieses Passwort ist zu unsicher. Bitte wähle ein anderes.");
+    throw new Error(error.message);
+  }
+  if (data.user && !data.user.identities?.length) await passwortVergessen(email, basisUrl);
+}
+
+export async function passwortAnmelden(email: string, passwort: string): Promise<{ authId: string; email: string }> {
+  nurSupabase();
+  const { data, error } = await anon().auth.signInWithPassword({ email, password: passwort });
+  if (error) {
+    if (error.code === "email_not_confirmed") throw new AuthFehler("Bitte bestätige zuerst deine E-Mail-Adresse über den Link in unserer Mail.", 403);
+    if (error.code === "invalid_credentials" || error.status === 400) throw new AuthFehler("E-Mail oder Passwort stimmt nicht.", 401);
+    throw new Error(error.message);
+  }
+  if (!data.user?.email) throw new AuthFehler("Anmeldung fehlgeschlagen.", 401);
+  return { authId: data.user.id, email: data.user.email.toLowerCase() };
+}
+
+/** Mail mit Link zum (Neu-)Festlegen des Passworts. Der Link meldet an und führt in die Einstellungen. */
+export async function passwortVergessen(email: string, basisUrl: string) {
+  nurSupabase();
+  const { error } = await anon().auth.resetPasswordForEmail(email, { redirectTo: bestaetigenUrl(basisUrl, NEUES_PASSWORT_ZIEL) });
+  if (error && !/rate|security purposes/i.test(error.message)) throw new Error(error.message);
+  if (error) throw new AuthFehler("Bitte warte eine Minute, bevor du die nächste Mail anforderst.", 429);
+}
+
+/** Passwort für das angemeldete Konto setzen (Sitzung ist der Nachweis). */
+export async function passwortSetzen(authId: string, passwort: string) {
+  nurSupabase();
+  const f = passwortFehler(passwort);
+  if (f) throw new AuthFehler(f);
+  const key = env.supabaseService();
+  if (!key) throw new AuthFehler("Passwort kann gerade nicht gespeichert werden.", 503);
+  const admin = createClient(env.supabaseUrl()!, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { error } = await admin.auth.admin.updateUserById(authId, { password: passwort });
+  if (error) {
+    if (/weak|pwned|leaked/i.test(error.message)) throw new AuthFehler("Dieses Passwort ist zu unsicher. Bitte wähle ein anderes.");
+    throw new Error(error.message);
+  }
+}
+
+/* ---------------- Google (OAuth mit PKCE) ---------------- */
+
+const SPEICHER = "gt";
+const VERIFIER = `${SPEICHER}-code-verifier`;
+export const PKCE_COOKIE = "gt_pkce";
+
+/** Supabase-Client, dessen „Speicher“ nur in dieser Anfrage lebt (für den PKCE-Prüfwert). */
+function pkceClient(start: Record<string, string> = {}) {
+  const daten = new Map(Object.entries(start));
+  const client = createClient(env.supabaseUrl()!, env.supabaseAnon()!, {
+    auth: {
+      flowType: "pkce", persistSession: true, autoRefreshToken: false, detectSessionInUrl: false, storageKey: SPEICHER,
+      storage: { getItem: (k) => daten.get(k) ?? null, setItem: (k, v) => void daten.set(k, v), removeItem: (k) => void daten.delete(k) },
+    },
+  });
+  return { client, daten };
+}
+
+/** Startet „Mit Google anmelden“: Adresse bei Google + Prüfwert, der als Cookie mitgegeben wird. */
+export async function googleStart(basisUrl: string, weiter: string): Promise<{ url: string; verifier: string }> {
+  nurSupabase();
+  const { client, daten } = pkceClient();
+  const { data, error } = await client.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${basisUrl}/auth/callback?weiter=${encodeURIComponent(sichererPfad(weiter))}`, skipBrowserRedirect: true, queryParams: { prompt: "select_account" } },
+  });
+  const verifier = daten.get(VERIFIER);
+  if (error || !data.url || !verifier) throw new Error(error?.message ?? "Google-Anmeldung konnte nicht gestartet werden.");
+  return { url: data.url, verifier };
+}
+
+/** Rückkehr von Google: Code gegen Sitzung tauschen → { authId, email }. */
+export async function googleAbschliessen(code: string, verifier: string): Promise<{ authId: string; email: string } | null> {
+  if (authModus() !== "supabase" || !code || !verifier) return null;
+  const { client } = pkceClient({ [VERIFIER]: verifier });
+  const { data, error } = await client.auth.exchangeCodeForSession(code);
+  if (error || !data.user?.email) return null;
+  return { authId: data.user.id, email: data.user.email.toLowerCase() };
+}
+
+/** Welche Anmeldearten sind aktiv? (Google erst, wenn es in Supabase eingeschaltet ist.) */
+let methodenCache: { wert: { google: boolean; passwort: boolean }; bis: number } | null = null;
+export async function anmeldeMethoden(): Promise<{ google: boolean; passwort: boolean }> {
+  if (authModus() !== "supabase") return { google: false, passwort: false };
+  if (methodenCache && methodenCache.bis > Date.now()) return methodenCache.wert;
+  let wert = { google: false, passwort: true };
+  try {
+    const r = await fetch(`${env.supabaseUrl()}/auth/v1/settings`, { headers: { apikey: env.supabaseAnon()! }, cache: "no-store" });
+    const d = (await r.json()) as { external?: { google?: boolean; email?: boolean } };
+    wert = { google: !!d.external?.google, passwort: d.external?.email !== false };
+  } catch {
+    /* Standardwerte */
+  }
+  methodenCache = { wert, bis: Date.now() + 5 * 60_000 };
+  return wert;
+}

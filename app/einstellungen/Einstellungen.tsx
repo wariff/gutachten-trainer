@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PLAENE, type Plan } from "@/lib/plaene";
 import { exportiereAlles, loescheAlles } from "@/lib/speicher";
 
@@ -12,7 +12,7 @@ export default function Einstellungen() {
   const [aboFehler, setAboFehler] = useState<string | null>(null);
   const [geraetKey, setGeraetKey] = useState("");
   const [geraetStatus, setGeraetStatus] = useState<string | null>(null);
-  const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null; campus: { name: string; rolle: string }[] } | null>(null);
+  const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null; campus: { name: string; rolle: string }[]; passwortMoeglich?: boolean } | null>(null);
   const erfolg = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("abo") === "erfolg";
 
   useEffect(() => {
@@ -77,6 +77,7 @@ export default function Einstellungen() {
           </Link>
         )}
       </section>
+      {konto?.passwortMoeglich && <PasswortFestlegen />}
       <section className="einstellung abo-box">
         <div>
           <strong>Dein Plan: {abo?.planName ?? "…"}</strong>
@@ -177,5 +178,67 @@ export default function Einstellungen() {
         </div>
       </section>
     </>
+  );
+}
+
+/** Passwort für das angemeldete Konto festlegen oder ändern (auch Ziel des „Passwort vergessen“-Links). */
+function PasswortFestlegen() {
+  const [neu, setNeu] = useState(false);
+  const [pw, setPw] = useState("");
+  const [zeigen, setZeigen] = useState(false);
+  const [status, setStatus] = useState<"bereit" | "speichert" | "ok">("bereit");
+  const [meldung, setMeldung] = useState<string | null>(null);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("passwort") !== "neu") return;
+    setNeu(true);
+    ref.current?.scrollIntoView({ block: "center" });
+  }, []);
+
+  async function speichern(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("speichert");
+    setMeldung(null);
+    const r = await fetch("/api/auth/passwort", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "setzen", passwort: pw }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      setMeldung(d.fehler ?? "Speichern fehlgeschlagen.");
+      setStatus("bereit");
+      return;
+    }
+    setPw("");
+    setStatus("ok");
+  }
+
+  return (
+    <section ref={ref} className={`einstellung ${neu && status !== "ok" ? "hervor" : ""}`}>
+      <div style={{ flex: 1 }}>
+        <strong>Passwort</strong>
+        <p className="hint">
+          {status === "ok"
+            ? "Gespeichert. Du kannst dich ab jetzt mit E-Mail und Passwort anmelden."
+            : neu
+              ? "Lege jetzt dein neues Passwort fest (mindestens 8 Zeichen)."
+              : "Optional: Mit Passwort meldest du dich ohne Mail-Link an. Mindestens 8 Zeichen."}
+        </p>
+        {status !== "ok" && (
+          <form className="passwort-zeile" onSubmit={speichern}>
+            <label>
+              Neues Passwort
+              <span className="passwort-feld">
+                <input type={zeigen ? "text" : "password"} required minLength={8} maxLength={72} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+                <button type="button" className="textlink" onClick={() => setZeigen(!zeigen)}>
+                  {zeigen ? "Verbergen" : "Anzeigen"}
+                </button>
+              </span>
+            </label>
+            <button className="sekundaer" disabled={status === "speichert"}>
+              {status === "speichert" ? "Speichert …" : "Passwort speichern"}
+            </button>
+          </form>
+        )}
+        {meldung && <p className="fehler">{meldung}</p>}
+      </div>
+    </section>
   );
 }
