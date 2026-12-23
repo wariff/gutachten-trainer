@@ -1,3 +1,4 @@
+import { konfigurierteUrl } from "./seite";
 import Stripe from "stripe";
 import { store } from "./db";
 import { lookupKey, planAusLookupKey, type Plan, type PreisKey } from "./plaene";
@@ -10,7 +11,7 @@ export function stripe(): Stripe {
   return (_stripe ??= new Stripe(process.env.STRIPE_SECRET_KEY, { httpClient: Stripe.createFetchHttpClient(), appInfo: { name: "gutachten-trainer" } }));
 }
 
-export const appUrl = (req: Request) => process.env.NEXT_PUBLIC_APP_URL || new URL(req.url).origin;
+export const appUrl = (req: Request) => konfigurierteUrl() || new URL(req.url).origin;
 
 export async function checkoutStarten(o: { userId: string; preis: PreisKey; basisUrl: string; email?: string | null }) {
   const s = stripe();
