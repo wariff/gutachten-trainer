@@ -16,6 +16,17 @@ Werkzeug `wissen_suchen` aus `lib/wissen/recherche.ts`.
      Aufbau). Immer `https://www.` verwenden; Weiterleitungen auf `http://` sind gesperrt.
    - `https://www.gesetze-im-internet.de` – jede genannte Norm am Gesetzestext gegenprüfen. Ist die Seite nicht
      erreichbar, genügt der automatische Normen-Check in den Tests (BGB, StGB, GG).
+   - `https://www.zis-online.com/index.php` – Zeitschrift für Internationale Strafrechtsdogmatik (ZIS), offene
+     Ausbildungs- und Strafrechtsbeiträge. Immer `https://www.`.
+   - `https://www.hrr-strafrecht.de/` – HRRS: Rechtsprechungsdatenbank und Online-Zeitschrift zum Strafrecht.
+   - `https://openrewi.org/` – offene Lehr- und Studienbücher (Publikationen unter `/publikation/…`), z. B.
+     „Verwaltungsrecht in der Klausur“, „Studienbuch Strafrecht Besonderer Teil I/II“, „Grundgesetz-Kommentar“,
+     „Examinatorium Europarecht“. Lizenz CC BY-SA 4.0: im Eintrag `lizenz: "CC BY-SA 4.0"` setzen und im
+     `quelle.titel` Werk und Autor/in nennen. Vor Aufnahme die Lizenzangabe auf der jeweiligen Seite prüfen;
+     steht dort eine andere oder keine offene Lizenz, das Werk nicht verwenden.
+   - `https://www.rechtsprechung-im-internet.de` und `https://www.bundesverfassungsgericht.de` – amtliche
+     Entscheidungen. Diese Bundesseiten lehnen Abrufe aus Rechenzentren oft ab: zweimal versuchen, sonst
+     überspringen.
    - (openjur.de sperrt automatisierte Abrufe – nicht verwenden.)
 4. 3–8 neue Einträge schreiben (Typ `WissensEintrag`):
    - **In eigenen Worten.** Keine Sätze abschreiben; wörtliche Zitate höchstens 20 Wörter.
