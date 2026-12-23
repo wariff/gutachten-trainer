@@ -11,7 +11,7 @@ import { EXPERTEN, fachgebietVon, systemExperteFrage, SYSTEM_KRITIK_LOESUNGEN, t
 import { agentLauf, type Werkzeug } from "./laufen";
 import { fallDaten, musterloesungAlsText, musterloesungSichern } from "./orchestrator";
 import { GEMEINSAM } from "./prompts";
-import { merksatzSuchen, normLookup } from "./werkzeuge";
+import { merksatzSuchen, normLookup, wissenSuchen } from "./werkzeuge";
 import { alleTexte, befundText, normenPruefen, objektBereinigen, protokollieren } from "../qualitaet";
 
 export const REP_MODELLE = {
@@ -117,7 +117,7 @@ function expertenWerkzeug(fg: Fachgebiet, fall: FallDB, muster: Musterloesung, s
         system: systemExperteFrage(fg),
         systemDynamisch: `${fallDaten(fall)}\n\n${alsDaten("musterloesung", musterloesungAlsText(muster.inhalt))}`,
         nutzer: alsDaten("frage", e.frage.slice(0, 400)),
-        werkzeuge: [normLookup],
+        werkzeuge: [normLookup, wissenSuchen],
         maxRunden: 3,
       });
       return `${kuerzeAufWoerter(r.antwort, 170)}${r.unsicher ? "\n(Hinweis der Expert:in: Punkt ist umstritten bzw. unsicher.)" : ""}`;

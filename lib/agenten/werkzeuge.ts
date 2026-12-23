@@ -1,6 +1,7 @@
 import { store } from "../db";
 import { findeKonzept, KONZEPTE } from "../konzepte";
 import { ESELSBRUECKEN } from "../wissen/eselsbruecken";
+import { wissenFinden } from "../wissen/recherche";
 import type { Werkzeug } from "./laufen";
 
 /** "§ 433 Abs. 1 S. 1 BGB" / "Art. 8 GG" → { gesetz, paragraph } */
@@ -84,5 +85,16 @@ export const merksatzSuchen: Werkzeug = {
     const eb = ESELSBRUECKEN.filter((x) => x.schema.toLowerCase().includes(s) || x.text.toLowerCase().includes(s)).map((x) => x.text);
     const alle = [...k, ...eb];
     return alle.length ? alle.slice(0, 5).join("\n") : "Kein Merksatz gefunden.";
+  },
+};
+
+/** Geprüftes, recherchiertes Wissen (Gutachtenstil, Aufbau, Rechtsprechung) mit Quelle. */
+export const wissenSuchen: Werkzeug = {
+  name: "wissen_suchen",
+  beschreibung: "Durchsucht die geprüfte Wissensbasis (Gutachtenstil, Prüfungsaufbau, examensrelevante Rechtsprechung) nach einem Stichwort. Liefert Kernaussagen mit Quelle.",
+  eingabe: { stichwort: { type: "string", description: "Stichwort, z. B. 'obersatz', 'kaufvertrag zugang', 'notwehr gebotenheit'" } },
+  async ausfuehren(e) {
+    const t = wissenFinden(String(e.stichwort ?? ""));
+    return t.length ? t.map((x) => `[${x.thema}] ${x.text} (Quelle: ${x.quelle.titel}, ${x.quelle.url})`).join("\n") : "Kein Eintrag gefunden.";
   },
 };
