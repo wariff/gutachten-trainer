@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Blog: Gutachtenstil, Prüfungsschemata & Klausurtipps · Gutachten-Trainer",
   description: "Prüfungsschemata, Gutachtenstil und Klausurtipps für Jurastudium und Staatsexamen – mit passenden Übungsfällen.",
   alternates: { canonical: "/blog" },
+  openGraph: { title: "Blog: Gutachtenstil, Prüfungsschemata & Klausurtipps", description: "Prüfungsschemata, Gutachtenstil und Klausurtipps für Jurastudium und Staatsexamen – mit passenden Übungsfällen.", url: "/blog", siteName: "Gutachten-Trainer", locale: "de_DE", type: "website" },
 };
 
 export default function Blog() {
