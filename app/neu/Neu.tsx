@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { usePhase } from "../StartPhase";
+import Warteliste from "../Warteliste";
 import { useEffect, useRef, useState } from "react";
 import { schreibeEigenenFall } from "@/lib/speicher";
 import UpgradeHinweis from "../UpgradeHinweis";
@@ -127,6 +129,7 @@ export default function Neu() {
 }
 
 function NeuGesperrt({ pruefen }: { pruefen: boolean }) {
+  const offen = usePhase() === "offen";
   return (
     <>
       <header className="seitenkopf">
@@ -140,8 +143,9 @@ function NeuGesperrt({ pruefen }: { pruefen: boolean }) {
             keinem Gerät verloren.
           </p>
           <Link className="primaer" href="/anmelden?weiter=/neu">
-            Anmelden oder registrieren
+            {offen ? "Anmelden oder registrieren" : "Anmelden"}
           </Link>
+          {!offen && <Warteliste login={false} />}
         </div>
       )}
     </>

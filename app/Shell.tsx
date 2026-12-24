@@ -12,6 +12,8 @@ import { abgleich, syncStarten } from "@/lib/sync";
 import Icon, { IconName } from "./Icon";
 import UpsellFenster from "./UpsellFenster";
 import Logo from "./Logo";
+import { usePhase } from "./StartPhase";
+import { START_TEXT } from "@/lib/start";
 import { SPRUECHE } from "@/lib/sprueche";
 import { KONTO_HINWEIS } from "@/lib/seite";
 
@@ -48,6 +50,7 @@ export default function Shell({
   children: React.ReactNode;
 }) {
   const pfad = usePathname();
+  const offen = usePhase() === "offen";
   const router = useRouter();
   const { profil, verlauf, bestwert } = useLernstand();
   const [menuOffen, setMenuOffen] = useState(false);
@@ -468,10 +471,10 @@ export default function Shell({
           )}
           {gast && (
             <Link
-              href="/registrieren?weiter=%2Ffaelle"
+              href={offen ? "/registrieren?weiter=%2Ffaelle" : "/warteliste"}
               className="nav-mehr"
             >
-              {alleFaelle.length - faelle.length} weitere Fälle mit Konto
+              {alleFaelle.length - faelle.length} weitere Fälle {offen ? "mit Konto" : `ab dem ${START_TEXT}`}
             </Link>
           )}
 

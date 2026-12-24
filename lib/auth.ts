@@ -6,6 +6,8 @@ import { env } from "./env";
 import { domainBeitritt } from "./campus";
 import { oeffne, versiegle } from "./llm/token";
 import { aktuelleNutzerId, sitzungStarten } from "./sitzung";
+import { NOCH_ZU, NUR_WARTELISTE, phase } from "./start";
+import { neuesKontoErlaubt } from "./warteliste";
 
 /**
  * Login per E-Mail-Link.
@@ -30,6 +32,7 @@ const anon = () => createClient(env.supabaseUrl()!, env.supabaseAnon()!, { auth:
  * damit niemand ausprobieren kann, wer ein Konto hat.
  */
 export async function linkSenden(email: string, basisUrl: string, weiter: string, nurBestehend = false): Promise<{ devLink?: string }> {
+  if (!nurBestehend) await neuesKontoSicherstellen(email);
   const m = authModus();
   const ziel = `${basisUrl}/auth/bestaetigen?weiter=${encodeURIComponent(sichererPfad(weiter))}`;
   if (m === "supabase") {
@@ -81,6 +84,11 @@ export async function zugriffstokenPruefen(accessToken: string): Promise<{ authI
   return { authId: c.sub, email: c.email.toLowerCase() };
 }
 
+/** Vor dem Start wirft das KontoGesperrt, außer am Vortag für Adressen von der Warteliste. */
+async function neuesKontoSicherstellen(email: string) {
+  if (!(await neuesKontoErlaubt(email))) throw new KontoGesperrt();
+}
+
 /**
  * Anmeldung abschließen: Gibt es schon ein Konto mit dieser E-Mail, wechselt die Sitzung dorthin.
  * Sonst wird die aktuelle (anonyme) Kennung zum Konto – Lernstand und Abo bleiben erhalten.
@@ -93,6 +101,7 @@ export async function anmeldungAbschliessen(authId: string | null, email: string
     userId = vorhanden.userId;
     if (authId && !vorhanden.authId) await s.kontoVerknuepfen(userId, authId, email);
   } else {
+    await neuesKontoSicherstellen(email); // letzte Schranke für alle Wege, auch Google
     // Nur eine anonyme Sitzung wird zum Konto. Gehört die Sitzung schon zu einem anderen Konto,
     // bekommt die neue Adresse ein eigenes – sonst würde sie das fremde Konto (samt Abo) übernehmen.
     const aktuell = await aktuelleNutzerId();
@@ -131,6 +140,24 @@ export class AuthFehler extends Error {
   }
 }
 
+/** Neue Konten sind noch nicht möglich (Warteliste). */
+export class KontoGesperrt extends AuthFehler {
+  constructor() {
+    super(phase() === "frueh" ? NUR_WARTELISTE : NOCH_ZU, 403);
+  }
+}
+
+/** Für Weiterleitungen: führt gesperrte neue Konten zur Warteliste statt in einen Fehler. */
+export async function anmeldungOderWarteliste(authId: string | null, email: string): Promise<boolean> {
+  try {
+    await anmeldungAbschliessen(authId, email);
+    return true;
+  } catch (e) {
+    if (e instanceof KontoGesperrt) return false;
+    throw e;
+  }
+}
+
 /**
  * Registrierung mit Passwort. Die Adresse muss per Mail bestätigt werden (sonst könnte jemand
  * mit fremder Adresse ein bestehendes Konto übernehmen). Gibt es die Adresse schon, bekommt sie
@@ -139,6 +166,7 @@ export class AuthFehler extends Error {
  */
 export async function registrieren(email: string, passwort: string, basisUrl: string, weiter: string) {
   nurSupabase();
+  await neuesKontoSicherstellen(email);
   const f = passwortFehler(passwort);
   if (f) throw new AuthFehler(f);
   const { data, error } = await anon().auth.signUp({ email, password: passwort, options: { emailRedirectTo: bestaetigenUrl(basisUrl, weiter) } });

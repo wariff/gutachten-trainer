@@ -2,6 +2,9 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { NUR_WARTELISTE } from "@/lib/start";
+import { usePhase } from "../StartPhase";
+import Warteliste from "../Warteliste";
 import { NEWSLETTER_TEXT, newsletterVormerken } from "@/lib/newsletter";
 
 const ABSENDER = "login@gutachten-trainer.de";
@@ -15,6 +18,7 @@ type Gesendet = { seite: Seite; art: Art };
 
 const FEHLER: Record<string, string> = {
   link: "Der Link ist ungültig oder abgelaufen. Fordere einfach einen neuen an.",
+  warteliste: "Zu dieser Adresse gibt es noch kein Konto. Neue Konten sind vor dem Start nur über die Warteliste möglich.",
   google: "Die Anmeldung mit Google hat nicht geklappt. Bitte versuche es erneut oder nutze E-Mail.",
 };
 
@@ -26,6 +30,7 @@ export default function Anmelden({ start }: { start: Seite }) {
   const [seite, setSeite] = useState<Seite>(start);
   const [art, setArt] = useState<Art>("passwort");
   const neu = seite === "registrieren";
+  const phase = usePhase();
   const [email, setEmail] = useState("");
   const [passwort, setPasswort] = useState("");
   const [zeigen, setZeigen] = useState(false);
@@ -150,6 +155,21 @@ export default function Anmelden({ start }: { start: Seite }) {
     );
   }
 
+  if (neu && phase === "warteliste")
+    return (
+      <>
+        <Kopf titel="Bald geht es los" text="Neue Konten öffnen wir zum Start. Trag dich ein, dann bist du einen Tag früher dabei." />
+        {fehler && <p className="hinweis abstand-unten">{fehler}</p>}
+        <Warteliste login={false} />
+        <p className="konto-cta-login abstand-oben">
+          Schon ein Konto?{" "}
+          <button className="textlink" onClick={() => zuSeite("anmelden")}>
+            Anmelden
+          </button>
+        </p>
+      </>
+    );
+
   const knopf = art === "vergessen" ? "Link zum Zurücksetzen senden" : neu ? "Konto erstellen" : art === "link" ? "Anmeldelink senden" : "Anmelden";
 
   return (
@@ -163,7 +183,7 @@ export default function Anmelden({ start }: { start: Seite }) {
           <div className="anmelde-tabs" role="tablist" aria-label="Anmelden oder registrieren">
             {(["anmelden", "registrieren"] as const).map((z) => (
               <button key={z} type="button" role="tab" aria-selected={seite === z} className={seite === z ? "an" : ""} onClick={() => zuSeite(z)}>
-                {z === "anmelden" ? "Anmelden" : "Registrieren"}
+                {z === "anmelden" ? "Anmelden" : phase === "warteliste" ? "Warteliste" : "Registrieren"}
               </button>
             ))}
           </div>
@@ -206,6 +226,7 @@ export default function Anmelden({ start }: { start: Seite }) {
               </span>
             </label>
           )}
+          {neu && phase === "frueh" && <p className="hinweis">{NUR_WARTELISTE} Nimm die Adresse, mit der du eingetragen bist.</p>}
           {neu && art === "passwort" && <p className="hint">Mindestens {PASSWORT_MIN} Zeichen. Danach bestätigst du einmalig deine E-Mail-Adresse.</p>}
           {neu && (
             <p className="hint">Mit deiner Hochschuladresse wirst du automatisch einer Campus-Lizenz deiner Hochschule zugeordnet, falls es eine gibt.</p>

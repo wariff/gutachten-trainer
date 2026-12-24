@@ -43,6 +43,9 @@ export default function Datenschutz() {
           <b>Newsletter:</b> Nur wenn du ausdrücklich zustimmst, nutzen wir deine bestätigte E-Mail-Adresse für unseren Newsletter. Zum Nachweis speichern wir Zeitpunkt und Wortlaut deiner Einwilligung. Setzt du den Haken schon beim Registrieren, merkt sich dein Browser das, bis du deine Adresse bestätigt hast. Du kannst jederzeit für die Zukunft widerrufen, über den Link in jeder Mail oder in den Einstellungen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, für den Nachweis lit. f DSGVO.
         </li>
         <li>
+          <b>Warteliste:</b> Trägst du dich ein, speichern wir deine E-Mail-Adresse sowie Zeitpunkt und Wortlaut deiner Einwilligung, um dir zum Start zu schreiben und dir den früheren Zugang zu geben. Bestätigst du die Adresse nicht, wird sie nach 14 Tagen zur Löschung fällig und bei der nächsten Eintragung entfernt. Über den Link in jeder Mail kannst du jederzeit für die Zukunft widerrufen, dann löschen wir den Eintrag sofort. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, für den Nachweis lit. f DSGVO.
+        </li>
+        <li>
           <b>Campus-Lizenzen:</b> Bei Teilnahme über deine Hochschule sehen Lehrende deine E-Mail-Adresse und Rolle sowie anonymisierte Statistiken ab 5 aktiven Teilnehmenden – keine Einzelergebnisse.
         </li>
       </ul>

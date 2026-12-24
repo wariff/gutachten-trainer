@@ -1,28 +1,12 @@
 import Link from "next/link";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { gebiet, NIVEAU_LABEL, unterGebiet } from "@/lib/format";
+import { KontoHinweis } from "./KontoHinweis";
 
-/** Kasten „mit Konto geht es weiter“ für Gäste. `weiter` ist das Ziel nach dem Login. */
-export function KontoHinweis({ titel, text, weiter }: { titel: string; text: string; weiter: string }) {
-  const ziel = encodeURIComponent(weiter);
-  return (
-    <section className="konto-sperre">
-      <h2>{titel}</h2>
-      <p>{text}</p>
-      <Link href={`/registrieren?weiter=${ziel}`} className="primaer">
-        Kostenlos Konto erstellen
-      </Link>
-      <p className="konto-cta-login">
-        Schon ein Konto?{" "}
-        <Link href={`/anmelden?weiter=${ziel}`} className="textlink">
-          Anmelden
-        </Link>
-      </p>
-    </section>
-  );
-}
-
-/** Seite eines Falls, der nicht zur Vorschau gehört: Titel und Fallfrage, aber kein Sachverhalt. */
+/**
+ * Seite eines Falls, der nicht zur Vorschau gehört: Titel und Fallfrage, aber kein Sachverhalt.
+ * Muss eine Server-Komponente bleiben, sonst landet der ganze Fall im Quelltext.
+ */
 export default function FallGesperrt({ fall, weiter }: { fall: OeffentlicherFall; weiter: string }) {
   return (
     <>

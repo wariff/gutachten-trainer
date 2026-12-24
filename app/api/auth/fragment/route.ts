@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { anmeldungAbschliessen, sichererPfad, zugriffstokenPruefen } from "@/lib/auth";
+import { anmeldungOderWarteliste, sichererPfad, zugriffstokenPruefen } from "@/lib/auth";
 import { fehler } from "@/lib/llm/route-helfer";
 import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
 
@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   const { access_token, weiter } = (await req.json().catch(() => ({}))) as { access_token?: string; weiter?: string };
   const nutzer = await zugriffstokenPruefen(String(access_token ?? ""));
   if (!nutzer) return fehler("Link ungültig oder abgelaufen.", 401);
-  await anmeldungAbschliessen(nutzer.authId, nutzer.email);
+  if (!(await anmeldungOderWarteliste(nutzer.authId, nutzer.email))) return NextResponse.json({ ziel: "/registrieren?fehler=warteliste" });
   const ziel = sichererPfad(weiter);
   return NextResponse.json({ ziel: `${ziel}${ziel.includes("?") ? "&" : "?"}login=ok` });
 }

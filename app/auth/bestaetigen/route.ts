@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { anmeldungAbschliessen, linkPruefen, sichererPfad } from "@/lib/auth";
+import { anmeldungOderWarteliste, linkPruefen, sichererPfad } from "@/lib/auth";
 import { appUrl } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   if (url.searchParams.has("token_hash") || url.searchParams.has("dev")) {
     const nutzer = await linkPruefen(url.searchParams);
     if (!nutzer) return NextResponse.redirect(`${basis}/anmelden?fehler=link`);
-    await anmeldungAbschliessen(nutzer.authId, nutzer.email);
+    if (!(await anmeldungOderWarteliste(nutzer.authId, nutzer.email))) return NextResponse.redirect(`${basis}/registrieren?fehler=warteliste`);
     return NextResponse.redirect(`${basis}${ziel}${ziel.includes("?") ? "&" : "?"}login=ok`);
   }
   const seite = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anmeldung …</title>

@@ -6,6 +6,7 @@ import { effektiverPlan } from "@/lib/campus";
 import { punkteAktiv } from "@/lib/punkte";
 import { appUrl, checkoutStarten, punkteCheckout } from "@/lib/stripe";
 import { store } from "@/lib/db";
+import { phase, START_TEXT } from "@/lib/start";
 
 export const runtime = "nodejs";
 
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
   const konto = await store().konto(userId);
   if (!konto.email) return NextResponse.json({ fehler: "Bitte melde dich an, damit dein Abo an dein Konto gebunden ist.", login: true }, { status: 401 });
   if (paket && (await effektiverPlan(userId)) === "free") return fehler("Punkte gibt es zusätzlich zu Plus, Examen oder Campus.", 402);
+  if (phase() === "warteliste") return fehler(`Abos gibt es ab dem ${START_TEXT}.`, 403);
   if (zustimmung !== true) return fehler("Bitte bestätige den Hinweis zum Widerrufsrecht.");
   try {
     if (paket) return NextResponse.json({ url: await punkteCheckout({ userId, paket: preis as PaketKey, basisUrl: appUrl(req), email: konto.email }) });

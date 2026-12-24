@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ABO_ZUSTIMMUNG } from "@/lib/zustimmung";
+import { START_TEXT } from "@/lib/start";
 import Kaufhinweis from "../Kaufhinweis";
+import { usePhase } from "../StartPhase";
+import Warteliste from "../Warteliste";
 import { euro, PLAENE, PUNKTE_PAKETE, PUNKTE_PREIS, REP_ANTWORTEN, TUTOR_FRAGEN_JE_KORREKTUR, type Plan, type PreisKey } from "@/lib/plaene";
 
 const ZWECK: Partial<Record<Plan, string>> = { free: "Zum Ausprobieren", plus: "Für Übungen und Semesterklausuren", examen: "Für die Examensvorbereitung" };
 
 export default function Preise({ punkte }: { punkte: boolean }) {
+  const zu = usePhase() === "warteliste";
   const [jaehrlich, setJaehrlich] = useState(false);
   const [aktuell, setAktuell] = useState<Plan | null>(null);
   const [zustimmung, setZustimmung] = useState(false);
@@ -100,7 +104,7 @@ export default function Preise({ punkte }: { punkte: boolean }) {
                 <span className="hint">{aktuell && aktuell !== "free" ? "Downgrade über „Abo verwalten“" : ""}</span>
               ) : aktuell && aktuell !== "free" ? (
                 <button className="sekundaer voll" onClick={verwalten}>Wechseln</button>
-              ) : (
+              ) : zu ? null : (
                 <button className={`${p === "examen" ? "primaer" : "sekundaer"} voll`} onClick={() => buchen(key)} disabled={!!laedt}>
                   {laedt === key ? "Weiterleitung …" : `${plan.name} wählen`}
                 </button>
@@ -109,7 +113,13 @@ export default function Preise({ punkte }: { punkte: boolean }) {
           );
         })}
       </div>
-      {(!aktuell || aktuell === "free" || aktuell === "campus") && <Kaufhinweis text={ABO_ZUSTIMMUNG} an={zustimmung} setAn={setZustimmung} feld={feld} fehlt={fehlt && !zustimmung} />}
+      {zu && (!aktuell || aktuell === "free") && (
+        <section className="block">
+          <h2 className="label">Abos gibt es ab dem {START_TEXT}</h2>
+          <Warteliste login={false} />
+        </section>
+      )}
+      {!zu && (!aktuell || aktuell === "free" || aktuell === "campus") && <Kaufhinweis text={ABO_ZUSTIMMUNG} an={zustimmung} setAn={setZustimmung} feld={feld} fehlt={fehlt && !zustimmung} />}
       {fehler && <p className="fehler">{fehler}</p>}
       <section className="block" id="nutzungsgrenze">
         <h2 className="label">Was im Umfang steckt</h2>
