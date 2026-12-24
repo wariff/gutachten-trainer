@@ -98,15 +98,19 @@ export default function Training({ fall, vorher, nachher }: Props) {
     if (gl.trim().length >= 20) setPhase("text");
     setGeladen(true);
     merkeLetzten(fallId);
-    // Musterlösung für Bibliotheksfälle im Hintergrund vorbereiten (einmal pro Fall, serverseitig gecacht).
-    if (fall)
-      fetch("/api/fall/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ caseId: fall.id }),
-      }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fallId]);
+
+  // Musterlösung im Hintergrund vorbereiten (einmal pro Fall, serverseitig gecacht), aber erst, wenn die
+  // Gliederung steht: Bloßes Öffnen der Seite darf keinen bezahlten KI-Aufruf auslösen.
+  useEffect(() => {
+    if (!fall || phase !== "text") return;
+    fetch("/api/fall/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ caseId: fall.id }),
+    }).catch(() => {});
+  }, [fall, phase]);
 
   // Stand aus dem Konto nachladen (anderes Gerät), ohne Getipptes zu überschreiben.
   useEffect(() => {
