@@ -1,0 +1,201 @@
+@@ oer-versammlung
+G: Ja. Die Auflösung der Versammlung verletzt die Studierenden in ihrer Versammlungsfreiheit aus Art. 8 Abs. 1 GG.
+# I. | Schutzbereich | g | versammlung_schutzbereich
+O: Die Auflösung könnte die Studierenden in ihrem Grundrecht aus Art. 8 Abs. 1 GG verletzen. Dafür müsste zunächst der Schutzbereich eröffnet sein.
+S: Zu prüfen sind der persönliche (1.) und der sachliche Schutzbereich (2.).
+E: Der Schutzbereich ist eröffnet.
+# 1. | Persönlicher Schutzbereich | g | versammlung_schutzbereich
+O: Die Studierenden müssten sich auf Art. 8 Abs. 1 GG berufen können.
+S: Art. 8 Abs. 1 GG steht allen Deutschen zu. Die Studierenden sind deutsche Staatsangehörige.
+E: Der persönliche Schutzbereich ist eröffnet.
+# 2. | Sachlicher Schutzbereich | m | versammlung_schutzbereich
+O: Es müsste sich um eine friedliche Versammlung ohne Waffen handeln.
+D: Versammlung ist die örtliche Zusammenkunft mehrerer Personen zur gemeinschaftlichen, auf die Teilhabe an der öffentlichen Meinungsbildung gerichteten Erörterung oder Kundgebung. Friedlich ist sie, wenn sie keinen gewalttätigen oder aufrührerischen Verlauf nimmt.
+S: Die Studierenden sind vor dem Rathaus zusammengekommen, um gemeinsam gegen die Gebührenerhöhung zu protestieren. Sie wollten damit auf eine öffentliche Entscheidung Einfluss nehmen. Waffen oder Gewalt gab es nicht. Dass die Versammlung nicht angemeldet war, ist für den Schutzbereich ohne Bedeutung: Art. 8 Abs. 1 GG schützt Versammlungen ausdrücklich „ohne Anmeldung oder Erlaubnis“.
+E: Der sachliche Schutzbereich ist eröffnet.
+# II. | Eingriff | g | grundrechtseingriff
+O: Die Auflösung müsste in den Schutzbereich eingreifen.
+D: Ein Eingriff im klassischen Sinn ist ein rechtsförmiges staatliches Handeln, das unmittelbar und gezielt durch Befehl oder Zwang die grundrechtliche Freiheit verkürzt.
+S: Mit der Auflösung hat die Polizei die Versammlung beendet und die Teilnehmenden verpflichtet, sich zu entfernen.
+E: Ein klassischer Eingriff liegt vor.
+# III. | Verfassungsrechtliche Rechtfertigung | m | versammlung_schutzbereich,verhaeltnismaessigkeit
+O: Der Eingriff könnte gerechtfertigt sein.
+S: Dafür braucht es eine Schranke und eine gesetzliche Grundlage (1.), die im Einzelfall verfassungsgemäß angewendet wurde (2., 3.).
+E: Der Eingriff ist nicht gerechtfertigt.
+# 1. | Schranke und Rechtsgrundlage | m | versammlung_schutzbereich
+O: Die Versammlungsfreiheit müsste beschränkbar sein.
+D: Für Versammlungen unter freiem Himmel kann das Grundrecht durch Gesetz oder aufgrund eines Gesetzes beschränkt werden, Art. 8 Abs. 2 GG.
+S: Die Versammlung fand auf dem Platz vor dem Rathaus statt, also unter freiem Himmel. Als Rechtsgrundlage kommt § 15 Abs. 3 VersG oder die entsprechende Vorschrift des Landes in Betracht. Danach kann eine Versammlung unter anderem aufgelöst werden, wenn sie nicht angemeldet ist. Die Pflicht zur Anmeldung spätestens 48 Stunden vor der Bekanntgabe steht in § 14 Abs. 1 VersG. Gegen die Verfassungsmäßigkeit dieser Regeln bestehen keine Bedenken, wenn sie im Licht des Art. 8 GG ausgelegt werden.
+E: Eine gesetzliche Grundlage ist vorhanden.
+# 2. | Keine Anmeldepflicht bei Spontanversammlungen | h | versammlung_schutzbereich
+O: Fraglich ist, ob die Polizei die Auflösung auf die fehlende Anmeldung stützen durfte.
+D: Eine Spontanversammlung entwickelt sich ungeplant und ohne Veranstalter aus einem aktuellen Anlass. Bei der Auslegung von Versammlungsgesetzen ist die grundlegende Bedeutung der Versammlungsfreiheit zu beachten.
+S: Die Gebührenerhöhung wurde kurzfristig beschlossen, und die Studierenden kamen spontan zusammen. Einen Veranstalter, der 48 Stunden vorher etwas hätte anmelden können, gab es nicht. Wer in dieser Lage auf der Anmeldung besteht, verbietet Spontanversammlungen im Ergebnis ganz. Damit würde aus einer bloßen Ordnungsvorschrift ein Verbot, das mit Art. 8 Abs. 1 GG nicht vereinbar ist. Die Anmeldepflicht soll den Behörden nur ermöglichen, sich vorzubereiten. Kann sie nach Art der Versammlung nicht erfüllt werden, entfällt sie. § 14 Abs. 1 VersG ist deshalb verfassungskonform so auszulegen, dass er Spontanversammlungen nicht erfasst. Selbst wenn eine Anmeldung nötig gewesen wäre, dürfte ihr Fehlen nicht automatisch zur Auflösung führen. Das Gesetz sagt „kann“ und verlangt damit eine Ermessensentscheidung im Einzelfall. Die Polizei hat aber allein auf die fehlende Anmeldung abgestellt.
+E: Die Versammlung musste nicht angemeldet werden. Die Auflösung durfte darauf nicht gestützt werden.
+# 3. | Verhältnismäßigkeit | h | verhaeltnismaessigkeit
+O: Die Auflösung müsste jedenfalls verhältnismäßig gewesen sein.
+D: Eine Maßnahme ist verhältnismäßig, wenn sie einen legitimen Zweck verfolgt und dafür geeignet, erforderlich und angemessen ist. Eine Auflösung kommt nur zum Schutz gleichwertiger Rechtsgüter und bei unmittelbarer, aus erkennbaren Umständen herleitbarer Gefahr in Betracht.
+S: Legitimer Zweck könnte der Schutz der öffentlichen Sicherheit sein. Die Versammlung verlief aber friedlich, und Gefahren für Dritte oder den Verkehr sind nicht erkennbar. Selbst wenn man Ordnungsbedarf unterstellt, war die Auflösung nicht erforderlich. Die Polizei hätte mit den Teilnehmenden sprechen, einen Ansprechpartner suchen oder Auflagen zum Ort und zum Ablauf machen können. Diese Mittel hätten die Versammlung bestehen lassen. Auch angemessen war die Auflösung nicht: Sie beendet die Ausübung des Grundrechts vollständig, obwohl ihr kein greifbarer Nutzen gegenübersteht. Der Protest hätte später außerdem seinen aktuellen Anlass verloren.
+E: Die Auflösung war unverhältnismäßig.
+
+@@ oer-handlungsfreiheit-helm
+G: Nein. Die Helmpflicht greift zwar in die allgemeine Handlungsfreiheit des A aus Art. 2 Abs. 1 GG ein. Der Eingriff ist aber verfassungsrechtlich gerechtfertigt.
+# I. | Einschlägiges Grundrecht | m | handlungsfreiheit
+O: Die Helmpflicht könnte A in einem Grundrecht verletzen. Zunächst ist zu klären, welches Grundrecht betroffen ist.
+D: Art. 2 Abs. 1 GG ist ein Auffanggrundrecht. Es tritt zurück, wenn der Schutzbereich eines spezielleren Freiheitsrechts eröffnet ist.
+S: A fährt mit dem Pedelec zur Arbeit, sodass man an die Berufsfreiheit aus Art. 12 Abs. 1 GG denken könnte. Der Weg zur Arbeit ist aber nicht Teil der beruflichen Tätigkeit. Die Pflicht trifft alle, die Pedelec fahren, und hat keinen Bezug zum Beruf. Andere spezielle Freiheitsrechte sind nicht berührt.
+E: Zu prüfen ist die allgemeine Handlungsfreiheit aus Art. 2 Abs. 1 GG.
+# II. | Schutzbereich | m | handlungsfreiheit
+O: Das Fahren ohne Helm müsste vom Schutzbereich des Art. 2 Abs. 1 GG erfasst sein.
+D: Nach herrschender Meinung schützt Art. 2 Abs. 1 GG jedes menschliche Tun und Unterlassen, unabhängig davon, welches Gewicht es für die Entfaltung der Persönlichkeit hat.
+S: Danach ist auch die Entscheidung geschützt, ohne Helm zu fahren. Dass A sich dadurch selbst gefährdet, nimmt ihm den Schutz nicht, denn auch riskantes Verhalten ist Ausdruck freier Entscheidung. Wer mit einer engeren Ansicht nur den Kernbereich der Persönlichkeit schützen will, müsste Bagatellen aussondern. Dafür bietet der Wortlaut keinen Maßstab.
+E: Der Schutzbereich ist eröffnet.
+# III. | Eingriff | g | grundrechtseingriff
+O: Die Helmpflicht müsste in den Schutzbereich eingreifen.
+S: Das Gesetz gebietet A unmittelbar und gezielt, einen Helm zu tragen, und droht bei Verstößen ein Bußgeld von 25 € an.
+E: Ein klassischer Eingriff liegt vor.
+# IV. | Verfassungsrechtliche Rechtfertigung | m | verhaeltnismaessigkeit
+O: Der Eingriff könnte durch die verfassungsmäßige Ordnung gerechtfertigt sein, Art. 2 Abs. 1 GG.
+D: Zur verfassungsmäßigen Ordnung gehören alle Rechtsnormen, die formell und materiell mit der Verfassung vereinbar sind. Das ist ein einfacher Gesetzesvorbehalt.
+S: Das Gesetz ist laut Sachverhalt formell ordnungsgemäß zustande gekommen. Materiell kommt es vor allem auf die Verhältnismäßigkeit an (1. bis 4.).
+E: Das Gesetz ist formell und materiell verfassungsgemäß und rechtfertigt den Eingriff.
+# 1. | Legitimer Zweck | h | verhaeltnismaessigkeit,handlungsfreiheit
+O: Das Gesetz müsste einen legitimen Zweck verfolgen.
+D: Legitim ist jedes öffentliche Interesse, das verfassungsrechtlich nicht ausgeschlossen ist.
+S: Der Gesetzgeber will schwere Kopfverletzungen verhindern. A hält dem entgegen, dass er nur sich selbst gefährde. Daran ist richtig, dass ein Schutz mündiger Menschen allein vor sich selbst besonders begründet werden müsste, denn zur Freiheit gehört auch die Entscheidung für ein Risiko. Um A allein geht es aber nicht. Schwere Unfälle binden Rettungskräfte und Krankenhausplätze, die dann anderen fehlen. Die Kosten für Behandlung und Pflege trägt weitgehend die Gemeinschaft der Versicherten. Das Verhalten des A hat also Folgen für Dritte und die Allgemeinheit. Hinzu kommt der Schutz von Leben und Gesundheit, zu dem der Staat nach Art. 2 Abs. 2 S. 1 GG verpflichtet ist.
+E: Das Gesetz verfolgt einen legitimen Zweck.
+# 2. | Geeignetheit | g | verhaeltnismaessigkeit
+O: Die Helmpflicht müsste geeignet sein.
+D: Geeignet ist ein Mittel, das den Zweck zumindest fördert.
+S: Ein Helm dämpft den Aufprall und mindert Zahl und Schwere von Kopfverletzungen. Dass er nicht jede Verletzung verhindert, schadet nicht.
+E: Die Helmpflicht ist geeignet.
+# 3. | Erforderlichkeit | m | verhaeltnismaessigkeit
+O: Die Helmpflicht müsste erforderlich sein.
+D: Erforderlich ist ein Mittel, wenn es kein milderes gibt, das den Zweck ebenso wirksam erreicht. Dem Gesetzgeber steht dabei ein Einschätzungsspielraum zu.
+S: Milder wären Aufklärungskampagnen oder Zuschüsse zum Helmkauf. Beides setzt auf Freiwilligkeit und erreicht Menschen wie A nicht, die Helme lästig finden. Der Gesetzgeber durfte annehmen, dass eine Pflicht mit Bußgeld deutlich mehr bewirkt.
+E: Die Helmpflicht ist erforderlich.
+# 4. | Angemessenheit | h | verhaeltnismaessigkeit
+O: Die Helmpflicht müsste auch angemessen sein.
+D: Angemessen ist ein Eingriff, wenn seine Schwere nicht außer Verhältnis zum Gewicht der ihn rechtfertigenden Gründe steht.
+S: Für A bedeutet die Pflicht, vor jeder Fahrt einen Helm aufzusetzen und ihn am Ziel zu verstauen. Das kann stören, dauert aber nur Sekunden. Auch die Anschaffung ist überschaubar. Pedelec fahren darf er weiterhin, wann und wohin er will. Das Bußgeld von 25 € ist niedrig. Auf der anderen Seite stehen Leben und Gesundheit, also Rechtsgüter von höchstem Rang, sowie funktionierende Rettungsdienste und eine bezahlbare Krankenversicherung. Das Risiko ist nach der Gesetzesbegründung auch nicht nur theoretisch, denn die Zahl schwerer Kopfverletzungen steigt. Der Einwand der Selbstgefährdung verliert an Gewicht, weil die Folgen eben nicht nur A treffen. Bei einem so geringen Eingriff überwiegen die Gemeinwohlbelange deutlich.
+E: Die Helmpflicht ist angemessen und damit verhältnismäßig.
+
+@@ oer-meinungsfreiheit-freibad
+G: Ja. Die strafgerichtliche Verurteilung verletzt A in seinem Grundrecht auf Meinungsfreiheit aus Art. 5 Abs. 1 S. 1 GG.
+# I. | Schutzbereich | m | meinungsfreiheit
+O: Die Verurteilung könnte A in seinem Grundrecht aus Art. 5 Abs. 1 S. 1 GG verletzen. Dafür müsste sein Kommentar in den Schutzbereich fallen.
+D: Meinungen sind Äußerungen, die durch Elemente der Stellungnahme, des Dafürhaltens oder des Meinens geprägt sind. Ob sie begründet, wertvoll, scharf oder verletzend sind, spielt keine Rolle. Tatsachenbehauptungen sind dagegen dem Beweis zugänglich.
+S: A nennt B eine „Fehlbesetzung“ und spricht ihm Ahnung von Jugendpolitik ab. Beides lässt sich nicht beweisen, sondern gibt eine ablehnende Bewertung wieder. Dass die Wortwahl hart ist, nimmt ihr den Schutz nicht. Auch auf das Medium kommt es nicht an, ein Kommentar im Internet ist ebenso geschützt wie ein Leserbrief. Das Grundrecht steht jedem zu, also auch A.
+E: Der Schutzbereich ist eröffnet.
+# II. | Eingriff | g | grundrechtseingriff
+O: Die Verurteilung müsste in den Schutzbereich eingreifen.
+S: Das Strafgericht hat A gerade wegen seiner Äußerung zu einer Geldstrafe verurteilt. Auch Gerichte sind an die Grundrechte gebunden, Art. 1 Abs. 3 GG.
+E: Ein Eingriff liegt vor.
+# III. | Verfassungsrechtliche Rechtfertigung | m | meinungsfreiheit
+O: Der Eingriff könnte gerechtfertigt sein.
+S: Dafür müsste er auf einer tauglichen Schranke beruhen (1.), und das Gericht müsste sie verfassungsgemäß angewendet haben (2.).
+E: Der Eingriff ist nicht gerechtfertigt.
+# 1. | Schranke: § 185 StGB als allgemeines Gesetz | m | meinungsfreiheit
+O: § 185 StGB müsste eine Schranke im Sinne des Art. 5 Abs. 2 GG sein.
+D: Allgemeine Gesetze sind solche, die sich nicht gegen eine bestimmte Meinung als solche richten, sondern dem Schutz eines schlechthin, ohne Rücksicht auf eine bestimmte Meinung zu schützenden Rechtsguts dienen. Daneben nennt Art. 5 Abs. 2 GG das Recht der persönlichen Ehre.
+S: § 185 StGB schützt die Ehre jedes Menschen, gleichgültig, welche Meinung in der Beleidigung zum Ausdruck kommt. Gegen seine Verfassungsmäßigkeit bestehen keine durchgreifenden Bedenken.
+E: § 185 StGB ist eine taugliche Schranke.
+# 2. | Anwendung im Einzelfall | m | meinungsfreiheit,verhaeltnismaessigkeit
+O: Das Strafgericht müsste bei der Anwendung des § 185 StGB die Meinungsfreiheit ausreichend beachtet haben.
+D: Das Bundesverfassungsgericht prüft nur, ob spezifisches Verfassungsrecht verletzt ist. Es ist keine Superrevisionsinstanz. Nach der Wechselwirkungslehre müssen Gesetze, die die Meinungsfreiheit beschränken, ihrerseits im Licht dieses Grundrechts ausgelegt und angewendet werden. Das erfordert grundsätzlich eine Abwägung zwischen Meinungsfreiheit und Ehre im konkreten Fall. Im Strafrecht ist ihr Ort § 193 StGB.
+S: Fraglich ist, ob die Abwägung ausnahmsweise entbehrlich war (a), ob das Gericht sie vorgenommen hat (b) und wie sie ausfällt (c).
+E: Das Gericht hat Bedeutung und Tragweite der Meinungsfreiheit verkannt.
+# a) | Keine Schmähkritik | h | meinungsfreiheit
+O: Eine Abwägung wäre entbehrlich gewesen, wenn es sich um Schmähkritik, eine Formalbeleidigung oder einen Angriff auf die Menschenwürde handelte.
+D: Schmähkritik liegt nur vor, wenn nicht mehr die Auseinandersetzung in der Sache, sondern die Herabsetzung der Person im Vordergrund steht und jeder Sachbezug fehlt. Der Begriff ist eng auszulegen, weil er die Meinungsfreiheit ohne Abwägung zurücktreten lässt.
+S: Anlass des Kommentars war die Schließung des einzigen Freibads, die B vorgeschlagen hatte. Schon der erste Halbsatz knüpft daran an: „Wer so etwas vorschlägt“. Auch der Vorwurf, B habe keine Ahnung von Jugendpolitik, bezieht sich auf sein Amt und auf die Folgen für junge Menschen. A greift B scharf an, aber wegen dessen Politik. Um Schimpfwörter, die unabhängig vom Zusammenhang herabsetzen, handelt es sich nicht, eine Formalbeleidigung scheidet damit aus. Die Menschenwürde des B ist erst recht nicht betroffen.
+E: Eine Ausnahme vom Abwägungsgebot liegt nicht vor.
+# b) | Fehlende Abwägung durch das Gericht | h | meinungsfreiheit
+O: Das Gericht hätte also abwägen müssen. Fraglich ist, ob es das getan hat.
+S: In den Gründen steht nur, die Äußerung verletze B in seiner Ehre und sei deshalb strafbar. Damit schließt das Gericht unmittelbar von der Ehrverletzung auf die Strafbarkeit. Die Meinungsfreiheit, der Anlass der Äußerung und die Rolle des B kommen nicht vor. Dass jede scharfe Kritik auch die Ehre berührt, ist selbstverständlich. Die entscheidende Frage, welches Rechtsgut hier schwerer wiegt, hat das Gericht nicht gestellt. Ein solcher Ausfall der Abwägung verletzt bereits spezifisches Verfassungsrecht.
+E: Das Gericht hat die gebotene Abwägung unterlassen.
+# c) | Ergebnis der gebotenen Abwägung | h | meinungsfreiheit,verhaeltnismaessigkeit
+O: Die Verurteilung könnte im Ergebnis trotzdem Bestand haben, wenn die Ehre des B überwiegt.
+D: Zu berücksichtigen sind vor allem Inhalt, Form und Anlass der Äußerung, der Beitrag zur öffentlichen Meinungsbildung, die Stellung des Betroffenen und die Wirkung der Äußerung. Kritik an staatlicher Macht ist besonders geschützt.
+S: Für die Ehre des B spricht, dass der Kommentar im Internet für viele lesbar ist und seine Eignung für das Amt grundsätzlich infrage stellt. Die Meinungsfreiheit wiegt hier aber schwerer. Die Schließung des einzigen Freibads ist ein Thema, das die ganze Stadt betrifft. B hat die Maßnahme als Bürgermeister vorgeschlagen und muss sich dafür öffentlicher Kritik stellen, auch zugespitzter. Sein Privatleben hat A nicht angegriffen. Die Ausdrücke „Fehlbesetzung“ und „keinen blassen Schimmer“ sind polemisch, bewegen sich aber im Rahmen dessen, was in politischen Auseinandersetzungen üblich ist. Eine Strafe hätte zudem eine abschreckende Wirkung auf andere, die Kritik äußern wollen.
+E: Die Meinungsfreiheit überwiegt. Die Verurteilung ist auch im Ergebnis verfassungswidrig.
+
+@@ oer-berufsfreiheit-fahrschule
+G: Ja. Die Bedarfsregelung verletzt F in ihrer Berufsfreiheit aus Art. 12 Abs. 1 GG. Sie ist eine objektive Zulassungsvoraussetzung, die weder erforderlich noch angemessen ist.
+# I. | Schutzbereich | m | berufsfreiheit
+O: Die Bedarfsregelung könnte F in ihrem Grundrecht aus Art. 12 Abs. 1 GG verletzen. Dafür müsste der Schutzbereich eröffnet sein.
+D: Art. 12 Abs. 1 GG ist ein Deutschengrundrecht. Beruf ist jede auf Dauer angelegte Tätigkeit, die der Schaffung und Erhaltung einer Lebensgrundlage dient. Berufswahl und Berufsausübung sind durch ein einheitliches Grundrecht geschützt.
+S: F ist Deutsche. Der Betrieb einer Fahrschule ist auf Dauer angelegt und soll ihren Lebensunterhalt sichern. Die Entscheidung, sich damit selbständig zu machen, betrifft die Wahl des Berufs.
+E: Der Schutzbereich ist persönlich und sachlich eröffnet.
+# II. | Eingriff | g | grundrechtseingriff
+O: Die Regelung müsste in die Berufsfreiheit eingreifen.
+S: Ohne Bedarfsnachweis darf F keine Fahrschule eröffnen. Das Gesetz regelt damit gezielt und unmittelbar den Zugang zu einer beruflichen Tätigkeit.
+E: Ein Eingriff liegt vor.
+# III. | Verfassungsrechtliche Rechtfertigung | m | berufsfreiheit,verhaeltnismaessigkeit
+O: Der Eingriff könnte gerechtfertigt sein.
+D: Nach Art. 12 Abs. 1 S. 2 GG kann die Berufsausübung durch Gesetz oder aufgrund eines Gesetzes geregelt werden. Weil Berufswahl und Berufsausübung ein einheitliches Grundrecht bilden, erstreckt sich dieser Regelungsvorbehalt auch auf die Berufswahl.
+S: Das Gesetz ist laut Sachverhalt formell verfassungsgemäß. Materiell müsste es verhältnismäßig sein. Welche Anforderungen dabei gelten, bestimmt die Drei-Stufen-Lehre (1.).
+E: Der Eingriff ist unverhältnismäßig und nicht gerechtfertigt.
+# 1. | Einordnung nach der Drei-Stufen-Lehre | h | berufsfreiheit
+O: Zunächst ist zu bestimmen, auf welcher Stufe der Eingriff liegt.
+D: Die erste Stufe betrifft Regelungen der Berufsausübung, also das Wie. Sie sind durch vernünftige Erwägungen des Gemeinwohls zu rechtfertigen. Auf der zweiten Stufe stehen subjektive Zulassungsvoraussetzungen, die an persönliche Eigenschaften oder Fähigkeiten anknüpfen, etwa Prüfungen. Die dritte Stufe bilden objektive Zulassungsvoraussetzungen, die mit der Person nichts zu tun haben und auf die sie keinen Einfluss hat. Sie sind nur zulässig, um nachweisbare oder höchstwahrscheinliche schwere Gefahren für ein überragend wichtiges Gemeinschaftsgut abzuwehren.
+S: Die Regelung bestimmt nicht, wie eine Fahrschule zu führen ist, sondern ob F überhaupt eröffnen darf. Um ihre Eignung geht es dabei nicht, denn alle fachlichen Voraussetzungen erfüllt sie. Entscheidend ist allein, wie viele Fahrschulen es im Landkreis schon gibt. Darauf hat F keinen Einfluss. Auch wer noch so gut ausgebildet ist, scheitert an dieser Hürde.
+E: Die Bedarfsregelung ist eine objektive Zulassungsvoraussetzung. Es gelten die Anforderungen der dritten Stufe.
+# 2. | Legitimer Zweck | m | verhaeltnismaessigkeit,berufsfreiheit
+O: Die Regelung müsste einen legitimen Zweck verfolgen.
+S: Das Gesetz will zum einen vorhandene Betriebe vor Konkurrenz schützen. Das ist für sich kein legitimer Zweck, denn Art. 12 Abs. 1 GG gewährt Freiheit im Wettbewerb und nicht Schutz vor ihm. Zum anderen soll die Qualität der Ausbildung gesichert werden. Gut ausgebildete Fahrerinnen und Fahrer dienen der Sicherheit im Straßenverkehr und damit Leben und Gesundheit. Das ist ein überragend wichtiges Gemeinschaftsgut.
+E: Nur die Sicherung der Ausbildungsqualität ist ein legitimer Zweck.
+# 3. | Geeignetheit | m | verhaeltnismaessigkeit
+O: Die Regelung müsste geeignet sein, diesen Zweck zu fördern.
+D: Es genügt, dass das Mittel den Zweck fördern kann. Der Gesetzgeber hat dabei einen Einschätzungsspielraum.
+S: Ob weniger Fahrschulen zu besserer Ausbildung führen, ist zweifelhaft. Wettbewerb kann die Qualität auch heben, und geschützte Betriebe haben weniger Anreiz, sich anzustrengen. Denkbar ist aber, dass starker Preisdruck Betriebe zu Einsparungen bei der Ausbildung verleitet. Diese Annahme ist nicht offensichtlich falsch.
+E: Die Regelung ist mit Rücksicht auf den Einschätzungsspielraum noch geeignet.
+# 4. | Erforderlichkeit | h | verhaeltnismaessigkeit,berufsfreiheit
+O: Die Regelung müsste erforderlich sein.
+D: Erforderlich ist ein Mittel nur, wenn kein milderes den Zweck ebenso wirksam erreicht. Nach der Drei-Stufen-Lehre darf der Gesetzgeber eine höhere Stufe erst betreten, wenn Regelungen auf einer niedrigeren nicht ausreichen.
+S: Wer gute Ausbildung sichern will, kann unmittelbar dort ansetzen. Der Gesetzgeber könnte strengere fachliche Anforderungen an Fahrlehrerinnen und Fahrlehrer stellen, was eine Regelung der zweiten Stufe wäre. Er könnte auch Fortbildungen vorschreiben und die Betriebe regelmäßig kontrollieren lassen, also auf der ersten Stufe bleiben. Solche Vorgaben wären milder, weil jede geeignete Person weiterhin eröffnen dürfte. Zugleich wären sie mindestens ebenso wirksam: Sie erfassen alle Fahrschulen, auch die schon bestehenden, während die Bedarfsprüfung über deren Qualität nichts aussagt.
+E: Die Regelung ist nicht erforderlich.
+# 5. | Angemessenheit | m | verhaeltnismaessigkeit,berufsfreiheit
+O: Die Regelung dürfte jedenfalls nicht angemessen sein.
+S: F wird die Eröffnung vollständig versperrt, obwohl sie fachlich geeignet ist. Das ist ein besonders schwerer Eingriff. Dass durch zusätzliche Fahrschulen schwere Gefahren für die Verkehrssicherheit nachweisbar oder höchstwahrscheinlich wären, ist nicht dargetan. Das Gesetz stützt sich nur auf eine Vermutung. Die Anforderungen der dritten Stufe sind damit nicht erfüllt.
+E: Die Regelung ist auch nicht angemessen.
+
+@@ oer-kunstfreiheit-roman
+G: Nein. Das Verbot greift in die Kunstfreiheit der S aus Art. 5 Abs. 3 S. 1 GG ein, ist aber durch das allgemeine Persönlichkeitsrecht des P gerechtfertigt. Vertretbar ist auch das Gegenteil, vor allem mit dem Argument, dass ein vollständiges Verbot zu weit geht.
+# I. | Schutzbereich | g | kunstfreiheit
+O: Das Verbot könnte S in ihrem Grundrecht aus Art. 5 Abs. 3 S. 1 GG verletzen. Dafür müsste der Schutzbereich eröffnet sein.
+S: Der Roman müsste Kunst sein (1.), und auch seine Verbreitung müsste geschützt sein (2.).
+E: Der Schutzbereich ist eröffnet.
+# 1. | Kunst | m | kunstfreiheit
+O: Der Roman müsste Kunst sein.
+D: Nach dem formalen Kunstbegriff ist Kunst, was einem anerkannten Werktyp zugeordnet werden kann. Nach dem materialen Kunstbegriff ist sie freie schöpferische Gestaltung, in der Eindrücke, Erfahrungen und Erlebnisse zu unmittelbarer Anschauung gebracht werden. Der offene Kunstbegriff stellt darauf ab, dass sich das Werk immer neu deuten lässt.
+S: Der Roman gehört zu den klassischen Werktypen. S verarbeitet darin das Ende einer Liebe in erzählerischer Form, und die Geschichte lässt sich verschieden verstehen. Nach allen Begriffen liegt Kunst vor, ein Streitentscheid ist nicht nötig. Dass S an tatsächliche Erlebnisse anknüpft, ändert daran nichts.
+E: Der Roman ist Kunst.
+# 2. | Werkbereich und Wirkbereich | g | kunstfreiheit
+O: Auch die Verbreitung des Romans müsste geschützt sein.
+D: Art. 5 Abs. 3 S. 1 GG schützt das Schaffen des Werks (Werkbereich) und seine Darbietung und Verbreitung (Wirkbereich). Ohne Vermittlung an ein Publikum könnte Kunst nicht wirken.
+S: Das Verbot betrifft die Verbreitung des Buches und damit den Wirkbereich.
+E: Auch die Verbreitung ist geschützt.
+# II. | Eingriff | g | grundrechtseingriff
+O: Das Verbot müsste in die Kunstfreiheit eingreifen.
+S: Die Zivilgerichte haben S untersagt, den Roman weiter zu verbreiten. Obwohl es um einen Rechtsstreit zwischen Privaten geht, üben die Gerichte dabei staatliche Gewalt aus und sind nach Art. 1 Abs. 3 GG an die Grundrechte gebunden.
+E: Ein Eingriff liegt vor.
+# III. | Verfassungsrechtliche Rechtfertigung | m | kunstfreiheit
+O: Der Eingriff könnte gerechtfertigt sein.
+S: Dafür braucht es eine Schranke (1.) und einen angemessenen Ausgleich der betroffenen Rechte (2., 3.).
+E: Der Eingriff ist gerechtfertigt (andere Ansicht vertretbar).
+# 1. | Verfassungsimmanente Schranke | h | kunstfreiheit
+O: Fraglich ist, welchen Schranken die Kunstfreiheit unterliegt.
+D: Art. 5 Abs. 3 S. 1 GG enthält keinen Gesetzesvorbehalt. Vorbehaltlos gewährte Grundrechte finden ihre Grenze nur in kollidierendem Verfassungsrecht, also in Grundrechten Dritter und anderen Gütern mit Verfassungsrang.
+S: Die Schranken des Art. 5 Abs. 2 GG gelten nach ihrer Stellung im Gesetz nur für die Rechte aus Absatz 1 und lassen sich auf die Kunstfreiheit nicht übertragen. Auch die Schranken des Art. 2 Abs. 1 GG können nicht herangezogen werden, weil die Kunstfreiheit das speziellere Grundrecht ist. Als kollidierendes Verfassungsrecht kommt aber das allgemeine Persönlichkeitsrecht des P in Betracht, Art. 2 Abs. 1 in Verbindung mit Art. 1 Abs. 1 GG. Es schützt vor der Offenlegung intimer und gesundheitlicher Umstände. Einfachgesetzlich wird es durch die §§ 1004 Abs. 1 S. 2, 823 Abs. 1 BGB analog verwirklicht, auf die sich P stützen konnte.
+E: Das allgemeine Persönlichkeitsrecht des P ist eine taugliche Schranke.
+# 2. | Abwägung nach praktischer Konkordanz | h | kunstfreiheit,verhaeltnismaessigkeit
+O: Kunstfreiheit und Persönlichkeitsrecht müssten in einen angemessenen Ausgleich gebracht worden sein.
+D: Nach dem Grundsatz der praktischen Konkordanz sollen beide Rechte möglichst weitgehend zur Geltung kommen. Bei Romanen verlangt eine kunstspezifische Betrachtung die Vermutung, dass der Text Fiktion ist. Je stärker Abbild und Urbild übereinstimmen, desto schwerer wiegt aber die Beeinträchtigung des Persönlichkeitsrechts. Und je mehr der Roman besonders geschützte Bereiche der Persönlichkeit berührt, desto stärker muss die Figur verfremdet sein.
+S: Für S spricht, dass Literatur häufig an Erlebtes anknüpft und niemand jede Romanszene für einen Tatsachenbericht halten darf. Eine erkennbare Vorlage allein rechtfertigt daher noch kein Verbot. Hier kommen aber zwei Umstände zusammen. Erstens ist P leicht zu erkennen: Jonas hat seinen seltenen Beruf, seinen Wohnort und seine auffällige Narbe, und Freunde und Kollegen haben P sofort identifiziert. Verfremdet hat S also gerade nicht. Zweitens geht es um den empfindlichsten Bereich, nämlich um intime Einzelheiten einer Beziehung und um eine schwere Krankheit, über die P nie öffentlich gesprochen hat. Leser aus seinem Umfeld wissen, dass vieles stimmt, können aber nicht unterscheiden, was erfunden ist. P muss sich deshalb alles zuschreiben lassen, das Wahre wie das Erfundene. Das Vorwort hilft dagegen kaum. Wer P kennt, wird den Satz, alles sei frei erfunden, bei so vielen Übereinstimmungen nicht glauben. S hätte ihre Geschichte auch erzählen können, ohne Beruf, Wohnort und Narbe zu übernehmen.
+E: Das Persönlichkeitsrecht des P überwiegt.
+# 3. | Verhältnismäßigkeit des vollständigen Verbots | h | verhaeltnismaessigkeit,kunstfreiheit
+O: Fraglich ist, ob ein vollständiges Verbot der Verbreitung verhältnismäßig ist.
+D: Ein Verbot muss geeignet, erforderlich und angemessen sein. Ein Totalverbot trifft die Kunstfreiheit besonders hart.
+S: Als milderes Mittel kommt in Betracht, nur einzelne Stellen zu untersagen. Das würde genügen, wenn sich die Verletzung auf wenige abgrenzbare Passagen beschränkte. Die Beziehung und die Krankheit machen aber den Kern des Romans aus, und die Figur Jonas ist durchgehend erkennbar. Streicht man diese Teile, bleibt vom Werk kaum etwas übrig. Es ist auch nicht Aufgabe der Gerichte, einen Roman umzuschreiben, zumal es viele Wege gäbe, ihn zu verändern. Diese Entscheidung liegt bei S. Ihr bleibt es unbenommen, eine Fassung vorzulegen, in der P nicht mehr zu erkennen ist. Das Verbot nimmt ihr also nicht das Thema, sondern nur diese Fassung. Dagegen lässt sich einwenden, dass ein Totalverbot das letzte Mittel sein muss und die Gerichte die beanstandeten Stellen wenigstens hätten benennen müssen. Angesichts der Schwere der Verletzung ist das Verbot aber noch angemessen.
+E: Das Verbot ist verhältnismäßig (andere Ansicht vertretbar).

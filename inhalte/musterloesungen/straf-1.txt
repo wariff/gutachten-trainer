@@ -1,0 +1,238 @@
+@@ stgb-diebstahl-handy
+G: T hat sich nach § 242 Abs. 1 StGB strafbar gemacht. Die ebenfalls verwirklichte Unterschlagung nach § 246 Abs. 1 StGB tritt als subsidiär zurück.
+# I. | Objektiver Tatbestand | g | wegnahme
+O: T könnte sich nach § 242 Abs. 1 StGB strafbar gemacht haben, indem er das Smartphone einsteckte und die Mensa verließ. Dafür müsste er eine fremde bewegliche Sache weggenommen haben.
+S: Zu prüfen sind das Tatobjekt (1.) und die Wegnahme (2.).
+E: Der objektive Tatbestand ist erfüllt.
+# 1. | Fremde bewegliche Sache | g | fremdheit
+O: Das Smartphone müsste eine fremde bewegliche Sache sein.
+D: Fremd ist eine Sache, die zumindest auch im Eigentum eines anderen steht.
+S: Das Smartphone ist ein beweglicher körperlicher Gegenstand und gehört O.
+E: Es ist eine für T fremde bewegliche Sache.
+# 2. | Wegnahme | h | wegnahme,gewahrsam
+O: T müsste das Smartphone weggenommen haben.
+D: Wegnahme ist der Bruch fremden und die Begründung neuen, nicht notwendig tätereigenen Gewahrsams.
+S: Zu klären ist, ob O trotz ihrer Abwesenheit noch Gewahrsam hatte (a), ob T ihn gebrochen hat (b) und wann neuer Gewahrsam begründet war (c).
+E: T hat das Smartphone weggenommen.
+# a) | Fremder Gewahrsam trotz Abwesenheit | h | gewahrsam
+O: O müsste beim Einstecken noch Gewahrsam gehabt haben.
+D: Gewahrsam ist die von einem natürlichen Herrschaftswillen getragene tatsächliche Sachherrschaft, deren Umfang sich nach der Verkehrsauffassung bestimmt.
+S: O saß nicht am Tisch, als T zugriff. Dagegen könnte man einwenden, dass sie das Handy in diesem Moment nicht unmittelbar beherrschte. Nach der Verkehrsauffassung endet Gewahrsam aber nicht, sobald man kurz weggeht. O war nur bei der Essensausgabe, also in der Nähe und für kurze Zeit. Sie wusste, wo ihr Handy lag, und konnte jederzeit zurückkehren und darüber verfügen. Auch ihr Herrschaftswille bestand fort, denn sie wollte wiederkommen. Der Gewahrsam war dadurch nur gelockert. Das Handy war weder verloren noch vergessen, sodass es sich nicht um eine gewahrsamslose Fundsache handelt.
+E: O hatte noch gelockerten Gewahrsam.
+# b) | Bruch des Gewahrsams | g | wegnahme
+O: T müsste diesen Gewahrsam gebrochen haben.
+D: Gebrochen wird Gewahrsam, wenn er gegen oder ohne den Willen des bisherigen Inhabers aufgehoben wird.
+S: O wusste nichts von dem Zugriff und war damit nicht einverstanden.
+E: T hat den Gewahrsam der O gebrochen.
+# c) | Begründung neuen Gewahrsams | h | gewahrsam,wegnahme
+O: T müsste neuen Gewahrsam begründet haben.
+D: Neuer Gewahrsam ist begründet, wenn der Täter die Sachherrschaft so erlangt hat, dass er sie ungehindert ausüben und der bisherige Inhaber nicht mehr über die Sache verfügen kann, ohne diese Herrschaft zu beseitigen. Bei kleinen, leicht zu verbergenden Gegenständen genügt es, dass der Täter sie in seine Kleidung steckt (Gewahrsamsenklave).
+S: Ein Smartphone ist klein und lässt sich leicht verbergen. Mit dem Einstecken hat T es in seine Körpersphäre gebracht. O hätte an seine Kleidung greifen müssen, um es zurückzubekommen, und das ist nach der Verkehrsauffassung ein Eingriff in seinen persönlichen Bereich. T hatte daher schon in der Mensa eigenen Gewahrsam. Darauf, dass er den Raum verließ, kommt es für die Vollendung nicht an.
+E: T hat mit dem Einstecken neuen Gewahrsam begründet. Die Wegnahme war schon in der Mensa vollendet.
+# II. | Subjektiver Tatbestand | g | zueignungsabsicht
+O: T müsste vorsätzlich und in der Absicht gehandelt haben, sich das Handy rechtswidrig zuzueignen.
+S: T wusste, dass das Handy einem anderen gehört und dass er es ohne dessen Einverständnis an sich nahm. Er handelte vorsätzlich. Hinzukommen muss die Zueignungsabsicht (1.) und die Rechtswidrigkeit der Zueignung (2.).
+E: Der subjektive Tatbestand ist erfüllt.
+# 1. | Zueignungsabsicht | m | zueignungsabsicht
+O: T müsste mit Zueignungsabsicht gehandelt haben.
+D: Erforderlich sind die Absicht, sich oder einem Dritten die Sache zumindest vorübergehend anzueignen, und der zumindest bedingte Vorsatz, den Berechtigten dauerhaft zu enteignen.
+S: T wollte das Handy behalten. Damit kam es ihm darauf an, es seinem eigenen Vermögen einzuverleiben. Zugleich wusste er, dass O es dann nicht zurückbekommt.
+E: T handelte mit Zueignungsabsicht.
+# 2. | Rechtswidrigkeit der erstrebten Zueignung | g | zueignungsabsicht
+O: Die erstrebte Zueignung müsste rechtswidrig sein, und T müsste das gewusst haben.
+S: T hatte keinen fälligen und einredefreien Anspruch auf das Handy, und das war ihm bewusst.
+E: Die Zueignung war rechtswidrig und vom Vorsatz umfasst.
+# III. | Rechtswidrigkeit, Schuld und Konkurrenzen | g | zueignungsabsicht
+O: T müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rechtfertigungs- und Entschuldigungsgründe sind nicht ersichtlich. Durch dieselbe Tat hat T sich das Handy auch im Sinne des § 246 Abs. 1 StGB zugeeignet. Diese Vorschrift gilt aber nur, wenn die Tat nicht in anderen Vorschriften mit schwererer Strafe bedroht ist.
+E: T ist nach § 242 Abs. 1 StGB strafbar, § 246 Abs. 1 StGB tritt zurück.
+
+@@ stgb-koerperverletzung-notwehr
+G: Nein. A hat den Tatbestand des § 223 Abs. 1 StGB verwirklicht, war aber durch Notwehr nach § 32 StGB gerechtfertigt und ist nicht strafbar.
+# I. | Tatbestand | g | koerperliche_misshandlung
+O: A könnte sich nach § 223 Abs. 1 StGB strafbar gemacht haben, indem A den B mit beiden Händen wegstieß.
+S: Zu prüfen sind Tathandlung und Erfolg (1.) sowie der Vorsatz (2.).
+E: Der Tatbestand ist erfüllt.
+# 1. | Körperliche Misshandlung und Gesundheitsschädigung | m | koerperliche_misshandlung
+O: A müsste B körperlich misshandelt oder an der Gesundheit geschädigt haben.
+D: Körperliche Misshandlung ist jede üble und unangemessene Behandlung, durch die das körperliche Wohlbefinden oder die körperliche Unversehrtheit nicht nur unerheblich beeinträchtigt wird. Gesundheitsschädigung ist das Hervorrufen oder Steigern eines krankhaften Zustands.
+S: Der kräftige Stoß hat B zu Boden gebracht und sein Wohlbefinden erheblich beeinträchtigt. Die Platzwunde am Hinterkopf ist ein krankhafter Zustand, der heilen muss. Ohne den Stoß wäre B nicht gestürzt. In der Verletzung hat sich auch genau die Gefahr verwirklicht, die ein kräftiger Stoß mit sich bringt.
+E: Beide Tatvarianten sind objektiv zurechenbar verwirklicht.
+# 2. | Vorsatz | m | koerperliche_misshandlung
+O: A müsste vorsätzlich gehandelt haben.
+D: Vorsatz ist der Wille zur Verwirklichung des Tatbestands in Kenntnis aller objektiven Tatumstände. Es genügt bedingter Vorsatz: Der Täter hält den Erfolg für möglich und nimmt ihn billigend in Kauf.
+S: A wollte B vor allem loswerden. Wer einen anderen mit beiden Händen kräftig wegstößt, erkennt aber, dass dieser stürzen und sich verletzen kann. A hat das in Kauf genommen, um dem Schlag zu entgehen.
+E: A handelte mindestens bedingt vorsätzlich.
+# II. | Rechtswidrigkeit: Notwehr, § 32 StGB | m | notwehr
+O: Die Tat könnte durch Notwehr gerechtfertigt sein, § 32 StGB.
+D: Notwehr ist die Verteidigung, die erforderlich ist, um einen gegenwärtigen rechtswidrigen Angriff von sich oder einem anderen abzuwenden, § 32 Abs. 2 StGB.
+S: Dafür braucht es eine Notwehrlage (1.), eine erforderliche (2.) und gebotene (3.) Verteidigung und einen Verteidigungswillen (4.).
+E: A war durch Notwehr gerechtfertigt.
+# 1. | Notwehrlage | m | notwehr
+O: Es müsste ein gegenwärtiger rechtswidriger Angriff vorgelegen haben.
+D: Angriff ist jede durch menschliches Verhalten drohende Verletzung rechtlich geschützter Interessen. Er ist gegenwärtig, wenn er unmittelbar bevorsteht, gerade stattfindet oder noch andauert.
+S: B hat A am Kragen gepackt und gegen die Wand gedrückt. Damit griff er bereits die körperliche Unversehrtheit und die Bewegungsfreiheit des A an. Zugleich holte er zum Faustschlag aus, eine weitere Verletzung stand also unmittelbar bevor. Für dieses Verhalten hatte B keinen Grund, es war rechtswidrig.
+E: Eine Notwehrlage bestand.
+# 2. | Erforderlichkeit | h | notwehr
+O: Die Verteidigung richtete sich gegen B als Angreifer. Sie müsste erforderlich gewesen sein.
+D: Erforderlich ist die Verteidigung, wenn sie geeignet ist, den Angriff sofort zu beenden oder zumindest abzuschwächen, und wenn sie das mildeste unter den gleich wirksamen Mitteln ist. Der Angegriffene muss sich nicht auf weniger sichere Mittel verweisen lassen. Die betroffenen Rechtsgüter werden dabei nicht gegeneinander abgewogen.
+S: Der Stoß hat B von A getrennt und den Schlag verhindert, er war also geeignet. Fraglich ist, ob A ein milderes, ebenso wirksames Mittel hatte. Gutes Zureden wäre milder gewesen. Ob es B in diesem Moment aufgehalten hätte, ist aber höchst zweifelhaft, denn er holte schon aus. Weglaufen konnte A nicht, weil B ihn gegen die Wand drückte. Dazu wäre A auch nicht verpflichtet gewesen. Hilfe herbeizurufen hätte zu lange gedauert. Ein sanfteres Wegschieben hätte bei dem deutlich kräftigeren B vermutlich nichts bewirkt. A blieb im Bruchteil einer Sekunde nur eine kräftige Abwehr. Er setzte dabei bloß die Hände ein und schlug nicht zu. Dass B sich beim Sturz verletzte, ändert daran nichts, denn dieses Risiko trägt der Angreifer.
+E: Der Stoß war erforderlich.
+# 3. | Gebotenheit | g | notwehr
+O: Die Verteidigung müsste auch geboten gewesen sein, § 32 Abs. 1 StGB.
+D: Daran fehlt es, wenn das Notwehrrecht aus sozialethischen Gründen eingeschränkt ist, etwa bei einem krassen Missverhältnis der Rechtsgüter, bei Angriffen schuldlos Handelnder oder nach einer Provokation.
+S: A hat B nicht provoziert, B griff ohne Grund an. Die Platzwunde steht nicht in einem krassen Missverhältnis zu dem drohenden Faustschlag.
+E: Die Verteidigung war geboten.
+# 4. | Verteidigungswille | g | notwehr
+O: A müsste mit Verteidigungswillen gehandelt haben.
+S: A sah, dass B ihn festhielt und zuschlagen wollte, und stieß ihn weg, um den Angriff abzuwehren.
+E: A handelte mit Verteidigungswillen.
+
+@@ stgb-ruecktritt-messer
+G: T hat sich nach §§ 223 Abs. 1, 224 Abs. 1 Nr. 2 Alt. 2, Nr. 5 StGB strafbar gemacht. Vom versuchten Totschlag ist er nach § 24 Abs. 1 S. 1 Alt. 1 StGB strafbefreiend zurückgetreten.
+# A. | Versuchter Totschlag, §§ 212 Abs. 1, 22, 23 Abs. 1 StGB | g | versuch
+O: T könnte sich nach §§ 212 Abs. 1, 22, 23 Abs. 1 StGB strafbar gemacht haben, indem er O mit dem Messer in die Schulter stach.
+S: O lebt, die Tat ist nicht vollendet. Der Totschlag ist ein Verbrechen, § 12 Abs. 1 StGB, sein Versuch deshalb strafbar, § 23 Abs. 1 StGB.
+E: Der Versuch ist zwar verwirklicht (I. bis III.), T ist aber wirksam zurückgetreten (IV.). Wegen versuchten Totschlags ist er nicht strafbar.
+# I. | Tatentschluss | g | versuch
+O: T müsste Tatentschluss gehabt haben, also Vorsatz bezüglich aller objektiven Tatbestandsmerkmale.
+S: T wollte O töten. Er handelte mit Absicht.
+E: T hatte Tatentschluss.
+# II. | Unmittelbares Ansetzen | g | versuch
+O: T müsste nach seiner Vorstellung von der Tat unmittelbar zur Tatbestandsverwirklichung angesetzt haben, § 22 StGB.
+S: Mit dem Stich hat T die Tathandlung bereits ausgeführt, die nach seiner Vorstellung zum Tod führen sollte.
+E: T hat unmittelbar angesetzt.
+# III. | Rechtswidrigkeit und Schuld | g | versuch
+O: T müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Der vorangegangene Streit rechtfertigt den Stich nicht. Auch Entschuldigungsgründe sind nicht ersichtlich.
+E: T handelte rechtswidrig und schuldhaft.
+# IV. | Rücktritt, § 24 Abs. 1 S. 1 Alt. 1 StGB | m | ruecktritt_versuch
+O: T könnte strafbefreiend vom Versuch zurückgetreten sein, § 24 Abs. 1 S. 1 Alt. 1 StGB.
+D: Wegen Versuchs wird nicht bestraft, wer freiwillig die weitere Ausführung der Tat aufgibt. Der Rücktritt ist ein persönlicher Strafaufhebungsgrund und deshalb nach der Schuld zu prüfen.
+S: Der Versuch darf nicht fehlgeschlagen sein (1.). Er müsste unbeendet sein, damit bloßes Aufgeben genügt (2.), und T müsste freiwillig aufgegeben haben (3.).
+E: T ist wirksam zurückgetreten.
+# 1. | Kein fehlgeschlagener Versuch | h | ruecktritt_versuch
+O: Der Versuch dürfte nicht fehlgeschlagen sein.
+D: Fehlgeschlagen ist der Versuch, wenn der Täter glaubt, den Erfolg mit den ihm zur Verfügung stehenden Mitteln nicht mehr ohne zeitliche Zäsur herbeiführen zu können.
+S: Der erste Stich hat O nicht getötet, T hätte aber sofort wieder zustechen können. Wie solche mehraktigen Geschehen zu beurteilen sind, ist umstritten. Nach der Einzelaktstheorie ist jede Handlung, die der Täter für tauglich hielt, ein eigener Versuch. Der erste Stich wäre dann fehlgeschlagen und ein Rücktritt davon ausgeschlossen. Nach der Gesamtbetrachtungslehre kommt es auf die Vorstellung des Täters nach der letzten Ausführungshandlung an (Rücktrittshorizont). T erkannte, dass er ohne Weiteres noch einmal zustechen konnte. Danach ist der Versuch nicht fehlgeschlagen. Die Ansichten führen zu verschiedenen Ergebnissen, der Streit ist also zu entscheiden. Die Einzelaktstheorie zerreißt ein einheitliches Geschehen in künstliche Teile. Sie nimmt dem Täter nach dem ersten misslungenen Stich auch jeden Anreiz, das Opfer zu verschonen. Für die Gesamtbetrachtungslehre spricht damit vor allem der Opferschutz. Ihr ist zu folgen.
+E: Der Versuch ist nicht fehlgeschlagen.
+# 2. | Unbeendeter Versuch und Aufgeben der Tat | h | ruecktritt_versuch
+O: T müsste die weitere Ausführung der Tat aufgegeben haben. Das genügt nur, wenn der Versuch noch unbeendet war.
+D: Unbeendet ist der Versuch, wenn der Täter nach der letzten Ausführungshandlung glaubt, noch nicht alles getan zu haben, was zur Herbeiführung des Erfolgs erforderlich ist. Hält er den Erfolg bereits für möglich, ist der Versuch beendet, und er müsste die Vollendung aktiv verhindern.
+S: T erkannte, dass die Wunde in der Schulter nicht lebensgefährlich ist. Aus seiner Sicht wäre mindestens ein weiterer Stich nötig gewesen, um O zu töten. Der Versuch war deshalb unbeendet. T hat das Messer weggeworfen und ist gegangen. Damit hat er endgültig davon abgesehen, weiter auf O einzustechen.
+E: T hat die weitere Ausführung der Tat aufgegeben.
+# 3. | Freiwilligkeit | h | ruecktritt_versuch
+O: T müsste freiwillig aufgegeben haben.
+D: Freiwillig handelt, wer aus autonomen, also selbstgesetzten Motiven aufhört. Unfreiwillig ist der Rücktritt, wenn äußere Umstände oder ein innerer Zwang den Täter an der Fortsetzung hindern. Sittlich wertvoll muss das Motiv nicht sein.
+S: T hörte auf, weil O ihn anflehte und er Mitleid bekam. Zwar gab das Flehen den Anstoß. Es hat T aber zu nichts gezwungen, denn niemand schritt ein, und er hätte weitermachen können. Die Entscheidung blieb seine eigene.
+E: T handelte freiwillig.
+# B. | Gefährliche Körperverletzung, §§ 223 Abs. 1, 224 Abs. 1 StGB | g | koerperliche_misshandlung
+O: T könnte sich durch denselben Stich nach §§ 223 Abs. 1, 224 Abs. 1 Nr. 2 Alt. 2, Nr. 5 StGB strafbar gemacht haben.
+S: Der Stich in die Schulter ist eine üble, unangemessene Behandlung und hat eine Wunde verursacht, die genäht werden musste. Körperliche Misshandlung und Gesundheitsschädigung liegen vor. Zu prüfen bleiben die Qualifikationen (I., II.), der Vorsatz (III.) und die Wirkung des Rücktritts (IV.).
+E: T ist wegen gefährlicher Körperverletzung strafbar.
+# I. | Gefährliches Werkzeug | m | koerperliche_misshandlung
+O: T könnte die Tat mittels eines gefährlichen Werkzeugs begangen haben, § 224 Abs. 1 Nr. 2 Alt. 2 StGB.
+D: Gefährliches Werkzeug ist jeder Gegenstand, der nach seiner objektiven Beschaffenheit und der Art seiner Verwendung im konkreten Fall geeignet ist, erhebliche Verletzungen herbeizuführen.
+S: Ein Küchenmesser hat eine scharfe Klinge. Als Stichwaffe gegen den Oberkörper eingesetzt, kann es tiefe Wunden und schwere Schäden verursachen.
+E: T hat ein gefährliches Werkzeug verwendet.
+# II. | Das Leben gefährdende Behandlung | m | koerperliche_misshandlung
+O: Die Tat könnte auch mittels einer das Leben gefährdenden Behandlung begangen sein, § 224 Abs. 1 Nr. 5 StGB.
+D: Nach herrschender Meinung genügt es, dass die Behandlung nach den Umständen des Einzelfalls generell geeignet ist, das Leben zu gefährden. Eine konkrete Lebensgefahr muss nicht eingetreten sein.
+S: Die Wunde des O war nicht lebensgefährlich. Ein Messerstich in die Schulter kann aber leicht große Blutgefäße oder die Lunge treffen, vor allem wenn sich das Opfer bewegt. Nach seiner Art war der Stich geeignet, O in Lebensgefahr zu bringen. Wer mit der Gegenansicht eine konkrete Gefahr verlangt, kommt zum gegenteiligen Ergebnis. Dagegen spricht der Wortlaut, der an die Behandlung und nicht an deren Folge anknüpft.
+E: Die Voraussetzungen des § 224 Abs. 1 Nr. 5 StGB sind erfüllt.
+# III. | Vorsatz, Rechtswidrigkeit und Schuld | g | koerperliche_misshandlung
+O: T müsste vorsätzlich, rechtswidrig und schuldhaft gehandelt haben.
+S: T wollte O töten. Wer töten will, will notwendig auch das Durchgangsstadium der Körperverletzung (Einheitstheorie). Die Gefährlichkeit von Messer und Stich kannte er. Rechtfertigungs- und Entschuldigungsgründe fehlen.
+E: T handelte vorsätzlich, rechtswidrig und schuldhaft.
+# IV. | Keine Wirkung des Rücktritts auf die Körperverletzung | m | ruecktritt_versuch
+O: Der Rücktritt könnte auch die Strafbarkeit wegen der Körperverletzung beseitigen.
+S: § 24 StGB hebt nur die Strafe wegen des Versuchs auf. Die gefährliche Körperverletzung war mit dem Stich bereits vollendet, und von einer vollendeten Tat kann man nicht nach § 24 StGB zurücktreten.
+E: Die Strafbarkeit wegen gefährlicher Körperverletzung bleibt bestehen.
+
+@@ stgb-mittaeter-lagerraum
+G: Ja. A hat sich wegen Diebstahls in Mittäterschaft in einem besonders schweren Fall strafbar gemacht, §§ 242 Abs. 1, 243 Abs. 1 S. 2 Nr. 1, 25 Abs. 2 StGB.
+# A. | Tatnächster B | g | wegnahme
+O: Vorab ist festzustellen, was B als Tatnächster verwirklicht hat.
+S: B hat das Tor aufgebrochen und vier fremde Fernseher aus dem Lagerraum getragen. Damit hat er den Gewahrsam des Marktinhabers gebrochen und neuen begründet, um die Geräte mit A aufzuteilen und zu behalten.
+E: B hat einen Diebstahl nach § 242 Abs. 1 StGB begangen und dabei das Regelbeispiel des § 243 Abs. 1 S. 2 Nr. 1 StGB verwirklicht.
+# B. | Strafbarkeit des A nach §§ 242 Abs. 1, 25 Abs. 2 StGB | g | mittaeterschaft
+O: A könnte sich nach §§ 242 Abs. 1, 25 Abs. 2 StGB strafbar gemacht haben, indem er den Plan entwarf, während der Tat absicherte und die Beute wegfuhr.
+S: Die Fernseher sind fremde bewegliche Sachen. A selbst hat keinen von ihnen aus dem Lagerraum getragen. Die Wegnahme durch B müsste ihm deshalb zugerechnet werden (I.). Außerdem müsste er den subjektiven Tatbestand in eigener Person erfüllen (II.).
+E: A hat sich strafbar gemacht.
+# I. | Zurechnung der Wegnahme, § 25 Abs. 2 StGB | m | mittaeterschaft,wegnahme
+O: Die Wegnahme durch B könnte A nach § 25 Abs. 2 StGB zuzurechnen sein.
+D: Mittäterschaft ist die gemeinschaftliche Begehung einer Straftat durch bewusstes und gewolltes Zusammenwirken. Sie verlangt einen gemeinsamen Tatplan und eine gemeinschaftliche Tatausführung.
+S: A und B hatten verabredet, die Fernseher zu stehlen und zu teilen. Ein gemeinsamer Tatplan liegt vor. Fraglich ist, ob der Beitrag des A für eine gemeinschaftliche Ausführung genügt (1.).
+E: Die Wegnahme durch B wird A zugerechnet.
+# 1. | Gemeinschaftliche Ausführung, Abgrenzung zur Beihilfe | h | mittaeterschaft
+O: A könnte Mittäter oder nur Gehilfe nach § 27 StGB sein.
+D: Die Rechtsprechung grenzt durch eine wertende Gesamtbetrachtung ab. Wichtig sind das eigene Interesse am Erfolg, der Umfang der Tatbeteiligung und die Tatherrschaft oder wenigstens der Wille dazu. Nach der Tatherrschaftslehre ist Täter, wer das Geschehen als Zentralgestalt planvoll lenkt. Bei Mittätern genügt funktionale Tatherrschaft, also ein wesentlicher Beitrag, mit dem die Tat steht und fällt.
+S: Gegen Mittäterschaft könnte sprechen, dass A den Lagerraum nie betreten hat. Nach der Rechtsprechung schließt das Täterschaft aber nicht aus. A bekam die Hälfte der Beute und hatte damit ein ebenso großes Interesse an der Tat wie B. Er entwarf den Plan, besorgte den Transporter, sicherte B gegen Wachleute ab und brachte die Beute weg. Danach ist er Täter. Auch die Tatherrschaftslehre kommt zu diesem Ergebnis: Ohne Plan und Transporter hätten sich vier Fernseher kaum fortschaffen lassen. Dass A nicht selbst im Lager war, wird durch das Gewicht seiner Beiträge ausgeglichen. Manche verlangen für Mittäterschaft einen Beitrag gerade im Ausführungsstadium. Auch den hat A erbracht, denn er hielt während der Tat Telefonkontakt und passte auf. Alle Ansichten kommen also zum selben Ergebnis, der Streit muss nicht entschieden werden.
+E: A hat die Tat gemeinschaftlich mit B ausgeführt und ist Mittäter.
+# II. | Subjektiver Tatbestand | g | zueignungsabsicht
+O: A müsste vorsätzlich und mit Zueignungsabsicht gehandelt haben.
+S: A wusste, dass die Fernseher dem Elektronikmarkt gehörten, und wollte sie gemeinsam mit B wegnehmen. Vorsatz liegt vor, auch bezüglich der gemeinschaftlichen Begehung.
+E: Auch die erforderliche Zueignungsabsicht liegt vor (dazu 1.). Der subjektive Tatbestand ist erfüllt.
+# 1. | Eigene Zueignungsabsicht des A | h | zueignungsabsicht,mittaeterschaft
+O: A müsste selbst mit der Absicht rechtswidriger Zueignung gehandelt haben.
+D: Über § 25 Abs. 2 StGB werden nur objektive Tatbeiträge zugerechnet. Besondere subjektive Merkmale wie die Zueignungsabsicht muss jeder Mittäter in eigener Person aufweisen. Es genügt die Absicht, die Sache sich oder einem Dritten zuzueignen.
+S: Zwei Fernseher wollte A selbst behalten und dem Eigentümer dauerhaft entziehen (Selbstzueignung). Die beiden anderen sollte B bekommen. Insoweit wollte A sie einem Dritten verschaffen (Drittzueignung). Einen Anspruch auf die Geräte hatte keiner von beiden, und das wusste A.
+E: A handelte bei allen vier Geräten mit der Absicht rechtswidriger Zueignung.
+# III. | Rechtswidrigkeit und Schuld | g | mittaeterschaft
+O: A müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rechtfertigungs- und Entschuldigungsgründe sind nicht ersichtlich.
+E: A handelte rechtswidrig und schuldhaft.
+# IV. | Strafzumessung: besonders schwerer Fall | m | mittaeterschaft
+O: Es könnte ein besonders schwerer Fall vorliegen, § 243 Abs. 1 S. 2 Nr. 1 StGB.
+D: § 243 StGB ist kein Tatbestand, sondern eine Strafzumessungsregel mit Regelbeispielen. Nach Nr. 1 liegt ein besonders schwerer Fall in der Regel vor, wenn der Täter zur Ausführung der Tat in einen Geschäftsraum oder einen anderen umschlossenen Raum einbricht. Einbrechen ist das gewaltsame Öffnen einer Umschließung.
+S: B hat das Tor des Lagerraums aufgebrochen, um an die Fernseher zu gelangen. A war nicht dabei, das Einbrechen gehörte aber zum gemeinsamen Vorgehen und beschreibt die Art der Tatausführung. Solche tatbezogenen Umstände können einem Mittäter zugerechnet werden, wenn sein Vorsatz sie umfasst. A hatte den nächtlichen Zugriff auf den verschlossenen Lagerraum selbst geplant. Umstände, die die Regelwirkung entkräften, fehlen. Geringwertig nach § 243 Abs. 2 StGB sind vier Fernseher nicht.
+E: Ein besonders schwerer Fall liegt vor.
+
+@@ stgb-unterlassen-bergfuehrer
+G: F hat sich wegen Totschlags durch Unterlassen strafbar gemacht, §§ 212 Abs. 1, 13 Abs. 1 StGB. W ist nur wegen unterlassener Hilfeleistung nach § 323c Abs. 1 StGB strafbar.
+# A. | Strafbarkeit des F nach §§ 212 Abs. 1, 13 Abs. 1 StGB | g | unterlassungsdelikt
+O: F könnte sich nach §§ 212 Abs. 1, 13 Abs. 1 StGB strafbar gemacht haben, indem er weiterging und K nicht half.
+S: Der tatbestandliche Erfolg ist eingetreten, K ist gestorben.
+E: F hat sich wegen Totschlags durch Unterlassen strafbar gemacht.
+# I. | Unterlassen der gebotenen Handlung | m | unterlassungsdelikt
+O: F müsste eine zur Abwendung des Erfolgs gebotene und ihm mögliche Handlung unterlassen haben.
+D: Tun und Unterlassen werden nach dem Schwerpunkt der Vorwerfbarkeit abgegrenzt.
+S: F ist zwar weitergegangen und hat sich damit bewegt. Vorzuwerfen ist ihm aber, dass er K in der Spalte zurückließ und nicht half. Geboten war, K mit dem Seil zu bergen oder wenigstens über Funk Hilfe zu holen. Beides war F möglich, denn er hatte Seil und Funkgerät dabei.
+E: F hat die gebotene und mögliche Rettung unterlassen.
+# II. | Hypothetische Kausalität | h | unterlassungsdelikt
+O: Das Unterlassen müsste für den Tod des K ursächlich gewesen sein.
+D: Ein Unterlassen ist ursächlich, wenn die gebotene Handlung nicht hinzugedacht werden kann, ohne dass der Erfolg in seiner konkreten Gestalt mit an Sicherheit grenzender Wahrscheinlichkeit entfiele (Quasi-Kausalität).
+S: Wegzudenken gibt es beim Unterlassen nichts, es ist deshalb die Rettungshandlung hinzuzudenken. Hätte F sofort Hilfe geholt, wäre K mit an Sicherheit grenzender Wahrscheinlichkeit gerettet worden. Er wäre dann nicht in der Nacht an Unterkühlung gestorben.
+E: Das Unterlassen des F war für den Tod ursächlich.
+# III. | Garantenstellung | h | garantenstellung
+O: F müsste rechtlich dafür einzustehen haben, dass der Erfolg nicht eintritt, § 13 Abs. 1 StGB.
+D: Eine Garantenstellung haben Beschützergaranten, die bestimmte Rechtsgüter vor Gefahren schützen müssen, und Überwachungsgaranten, die für eine bestimmte Gefahrenquelle verantwortlich sind. Eine Beschützergarantenstellung kann durch die tatsächliche Übernahme einer Schutzfunktion entstehen. Entscheidend ist, dass sich der andere im Vertrauen darauf einer Gefahr aussetzt oder auf andere Schutzmaßnahmen verzichtet.
+S: F hat K gegen Bezahlung über den Gletscher geführt. Ein Bergführer soll den Weg nicht nur zeigen, sondern den Gast auch vor den Gefahren des Geländes schützen. Dazu gehören Gletscherspalten und die Bergung nach einem Sturz. K hat sich gerade deshalb auf den Gletscher begeben, weil er sich auf Erfahrung und Ausrüstung des F verließ. F hatte die Führung auch tatsächlich angetreten. Damit kommt es nicht darauf an, ob der Vertrag wirksam war. Auf die allgemeine Hilfspflicht muss man nicht zurückgreifen, sie könnte eine Garantenstellung auch nicht begründen.
+E: F war Beschützergarant kraft tatsächlicher Übernahme.
+# IV. | Entsprechung und objektive Zurechnung | g | unterlassungsdelikt,objektive_zurechnung
+O: Das Unterlassen müsste der Verwirklichung durch ein Tun entsprechen, § 13 Abs. 1 StGB, und der Tod müsste F objektiv zurechenbar sein.
+S: Bei einem reinen Erfolgsdelikt wie dem Totschlag hat die Entsprechungsklausel keine eigene Bedeutung. Im Tod durch Erfrieren hat sich genau die Gefahr verwirklicht, vor der F den K schützen musste. Das spätere Verhalten des W ändert daran nichts, denn auch er hat diese Gefahr nur bestehen lassen.
+E: Entsprechung und Zurechnung sind gegeben.
+# V. | Vorsatz | m | unterlassungsdelikt
+O: F müsste vorsätzlich gehandelt haben.
+D: Bedingt vorsätzlich handelt, wer den Erfolg für möglich hält und sich mit ihm abfindet. Der Vorsatz muss auch die Umstände umfassen, aus denen sich die Garantenstellung ergibt, und die Möglichkeit zur Rettung.
+S: F war klar, dass K in der Nacht erfrieren kann, und er hat sich damit abgefunden. Er hat also nicht nur leichtsinnig auf einen guten Ausgang vertraut. Dass er K führte und Seil und Funkgerät dabeihatte, wusste er.
+E: F handelte mit bedingtem Tötungsvorsatz.
+# VI. | Rechtswidrigkeit und Schuld | m | unterlassungsdelikt
+O: F müsste rechtswidrig und schuldhaft gehandelt haben.
+D: Beim Unterlassen kann die Schuld entfallen, wenn normgemäßes Verhalten unzumutbar war.
+S: Rechtfertigungsgründe fehlen. Hilfe zu leisten war F auch zumutbar. Ihm drohte nur, die letzte Seilbahn zu verpassen, und das wiegt gegen ein Menschenleben nichts. Über Funk hätte er Hilfe rufen können, ohne sich selbst zu gefährden. Neben dem Totschlag tritt § 323c Abs. 1 StGB zurück.
+E: F handelte rechtswidrig und schuldhaft.
+# B. | Strafbarkeit des W | g | garantenstellung
+O: W könnte sich strafbar gemacht haben, indem er die Rufe des K hörte und niemanden anrief.
+S: In Betracht kommen Totschlag durch Unterlassen (I.) und unterlassene Hilfeleistung (II.).
+E: W ist nur nach § 323c Abs. 1 StGB strafbar.
+# I. | §§ 212 Abs. 1, 13 Abs. 1 StGB | h | garantenstellung
+O: W könnte sich nach §§ 212 Abs. 1, 13 Abs. 1 StGB strafbar gemacht haben. Dafür müsste er Garant gewesen sein.
+S: W kam zufällig vorbei. Er kannte K nicht, hatte keinen Schutz übernommen und die Gefahr nicht geschaffen. Zwar muss nach § 323c Abs. 1 StGB jeder in Notlagen helfen. Diese allgemeine Pflicht macht aber nicht zum Garanten, sonst würde jeder untätige Zeuge zum Totschläger, und die Unterscheidung zwischen § 13 StGB und § 323c StGB wäre sinnlos.
+E: W war kein Garant. Totschlag durch Unterlassen scheidet aus.
+# II. | § 323c Abs. 1 StGB | m | unterlassungsdelikt
+O: W könnte sich wegen unterlassener Hilfeleistung strafbar gemacht haben, § 323c Abs. 1 StGB.
+D: Strafbar ist, wer bei Unglücksfällen nicht Hilfe leistet, obwohl dies erforderlich und ihm den Umständen nach zuzumuten ist. Unglücksfall ist ein plötzlich eintretendes Ereignis, das erhebliche Gefahr für Personen oder Sachen mit sich bringt.
+S: Der Sturz in die Gletscherspalte mit Beinbruch ist ein Unglücksfall. K brauchte dringend Hilfe, und niemand sonst half. W musste nicht selbst in die Spalte steigen, ein Notruf mit seinem Handy hätte genügt. Damit hätte er sich nicht gefährdet. Dass er keinen Ärger haben wollte, macht den Anruf nicht unzumutbar. Weil W die Rufe hörte, wusste er auch, dass jemand in Not war, und blieb trotzdem untätig. Er handelte vorsätzlich, rechtswidrig und schuldhaft.
+E: W hat sich nach § 323c Abs. 1 StGB strafbar gemacht.

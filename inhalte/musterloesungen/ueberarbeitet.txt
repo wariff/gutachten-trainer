@@ -1,0 +1,122 @@
+@@ bgb-kaufvertrag-fahrrad
+G: Ja. B kann von A nach § 433 Abs. 1 S. 1 BGB Übergabe und Übereignung des Fahrrads verlangen, allerdings nur Zug um Zug gegen Zahlung der 300 €. Das spätere Angebot des C ändert daran nichts.
+# I. | Anspruch entstanden | g | gutachtenstil,willenserklaerung
+O: B könnte gegen A einen Anspruch auf Übergabe und Übereignung des Fahrrads aus § 433 Abs. 1 S. 1 BGB haben. Dafür müssten die beiden einen wirksamen Kaufvertrag geschlossen haben.
+D: Ein Kaufvertrag kommt durch zwei übereinstimmende, mit Bezug aufeinander abgegebene Willenserklärungen zustande, Angebot und Annahme, §§ 145 ff. BGB. Willenserklärung ist die Äußerung eines Willens, der auf die Herbeiführung einer Rechtsfolge gerichtet ist.
+S: Als Angebot kommt die WhatsApp-Nachricht des A in Betracht, als Annahme die Antwort des B.
+E: Ob diese Erklärungen einen wirksamen Vertrag ergeben, zeigen die folgenden Punkte.
+# 1. | Angebot des A | h | angebot_annahme,rechtsbindungswille,willenserklaerung
+O: Die Nachricht des A müsste ein Angebot sein.
+D: Ein Angebot ist eine empfangsbedürftige Willenserklärung, die den Vertragsschluss so anträgt, dass der andere nur noch zuzustimmen braucht. Es muss die wesentlichen Vertragsbestandteile enthalten und mit Rechtsbindungswillen abgegeben sein. Ob dieser Wille vorliegt, bestimmt sich nach §§ 133, 157 BGB danach, wie ein verständiger Empfänger die Erklärung verstehen durfte. Unter Abwesenden wird sie mit dem Zugang wirksam, § 130 Abs. 1 S. 1 BGB.
+S: A nennt die Kaufsache, nämlich sein gebrauchtes Fahrrad, und den Preis von 300 €. Käufer soll B sein. Die wesentlichen Vertragsbestandteile stehen damit fest. Fraglich ist, ob A sich schon binden oder nur unverbindlich anfragen wollte. Eine bloße Einladung, selbst ein Angebot abzugeben, liegt nahe, wenn sich jemand an eine unbestimmte Zahl von Personen wendet, etwa mit einer Kleinanzeige. A hat dagegen gezielt B angeschrieben. Dass er an mehrere Käufer geraten könnte, ohne liefern zu können, war dabei nicht zu befürchten. Auch einen Vorbehalt hat er nicht gemacht. B durfte die Nachricht deshalb so verstehen, dass A sich an seine Worte bindet. Sie ist B auch zugegangen, wie seine Antwort zeigt.
+E: Die Nachricht ist ein wirksames Angebot. A war daran gebunden, § 145 BGB.
+# 2. | Annahme durch B | h | angebot_annahme,willenserklaerung
+O: B müsste das Angebot angenommen haben.
+D: Annahme ist die vorbehaltlose Zustimmung zum Angebot. Sie muss dem Antragenden zugehen, und zwar unter Abwesenden bis zu dem Zeitpunkt, in dem er den Eingang der Antwort unter regelmäßigen Umständen erwarten darf, § 147 Abs. 2 BGB.
+S: Mit „Abgemacht“ hat B ohne Einschränkung zugestimmt. Der Zusatz „ich hole es morgen“ ändert das Angebot nicht ab, denn er betrifft nur die Abholung und verlangt von A keine andere Leistung. Um eine Ablehnung verbunden mit einem neuen Antrag nach § 150 Abs. 2 BGB handelt es sich daher nicht. Bei einer Nachricht per WhatsApp kann der Absender mit einer zügigen Antwort rechnen. Anhaltspunkte dafür, dass die Antwort zu spät kam oder A nicht erreichte, gibt es nicht.
+E: B hat das Angebot rechtzeitig angenommen.
+# 3. | Keine Wirksamkeitshindernisse | g | angebot_annahme
+O: Dem Vertrag dürften keine Wirksamkeitshindernisse entgegenstehen.
+S: Der Kauf eines Fahrrads ist nicht formbedürftig und kann deshalb auch per WhatsApp vereinbart werden. Andere Hindernisse sind nicht ersichtlich.
+E: Der Kaufvertrag ist wirksam. Der Anspruch des B ist entstanden.
+# II. | Anspruch nicht untergegangen | m | angebot_annahme,willenserklaerung
+O: Der Anspruch könnte untergegangen sein, weil A das Fahrrad nun lieber für 400 € an C verkaufen möchte.
+D: Eine Willenserklärung wird nicht wirksam, wenn dem anderen vorher oder gleichzeitig ein Widerruf zugeht, § 130 Abs. 1 S. 2 BGB. Ist der Vertrag geschlossen, kann sich eine Partei nur noch aus einem gesetzlichen oder vereinbarten Grund davon lösen.
+S: A hat es sich erst am nächsten Tag anders überlegt. Da war sein Angebot längst zugegangen und angenommen, ein Widerruf kam zu spät. Auch anfechten kann A nicht. Er hat erklärt, was er erklären wollte, und sich weder über den Inhalt seiner Nachricht noch über eine Eigenschaft des Fahrrads geirrt. Dass jemand mehr bietet, macht den Verkauf an B nur nachträglich weniger attraktiv. Das ist ein unbeachtliches Motiv. Schließlich ist die Leistung nicht unmöglich, § 275 Abs. 1 BGB, denn A hat das Fahrrad noch. Das Angebot des C hindert ihn nicht daran, seinen Vertrag mit B zu erfüllen.
+E: Der Anspruch ist nicht untergegangen.
+# III. | Anspruch durchsetzbar | m | gutachtenstil
+O: Der Anspruch müsste auch durchsetzbar sein.
+D: Wer aus einem gegenseitigen Vertrag verpflichtet ist, kann seine Leistung bis zur Bewirkung der Gegenleistung verweigern, § 320 Abs. 1 S. 1 BGB. Erhebt er diese Einrede, wird er zur Leistung Zug um Zug verurteilt, § 322 Abs. 1 BGB.
+S: B hat die 300 € noch nicht bezahlt. A muss das Fahrrad deshalb nicht ohne das Geld herausgeben. Endgültig verweigern kann er die Übergabe aber nicht.
+E: B kann das Fahrrad Zug um Zug gegen Zahlung von 300 € verlangen.
+
+@@ stgb-raub-handtasche
+G: Im Ausgangsfall hat sich T wegen Diebstahls nach § 242 Abs. 1 StGB strafbar gemacht, nicht aber wegen Raubes. In der Abwandlung ist er wegen Raubes nach § 249 Abs. 1 StGB strafbar. Diebstahl und Nötigung treten dahinter zurück.
+# A. | Ausgangsfall: Raub, § 249 Abs. 1 StGB | g | raubgewalt
+O: T könnte sich nach § 249 Abs. 1 StGB strafbar gemacht haben, indem er O im Vorbeifahren die Handtasche entriss.
+D: Der objektive Tatbestand verlangt, dass der Täter eine fremde bewegliche Sache mit Gewalt gegen eine Person oder unter Anwendung von Drohungen mit gegenwärtiger Gefahr für Leib oder Leben wegnimmt.
+S: T hat die Tasche weggenommen (I.), dabei aber kein Raubmittel eingesetzt (II.).
+E: T hat sich nicht nach § 249 Abs. 1 StGB strafbar gemacht.
+# I. | Wegnahme einer fremden beweglichen Sache | m | wegnahme,gewahrsam,fremdheit
+O: T müsste eine fremde bewegliche Sache weggenommen haben.
+D: Wegnahme ist der Bruch fremden und die Begründung neuen, nicht notwendig tätereigenen Gewahrsams. Gewahrsam ist die von einem natürlichen Herrschaftswillen getragene tatsächliche Sachherrschaft, deren Umfang sich nach der Verkehrsauffassung bestimmt.
+S: Tasche und Inhalt gehören nicht T und sind beweglich. O trug die Tasche am Körper und hatte daran Gewahrsam, auch wenn sie nur lose über der Schulter hing. Mit dem Entreißen hob T diesen Gewahrsam ohne ihren Willen auf. Als er mit der Tasche schon mehrere Meter weiter war, konnte er ungehindert über sie verfügen, während O keinen Zugriff mehr hatte.
+E: T hat Tasche und Inhalt weggenommen.
+# II. | Raubmittel | h | raubgewalt
+O: T müsste dabei Gewalt gegen eine Person angewendet oder mit gegenwärtiger Gefahr für Leib oder Leben gedroht haben.
+D: Gewalt gegen eine Person ist körperlich wirkender Zwang, der dazu dient, geleisteten oder erwarteten Widerstand zu überwinden.
+S: Für Gewalt könnte sprechen, dass T Kraft aufwenden musste, um die Tasche von der Schulter zu ziehen, und dass O den Ruck womöglich gespürt hat. Das genügt aber nicht. Die Kraft muss dazu dienen, Widerstand zu überwinden. O leistete keinen Widerstand, sie reagierte erst, als T schon weg war. T rechnete auch nicht damit, sich gegen sie durchsetzen zu müssen. Er kam von hinten und war so schnell, dass es zu einer Gegenwehr gar nicht erst kommen sollte. Damit prägen List und Schnelligkeit die Tat und nicht körperlicher Zwang gegen O. Wollte man jedes schnelle Entreißen als Gewalt ansehen, verschwände die Grenze zwischen Diebstahl und Raub, obwohl das Gesetz den Raub mit mindestens einem Jahr Freiheitsstrafe deutlich härter bestraft. Eine Drohung liegt ebenfalls nicht vor, denn T hat O kein Übel in Aussicht gestellt.
+E: T hat kein Raubmittel eingesetzt.
+# B. | Ausgangsfall: Diebstahl, § 242 Abs. 1 StGB | g | wegnahme
+O: T könnte sich aber nach § 242 Abs. 1 StGB strafbar gemacht haben.
+S: Den objektiven Tatbestand hat T erfüllt, denn er hat Tasche und Inhalt als fremde bewegliche Sachen weggenommen (A. I.).
+E: T hat sich nach § 242 Abs. 1 StGB strafbar gemacht.
+# I. | Subjektiver Tatbestand | m | zueignungsabsicht
+O: T müsste vorsätzlich und in der Absicht rechtswidriger Zueignung gehandelt haben.
+D: Zueignungsabsicht setzt die Absicht voraus, sich oder einem Dritten die Sache zumindest vorübergehend anzueignen, und den zumindest bedingten Vorsatz, den Berechtigten dauerhaft zu enteignen.
+S: T wusste, dass die Tasche O gehört, und wollte sie ihr wegnehmen. Er wollte Tasche und Inhalt behalten, also seinem Vermögen einverleiben und O auf Dauer entziehen. Einen Anspruch darauf hatte er nicht, und das war ihm klar.
+E: T handelte vorsätzlich und in der Absicht rechtswidriger Zueignung.
+# II. | Rechtswidrigkeit und Schuld | g | wegnahme
+O: T müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rechtfertigungs- und Entschuldigungsgründe sind nicht ersichtlich.
+E: T handelte rechtswidrig und schuldhaft.
+# C. | Abwandlung: Raub, § 249 Abs. 1 StGB | g | raubgewalt
+O: T könnte sich in der Abwandlung nach § 249 Abs. 1 StGB strafbar gemacht haben, indem er an der Tasche zerrte, bis O stürzte und losließ, und dann mit ihr davonfuhr.
+S: Tasche und Inhalt sind auch hier fremde bewegliche Sachen. Anders als im Ausgangsfall hielt O die Tasche mit beiden Händen fest.
+E: T hat sich nach § 249 Abs. 1 StGB strafbar gemacht.
+# I. | Gewalt gegen eine Person | h | raubgewalt
+O: T müsste Gewalt gegen eine Person angewendet haben.
+D: Erforderlich ist körperlich wirkender Zwang, der geleisteten oder erwarteten Widerstand überwinden soll.
+S: O hatte T bemerkt und hielt die Tasche fest. Sie leistete also tatsächlich Widerstand. T zerrte zwar an der Tasche und griff O nicht unmittelbar an. Weil O sie aber mit beiden Händen festhielt, übertrug sich seine Kraft auf ihren Körper, und zwar so stark, dass sie stürzte. Genau dadurch brach T ihren Widerstand. Auf Überraschung oder Schnelligkeit konnte er sich nicht mehr verlassen, er musste sich körperlich durchsetzen.
+E: T hat Gewalt gegen eine Person angewendet.
+# II. | Wegnahme in Abgrenzung zur räuberischen Erpressung | m | wegnahme,gewahrsam
+O: T müsste die Tasche weggenommen haben. Weil O sie am Ende losließ, könnte stattdessen eine Weggabe vorliegen, die nur unter §§ 253, 255 StGB fiele.
+D: Die Rechtsprechung grenzt nach dem äußeren Erscheinungsbild ab: Beim Raub nimmt der Täter die Sache, bei der räuberischen Erpressung gibt das Opfer sie heraus. Die Literatur verlangt für §§ 253, 255 StGB überwiegend eine Vermögensverfügung und stellt auf die innere Willensrichtung des Opfers ab.
+S: Äußerlich hat T die Tasche an sich gerissen, O hat sie ihm nicht übergeben. Auch eine Vermögensverfügung fehlt. O wollte die Tasche behalten und ließ nur los, weil sie durch den Sturz dazu gezwungen war. Eine eigene Entscheidung, den Gewahrsam aufzugeben, hat sie nicht getroffen. Nach beiden Ansichten liegt eine Wegnahme vor, der Streit muss nicht entschieden werden. Mit dem Wegfahren hatte T neuen Gewahrsam begründet.
+E: T hat die Tasche weggenommen.
+# III. | Finalzusammenhang | h | raubgewalt,wegnahme
+O: Gewalt und Wegnahme müssten miteinander verknüpft sein.
+D: Der Täter muss die Gewalt nach seiner Vorstellung gerade einsetzen, um die Wegnahme zu ermöglichen (Finalzusammenhang). Gewalt, die erst nach vollendeter Wegnahme der Sicherung der Beute dient, reicht nicht. Dann kommt § 252 StGB in Betracht.
+S: Solange O die Tasche festhielt, kam T nicht an sie heran. Er zerrte daran, um diesen Widerstand zu brechen und die Tasche zu bekommen. Die Gewalt war aus seiner Sicht also das Mittel der Wegnahme. Sie ging ihr auch voraus, denn neuen Gewahrsam hatte T erst, als O losgelassen hatte. Beides geschah am selben Ort und unmittelbar nacheinander.
+E: Der Finalzusammenhang besteht.
+# IV. | Subjektiver Tatbestand | g | zueignungsabsicht
+O: T müsste vorsätzlich und in der Absicht rechtswidriger Zueignung gehandelt haben.
+S: T sah, dass O die Tasche festhielt, und wollte ihren Widerstand überwinden, um die Tasche an sich zu nehmen. Wie im Ausgangsfall wollte er Tasche und Inhalt behalten, obwohl er wusste, dass ihm beides nicht zusteht.
+E: Der subjektive Tatbestand ist erfüllt.
+# V. | Rechtswidrigkeit, Schuld und Konkurrenzen | g | raubgewalt
+O: T müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rechtfertigungs- und Entschuldigungsgründe sind nicht ersichtlich. Der Raub enthält alle Merkmale des Diebstahls und der Nötigung. § 242 Abs. 1 StGB und § 240 Abs. 1 StGB treten deshalb hinter ihm zurück.
+E: T handelte rechtswidrig und schuldhaft und ist allein wegen Raubes nach § 249 Abs. 1 StGB strafbar.
+
+@@ oer-verwaltungsakt-gaststaette
+G: Ja. Die Anordnung, die Gaststätte ab sofort um 23 Uhr zu schließen, ist ein Verwaltungsakt im Sinne des § 35 S. 1 VwVfG. W kann sich dagegen mit der Anfechtungsklage nach § 42 Abs. 1 Alt. 1 VwGO wehren, zuvor mit dem Widerspruch, soweit das Landesrecht ihn vorsieht. Ist die sofortige Vollziehung angeordnet, kommt ein Eilantrag nach § 80 Abs. 5 VwGO hinzu.
+# I. | Behörde | g | verwaltungsakt
+O: Die Anordnung könnte ein Verwaltungsakt nach § 35 S. 1 VwVfG sein. Dafür müsste zunächst eine Behörde gehandelt haben.
+D: Behörde ist jede Stelle, die Aufgaben der öffentlichen Verwaltung wahrnimmt, § 1 Abs. 4 VwVfG.
+S: Die Stelle, die gegenüber W gehandelt hat, überwacht Gaststätten und schützt die Nachbarschaft vor Lärm. Das sind Aufgaben der öffentlichen Verwaltung.
+E: Eine Behörde hat gehandelt.
+# II. | Hoheitliche Maßnahme | g | verwaltungsakt
+O: Es müsste sich um eine hoheitliche Maßnahme handeln.
+D: Das ist jedes einseitige Handeln mit Erklärungsgehalt, bei dem die Behörde dem Bürger übergeordnet gegenübertritt. Den Gegensatz bildet der Vertrag, der eine Einigung voraussetzt.
+S: Die Behörde hat die frühere Schließung per Bescheid angeordnet. Auf ein Einverständnis des W kam es nicht an.
+E: Eine hoheitliche Maßnahme liegt vor.
+# III. | Auf dem Gebiet des öffentlichen Rechts | g | verwaltungsakt
+O: Die Maßnahme müsste auf dem Gebiet des öffentlichen Rechts getroffen worden sein.
+D: Eine Maßnahme gehört zum öffentlichen Recht, wenn die zugrunde liegenden Vorschriften ausschließlich einen Träger öffentlicher Gewalt als solchen berechtigen oder verpflichten (Sonderrechtslehre).
+S: Grundlage sind Vorschriften des Gaststätten- und Immissionsschutzrechts. Sie erlauben es nur dem Staat, zum Schutz vor Lärm gegen einen Betrieb einzuschreiten. Ein gestörter Nachbar könnte sich darauf nicht berufen, um W selbst eine Sperrzeit aufzuerlegen.
+E: Die Maßnahme erging auf dem Gebiet des öffentlichen Rechts.
+# IV. | Regelung | h | verwaltungsakt
+O: Die Anordnung müsste eine Regelung enthalten.
+D: Eine Maßnahme hat Regelungscharakter, wenn sie darauf gerichtet ist, verbindlich eine Rechtsfolge zu setzen, also Rechte oder Pflichten zu begründen, zu ändern, aufzuheben oder festzustellen. Daran fehlt es bei Hinweisen, Auskünften und Realakten.
+S: Man könnte das Schreiben als bloße Reaktion auf die Beschwerden verstehen, mit der die Behörde W an seine Pflichten erinnert. Dagegen spricht schon der Wortlaut: W „muss“ seine Gaststätte ab sofort um 23 Uhr schließen. Die Behörde bittet nicht um Rücksicht und kündigt auch nicht nur an, später einzuschreiten. Sie nennt eine genaue Uhrzeit und einen genauen Beginn. Bisher durfte W länger öffnen, von nun an darf er es nicht mehr. Seine Rechtslage hat sich also durch die Anordnung selbst geändert. Auch die Form des Bescheids zeigt, dass die Behörde verbindlich entscheiden wollte. Um einen Realakt handelt es sich nicht, denn die Behörde hat nicht selbst die Tür verschlossen, sondern W zu einem Verhalten verpflichtet.
+E: Die Anordnung enthält eine Regelung.
+# V. | Einzelfall | m | verwaltungsakt
+O: Die Regelung müsste einen Einzelfall betreffen.
+D: Ein Einzelfall liegt vor, wenn sich die Regelung an eine bestimmte Person richtet und einen bestimmten Sachverhalt betrifft (konkret-individuell). Rechtsnormen gelten dagegen für eine unbestimmte Zahl von Personen und Fällen (abstrakt-generell).
+S: Adressat ist allein W. Geregelt wird nur, wann seine Gaststätte schließen muss, und Anlass sind die Beschwerden über genau diesen Betrieb. Dass die Pflicht an jedem Abend neu gilt, macht die Regelung nicht abstrakt, denn sie bleibt auf diese eine Gaststätte bezogen.
+E: Die Regelung betrifft einen Einzelfall.
+# VI. | Unmittelbare Rechtswirkung nach außen | h | verwaltungsakt
+O: Die Regelung müsste auf unmittelbare Rechtswirkung nach außen gerichtet sein.
+D: Außenwirkung hat eine Regelung, wenn ihre Rechtsfolgen nach ihrem Zweck bei einer Person eintreten sollen, die außerhalb der Verwaltung steht. Unmittelbar ist die Wirkung, wenn dafür kein weiterer Rechtsakt nötig ist.
+S: W ist Gastwirt und gehört nicht zur Verwaltung. Die Pflicht zur früheren Schließung trifft ihn selbst und beschränkt ihn bei der Ausübung seines Berufs. Anders wäre es, wenn die Behörde nur intern einen Mitarbeiter angewiesen hätte, gegen W vorzugehen. Eine solche Weisung bliebe im Innenbereich und müsste erst noch umgesetzt werden. Hier hat sich die Behörde aber direkt an W gewandt, und die Pflicht gilt ab sofort.
+E: Die Regelung ist auf unmittelbare Rechtswirkung nach außen gerichtet. Damit liegen alle Merkmale des § 35 S. 1 VwVfG vor.

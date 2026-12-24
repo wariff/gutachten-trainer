@@ -1,0 +1,221 @@
+@@ stgb-anstiftung-verwechslung
+G: T hat sich nach § 223 Abs. 1 StGB strafbar gemacht, X wegen Anstiftung dazu nach §§ 223 Abs. 1, 26 StGB. Bei X ist mit der Gegenansicht auch vertretbar, eine Anstiftung zu verneinen.
+# A. | Strafbarkeit des T nach § 223 Abs. 1 StGB | g | koerperliche_misshandlung
+O: T könnte sich nach § 223 Abs. 1 StGB strafbar gemacht haben, indem er D zweimal ins Gesicht schlug.
+S: Zu prüfen sind der objektive Tatbestand (I.), der Vorsatz (II.) sowie Rechtswidrigkeit und Schuld (III.).
+E: T hat sich nach § 223 Abs. 1 StGB strafbar gemacht.
+# I. | Objektiver Tatbestand | g | koerperliche_misshandlung
+O: T müsste D körperlich misshandelt oder an der Gesundheit geschädigt haben.
+D: Körperliche Misshandlung ist jede üble und unangemessene Behandlung, die das körperliche Wohlbefinden oder die körperliche Unversehrtheit nicht nur unerheblich beeinträchtigt. Gesundheitsschädigung ist das Hervorrufen oder Steigern eines krankhaften Zustands.
+S: Zwei Schläge ins Gesicht sind schmerzhaft und unangemessen. Der dadurch verursachte Bruch des Nasenbeins ist ein krankhafter Zustand.
+E: Beide Tatvarianten sind verwirklicht.
+# II. | Vorsatz trotz Verwechslung | h | identitaetsirrtum
+O: T müsste vorsätzlich gehandelt haben. Fraglich ist, wie es sich auswirkt, dass er D für O hielt.
+D: Ein Irrtum über die Person (error in persona) liegt vor, wenn der Täter das anvisierte Opfer trifft, aber über dessen Identität irrt. Bei der aberratio ictus geht der Angriff dagegen fehl und trifft ein anderes als das anvisierte Opfer.
+S: T sah D vor sich und wollte genau diesen Menschen schlagen. Das ist ihm gelungen, der Schlag ging also nicht fehl. Eine aberratio ictus scheidet aus. Geirrt hat T nur darüber, wer dieser Mensch ist. § 223 Abs. 1 StGB schützt jede andere Person, auf ihren Namen kommt es nicht an. D und O sind als Tatobjekte gleichwertig. T kannte damit alle Umstände, die zum gesetzlichen Tatbestand gehören, sodass § 16 Abs. 1 S. 1 StGB nicht eingreift. Sein Irrtum betrifft nur das Motiv.
+E: Der error in persona ist unbeachtlich. T handelte vorsätzlich.
+# III. | Rechtswidrigkeit, Schuld und Strafantrag | g | koerperliche_misshandlung
+O: T müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rechtfertigungs- und Entschuldigungsgründe sind nicht ersichtlich. Verfolgt wird die Tat nur auf Antrag, außer die Staatsanwaltschaft bejaht ein besonderes öffentliches Interesse, § 230 Abs. 1 S. 1 StGB.
+E: T handelte rechtswidrig und schuldhaft.
+# B. | Strafbarkeit der X nach §§ 223 Abs. 1, 26 StGB | g | anstiftung
+O: X könnte sich nach §§ 223 Abs. 1, 26 StGB strafbar gemacht haben, indem sie T das Foto zeigte und ihm 500 € versprach.
+S: Zu prüfen sind der objektive (I.) und der subjektive Tatbestand (II.) sowie Rechtswidrigkeit und Schuld (III.).
+E: X hat sich wegen Anstiftung zur Körperverletzung strafbar gemacht (andere Ansicht vertretbar).
+# I. | Haupttat und Bestimmen | m | anstiftung
+O: X müsste T zu einer vorsätzlichen rechtswidrigen Haupttat bestimmt haben.
+D: Bestimmen ist das Hervorrufen des Tatentschlusses.
+S: Die vorsätzliche und rechtswidrige Haupttat ist die Körperverletzung des T an D. Der Entschluss, im Park jemanden zu verprügeln, geht auf X zurück: Sie hat T das Foto gezeigt, den Heimweg beschrieben und eine Belohnung versprochen. Vorher hatte T einen solchen Plan nicht.
+E: X hat T zur Tat bestimmt.
+# II. | Doppelter Anstiftervorsatz | h | anstiftung,identitaetsirrtum
+O: X müsste Vorsatz bezüglich der Haupttat und des Bestimmens gehabt haben. T zur Tat zu bewegen, war ihr Ziel. Fraglich ist, ob ihr Vorsatz auch die Tat an D umfasst, obwohl sie O treffen wollte.
+D: Der Vorsatz des Anstifters muss sich auf die Vollendung einer in ihren wesentlichen Zügen bestimmten Haupttat richten. Wie sich ein error in persona des Haupttäters auf den Anstifter auswirkt, ist umstritten.
+S: Nach der Rechtsprechung und Teilen der Literatur ist die Verwechslung auch für den Anstifter unbeachtlich, solange sie sich in den Grenzen des nach allgemeiner Lebenserfahrung Vorhersehbaren hält. T sollte O in der Dämmerung auf einem öffentlichen Weg abpassen und kannte ihn nur von einem Foto. Dass er dabei einen ähnlich aussehenden Mann verwechselt, liegt nicht fern. Danach hätte X Vorsatz. Nach der Gegenansicht wirkt die Verwechslung für den Anstifter wie eine aberratio ictus, denn aus seiner Sicht trifft die Tat das falsche Opfer. Bezüglich D käme nur Fahrlässigkeit nach § 229 StGB in Betracht. Bezüglich O bliebe eine versuchte Anstiftung, die § 30 Abs. 1 S. 1 StGB aber nur bei Verbrechen unter Strafe stellt. Die einfache Körperverletzung ist ein Vergehen, § 12 Abs. 2 StGB. Die Ansichten kommen zu verschiedenen Ergebnissen, der Streit ist zu entscheiden. Für die Gegenansicht spricht, dass X allein O verletzt sehen wollte und ihr nach der ersten Ansicht womöglich auch jede weitere Verwechslung zugerechnet werden müsste. Diese Sorge lässt sich aber dadurch auffangen, dass nur vorhersehbare Abweichungen erfasst sind. Entscheidend ist, dass X dem T überlassen hat, das Opfer vor Ort zu erkennen. Damit hat sie das Verwechslungsrisiko selbst geschaffen. Das angegriffene Rechtsgut ist außerdem dasselbe, und es wäre wenig überzeugend, wenn X straflos bliebe, obwohl die Tat bis auf die Verwechslung nach ihren Vorgaben ablief.
+E: Die Verwechslung lässt den Vorsatz der X nicht entfallen (andere Ansicht vertretbar).
+# III. | Rechtswidrigkeit und Schuld | g | anstiftung
+O: X müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rache ist kein Rechtfertigungsgrund. Entschuldigungsgründe sind nicht ersichtlich.
+E: X handelte rechtswidrig und schuldhaft.
+
+@@ stgb-irrtum-pfefferspray
+G: A hat sich nicht nach § 223 Abs. 1 StGB strafbar gemacht, weil sie einem Erlaubnistatbestandsirrtum unterlag. Sie ist aber wegen fahrlässiger Körperverletzung nach § 229 StGB strafbar. Der nötige Strafantrag ist gestellt.
+# A. | Vorsätzliche Körperverletzung, § 223 Abs. 1 StGB | g | koerperliche_misshandlung
+O: A könnte sich nach § 223 Abs. 1 StGB strafbar gemacht haben, indem sie O Pfefferspray ins Gesicht sprühte.
+S: Zu prüfen sind Tatbestand (I.), Rechtswidrigkeit (II.) und die Folgen ihres Irrtums (III.).
+E: A ist nicht nach § 223 Abs. 1 StGB strafbar.
+# I. | Tatbestand | g | koerperliche_misshandlung
+O: A müsste O vorsätzlich körperlich misshandelt oder an der Gesundheit geschädigt haben.
+D: Körperliche Misshandlung ist eine üble und unangemessene Behandlung, die das körperliche Wohlbefinden nicht nur unerheblich beeinträchtigt, Gesundheitsschädigung das Hervorrufen eines krankhaften Zustands.
+S: O hatte mehrere Stunden lang starke Augenschmerzen. Das beeinträchtigt sein Wohlbefinden erheblich, und die gereizten Augen sind ein krankhafter Zustand. A wusste, wie Pfefferspray wirkt, und wollte O damit außer Gefecht setzen.
+E: Der Tatbestand ist objektiv und subjektiv erfüllt.
+# II. | Rechtswidrigkeit | m | notwehr
+O: Die Tat könnte durch Notwehr gerechtfertigt sein, § 32 StGB.
+D: Notwehr setzt einen gegenwärtigen rechtswidrigen Angriff voraus. Ob er vorliegt, ist objektiv zu beurteilen, nicht nach der Vorstellung der handelnden Person.
+S: O wollte A nur ihr Portemonnaie zurückgeben. Ein Angriff drohte ihr nicht. Dass A sich bedroht fühlte, ersetzt die fehlende Notwehrlage nicht.
+E: A war nicht gerechtfertigt, die Tat ist rechtswidrig.
+# III. | Erlaubnistatbestandsirrtum | m | erlaubnistatbestandsirrtum
+O: Die Strafbarkeit wegen Vorsatzes könnte aber entfallen, weil A einem Erlaubnistatbestandsirrtum unterlag.
+D: Ein Erlaubnistatbestandsirrtum liegt vor, wenn sich der Täter Umstände vorstellt, bei deren Vorliegen er gerechtfertigt wäre.
+S: Zuerst ist zu prüfen, ob A nach ihrer Vorstellung in Notwehr gehandelt hätte (1.). Danach ist die Rechtsfolge zu klären (2.).
+E: A unterlag einem Erlaubnistatbestandsirrtum. Eine Bestrafung aus dem Vorsatzdelikt scheidet aus.
+# 1. | Hypothetische Notwehr | h | erlaubnistatbestandsirrtum,notwehr
+O: A müsste gerechtfertigt gewesen sein, wenn ihre Vorstellung zugetroffen hätte.
+D: Zu prüfen sind alle Voraussetzungen des § 32 StGB auf der Grundlage der Vorstellung der Täterin: Notwehrlage, erforderliche und gebotene Verteidigung sowie Verteidigungswille.
+S: A glaubte, der Mann greife nach einem Messer und wolle sie überfallen. Danach stand ein rechtswidriger Angriff auf Körper und Eigentum unmittelbar bevor, er wäre also gegenwärtig gewesen. Das Pfefferspray hätte den Angreifer sofort gestoppt. Gegenüber einem Mann mit Messer hatte A nachts allein kein milderes, ebenso sicheres Mittel. Weglaufen oder Rufen wäre deutlich unsicherer gewesen, und das Spray führt in der Regel nicht zu bleibenden Schäden. Die Verteidigung wäre erforderlich gewesen. Gründe, das Notwehrrecht einzuschränken, bestanden nach ihrer Vorstellung nicht. A handelte auch, um sich zu verteidigen.
+E: Wäre die Vorstellung der A zutreffend gewesen, hätte sie in Notwehr gehandelt. Ein Erlaubnistatbestandsirrtum liegt vor.
+# 2. | Rechtsfolge des Irrtums | h | erlaubnistatbestandsirrtum
+O: Fraglich ist, welche Folge dieser Irrtum hat. Das Gesetz regelt ihn nicht ausdrücklich.
+D: Nach der strengen Schuldtheorie ist jeder Irrtum über die Rechtswidrigkeit ein Verbotsirrtum nach § 17 StGB. Nach der Lehre von den negativen Tatbestandsmerkmalen gehört das Fehlen von Rechtfertigungsgründen zum Tatbestand, sodass § 16 Abs. 1 S. 1 StGB direkt gilt. Die eingeschränkte Schuldtheorie wendet § 16 Abs. 1 S. 1 StGB entsprechend an. Nach der rechtsfolgenverweisenden Variante bleibt der Vorsatz bestehen, es entfällt aber die Vorsatzschuld.
+S: Nach der strengen Schuldtheorie käme es darauf an, ob der Irrtum vermeidbar war. A hätte die Rufe des O bei genauerem Hinhören verstehen können, der Irrtum war also vermeidbar. Sie wäre aus dem Vorsatzdelikt strafbar, die Strafe könnte nur gemildert werden, § 17 S. 2 StGB. Alle übrigen Ansichten kommen dagegen zum Ergebnis, dass A nicht wegen vorsätzlicher Tat bestraft wird. Zu entscheiden ist deshalb nur gegenüber der strengen Schuldtheorie. Gegen sie spricht, dass A sich rechtstreu verhalten wollte. Sie hat nicht falsch bewertet, was erlaubt ist, sondern die Tatsachen verkannt. Sie weiß, dass man andere nicht grundlos angreifen darf, und hielt sich an diese Regel. Damit gleicht ihre Lage der eines Täters, der über einen Tatumstand irrt, und nicht der eines Täters, dem das Unrechtsbewusstsein fehlt. Die strenge Schuldtheorie ist daher abzulehnen. Welcher der übrigen Ansichten zu folgen ist, kann offenbleiben, weil sie hier zum selben Ergebnis führen.
+E: A kann nicht wegen vorsätzlicher Körperverletzung bestraft werden.
+# B. | Fahrlässige Körperverletzung, § 229 StGB | m | fahrlaessigkeitsdelikt
+O: A könnte sich aber wegen fahrlässiger Körperverletzung strafbar gemacht haben, § 229 StGB. Die Strafbarkeit wegen Fahrlässigkeit bleibt nach § 16 Abs. 1 S. 2 StGB unberührt.
+S: Den Erfolg, die Verletzung des O, hat A durch das Sprühen verursacht. Zu prüfen sind die Sorgfaltspflichtverletzung (I.) sowie Rechtswidrigkeit, Schuld und Strafantrag (II.).
+E: A hat sich nach § 229 StGB strafbar gemacht.
+# I. | Objektive Sorgfaltspflichtverletzung und Zurechnung | h | fahrlaessigkeitsdelikt,objektive_zurechnung
+O: A müsste die im Verkehr erforderliche Sorgfalt verletzt haben, und der Erfolg müsste vorhersehbar gewesen sein.
+D: Maßstab ist, wie sich ein besonnener und gewissenhafter Mensch in der konkreten Lage und der sozialen Rolle der Täterin verhalten hätte. Der Erfolg muss gerade auf der Pflichtverletzung beruhen.
+S: Zugunsten der A ist zu sehen, dass sie nachts allein war, Schritte hinter sich hörte und sich schnell entscheiden musste. An ihre Sorgfalt sind deshalb keine überhöhten Anforderungen zu stellen. O hatte ihr aber mehrmals laut „Sie haben etwas verloren!“ nachgerufen. Bevor jemand einem anderen Reizgas ins Gesicht sprüht, muss er die Lage so weit prüfen, wie es ohne eigenes Risiko möglich ist. Die Rufe waren zu hören, bevor O nah bei ihr war. Hätte A darauf geachtet, hätte sie den harmlosen Grund erkannt und nicht gesprüht. Dass sie andernfalls einen Unschuldigen verletzt, war vorhersehbar. In der Verletzung des O hat sich gerade dieser Fehler verwirklicht.
+E: A hat objektiv sorgfaltswidrig gehandelt, der Erfolg ist ihr zuzurechnen.
+# II. | Rechtswidrigkeit, Schuld und Strafantrag | g | fahrlaessigkeitsdelikt
+O: A müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Eine Notwehrlage bestand nicht, die Tat ist rechtswidrig. A hätte die Rufe auch nach ihren persönlichen Fähigkeiten hören und richtig einordnen können. Dass sie bis zur Entschuldigung verängstigt war, gibt der Sachverhalt nicht her. Den nach § 230 Abs. 1 S. 1 StGB grundsätzlich nötigen Strafantrag hat O gestellt.
+E: A handelte rechtswidrig und schuldhaft, die Tat ist verfolgbar.
+
+@@ stgb-fahrlaessigkeit-radfahrerin
+G: Nein. Nach der Vermeidbarkeitstheorie ist L die Verletzung der O nicht zuzurechnen, weil sie möglicherweise auch bei ausreichendem Abstand eingetreten wäre. Er hat sich nicht nach § 229 StGB strafbar gemacht. Mit der Risikoerhöhungslehre ist das Gegenteil vertretbar.
+# I. | Erfolg | g | fahrlaessigkeitsdelikt
+O: L könnte sich nach § 229 StGB strafbar gemacht haben, indem er O mit nur 75 cm Abstand überholte. Dafür müsste zunächst eine Körperverletzung eingetreten sein.
+S: Beide Beine der O sind gebrochen. Das ist eine erhebliche Gesundheitsschädigung.
+E: Der Erfolg ist eingetreten.
+# II. | Kausalität | m | fahrlaessigkeitsdelikt
+O: Das Überholen müsste für die Verletzung ursächlich gewesen sein.
+D: Ursächlich ist jede Handlung, die nicht hinweggedacht werden kann, ohne dass der Erfolg in seiner konkreten Gestalt entfiele. Hypothetische Ersatzursachen bleiben außer Betracht.
+S: Hätte L nicht überholt, wäre O nicht erschrocken und nicht unter das Hinterrad geraten. Das Gutachten sagt nur, dass es bei korrektem Abstand möglicherweise zu einem gleichen Unfall gekommen wäre. Damit beschreibt es einen gedachten anderen Verlauf. Am tatsächlichen Zusammenhang zwischen dem Überholen und dem Unfall ändert das nichts.
+E: Das Überholen war ursächlich.
+# III. | Objektive Sorgfaltspflichtverletzung und Vorhersehbarkeit | m | fahrlaessigkeitsdelikt
+O: L müsste objektiv sorgfaltswidrig gehandelt haben, und der Erfolg müsste objektiv vorhersehbar gewesen sein.
+D: Sorgfaltswidrig handelt, wer die im Verkehr erforderliche Sorgfalt außer Acht lässt. Ihr Inhalt ergibt sich im Straßenverkehr vor allem aus der StVO.
+S: Beim Überholen von Radfahrenden mit Kraftfahrzeugen beträgt der ausreichende Seitenabstand innerorts mindestens 1,50 m, § 5 Abs. 4 S. 3 StVO. L hat mit 75 cm nur die Hälfte eingehalten. Dass Radfahrende erschrecken und den Lenker verreißen, wenn ein Lkw so dicht vorbeifährt, liegt nahe. Gerade deshalb gibt es den Mindestabstand. Auch eine schwere Verletzung war danach vorhersehbar.
+E: L handelte sorgfaltswidrig, der Erfolg war vorhersehbar.
+# IV. | Objektive Zurechnung: Pflichtwidrigkeitszusammenhang | h | objektive_zurechnung,fahrlaessigkeitsdelikt
+O: Der Erfolg müsste L objektiv zuzurechnen sein. Fraglich ist, ob er gerade auf der Pflichtverletzung beruht, weil O bei korrektem Abstand möglicherweise genauso reagiert hätte.
+D: Der Erfolg ist nur zurechenbar, wenn sich in ihm gerade die rechtlich missbilligte Gefahr verwirklicht hat, die der Täter durch seine Pflichtverletzung geschaffen hat (Pflichtwidrigkeitszusammenhang). Umstritten ist, was gilt, wenn offenbleibt, ob der Erfolg bei rechtmäßigem Alternativverhalten ausgeblieben wäre.
+S: Nach der Vermeidbarkeitstheorie, der Rechtsprechung und herrschende Lehre folgen, wird der Erfolg nur zugerechnet, wenn er bei pflichtgemäßem Verhalten mit an Sicherheit grenzender Wahrscheinlichkeit ausgeblieben wäre. Laut Gutachten hätte O wegen ihrer Trunkenheit möglicherweise auch bei 1,50 m Abstand so reagiert. Das lässt sich nicht ausschließen. Solche Zweifel wirken nach dem Grundsatz in dubio pro reo zugunsten des L, die Zurechnung entfällt. Nach der Risikoerhöhungslehre genügt es, dass der Täter die Gefahr gegenüber dem erlaubten Risiko erhöht hat. Bei halbem Abstand war ein Schreck mit Sturz deutlich wahrscheinlicher, sodass der Erfolg zuzurechnen wäre. Die Ansichten führen zu verschiedenen Ergebnissen. Für die Risikoerhöhungslehre spricht der Schutzzweck der Abstandsregel: Sie soll gerade auch unsicheren und geschwächten Radfahrenden helfen, und dieser Schutz liefe leer, wenn sich der Täter auf deren Schwäche berufen könnte. Gegen sie spricht aber, dass § 229 StGB einen Verletzungserfolg verlangt, der auf der Pflichtverletzung beruht. Reicht schon die Erhöhung des Risikos, wird aus dem Verletzungsdelikt der Sache nach ein Gefährdungsdelikt. Außerdem trägt dann der Täter die Last eines Zweifels, der nach allgemeinen Grundsätzen ihm zugutekommen muss. Diese Einwände wiegen schwerer. Der Vermeidbarkeitstheorie ist zu folgen. Die Trunkenheit der O ist dabei kein Mitverschulden, das gegen die Schuld des L aufgerechnet würde. Eine solche Verrechnung kennt das Strafrecht nicht. Sie ist nur der Grund, warum die Vermeidbarkeit offenbleibt.
+E: Der Pflichtwidrigkeitszusammenhang ist nicht nachgewiesen. Der Erfolg ist L nicht zuzurechnen (andere Ansicht vertretbar).
+
+@@ stgb-sachbeschaedigung-garagentor
+G: T hat sich nach § 303 Abs. 2 StGB strafbar gemacht. Eine Sachbeschädigung nach § 303 Abs. 1 StGB liegt nicht vor. Der Strafantrag nach § 303c StGB ist gestellt.
+# A. | § 303 Abs. 1 StGB | g | sachbeschaedigung
+O: T könnte sich nach § 303 Abs. 1 StGB strafbar gemacht haben, indem T das Garagentor der N besprühte.
+S: Zu prüfen sind das Tatobjekt (I.) und die Tathandlung (II.).
+E: T ist nicht nach § 303 Abs. 1 StGB strafbar.
+# I. | Fremde Sache | g | fremdheit
+O: Das Garagentor müsste eine fremde Sache sein.
+D: Fremd ist eine Sache, die zumindest auch im Eigentum eines anderen steht. Anders als bei § 242 StGB muss sie nicht beweglich sein.
+S: Das Tor gehört der Nachbarin N. Dass es fest eingebaut ist, spielt keine Rolle.
+E: Das Garagentor ist eine fremde Sache.
+# II. | Beschädigen | h | sachbeschaedigung
+O: T müsste das Tor beschädigt oder zerstört haben. In Betracht kommt nur ein Beschädigen.
+D: Beschädigen ist jede nicht ganz unerhebliche körperliche Einwirkung auf die Sache, durch die ihre Substanz verletzt oder ihre bestimmungsgemäße Brauchbarkeit gemindert wird.
+S: Eine Verletzung der Substanz läge nahe, wenn sich die Farbe nur unter Schäden am Tor beseitigen ließe. Hier lässt sie sich mit einem Spezialreiniger rückstandslos entfernen. Auch die Brauchbarkeit ist nicht gemindert, denn das Tor funktioniert weiterhin einwandfrei. Verändert hat T nur das Aussehen. Man könnte erwägen, auch das als Beschädigung anzusehen, weil N ihr Tor so nicht mehr nach ihren Vorstellungen nutzen kann. Dagegen spricht aber, dass der Gesetzgeber Veränderungen des Erscheinungsbilds in § 303 Abs. 2 StGB eigens geregelt hat. Diese Vorschrift wäre überflüssig, wenn schon Absatz 1 jede Verunstaltung erfasste.
+E: T hat das Tor nicht beschädigt.
+# B. | § 303 Abs. 2 StGB | g | sachbeschaedigung
+O: T könnte sich durch das Besprühen nach § 303 Abs. 2 StGB strafbar gemacht haben.
+S: Zu prüfen sind die Veränderung des Erscheinungsbilds (I.), das Merkmal unbefugt (II.), der Vorsatz (III.) sowie Rechtswidrigkeit, Schuld und Strafantrag (IV.).
+E: T hat sich nach § 303 Abs. 2 StGB strafbar gemacht.
+# I. | Erhebliche und dauerhafte Veränderung des Erscheinungsbilds | h | sachbeschaedigung
+O: T müsste das Erscheinungsbild der fremden Sache nicht nur unerheblich und nicht nur vorübergehend verändert haben.
+D: Das Erscheinungsbild ist verändert, wenn die Sache nach außen sichtbar anders aussieht als zuvor. Unerheblich sind Veränderungen, die kaum auffallen. Nur vorübergehend sind solche, die von selbst nach kurzer Zeit vergehen oder sich ohne nennenswerten Aufwand beseitigen lassen.
+S: Das vorher weiße Tor trägt nun einen großen bunten Schriftzug. Das fällt sofort auf und prägt den Anblick des ganzen Tors, die Veränderung ist also erheblich. Fraglich ist, ob sie mehr als vorübergehend ist, denn bleibende Schäden entstehen nicht. Darauf kommt es bei Absatz 2 aber nicht an. Die Farbe verschwindet nicht von selbst. Mit Wasser und Lappen kommt man ebenfalls nicht weiter, nötig ist ein Spezialreiniger, und eine Fachfirma verlangt für die Reinigung 350 €. Das ist ein beträchtlicher Aufwand. Anders läge es bei Straßenkreide oder einem leicht ablösbaren Zettel.
+E: T hat das Erscheinungsbild nicht nur unerheblich und nicht nur vorübergehend verändert.
+# II. | Unbefugt | m | sachbeschaedigung
+O: T müsste unbefugt gehandelt haben.
+D: Unbefugt handelt, wer weder das Einverständnis des Berechtigten noch eine sonstige Befugnis zur Veränderung hat.
+S: N wusste nichts von der nächtlichen Aktion und wollte sie auch nicht. Eine andere Befugnis hatte T nicht.
+E: T handelte unbefugt.
+# III. | Vorsatz | m | sachbeschaedigung
+O: T müsste vorsätzlich gehandelt haben.
+S: T wollte das Aussehen des Tors auffällig verändern und wusste, dass es N gehört und dass sie die Bemalung nicht will. Auch dass Sprühfarbe haftet und sich nicht einfach abwischen lässt, ist allgemein bekannt. T hält das Ergebnis zwar für eine Verschönerung. § 303 Abs. 2 StGB verlangt aber keine Verschlechterung, sondern nur eine Veränderung. Ob T das Bild gelungen findet, ist ein unbeachtliches Motiv.
+E: T handelte vorsätzlich.
+# IV. | Rechtswidrigkeit, Schuld und Strafantrag | g | sachbeschaedigung
+O: T müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Selbst wenn der Schriftzug Kunst sein sollte, gibt Art. 5 Abs. 3 S. 1 GG kein Recht, dafür fremdes Eigentum in Anspruch zu nehmen. Entschuldigungsgründe fehlen. Den nach § 303c StGB grundsätzlich erforderlichen Strafantrag hat N gestellt.
+E: T handelte rechtswidrig und schuldhaft, die Tat ist verfolgbar.
+
+@@ stgb-betrug-konzertkarten
+G: Ja. T hat sich wegen Betrugs nach § 263 Abs. 1 StGB strafbar gemacht. Dass O Zweifel hatte, schließt den Irrtum nicht aus.
+# I. | Täuschung über Tatsachen | m | betrug
+O: T könnte sich nach § 263 Abs. 1 StGB strafbar gemacht haben, indem er O Konzertkarten verkaufte, die er nicht hatte. Dafür müsste er über Tatsachen getäuscht haben.
+D: Tatsachen sind Zustände oder Vorgänge der Gegenwart oder Vergangenheit, die dem Beweis zugänglich sind. Dazu gehören auch innere Tatsachen wie eine Absicht. Täuschung ist ein Verhalten, das auf die Vorstellung eines anderen einwirkt und eine Fehlvorstellung hervorrufen soll.
+S: Mit dem Angebot und dem Foto hat T erklärt, zwei Karten zu besitzen. Das betrifft eine äußere Tatsache und war falsch. Außerdem hat er den Versand versprochen, sobald das Geld da ist. Damit hat er behauptet, er wolle liefern. Auch das war falsch, denn er wollte von Anfang an keine Karten besorgen. Das Versprechen betrifft zwar die Zukunft, der Wille zur Erfüllung ist aber eine gegenwärtige innere Tatsache.
+E: T hat ausdrücklich über eine äußere und eine innere Tatsache getäuscht.
+# II. | Irrtum trotz Zweifeln | h | betrug
+O: Durch die Täuschung müsste bei O ein Irrtum entstanden sein.
+D: Irrtum ist jede Fehlvorstellung über Tatsachen.
+S: O war etwas misstrauisch und hielt das Angebot nur für „echt genug“. Fraglich ist, ob man sich irrt, wenn man zweifelt. Nach einer Ansicht soll das nicht so sein, wenn konkrete Anhaltspunkte Zweifel wecken und sich das Opfer trotzdem nicht absichert. Es könne sich selbst schützen und sei nicht schutzwürdig. Nach herrschender Meinung genügt es, dass das Opfer die behauptete Tatsache für möglicherweise wahr hält und deshalb über sein Vermögen verfügt. O hat die Echtheit am Ende für wahrscheinlich genug gehalten, um zu überweisen, und unterlag danach einem Irrtum. Für diese Ansicht spricht der Wortlaut, der keine sichere Überzeugung verlangt. Auch der Zweck des § 263 StGB spricht dafür, denn das Strafrecht schützt das Vermögen auch bei leichtgläubigen Menschen. Wer ein Opfer trotz seiner Zweifel noch überredet, handelt nicht weniger verwerflich. T hat das Misstrauen hier sogar gezielt zerstreut, indem er auf Nachfrage ein Foto schickte. Selbst wenn man Absicherung verlangt, hat O mit dieser Nachfrage einiges getan.
+E: O unterlag einem Irrtum.
+# III. | Vermögensverfügung | m | betrug
+O: O müsste aufgrund des Irrtums über sein Vermögen verfügt haben.
+D: Vermögensverfügung ist jedes Handeln, Dulden oder Unterlassen, das sich unmittelbar vermögensmindernd auswirkt.
+S: O hat 240 € überwiesen. Dadurch hat sich sein Kontoguthaben sofort verringert. Er hat das getan, weil er glaubte, Karten zu bekommen.
+E: Eine irrtumsbedingte Vermögensverfügung liegt vor.
+# IV. | Vermögensschaden | h | betrug
+O: Durch die Verfügung müsste ein Vermögensschaden entstanden sein.
+D: Ob ein Schaden vorliegt, wird durch einen Vergleich der Vermögenslage vor und nach der Verfügung ermittelt (Gesamtsaldierung). Ein Schaden fehlt, wenn der Abfluss durch einen gleichwertigen Zufluss ausgeglichen wird.
+S: O hat 240 € verloren. Als Gegenwert hat er allenfalls Ansprüche gegen T auf Lieferung oder Rückzahlung bekommen. Diese sind praktisch wertlos: T hat keine Karten, will keine besorgen und meldet sich nicht mehr. Ein Anspruch, den der Schuldner von vornherein nicht erfüllen will, gleicht den Verlust nicht aus.
+E: O ist ein Schaden von 240 € entstanden.
+# V. | Subjektiver Tatbestand | m | betrug
+O: T müsste vorsätzlich und in der Absicht rechtswidriger Bereicherung gehandelt haben.
+D: Der erstrebte Vermögensvorteil muss stoffgleich mit dem Schaden sein, also dessen Kehrseite bilden, und rechtswidrig sein. Rechtswidrig ist er, wenn der Täter keinen Anspruch darauf hat.
+S: T kannte alle Umstände, vom fehlenden Kartenbesitz bis zum Verlust des O, und wollte ihn. Es kam ihm darauf an, die 240 € zu behalten. Dieser Vorteil entspricht genau dem, was O verloren hat, und beruht auf derselben Verfügung. Einen Anspruch auf das Geld ohne Gegenleistung hatte T nicht, und das wusste er.
+E: T handelte vorsätzlich und in der Absicht, sich rechtswidrig zu bereichern.
+# VI. | Rechtswidrigkeit und Schuld | g | betrug
+O: T müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rechtfertigungs- und Entschuldigungsgründe sind nicht ersichtlich.
+E: T handelte rechtswidrig und schuldhaft.
+
+@@ stgb-urkunde-attest
+G: Im Ausgangsfall hat sich S nach § 267 Abs. 1 Var. 2 und Var. 3 StGB strafbar gemacht. In der Abwandlung ist sie nicht nach § 267 Abs. 1 StGB strafbar, weil die erkennbare Fotokopie keine Urkunde ist.
+# A. | Ausgangsfall: § 267 Abs. 1 StGB | g | urkunde
+O: S könnte sich nach § 267 Abs. 1 StGB strafbar gemacht haben, indem sie das Datum auf dem Attest änderte und es im Prüfungsamt abgab.
+S: Zu prüfen sind der Urkundenbegriff (I.), das Verfälschen (II.), das Gebrauchen (III.), der subjektive Tatbestand (IV.) sowie Rechtswidrigkeit und Schuld (V.).
+E: S hat sich nach § 267 Abs. 1 Var. 2 und Var. 3 StGB strafbar gemacht.
+# I. | Attest als echte Urkunde | h | urkunde
+O: Das Attest müsste eine echte Urkunde sein.
+D: Urkunde ist jede verkörperte menschliche Gedankenerklärung (Perpetuierungsfunktion), die zum Beweis im Rechtsverkehr geeignet und bestimmt ist (Beweisfunktion) und ihren Aussteller erkennen lässt (Garantiefunktion). Echt ist sie, wenn sie von demjenigen stammt, der aus ihr als Aussteller hervorgeht.
+S: Auf dem Papier hat der Arzt schriftlich erklärt, dass S am 3. Juni prüfungsunfähig war. Seine Gedankenerklärung ist damit fest verkörpert. Das Attest soll gegenüber dem Prüfungsamt die Prüfungsunfähigkeit belegen und ist dazu auch geeignet. Als Aussteller ist der Arzt zu erkennen. Alle drei Funktionen sind erfüllt. Die Erklärung stammte auch wirklich vom Arzt.
+E: Das Attest war eine echte Urkunde.
+# II. | Verfälschen, Var. 2 | h | urkunde
+O: S könnte die echte Urkunde verfälscht haben, § 267 Abs. 1 Var. 2 StGB.
+D: Verfälschen ist jede nachträgliche unbefugte Veränderung des gedanklichen Inhalts einer echten Urkunde, durch die der Anschein entsteht, der Aussteller habe die Erklärung von Anfang an so abgegeben, wie sie nach der Veränderung lautet.
+S: S hat aus der 3 eine 8 gemacht. Danach bescheinigt das Attest Prüfungsunfähigkeit für den 8. Juni, also den Tag der Klausur. Es beweist nun etwas anderes als vorher. Wer es liest, muss glauben, der Arzt habe diese Erklärung abgegeben. Das hat er nie getan. Es handelt sich deshalb nicht nur um eine schriftliche Lüge, bei der ein Aussteller selbst Unwahres erklärt. Hier wird über die Herkunft der Erklärung getäuscht.
+E: S hat eine echte Urkunde verfälscht.
+# III. | Gebrauchen, Var. 3 | m | urkunde
+O: S könnte die verfälschte Urkunde auch gebraucht haben, § 267 Abs. 1 Var. 3 StGB.
+D: Gebraucht wird die Urkunde, wenn sie dem zu Täuschenden so zugänglich gemacht wird, dass er sie wahrnehmen kann.
+S: S hat das Original im Prüfungsamt abgegeben. Die Mitarbeiter konnten es lesen. Dass ihnen die Änderung nicht auffiel, ist ohne Bedeutung, denn einen Täuschungserfolg verlangt das Gesetz nicht.
+E: S hat die verfälschte Urkunde gebraucht.
+# IV. | Subjektiver Tatbestand | m | urkunde
+O: S müsste vorsätzlich und zur Täuschung im Rechtsverkehr gehandelt haben.
+D: Zur Täuschung im Rechtsverkehr handelt, wer erreichen will, dass ein anderer die Urkunde für echt oder unverfälscht hält und dadurch zu einem rechtserheblichen Verhalten bestimmt wird.
+S: S hat das Datum bewusst geändert. Das Prüfungsamt sollte das Attest für unverändert halten und ihr deshalb den Fehlversuch ersparen. Das ist eine rechtserhebliche Entscheidung.
+E: S handelte vorsätzlich und zur Täuschung im Rechtsverkehr.
+# V. | Rechtswidrigkeit, Schuld und Konkurrenzen | g | urkunde
+O: S müsste rechtswidrig und schuldhaft gehandelt haben.
+S: Rechtfertigungs- und Entschuldigungsgründe sind nicht ersichtlich. S hat das Attest von vornherein verändert, um es im Prüfungsamt abzugeben. Verfälschen und Gebrauchen bilden deshalb eine einzige Urkundenfälschung.
+E: S ist wegen einer Tat nach § 267 Abs. 1 StGB strafbar.
+# B. | Abwandlung: § 267 Abs. 1 StGB | g | urkunde
+O: In der Abwandlung könnte sich S nach § 267 Abs. 1 StGB strafbar gemacht haben, indem sie das Datum auf einer Fotokopie änderte und diese abgab.
+S: In Betracht kommen eine Tat an der Kopie selbst (I.) und das Gebrauchen eines verfälschten Originals mithilfe der Kopie (II.).
+E: S ist in der Abwandlung nicht nach § 267 Abs. 1 StGB strafbar.
+# I. | Fotokopie als Urkunde | h | urkunde
+O: Die Fotokopie müsste eine Urkunde sein.
+D: Nach herrschender Meinung ist eine als solche erkennbare Fotokopie keine Urkunde. Etwas anderes gilt, wenn sie als angebliches Original in den Verkehr gebracht wird.
+S: Eine Kopie enthält keine eigene Erklärung des Arztes, sondern bildet nur ab, was auf dem Original steht. Wer sie angefertigt hat und für ihre Richtigkeit einsteht, lässt sie nicht erkennen. Ihr fehlt damit die Garantiefunktion. Dass Kopien im Alltag oft als Nachweis akzeptiert werden, ändert daran nichts, denn das betrifft nur ihren praktischen Beweiswert. Man sah der Kopie sofort an, dass sie eine ist. S hat sie also nicht als Original ausgegeben.
+E: Die Fotokopie ist keine Urkunde. An ihr kann S keine Urkundenfälschung begangen haben.
+# II. | Gebrauchen eines verfälschten Originals | m | urkunde
+O: S könnte durch Vorlage der Kopie mittelbar eine verfälschte Urkunde gebraucht haben, § 267 Abs. 1 Var. 3 StGB.
+D: Eine unechte oder verfälschte Urkunde kann auch dadurch gebraucht werden, dass eine Kopie von ihr vorgelegt wird. Das setzt aber voraus, dass es ein unechtes oder verfälschtes Original gibt.
+S: Das Original hat S nicht angetastet. Es trägt weiterhin das richtige Datum vom 3. Juni und ist echt und unverfälscht. Verändert wurde nur die Kopie.
+E: Auch ein Gebrauchen einer verfälschten Urkunde scheidet aus.

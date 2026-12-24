@@ -1,0 +1,283 @@
+@@ bgb-minderjaehriger-handy
+G: Ja, zwischen M und V ist ein wirksamer Kaufvertrag zustande gekommen. Er ist nach § 110 BGB von Anfang an wirksam. Mit guter Begründung ist auch die Gegenansicht vertretbar: Wer den Betrag von 600 € nicht mehr vom Zweck des Taschengelds gedeckt sieht, kommt über § 108 Abs. 1 BGB zur endgültigen Unwirksamkeit.
+# I. | Einigung zwischen M und V | g | angebot_annahme
+O: M und V müssten sich über den Kauf des Smartphones geeinigt haben.
+S: M und V haben sich im Elektronikmarkt durch Angebot und Annahme über den Kauf eines bestimmten Smartphones zum Preis von 600 € verständigt.
+E: Eine Einigung im Sinne des § 433 BGB liegt vor.
+# II. | Wirksamkeit trotz Minderjährigkeit | m | beschraenkte_geschaeftsfaehigkeit
+O: Die Einigung könnte unwirksam sein, weil M noch nicht volljährig ist.
+D: Wer das siebte, aber noch nicht das 18. Lebensjahr vollendet hat, ist nach §§ 2, 106 BGB beschränkt geschäftsfähig. Für seine Willenserklärungen gelten die §§ 107 bis 113 BGB.
+S: M ist 16 Jahre alt. Seine Erklärung ist deshalb nur wirksam, wenn sie keiner Einwilligung bedurfte (1.) oder eine Einwilligung vorlag (2., 3.).
+E: M ist beschränkt geschäftsfähig. Die Wirksamkeit des Vertrags richtet sich nach den §§ 107 ff. BGB.
+# 1. | Lediglich rechtlicher Vorteil | m | beschraenkte_geschaeftsfaehigkeit
+O: Der Vertrag wäre ohne Einwilligung wirksam, wenn er M lediglich einen rechtlichen Vorteil brächte, § 107 BGB.
+D: Lediglich rechtlich vorteilhaft ist ein Geschäft, das die Rechtsstellung des Minderjährigen nur verbessert und ihm keine rechtlichen Pflichten auferlegt. Ob es wirtschaftlich günstig ist, spielt keine Rolle.
+S: Der Kaufvertrag verschafft M zwar einen Anspruch auf das Smartphone. Zugleich verpflichtet er ihn aber nach § 433 Abs. 2 BGB, 600 € zu zahlen. Selbst wenn das Gerät ein Schnäppchen wäre, bliebe dieser rechtliche Nachteil bestehen.
+E: Der Kaufvertrag ist nicht lediglich rechtlich vorteilhaft. M brauchte die Einwilligung seiner Eltern.
+# 2. | Ausdrückliche Einwilligung | g | beschraenkte_geschaeftsfaehigkeit
+O: Die Eltern könnten in den Kauf ausdrücklich eingewilligt haben.
+D: Einwilligung ist die vorherige Zustimmung, § 183 S. 1 BGB.
+S: M hat das Smartphone ohne Wissen seiner Eltern gekauft. Eine ausdrückliche vorherige Zustimmung gab es nicht.
+E: Eine ausdrückliche Einwilligung liegt nicht vor.
+# 3. | Bewirken mit überlassenen Mitteln, § 110 BGB | h | taschengeldparagraph
+O: Der Vertrag könnte aber nach § 110 BGB als von Anfang an wirksam gelten.
+D: Nach § 110 BGB gilt der Vertrag als wirksam, wenn der Minderjährige die vertragsmäßige Leistung mit Mitteln bewirkt, die ihm zu diesem Zweck oder zu freier Verfügung von dem gesetzlichen Vertreter oder mit dessen Zustimmung von einem Dritten überlassen worden sind. Nach herrschender Meinung ist das ein Sonderfall der stillschweigend erteilten Einwilligung. Sie liegt in der Überlassung der Mittel.
+S: Dafür müsste M seine Leistung vollständig bewirkt haben (a), und zwar mit Mitteln, die ihm zur freien Verfügung überlassen waren (b). Außerdem müsste der Kauf vom Zweck der Überlassung gedeckt sein (c).
+E: Alle drei Voraussetzungen liegen vor, wie a) bis c) zeigen. Der Vertrag gilt nach § 110 BGB als wirksam.
+# a) | Leistung vollständig bewirkt | g | taschengeldparagraph
+O: M müsste die vertragsmäßige Leistung bewirkt haben.
+D: Bewirkt ist die Leistung, wenn der Minderjährige sie tatsächlich und vollständig erbracht hat.
+S: M hat den gesamten Kaufpreis von 600 € bezahlt. Ein Ratenkauf, bei dem noch Zahlungen offen wären, liegt nicht vor.
+E: M hat seine Leistung vollständig bewirkt.
+# b) | Zur freien Verfügung überlassene Mittel | m | taschengeldparagraph
+O: Das Geld müsste M zu freier Verfügung überlassen worden sein.
+S: M hat mit angespartem Taschengeld bezahlt. Taschengeld überlassen Eltern ihrem Kind gerade, damit es selbst darüber entscheidet. Daran ändert das Ansparen über ein Jahr nichts, denn zur freien Verfügung gehört auch die Entscheidung, das Geld zunächst zurückzulegen.
+E: Die 600 € waren M grundsätzlich zur freien Verfügung überlassen.
+# c) | Grenze: Zweck der Überlassung | h | taschengeldparagraph,beschraenkte_geschaeftsfaehigkeit
+O: Fraglich ist, ob die Überlassung des Taschengelds auch eine einmalige Anschaffung für 600 € deckt.
+D: Auch eine Überlassung zur freien Verfügung ist nicht grenzenlos. Durch Auslegung ist zu ermitteln, welche Geschäfte die Eltern bei verständiger Würdigung noch als vom Zweck der Überlassung umfasst ansehen.
+S: Gegen eine Deckung spricht die Höhe des Betrags. 600 € übersteigen deutlich, was Jugendliche üblicherweise auf einmal ausgeben, und die Eltern sind mit dem Kauf nicht einverstanden. Ihre Empörung zeigt sich aber erst nach dem Kauf. Für die Einwilligung kommt es dagegen auf den Zeitpunkt der Überlassung an, und damals haben die Eltern keine Grenze gesetzt. Für eine Deckung spricht außerdem, dass M das Geld selbst angespart hat. Wer seinem Kind Taschengeld belässt und es ein Jahr lang sparen lässt, muss mit einer größeren Anschaffung rechnen. Ein Smartphone ist für einen 16-Jährigen auch eine übliche Sache. Es ist weder gefährlich noch erziehungswidrig. Schließlich ist M durch den Kauf nicht über das vorhandene Geld hinaus belastet, sodass der Schutz vor Schulden, den die §§ 107 ff. BGB bezwecken, nicht berührt ist. Die besseren Gründe sprechen daher dafür, den Kauf als gedeckt anzusehen.
+E: Der Kauf ist vom Zweck der Überlassung gedeckt (andere Ansicht vertretbar).
+# 4. | Folge für das Rückzahlungsverlangen der Eltern | g | taschengeldparagraph
+O: Das Verlangen der Eltern könnte den Vertrag nachträglich unwirksam gemacht haben.
+S: Verweigern können die Eltern eine Genehmigung nach § 108 Abs. 1 BGB nur, solange der Vertrag schwebend unwirksam ist. Hier war er nach § 110 BGB von Anfang an wirksam. Nur wer § 110 BGB verneint, muss im Rückzahlungsverlangen die Verweigerung der Genehmigung sehen und kommt zur endgültigen Unwirksamkeit.
+E: Das Rückzahlungsverlangen ändert an der Wirksamkeit des Vertrags nichts.
+
+@@ bgb-anfechtung-zahlendreher
+G: K kann die Kommode nicht für 1.200 € verlangen, weil V den Kaufvertrag wirksam angefochten hat. V muss ihm aber nach § 122 Abs. 1 BGB die 60 € für den Transporter ersetzen.
+# A. | Anspruch des K gegen V aus § 433 Abs. 1 S. 1 BGB | g | gutachtenstil
+O: K könnte gegen V einen Anspruch auf Übergabe und Übereignung der Kommode für 1.200 € aus § 433 Abs. 1 S. 1 BGB haben.
+S: Dafür müsste ein Kaufvertrag über 1.200 € geschlossen worden sein (I.), und dieser dürfte nicht durch Anfechtung entfallen sein (II.).
+E: Der Vertrag ist entstanden, aber rückwirkend entfallen. K hat keinen Anspruch auf die Kommode.
+# I. | Kaufvertrag über 1.200 € | m | willenserklaerung,angebot_annahme
+O: V und K müssten sich über den Kauf der Kommode zum Preis von 1.200 € geeinigt haben.
+D: Ein Kaufvertrag kommt durch Angebot und Annahme zustande. Welchen Inhalt eine empfangsbedürftige Erklärung hat, bestimmt sich nach §§ 133, 157 BGB danach, wie ein verständiger Empfänger sie verstehen durfte (objektiver Empfängerhorizont).
+S: In der E-Mail der V steht ein Preis von 1.200 €. Dass V eigentlich 2.100 € verlangen wollte, ging daraus nicht hervor. K hielt den Preis für günstig, aber nicht für ungewöhnlich, und musste den Fehler auch nicht erkennen. Er durfte die E-Mail deshalb als Angebot zu 1.200 € verstehen. Mit den Worten „Ich nehme das Angebot an“ hat er es unverändert angenommen. Die Erklärungen stimmen nach ihrem objektiven Inhalt überein. Ein Dissens liegt daher nicht vor, auch wenn V innerlich etwas anderes wollte.
+E: Ein Kaufvertrag über 1.200 € ist zustande gekommen.
+# II. | Rückwirkender Wegfall durch Anfechtung, § 142 Abs. 1 BGB | m | anfechtung
+O: Der Vertrag könnte nach § 142 Abs. 1 BGB als von Anfang an nichtig anzusehen sein, wenn V ihre Erklärung wirksam angefochten hat.
+S: Dafür braucht es eine Anfechtungserklärung (1.), einen Anfechtungsgrund (2.) und die Einhaltung der Frist (3.).
+E: V hat ihre Erklärung wirksam angefochten.
+# 1. | Anfechtungserklärung | m | anfechtung
+O: V müsste die Anfechtung gegenüber K erklärt haben, § 143 Abs. 1, Abs. 2 BGB.
+D: Die Anfechtungserklärung muss erkennen lassen, dass der Erklärende das Geschäft wegen eines Willensmangels nicht gelten lassen will. Das Wort „Anfechtung“ ist nicht nötig.
+S: V hat K geschrieben, sie habe sich vertippt und fühle sich an das Geschäft nicht gebunden. Damit nennt sie den Willensmangel und macht deutlich, dass sie sich vom Vertrag lösen will. K ist als Vertragspartner der richtige Anfechtungsgegner.
+E: V hat die Anfechtung gegenüber K erklärt.
+# 2. | Anfechtungsgrund: Erklärungsirrtum | h | anfechtung,willenserklaerung
+O: V könnte zur Anfechtung wegen eines Erklärungsirrtums berechtigt sein, § 119 Abs. 1 Alt. 2 BGB.
+D: Ein Erklärungsirrtum liegt vor, wenn der Erklärende eine Erklärung dieses Inhalts überhaupt nicht abgeben wollte. Er verspricht, verschreibt oder vertippt sich. Beim Inhaltsirrtum nach § 119 Abs. 1 Alt. 1 BGB weiß er dagegen, welches Zeichen er setzt, irrt aber über dessen Bedeutung.
+S: V wollte „2.100 €“ schreiben und hat beim Tippen zwei Ziffern vertauscht. Schon das Erklärungszeichen „1.200 €“ entsprach also nicht ihrem Willen. Über die Bedeutung der Zahl hat sie sich nicht geirrt, sodass kein Inhaltsirrtum vorliegt. Der Fehler ist auch nicht bei der Berechnung des Preises, also bei der Willensbildung entstanden. Ein unbeachtlicher Kalkulationsirrtum scheidet deshalb ebenfalls aus. Der Irrtum müsste außerdem ursächlich gewesen sein: V dürfte die Erklärung bei Kenntnis der Sachlage und verständiger Würdigung nicht abgegeben haben. Die Kommode ist 2.100 € wert. Eine vernünftige Händlerin hätte sie nicht 900 € unter Wert angeboten.
+E: V befand sich in einem ursächlichen Erklärungsirrtum. Ein Anfechtungsgrund besteht.
+# 3. | Anfechtungsfrist | g | anfechtung
+O: V müsste die Frist des § 121 Abs. 1 S. 1 BGB eingehalten haben.
+D: Die Anfechtung muss ohne schuldhaftes Zögern (unverzüglich) erfolgen, nachdem der Berechtigte vom Anfechtungsgrund Kenntnis erlangt hat.
+S: V hat den Fehler am nächsten Morgen bemerkt und K sofort geschrieben.
+E: V hat unverzüglich angefochten.
+# B. | Anspruch des K gegen V aus § 122 Abs. 1 BGB | m | vertrauensschaden
+O: K könnte gegen V einen Anspruch auf Ersatz der 60 € aus § 122 Abs. 1 BGB haben.
+D: Wer eine empfangsbedürftige Erklärung nach § 119 BGB anficht, muss dem Erklärungsgegner den Schaden ersetzen, den dieser dadurch erleidet, dass er auf die Gültigkeit der Erklärung vertraut. Auf ein Verschulden kommt es nicht an.
+S: V hat ihre gegenüber K abgegebene Erklärung nach § 119 Abs. 1 BGB wirksam angefochten. K ist als Empfänger der Erklärung anspruchsberechtigt. Zu klären bleibt, ob die Transporterkosten ersatzfähig sind (I.) und ob der Anspruch ausgeschlossen ist (II.).
+E: K kann von V 60 € verlangen.
+# I. | Umfang: Vertrauensschaden | h | vertrauensschaden
+O: Die 60 € müssten ein ersatzfähiger Vertrauensschaden sein.
+D: Zu ersetzen ist das negative Interesse. Der Anspruchsteller ist so zu stellen, als hätte er von dem Geschäft nie gehört. Der Anspruch ist durch das Erfüllungsinteresse begrenzt, also durch den Vorteil, den der gültige Vertrag gebracht hätte.
+S: K hat den Transporter nur gemietet, weil er sich auf den Kauf verlassen hat. Ohne die E-Mail der V hätte er die 60 € nicht ausgegeben. Stornieren kann er die Miete nicht mehr. Das Erfüllungsinteresse bildet die Obergrenze: Hätte der Vertrag gegolten, hätte K eine Kommode im Wert von 2.100 € für 1.200 € bekommen, also einen Vorteil von 900 €. Diese Grenze ist mit 60 € längst nicht erreicht. Den entgangenen Vorteil von 900 € selbst kann K dagegen nicht verlangen, denn er gehört zum positiven Interesse.
+E: Die 60 € sind als Vertrauensschaden ersatzfähig.
+# II. | Kein Ausschluss | g | vertrauensschaden
+O: Der Anspruch dürfte nicht nach § 122 Abs. 2 BGB ausgeschlossen sein.
+D: Ausgeschlossen ist er, wenn der Geschädigte den Grund der Anfechtbarkeit kannte oder infolge von Fahrlässigkeit nicht kannte.
+S: K wusste nichts von dem Zahlendreher. Der Preis war günstig, aber nicht so auffällig, dass er hätte nachfragen müssen.
+E: Der Anspruch ist nicht ausgeschlossen.
+
+@@ bgb-stellvertretung-siebtraeger
+G: H kann von E keine Zahlung verlangen. Von F kann er nach § 179 Abs. 1 BGB Erfüllung wählen und dann 1.400 € verlangen, allerdings nur Zug um Zug gegen Übergabe und Übereignung der Maschine.
+# A. | Anspruch des H gegen E aus § 433 Abs. 2 BGB | g | stellvertretung
+O: H könnte gegen E einen Anspruch auf Zahlung von 1.400 € aus § 433 Abs. 2 BGB haben.
+S: Dafür müsste zwischen H und E ein wirksamer Kaufvertrag bestehen. E selbst hat gegenüber H keine Erklärung abgegeben. In Betracht kommt nur, dass die Erklärung der F nach § 164 Abs. 1 S. 1 BGB für und gegen sie wirkt (I.) oder dass E das Geschäft genehmigt hat (II.).
+E: Ein wirksamer Kaufvertrag zwischen H und E besteht nicht. H hat keinen Anspruch gegen E.
+# I. | Wirksame Vertretung durch F, § 164 Abs. 1 S. 1 BGB | m | stellvertretung
+O: F müsste E beim Kauf wirksam vertreten haben.
+D: Eine Willenserklärung wirkt unmittelbar für und gegen den Vertretenen, wenn der Vertreter eine eigene Willenserklärung in fremdem Namen und mit Vertretungsmacht abgibt.
+S: Ein Kauf ist kein höchstpersönliches Geschäft, Stellvertretung ist also zulässig. Zu prüfen sind die eigene Erklärung im fremden Namen (1.) und die Vertretungsmacht (2.).
+E: F hat ohne Vertretungsmacht gehandelt und E nicht wirksam vertreten.
+# 1. | Eigene Willenserklärung in fremdem Namen | m | willenserklaerung,stellvertretung
+O: F müsste eine eigene Willenserklärung im Namen der E abgegeben haben.
+D: Der Vertreter bildet einen eigenen Willen und hat Entscheidungsspielraum. Der Bote übermittelt nur eine fremde Erklärung. In fremdem Namen handelt, wer ausdrücklich oder nach den Umständen erkennbar für einen anderen auftritt, § 164 Abs. 1 S. 2 BGB.
+S: E kennt sich nicht aus und hat F die Auswahl überlassen. F hat das Modell selbst ausgesucht und damit eine eigene Entscheidung getroffen. Sie ist Vertreterin und keine Botin. Mit den Worten „für meine Freundin E“ hat sie auch offengelegt, dass der Vertrag mit E zustande kommen soll.
+E: F hat eine eigene Willenserklärung im Namen der E abgegeben.
+# 2. | Vertretungsmacht | h | stellvertretung,vertreter_ohne_vertretungsmacht
+O: F müsste mit Vertretungsmacht gehandelt haben.
+D: Vertretungsmacht kann durch Rechtsgeschäft erteilt werden (Vollmacht, § 166 Abs. 2 S. 1 BGB). Geschieht das durch Erklärung gegenüber dem Vertreter, spricht man von einer Innenvollmacht, § 167 Abs. 1 Alt. 1 BGB. Fehlt eine Vollmacht, kann der Vertretene ausnahmsweise wegen eines von ihm gesetzten Rechtsscheins gebunden sein.
+S: E hat F gebeten, in ihrem Namen eine Maschine zu kaufen. Darin liegt eine Innenvollmacht. E hat sie aber auf Käufe bis 1.000 € beschränkt. Das war nicht nur eine interne Bitte zum sparsamen Einkauf, denn E hat von vornherein nur ein Geschäft bis zu dieser Höhe gewollt. Der Kauf für 1.400 € liegt außerhalb der Vollmacht. Eine Bindung kraft Rechtsscheins kommt ebenfalls nicht in Betracht. E hat die Vollmacht weder gegenüber H erklärt noch ihm mitgeteilt oder eine Urkunde ausgehändigt, §§ 170 bis 172 BGB. Sie hat auch nicht geduldet, dass F wiederholt für sie auftritt, und es gab kein Verhalten der F von gewisser Dauer, das E hätte erkennen und verhindern können. Damit scheiden Duldungs- und Anscheinsvollmacht aus. Dass F selbst behauptet hat, für E zu kaufen, reicht nicht. Der Rechtsschein müsste von E ausgehen.
+E: F hatte für den Kauf zu 1.400 € keine Vertretungsmacht.
+# II. | Keine Genehmigung durch E | m | vertreter_ohne_vertretungsmacht
+O: Der Vertrag könnte durch Genehmigung der E wirksam geworden sein, § 177 Abs. 1 BGB.
+D: Schließt jemand ohne Vertretungsmacht im Namen eines anderen einen Vertrag, ist dieser schwebend unwirksam. Seine Wirksamkeit für und gegen den Vertretenen hängt von dessen Genehmigung ab.
+S: Als H das Geld verlangte, hat E den Kauf abgelehnt. Damit hat sie die Genehmigung gegenüber H verweigert. Der Schwebezustand ist beendet.
+E: Der Vertrag ist endgültig unwirksam.
+# B. | Anspruch des H gegen F aus § 179 Abs. 1 BGB | m | vertreter_ohne_vertretungsmacht
+O: H könnte gegen F einen Anspruch auf Zahlung von 1.400 € aus § 179 Abs. 1 BGB haben.
+D: Wer als Vertreter einen Vertrag geschlossen hat, ist dem anderen Teil nach dessen Wahl zur Erfüllung oder zum Schadensersatz verpflichtet, wenn er seine Vertretungsmacht nicht nachweist und der Vertretene die Genehmigung verweigert.
+S: F hat als Vertreterin der E mit H einen Kaufvertrag geschlossen. Wie gezeigt, fehlte ihr die Vertretungsmacht, und E hat die Genehmigung verweigert.
+E: Die Voraussetzungen des § 179 Abs. 1 BGB liegen vor. H kann von F Erfüllung verlangen.
+# I. | Umfang der Haftung | h | vertreter_ohne_vertretungsmacht,vertrauensschaden
+O: Die Haftung der F könnte nach § 179 Abs. 2 BGB auf den Vertrauensschaden beschränkt sein.
+D: § 179 Abs. 2 BGB beschränkt die Haftung, wenn der Vertreter den Mangel der Vertretungsmacht nicht gekannt hat.
+S: F kannte die Preisgrenze von 1.000 € und hat sich trotzdem für ein Modell zu 1.400 € entschieden. Sie wusste also, dass sie zu diesem Kauf nicht bevollmächtigt war. Einen Grund, sie zu schonen, gibt es nicht.
+E: Die Beschränkung greift nicht. F haftet nach § 179 Abs. 1 BGB voll.
+# II. | Kein Ausschluss | m | vertreter_ohne_vertretungsmacht
+O: Die Haftung dürfte nicht nach § 179 Abs. 3 BGB ausgeschlossen sein.
+D: Der Vertreter haftet nicht, wenn der andere Teil den Mangel der Vertretungsmacht kannte oder kennen musste, § 179 Abs. 3 S. 1 BGB. Dasselbe gilt grundsätzlich, wenn der Vertreter beschränkt geschäftsfähig war, § 179 Abs. 3 S. 2 BGB.
+S: F hat H die Preisgrenze verschwiegen. H durfte ihren Angaben vertrauen. Ohne konkrete Anhaltspunkte musste er nicht bei E nachfragen, und der Preis von 1.400 € ist für eine solche Maschine auch kein Warnsignal. Dass F beschränkt geschäftsfähig wäre, ist nicht ersichtlich.
+E: Die Haftung ist nicht ausgeschlossen.
+# III. | Rechtsfolge | m | vertreter_ohne_vertretungsmacht
+O: Fraglich ist, welchen Inhalt der Anspruch hat.
+S: H hat die Wahl zwischen Erfüllung und Schadensersatz. Da er das Geld verlangt, wählt er Erfüllung. F wird dadurch nicht Vertragspartei, sie muss H aber so stellen, als wäre der Vertrag mit ihr zustande gekommen. Umgekehrt stehen ihr auch die Gegenrechte einer Käuferin zu. Sie muss die 1.400 € deshalb nur Zug um Zug gegen Übergabe und Übereignung der Maschine zahlen, §§ 320 Abs. 1 S. 1, 322 Abs. 1 BGB.
+E: H kann von F 1.400 € Zug um Zug gegen Lieferung der Maschine verlangen.
+
+@@ bgb-unmoeglichkeit-gemaelde
+G: K kann das Gemälde nicht mehr verlangen und muss den Kaufpreis nicht zahlen. V schuldet ihm aber 800 € Schadensersatz statt der Leistung aus §§ 280 Abs. 1, Abs. 3, 283 S. 1 BGB.
+# A. | Frage 1: Lieferung des Gemäldes, § 433 Abs. 1 S. 1 BGB | g | unmoeglichkeit
+O: K könnte gegen V einen Anspruch auf Übergabe und Übereignung des Gemäldes aus § 433 Abs. 1 S. 1 BGB haben.
+S: Durch den wirksamen Kaufvertrag über das Ölgemälde ist der Anspruch entstanden. Er könnte aber nach § 275 Abs. 1 BGB ausgeschlossen sein (I.).
+E: K kann die Lieferung nicht mehr verlangen.
+# I. | Ausschluss wegen Unmöglichkeit, § 275 Abs. 1 BGB | h | unmoeglichkeit
+O: Der Anspruch ist ausgeschlossen, wenn die Leistung unmöglich geworden ist.
+D: Unmöglich ist die Leistung, wenn sie vom Schuldner (subjektive Unmöglichkeit) oder von jedermann (objektive Unmöglichkeit) dauerhaft nicht mehr erbracht werden kann. Ob der Schuldner das zu vertreten hat, ist für § 275 Abs. 1 BGB ohne Bedeutung.
+S: V schuldete ein bestimmtes Einzelstück, also eine Stückschuld. Das Gemälde ist vollständig verbrannt. Niemand kann es mehr übergeben und übereignen, und ein gleichwertiges Ersatzstück gibt es bei einem Unikat nicht. Dass V den Brand durch die Kerze selbst verursacht hat, ändert daran nichts. Diese Frage gehört erst in die Prüfung des Schadensersatzes.
+E: Der Anspruch ist wegen objektiver Unmöglichkeit nach § 275 Abs. 1 BGB ausgeschlossen.
+# B. | Frage 2: Kaufpreis, § 433 Abs. 2 BGB | g | unmoeglichkeit
+O: V könnte gegen K einen Anspruch auf Zahlung von 4.000 € aus § 433 Abs. 2 BGB haben.
+S: Der Anspruch ist mit dem Kaufvertrag entstanden. Er könnte aber wegen der Unmöglichkeit der Lieferung entfallen sein (I.), sofern keine Ausnahme eingreift (II.).
+E: K muss den Kaufpreis nicht zahlen.
+# I. | Wegfall der Gegenleistung | h | unmoeglichkeit
+O: Der Anspruch auf den Kaufpreis könnte nach § 326 Abs. 1 S. 1 Hs. 1 BGB entfallen sein.
+D: Braucht der Schuldner in einem gegenseitigen Vertrag nach § 275 Abs. 1 bis 3 BGB nicht zu leisten, entfällt der Anspruch auf die Gegenleistung.
+S: Der Kaufvertrag ist ein gegenseitiger Vertrag: V schuldet das Bild gerade, um den Kaufpreis zu bekommen. Weil V nach § 275 Abs. 1 BGB nicht mehr liefern muss, verliert sie im Gegenzug ihren Anspruch auf die 4.000 €.
+E: Der Kaufpreisanspruch ist grundsätzlich entfallen.
+# II. | Keine Ausnahme | m | unmoeglichkeit
+O: V könnte den Anspruch auf den Kaufpreis ausnahmsweise behalten haben.
+D: Der Schuldner behält den Anspruch auf die Gegenleistung, wenn der Gläubiger für den Umstand, der zur Unmöglichkeit führt, allein oder weit überwiegend verantwortlich ist oder wenn dieser Umstand ohne Vertretenmüssen des Schuldners zu einer Zeit eintritt, in der sich der Gläubiger im Annahmeverzug befindet, § 326 Abs. 2 S. 1 BGB. Beim Kauf geht die Gefahr außerdem mit der Übergabe über, § 446 S. 1 BGB.
+S: K hat mit dem Brand nichts zu tun. Er war auch nicht im Annahmeverzug, denn die Abholung stand erst am nächsten Tag an. Das Bild war ihm noch nicht übergeben, sodass die Gefahr nicht auf ihn übergegangen war.
+E: Eine Ausnahme liegt nicht vor.
+# C. | Frage 3: Schadensersatz, §§ 280 Abs. 1, Abs. 3, 283 S. 1 BGB | m | schadensersatz_statt_leistung
+O: K könnte gegen V einen Anspruch auf Schadensersatz statt der Leistung in Höhe von 800 € aus §§ 280 Abs. 1, Abs. 3, 283 S. 1 BGB haben.
+S: Das erforderliche Schuldverhältnis ist der Kaufvertrag. Zu prüfen sind die nachträgliche Unmöglichkeit (I.), das Vertretenmüssen (II.) und der Schaden (III.).
+E: K kann von V 800 € verlangen.
+# I. | Nachträgliche Unmöglichkeit | m | unmoeglichkeit,schadensersatz_statt_leistung
+O: V müsste nach Vertragsschluss von ihrer Leistungspflicht nach § 275 Abs. 1 BGB frei geworden sein.
+D: § 283 S. 1 BGB erfasst die nachträgliche Unmöglichkeit. War die Leistung schon bei Vertragsschluss unmöglich, gilt stattdessen § 311a Abs. 2 BGB.
+S: Bei Abschluss des Kaufvertrags war das Gemälde unversehrt. Erst am Abend vor der Abholung ist es verbrannt.
+E: Die Unmöglichkeit ist nachträglich eingetreten, § 283 S. 1 BGB ist die richtige Anspruchsgrundlage.
+# II. | Vertretenmüssen | m | fahrlaessigkeit
+O: V müsste die Unmöglichkeit zu vertreten haben.
+D: Das Vertretenmüssen wird vermutet, § 280 Abs. 1 S. 2 BGB. Der Schuldner hat nach § 276 Abs. 1 S. 1 BGB Vorsatz und Fahrlässigkeit zu vertreten. Fahrlässig handelt, wer die im Verkehr erforderliche Sorgfalt außer Acht lässt, § 276 Abs. 2 BGB.
+S: V hat nichts vorgetragen, was sie entlasten könnte. Im Gegenteil: Wer in einer Galerie mit Vorhängen und brennbaren Bildern eine Kerze unbeaufsichtigt brennen lässt, muss mit einem Brand rechnen. Sie hätte die Kerze nur löschen müssen. V hat also fahrlässig gehandelt.
+E: V hat die Unmöglichkeit zu vertreten.
+# III. | Schaden | h | schadensersatz_statt_leistung
+O: K müsste ein Schaden in Höhe von 800 € entstanden sein.
+D: Beim Schadensersatz statt der Leistung ist das positive Interesse zu ersetzen. Der Gläubiger ist so zu stellen, als hätte der Schuldner ordnungsgemäß erfüllt. Dazu gehört auch der entgangene Gewinn, § 252 S. 1 BGB.
+S: Hätte V das Bild geliefert, hätte K es für 4.800 € an den Sammler übergeben. Dafür hätte er selbst 4.000 € zahlen müssen. Ihm wären also 800 € geblieben. Der Kaufpreis von 4.000 € ist kein weiterer Schadensposten, denn K muss ihn nach § 326 Abs. 1 S. 1 BGB nicht zahlen. Der Weiterverkauf war bereits fest vereinbart, sodass der Gewinn sicher zu erwarten war.
+E: Der ersatzfähige Schaden beträgt 800 €.
+
+@@ bgb-cic-supermarkt
+G: K kann von S aus §§ 280 Abs. 1, 311 Abs. 2 Nr. 2, 241 Abs. 2 BGB 300 € Behandlungskosten und ein angemessenes Schmerzensgeld verlangen. Ansprüche aus § 831 Abs. 1 S. 1 BGB und § 823 Abs. 1 BGB bestehen nicht.
+# A. | Anspruch aus §§ 280 Abs. 1, 311 Abs. 2, 241 Abs. 2 BGB | g | vorvertragliches_schuldverhaeltnis
+O: K könnte gegen S einen Anspruch auf Ersatz der Behandlungskosten und auf Schmerzensgeld aus §§ 280 Abs. 1, 311 Abs. 2, 241 Abs. 2 BGB haben (culpa in contrahendo).
+S: Dafür braucht es ein vorvertragliches Schuldverhältnis (I.), eine Pflichtverletzung (II.), Vertretenmüssen (III.) und einen Schaden (IV.).
+E: Der Anspruch besteht.
+# I. | Vorvertragliches Schuldverhältnis | h | vorvertragliches_schuldverhaeltnis
+O: Zwischen K und S müsste schon vor dem Einkauf ein Schuldverhältnis bestanden haben.
+D: Nach § 311 Abs. 2 Nr. 2 BGB entsteht ein Schuldverhältnis mit Pflichten nach § 241 Abs. 2 BGB durch die Anbahnung eines Vertrags, bei welcher der eine Teil im Hinblick auf eine etwaige rechtsgeschäftliche Beziehung dem anderen Teil die Möglichkeit zur Einwirkung auf seine Rechte, Rechtsgüter und Interessen gewährt.
+S: Einen Kaufvertrag gab es noch nicht. K hatte nicht einmal etwas in den Einkaufswagen gelegt. Darauf kommt es aber nicht an. K wollte im Supermarkt einkaufen und hat ihn als mögliche Kundin betreten. Damit hat sie sich in einen Bereich begeben, den S beherrscht, und ihm ihre körperliche Unversehrtheit anvertraut. Genau diese Lage will § 311 Abs. 2 Nr. 2 BGB erfassen.
+E: Ein vorvertragliches Schuldverhältnis bestand.
+# II. | Pflichtverletzung | m | vorvertragliches_schuldverhaeltnis,rechtsgutsverletzung
+O: Es müsste eine Pflicht aus diesem Schuldverhältnis verletzt worden sein.
+D: Nach § 241 Abs. 2 BGB muss jeder Teil auf die Rechte, Rechtsgüter und Interessen des anderen Rücksicht nehmen. Wer Geschäftsräume für Kunden öffnet, muss Verkehrsflächen im zumutbaren Rahmen von Gefahren freihalten.
+S: Vor dem Kühlregal lag eine Wasserlache. Auf glattem Boden besteht dort erhebliche Rutschgefahr, zumal Kunden auf die Regale und nicht auf den Boden achten. Die Lache war schon mindestens eine Stunde vorhanden und bekannt. Sie aufzuwischen oder abzusperren wäre leicht möglich gewesen.
+E: Die Schutzpflicht aus § 241 Abs. 2 BGB ist verletzt.
+# III. | Vertretenmüssen: Zurechnung nach § 278 S. 1 BGB | h | erfuellungsgehilfe,fahrlaessigkeit
+O: S müsste die Pflichtverletzung zu vertreten haben. Das wird nach § 280 Abs. 1 S. 2 BGB vermutet.
+D: Der Schuldner hat ein Verschulden der Personen, deren er sich zur Erfüllung seiner Verbindlichkeit bedient, in gleichem Umfang zu vertreten wie eigenes, § 278 S. 1 BGB. Erfüllungsgehilfe ist, wer mit Wissen und Wollen des Schuldners in dessen Pflichtenkreis tätig wird.
+S: S selbst ist nichts vorzuwerfen, denn er hat A sorgfältig ausgesucht und kontrolliert. Er könnte aber für A einstehen müssen. A arbeitet mit Wissen und Wollen des S im Markt und kümmert sich dort auch um Pflichten, die S gegenüber den Kunden treffen, etwa die Sicherheit der Gänge. Er ist also Erfüllungsgehilfe. A hat die Lache gesehen und die Gefahr damit erkannt. Trotzdem hat er eine Stunde lang nichts unternommen, weil er erst die Getränke einräumen wollte. Damit hat er die im Verkehr erforderliche Sorgfalt außer Acht gelassen, § 276 Abs. 2 BGB. Dieses Verschulden wird S zugerechnet. Seine sorgfältige Auswahl und Überwachung hilft ihm hier nicht: § 278 BGB kennt, anders als § 831 Abs. 1 S. 2 BGB, keinen Entlastungsbeweis.
+E: S hat die Pflichtverletzung zu vertreten.
+# IV. | Schaden | m | rechtsgutsverletzung
+O: K müsste ein ersatzfähiger Schaden entstanden sein.
+D: Bei Verletzung einer Person kann der Gläubiger den zur Herstellung erforderlichen Geldbetrag verlangen, § 249 Abs. 2 S. 1 BGB. Bei einer Verletzung des Körpers besteht außerdem ein Anspruch auf eine billige Entschädigung in Geld für den immateriellen Schaden, § 253 Abs. 2 BGB. Das gilt auch bei der Haftung aus einem Schuldverhältnis.
+S: K hat sich beim Sturz das Handgelenk gebrochen und 300 € für die Behandlung selbst bezahlt. Der Bruch ist zugleich eine Körperverletzung, für die sie ein angemessenes Schmerzensgeld verlangen kann. Dass K unaufmerksam war und sich ein Mitverschulden nach § 254 Abs. 1 BGB anrechnen lassen müsste, ist nicht ersichtlich.
+E: S muss die 300 € und ein angemessenes Schmerzensgeld zahlen.
+# B. | Anspruch aus § 831 Abs. 1 S. 1 BGB | m | erfuellungsgehilfe
+O: K könnte außerdem einen Anspruch gegen S aus § 831 Abs. 1 S. 1 BGB haben.
+D: Der Geschäftsherr haftet für vermutetes eigenes Verschulden bei Auswahl und Überwachung, wenn sein Verrichtungsgehilfe in Ausführung der Verrichtung einem Dritten widerrechtlich Schaden zufügt. Verrichtungsgehilfe ist, wer weisungsabhängig im Interesse des Geschäftsherrn tätig wird.
+S: A ist als Angestellter weisungsgebunden. Er hat K während seiner Arbeit widerrechtlich am Körper verletzt, indem er die Gefahrenstelle nicht beseitigt hat. S kann sich aber entlasten: Er hat A sorgfältig ausgewählt und regelmäßig kontrolliert, Beanstandungen gab es nie. Damit ist die Vermutung nach § 831 Abs. 1 S. 2 BGB widerlegt.
+E: Ein Anspruch aus § 831 Abs. 1 S. 1 BGB besteht nicht.
+# C. | Anspruch aus § 823 Abs. 1 BGB | g | rechtsgutsverletzung,fahrlaessigkeit
+O: Schließlich könnte S aus § 823 Abs. 1 BGB wegen Verletzung einer eigenen Verkehrssicherungspflicht haften.
+S: S durfte die Sicherung der Verkaufsflächen auf seine Angestellten übertragen. Ihm blieb dann die Pflicht, sie sorgfältig auszuwählen und zu überwachen, und das hat er getan. Das Verschulden des A wird ihm hier nicht zugerechnet, denn § 278 BGB setzt ein bestehendes Schuldverhältnis voraus und gilt nicht für die deliktische Haftung.
+E: Ein Anspruch aus § 823 Abs. 1 BGB besteht nicht.
+
+@@ bgb-widerruf-kopfhoerer
+G: Ja. K kann von der V-GmbH die vollen 180 € aus §§ 355 Abs. 3 S. 1, 357 Abs. 1 BGB zurückverlangen. Wertersatz schuldet sie nicht.
+# I. | Anspruchsgrundlage | g | verbraucherwiderruf
+O: K könnte gegen die V-GmbH einen Anspruch auf Rückzahlung von 180 € aus §§ 355 Abs. 3 S. 1, 357 Abs. 1 BGB haben.
+S: Dafür müsste K ein Widerrufsrecht haben (II.) und es wirksam (III.) sowie fristgerecht (IV.) ausgeübt haben. Außerdem dürfte der Betrag nicht zu kürzen sein (V.).
+E: Alle Voraussetzungen liegen vor, eine Kürzung scheidet aus. Der Anspruch besteht in voller Höhe.
+# II. | Widerrufsrecht, § 312g Abs. 1 BGB | m | verbraucherwiderruf
+O: K müsste ein Widerrufsrecht nach § 312g Abs. 1 BGB zustehen.
+D: Ein Widerrufsrecht besteht bei Verbraucherverträgen im Sinne des § 310 Abs. 3 BGB, die im Fernabsatz geschlossen werden. Fernabsatzverträge sind nach § 312c Abs. 1 BGB Verträge, bei denen für Verhandlungen und Abschluss ausschließlich Fernkommunikationsmittel verwendet werden und die im Rahmen eines für den Fernabsatz organisierten Vertriebs- oder Dienstleistungssystems zustande kommen.
+S: K hat die Kopfhörer für sich privat bestellt und ist Verbraucherin, § 13 BGB. Die V-GmbH betreibt gewerblich einen Onlineshop und ist Unternehmerin, § 14 Abs. 1 BGB. K hat sich zur Zahlung eines Preises verpflichtet, § 312 Abs. 1 BGB. Der Vertrag wurde allein über den Onlineshop geschlossen, der auf den Fernabsatz ausgerichtet ist. Ein Ausschluss nach § 312g Abs. 2 BGB kommt nicht in Betracht. Nach dessen Nr. 3 entfällt das Widerrufsrecht zwar bei versiegelter Ware, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet ist, wenn die Versiegelung entfernt wurde. Die Kopfhörer lagen aber unversiegelt im Karton.
+E: K hat ein Widerrufsrecht.
+# III. | Widerrufserklärung | g | verbraucherwiderruf
+O: K müsste den Widerruf gegenüber der V-GmbH erklärt haben, § 355 Abs. 1 S. 2 BGB.
+D: Aus der Erklärung muss der Entschluss zum Widerruf eindeutig hervorgehen. Eine Begründung und eine bestimmte Form sind nicht nötig, § 355 Abs. 1 S. 3, S. 4 BGB.
+S: K hat der V-GmbH per E-Mail geschrieben, sie widerrufe den Kauf. Das ist eindeutig.
+E: K hat den Widerruf erklärt.
+# IV. | Widerrufsfrist | h | verbraucherwiderruf
+O: K müsste die Widerrufsfrist eingehalten haben.
+D: Die Frist beträgt 14 Tage, § 355 Abs. 2 S. 1 BGB. Beim Verbrauchsgüterkauf beginnt sie erst, wenn der Verbraucher die Ware erhalten hat, § 356 Abs. 2 Nr. 1 Buchst. a BGB, und nicht vor ordnungsgemäßer Belehrung, § 356 Abs. 3 S. 1 BGB. Der Tag, in den das maßgebliche Ereignis fällt, zählt nicht mit, § 187 Abs. 1 BGB. Zur Wahrung genügt die rechtzeitige Absendung, § 355 Abs. 1 S. 5 BGB.
+S: K wurde schon in der Bestellbestätigung ordnungsgemäß belehrt. Entscheidend ist deshalb der Erhalt der Ware am 3. Mai, nicht der Tag der Bestellung. Der 3. Mai selbst zählt nicht mit. Der erste Tag der Frist ist der 4. Mai, der letzte der 17. Mai. Die Frist endet mit dessen Ablauf, § 188 Abs. 1 BGB. K hat ihre E-Mail am 16. Mai abgeschickt, also einen Tag vor Fristende.
+E: K hat fristgerecht widerrufen.
+# V. | Rechtsfolge und Kürzung um 40 € | h | verbraucherwiderruf
+O: Die V-GmbH muss die empfangene Leistung zurückgewähren. Fraglich ist, ob sie 40 € als Wertersatz abziehen darf, § 357a Abs. 1 BGB.
+D: Der Verbraucher schuldet Wertersatz für einen Wertverlust der Ware nur, wenn dieser auf einen Umgang zurückzuführen ist, der zur Prüfung der Beschaffenheit, der Eigenschaften und der Funktionsweise nicht notwendig war, § 357a Abs. 1 Nr. 1 BGB, und wenn der Unternehmer ihn ordnungsgemäß belehrt hat, § 357a Abs. 1 Nr. 2 BGB. Maßstab ist, was der Kunde im Ladengeschäft hätte ausprobieren können.
+S: Belehrt wurde K. Sie hat die Kopfhörer aber nur ausgepackt und zwei Lieder zur Probe gehört. Ohne Auspacken lässt sich die Ware nicht ansehen, und ohne Musik lässt sich der Klang nicht beurteilen. Auch im Laden hätte K Vorführgeräte kurz testen dürfen. Dass die V-GmbH die Kopfhörer nun nicht mehr als unbenutzt verkaufen kann, ist die Folge einer erlaubten Prüfung. Dieses Risiko trägt der Unternehmer im Fernabsatz. Weitergehende Ansprüche gegen K sind nach § 361 Abs. 1 BGB ausgeschlossen. Auch die Rückzahlung verweigern kann die V-GmbH nicht auf Dauer: Nach § 357 Abs. 4 S. 1 BGB darf sie nur warten, bis sie die Ware zurückerhalten oder K die Absendung nachgewiesen hat. K hat das Paket am 16. Mai aufgegeben.
+E: Ein Wertersatzanspruch besteht nicht. Die V-GmbH muss die vollen 180 € erstatten.
+
+@@ bgb-kaufmangel-laptop
+G: Ja. K kann von V nach §§ 437 Nr. 2, 323 Abs. 1, 346 Abs. 1 BGB Rückzahlung der 900 € verlangen, Zug um Zug gegen Rückgabe und Rückübereignung des Laptops, der sich schon bei V befindet.
+# I. | Anspruchsgrundlage und Kaufvertrag | g | ruecktritt_vertrag
+O: K könnte gegen V einen Anspruch auf Rückzahlung von 900 € aus §§ 437 Nr. 2, 323 Abs. 1, 346 Abs. 1 BGB haben.
+S: K und V haben einen Kaufvertrag über den Laptop geschlossen. K hat ihn für private Zwecke gekauft und ist Verbraucherin, § 13 BGB. V handelte als Elektronikhändler und ist Unternehmer, § 14 Abs. 1 BGB. Es handelt sich daher um einen Verbrauchsgüterkauf, § 474 Abs. 1 S. 1 BGB, für den die §§ 475 ff. BGB ergänzend gelten.
+E: Der Kaufvertrag ist wirksam. Die Sonderregeln des Verbrauchsgüterkaufs sind anwendbar.
+# II. | Rücktrittserklärung | g | ruecktritt_vertrag
+O: K müsste den Rücktritt gegenüber V erklärt haben, § 349 BGB.
+S: K hat V geschrieben, sie trete vom Kauf zurück und wolle ihr Geld wiederhaben.
+E: Der Rücktritt ist erklärt.
+# III. | Rücktrittsgrund, §§ 437 Nr. 2, 323 Abs. 1 BGB | g | ruecktritt_vertrag,sachmangel
+O: K müsste zum Rücktritt berechtigt gewesen sein.
+S: Dafür braucht es einen Sachmangel (1.), der schon bei Gefahrübergang vorlag (2.), den erfolglosen Ablauf einer Frist oder deren Entbehrlichkeit (3.). Der Rücktritt darf auch nicht ausgeschlossen sein (4.).
+E: K war zum Rücktritt berechtigt.
+# 1. | Sachmangel | m | sachmangel
+O: Der Laptop müsste mangelhaft sein, § 434 BGB.
+D: Eine Sache ist nur dann frei von Sachmängeln, wenn sie auch den objektiven Anforderungen entspricht, § 434 Abs. 1 BGB. Dazu muss sie sich für die gewöhnliche Verwendung eignen und eine Beschaffenheit aufweisen, die bei Sachen derselben Art üblich ist und die der Käufer erwarten kann, § 434 Abs. 3 S. 1 Nr. 1, Nr. 2 BGB.
+S: Bei dem Laptop fällt immer wieder das Display aus. Ein Gerät, auf dessen Bildschirm man zeitweise nichts sieht, taugt nicht zum Arbeiten. Käufer eines neuen Laptops dürfen erwarten, dass so etwas nicht vorkommt.
+E: Der Laptop hat einen Sachmangel.
+# 2. | Mangel bei Gefahrübergang | h | sachmangel
+O: Der Mangel müsste schon bei Gefahrübergang vorgelegen haben, also bei der Übergabe an K, § 446 S. 1 BGB.
+D: Grundsätzlich muss der Käufer, der die Sache angenommen hat, beweisen, dass sie von Anfang an mangelhaft war, § 363 BGB. Beim Verbrauchsgüterkauf hilft ihm aber § 477 Abs. 1 S. 1 BGB: Zeigt sich innerhalb eines Jahres seit Gefahrübergang ein von den Anforderungen abweichender Zustand, wird vermutet, dass die Ware bereits bei Gefahrübergang mangelhaft war. Ausgenommen sind Fälle, in denen diese Vermutung mit der Art der Ware oder des Zustands unvereinbar ist.
+S: Ob ein Produktionsfehler oder eine falsche Bedienung die Ursache ist, lässt sich nicht klären. Nach allgemeinen Regeln ginge das zulasten der K. Die Ausfälle sind aber schon nach vier Monaten aufgetreten, also innerhalb der Jahresfrist. K muss nur beweisen, dass sich der mangelhafte Zustand in dieser Zeit gezeigt hat. Woher er kommt, muss sie nicht darlegen. Bei einem Display, das bei einem neuen Gerät ausfällt, passt die Vermutung auch zur Art des Mangels. Nun ist es Sache des V, das Gegenteil zu beweisen, etwa eine falsche Bedienung nach der Übergabe. Das gelingt ihm gerade nicht, weil die Ursache unklar bleibt. Sein Einwand, K müsse den Defekt bei Übergabe beweisen, trifft deshalb nicht zu.
+E: Es wird vermutet, dass der Mangel bei Gefahrübergang vorlag.
+# 3. | Fristsetzung | h | ruecktritt_vertrag
+O: K müsste V grundsätzlich erfolglos eine angemessene Frist zur Nacherfüllung bestimmt haben, § 323 Abs. 1 BGB.
+D: Beim Verbrauchsgüterkauf ist die Fristsetzung nach § 475d Abs. 1 Nr. 1 BGB entbehrlich, wenn der Unternehmer die Nacherfüllung trotz Ablaufs einer angemessenen Frist ab dem Zeitpunkt, zu dem der Verbraucher ihn über den Mangel unterrichtet hat, nicht vorgenommen hat. Die Vorschrift tritt an die Stelle der §§ 323 Abs. 2, 440 BGB.
+S: Eine Frist hat K ausdrücklich nicht gesetzt, darin hat V recht. K hat ihm das Problem aber geschildert, um Reparatur gebeten und das Gerät gebracht. Damit hat sie V über den Mangel unterrichtet und ihm die Sache zur Verfügung gestellt, § 439 Abs. 5 BGB. Von da an lief die angemessene Frist, ohne dass K sie aussprechen musste. Sechs Wochen reichen aus, um einen Laptop zu prüfen und zu reparieren oder auszutauschen. In dieser Zeit ist trotz zweier Nachfragen nichts geschehen.
+E: Die Fristsetzung war nach § 475d Abs. 1 Nr. 1 BGB entbehrlich.
+# 4. | Kein Ausschluss des Rücktritts | g | ruecktritt_vertrag
+O: Der Rücktritt dürfte nicht ausgeschlossen oder unwirksam sein.
+D: Der Rücktritt ist bei einer unerheblichen Pflichtverletzung ausgeschlossen, § 323 Abs. 5 S. 2 BGB. Unwirksam ist er, wenn der Anspruch auf Nacherfüllung verjährt ist und der Schuldner sich darauf beruft, § 218 Abs. 1 S. 1 BGB.
+S: Wiederkehrende Ausfälle des Displays beeinträchtigen den Gebrauch erheblich. Verjährt ist nichts, denn die Frist beträgt zwei Jahre ab Ablieferung, § 438 Abs. 1 Nr. 3, Abs. 2 BGB.
+E: Der Rücktritt ist weder ausgeschlossen noch unwirksam.
+# IV. | Rechtsfolge | m | ruecktritt_vertrag
+O: Die empfangenen Leistungen sind zurückzugewähren, § 346 Abs. 1 BGB.
+S: V muss die 900 € zurückzahlen. K muss den Laptop zurückgeben und zurückübereignen. Beides ist nach §§ 348, 320 BGB Zug um Zug zu erfüllen. Da das Gerät schon bei V liegt, fehlt nur noch die Rückübereignung. Ersatz für gezogene Nutzungen hat V nicht verlangt.
+E: K kann 900 € Zug um Zug gegen Rückübereignung des Laptops verlangen.
