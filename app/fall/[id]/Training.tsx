@@ -76,6 +76,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
   const [muster, setMuster] = useState<{
     inhalt: LoeserAusgabe;
     kritikerFreigabe: boolean;
+    redaktionell?: boolean;
   } | null>(null);
   const [musterLaedt, setMusterLaedt] = useState(false);
   const editorRef = useRef<HTMLTextAreaElement>(null);
@@ -676,6 +677,10 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 ))}
                 <p className="muster-ergebnis">
                   <b>Ergebnis:</b> {muster.inhalt.gesamtergebnis}
+                </p>
+                <p className="hint">
+                  {muster.redaktionell ? "Redaktionell" : "Automatisch"} erstellt, nicht anwaltlich geprüft. Andere
+                  Lösungswege können vertretbar sein.
                 </p>
               </div>
             ) : (

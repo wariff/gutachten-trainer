@@ -337,7 +337,7 @@ export async function musterloesungFuerNutzer(userId: string, caseId: string) {
   if (!abgaben.length && !(await s.repAbgeschlossen(userId, caseId))) throw new LLMFehler("Die Musterlösung gibt es erst nach deiner eigenen Abgabe.", 403);
   const m = await s.musterloesung(caseId);
   if (!m) throw new LLMFehler("Musterlösung wird noch erstellt.", 409);
-  return { inhalt: m.inhalt, kritikerFreigabe: m.kritikerFreigabe };
+  return { inhalt: m.inhalt, kritikerFreigabe: m.kritikerFreigabe, redaktionell: m.modell === "Redaktion" };
 }
 
 export async function lernstand(userId: string) {
