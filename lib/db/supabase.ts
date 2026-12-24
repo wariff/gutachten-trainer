@@ -97,6 +97,21 @@ export function supabaseStore(url: string, serviceKey: string): Store {
         diagnose: { submissionId: r.submission_id as string, fehler: r.fehler, richtig: r.richtig, rohpunkte: r.rohpunkte, punkteSchaetzung: r.punkte_schaetzung, punkteMin: r.punkte_min, punkteMax: r.punkte_max, tutorFeedback: r.tutor_feedback, modell: r.modell } as DiagnoseDB,
       }));
     },
+    async adminKonten(monat) {
+      const nutzer = ok(await db.from("users").select("id, konto_email, abo_plan, abo_periode_ende, stripe_customer_id, erstellt_am").not("konto_email", "is", null).order("erstellt_am", { ascending: false }).limit(2000)) ?? [];
+      const zaehler = ok(await db.from("usage_counters").select("user_id, art, anzahl").eq("monat", monat).limit(20000)) ?? [];
+      const campus = new Set((ok(await db.from("org_members").select("user_id").limit(20000)) ?? []).map((m: { user_id: string }) => m.user_id));
+      const anonym = (await db.from("users").select("id", { count: "exact", head: true }).is("konto_email", null)).count ?? 0;
+      const nutzung = new Map<string, Record<string, number>>();
+      for (const z of zaehler as { user_id: string; art: string; anzahl: number }[]) nutzung.set(z.user_id, { ...(nutzung.get(z.user_id) ?? {}), [z.art]: z.anzahl });
+      return {
+        anonym,
+        konten: nutzer.map((n) => ({
+          userId: n.id, email: n.konto_email, plan: n.abo_plan ?? "free", periodeEnde: n.abo_periode_ende ?? null, stripeCustomerId: n.stripe_customer_id ?? null,
+          erstelltAm: n.erstellt_am ?? null, campus: campus.has(n.id), nutzung: nutzung.get(n.id) ?? {},
+        })),
+      };
+    },
     async abo(u) {
       const r = ok(await db.from("users").select("abo_plan, stripe_customer_id, abo_periode_ende, email_rechnung").eq("id", u).maybeSingle());
       return { plan: r?.abo_plan ?? "free", stripeCustomerId: r?.stripe_customer_id ?? null, periodeEnde: r?.abo_periode_ende ?? null, email: r?.email_rechnung ?? null };

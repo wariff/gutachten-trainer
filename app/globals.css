@@ -1299,3 +1299,53 @@ kbd { font-size: 0.72rem; }
 @media (hover: none), (pointer: coarse) {
   .seitenleiste kbd, .seitenleiste .tasten { display: none; }
 }
+
+/* ===== Laptop & iPad: Skalierung und Feinschliff ===== */
+/* Menü-Elemente dürfen nicht gestaucht werden, wenn die Liste länger als das Fenster ist (Suchfeld wurde zusammengedrückt). */
+.seitenleiste > * { flex-shrink: 0; }
+.app { min-height: 100dvh; }
+/* Inhalt mittig unter der Insel, sobald das Fenster breiter als die Lesebreite ist. */
+@media (min-width: 901px) { .inhalt { margin-inline: auto; } }
+@media (min-width: 1700px) { .inhalt { max-width: 1240px; } }
+/* Touch: Suchfeld so hoch wie die Menüzeilen, Schrift 16px (kein Zoom beim Antippen). */
+@media (pointer: coarse) {
+  .seitenleiste .suche { height: 44px; padding: 0 14px; }
+  .seitenleiste .suche input { font-size: 1rem; }
+}
+/* Einzelne Kachel füllt die Zeile statt verloren links zu stehen. */
+.start-grid > :only-child { grid-column: 1 / -1; }
+/* iPad hochkant: Tarife nebeneinander statt drei bildschirmfüllende Blöcke. */
+@media (min-width: 700px) and (max-width: 900px) {
+  .preise { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .preise .plan { padding: 20px 16px; }
+  .preise .plan li { font-size: 0.86rem; }
+}
+
+/* ===== Betreiber-Übersicht ===== */
+.admin-login { max-width: 420px; }
+.admin-form { display: grid; gap: 10px; }
+.admin-form input { width: 100%; }
+.admin-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.admin-zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: var(--r-md); overflow: hidden; margin-bottom: 24px; }
+.admin-zahlen > div { background: #fff; padding: 16px 18px; display: grid; gap: 2px; }
+.admin-zahlen strong { font-size: 1.7rem; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.admin-zahlen span { font-size: 0.8rem; color: var(--muted); }
+.admin-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.admin-filter .suchfeld { flex: 1 1 220px; width: auto; }
+.admin-filter select { height: 38px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; font: inherit; font-size: 0.88rem; }
+.admin-anzahl { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.admin-tabelle-rahmen { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--hair); border-radius: var(--r-md); background: #fff; }
+.admin-tabelle { width: 100%; border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; }
+.admin-tabelle th { text-align: left; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 12px 14px; border-bottom: 1px solid var(--hair); background: var(--side); position: sticky; top: 0; }
+.admin-tabelle td { padding: 11px 14px; border-bottom: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+.admin-tabelle tr:last-child td { border-bottom: 0; }
+.admin-tabelle .zahl { text-align: right; }
+.admin-tabelle td small { color: var(--muted); }
+.admin-tabelle td.voll { color: #b42318; font-weight: 600; }
+.admin-mail { max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+.admin-plan { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; background: var(--sunk); color: var(--ink); }
+.admin-plan.p-plus, .admin-plan.p-examen { background: var(--navy-soft); color: var(--navy); font-weight: 600; }
+.admin-plan.p-campus { background: #e8f3ec; color: #1f6b3a; }
+.admin-leer { text-align: center; color: var(--muted); padding: 28px; }
+@media (min-width: 1300px) { .admin-zahlen { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 640px) { .admin-zahlen { grid-template-columns: repeat(2, 1fr); } }

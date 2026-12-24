@@ -1,0 +1,100 @@
+"use client";
+import { useMemo, useState } from "react";
+import type { AdminKonto } from "@/lib/db/typen";
+
+type Limits = Record<string, Record<string, number>>;
+const ARTEN: [string, string][] = [["auswertung", "Korrekturen"], ["training", "Trainings"], ["rep", "Rep"], ["ocr_seiten", "OCR-Seiten"]];
+const PLAN_NAME: Record<string, string> = { free: "Free", plus: "Plus", examen: "Examen", campus: "Campus" };
+const datum = (d: string | null) => (d ? new Date(d).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "–");
+
+/** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
+const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
+
+export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute }: { konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
+  const [suche, setSuche] = useState("");
+  const [plan, setPlan] = useState("alle");
+  const [sortierung, setSortierung] = useState<"neu" | "nutzung">("neu");
+
+  const zahlend = konten.filter((k) => k.plan !== "free");
+  const summe = (art: string) => konten.reduce((n, k) => n + (k.nutzung[art] ?? 0), 0);
+  const gesamt = (k: AdminKonto) => ARTEN.reduce((n, [a]) => n + (k.nutzung[a] ?? 0), 0);
+
+  const liste = useMemo(() => {
+    const q = suche.trim().toLowerCase();
+    const l = konten.filter((k) => (plan === "alle" || wirksam(k) === plan) && (!q || k.email.toLowerCase().includes(q)));
+    return sortierung === "nutzung" ? [...l].sort((a, b) => gesamt(b) - gesamt(a)) : l;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [konten, suche, plan, sortierung]);
+
+  async function abmelden() {
+    await fetch("/api/admin/anmelden", { method: "DELETE" });
+    location.reload();
+  }
+
+  return (
+    <div className="admin">
+      <header className="seitenkopf admin-kopf">
+        <div>
+          <div className="eyebrow">Betreiber · {monat}</div>
+          <h1>Übersicht</h1>
+        </div>
+        <button className="sekundaer" onClick={abmelden}>Admin abmelden</button>
+      </header>
+
+      <div className="admin-zahlen">
+        <div><strong>{konten.length}</strong><span>Konten</span></div>
+        <div><strong>{zahlend.length}</strong><span>mit Abo ({zahlend.filter((k) => k.plan === "plus").length} Plus · {zahlend.filter((k) => k.plan === "examen").length} Examen)</span></div>
+        <div><strong>{summe("auswertung")}</strong><span>Korrekturen im Monat</span></div>
+        <div><strong>{summe("training") + summe("rep")}</strong><span>Trainings + Rep im Monat</span></div>
+        <div><strong>{besucheHeute ? besucheHeute.besucher : "–"}</strong><span>Besucher heute{besucheHeute ? ` (${besucheHeute.aufrufe} Aufrufe)` : ""}</span></div>
+        <div><strong>{anonym}</strong><span>anonyme Sitzungen</span></div>
+      </div>
+
+      <div className="admin-filter">
+        <input className="suchfeld" type="search" placeholder="E-Mail suchen …" value={suche} onChange={(e) => setSuche(e.target.value)} aria-label="E-Mail suchen" />
+        <select value={plan} onChange={(e) => setPlan(e.target.value)} aria-label="Plan filtern">
+          <option value="alle">Alle Pläne</option>
+          {Object.entries(PLAN_NAME).map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+        </select>
+        <select value={sortierung} onChange={(e) => setSortierung(e.target.value as "neu" | "nutzung")} aria-label="Sortierung">
+          <option value="neu">Neueste zuerst</option>
+          <option value="nutzung">Höchste Nutzung zuerst</option>
+        </select>
+        <span className="admin-anzahl">{liste.length} von {konten.length}</span>
+      </div>
+
+      <div className="admin-tabelle-rahmen">
+        <table className="admin-tabelle">
+          <thead>
+            <tr>
+              <th>Konto</th><th>Plan</th><th>Abo bis</th>
+              {ARTEN.map(([a, n]) => <th key={a} className="zahl">{n}</th>)}
+              <th>Seit</th><th>Stripe</th>
+            </tr>
+          </thead>
+          <tbody>
+            {liste.map((k) => {
+              const p = wirksam(k);
+              return (
+                <tr key={k.userId}>
+                  <td className="admin-mail" title={k.userId}>{k.email}</td>
+                  <td><span className={`admin-plan p-${p}`}>{PLAN_NAME[p] ?? p}</span></td>
+                  <td>{datum(k.periodeEnde)}</td>
+                  {ARTEN.map(([a]) => {
+                    const n = k.nutzung[a] ?? 0;
+                    const max = limits[p]?.[a] ?? 0;
+                    return <td key={a} className={`zahl${max > 0 && n >= max ? " voll" : ""}`}>{n}<small> / {max}</small></td>;
+                  })}
+                  <td>{datum(k.erstelltAm)}</td>
+                  <td>{k.stripeCustomerId ? <a className="textlink" href={`https://dashboard.stripe.com/customers/${encodeURIComponent(k.stripeCustomerId)}`} target="_blank" rel="noreferrer noopener">öffnen</a> : "–"}</td>
+                </tr>
+              );
+            })}
+            {!liste.length && <tr><td colSpan={9} className="admin-leer">Keine Konten gefunden.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <p className="artikel-hinweis">Verbrauch bezieht sich auf den laufenden Monat ({monat}). Rot markiert: Kontingent ausgeschöpft. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
+    </div>
+  );
+}
