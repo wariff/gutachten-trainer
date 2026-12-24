@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=48000;D=23.0;N=int(SR*D);rg=np.random.default_rng(7);L=np.zeros((N,2));H=np.zeros((N,2))
+SR=48000;D=25.5;N=int(SR*D);rg=np.random.default_rng(7);L=np.zeros((N,2));H=np.zeros((N,2))
 t_=lambda d:np.arange(int(d*SR))/SR
 def flt(x,lo,hi):
   X=np.fft.rfft(x);f=np.fft.rfftfreq(len(x),1/SR);g=1/(1+(lo/np.maximum(f,1))**4)/(1+(f/hi)**4);return np.fft.irfft(X*g,len(x))
@@ -32,29 +32,29 @@ put(1.2,pop(170),.5,0,.4);put(1.2,kick(),.28,0,.3);put(1.55,whoosh(.5),.10,-.3,.
 for i,a in enumerate([2,2.25,2.5,2.7,2.87,3.02]):put(a+.04,tick(1500+i*130),.13+.02*i,(-1)**i*.35,.6);put(a+.04,kick(),.12+.035*i,0,.3)
 put(3.32,pluck(50,2.2,1.7),.13,0,.9);put(3.32,pluck(57,2.2,1.7),.07,.2,.9)
 x=rausch(.62,500,5200,lambda t:(t/.62)**2.6);put(3.84,x,.15,0,.3)      # Anlauf, kurz Stille, Treffer
-# --- Musik ab 4.5: 120 BPM, D-Dur
-A=4.5;C=[(47,[59,62,66,69]),(43,[59,62,66,67]),(50,[57,62,66,69]),(45,[57,61,64,69])]
-pump=np.ones(N)
-def K(a,g=.62):
-  put(a,kick(),g);i=int(a*SR);n=int(.3*SR);e=1-.5*np.exp(-np.arange(n)/SR*11);m=min(n,N-i);pump[i:i+m]=np.minimum(pump[i:i+m],e[:m])
-mus=np.zeros((N,2));Ls=L.copy();Hs=H.copy();L[:]=0;H[:]=0
-for b in range(8):
-  a=A+b*2;ba,ch=C[b%4];ruhig=b in(2,)
-  for m in ch:put(a,pad(m,2.35),.034,(m%3-1)*.5,.6)
-  for q,d in[(0,.7),(.75,.22),(1.25,.5)]:put(a+q,bass(ba-12 if ba>45 else ba,d),.17)
-  pat=[0,2,1,3,2,1,3,2]
-  for i,p in enumerate(pat):
-    if ruhig and i%2:continue
-    put(a+i*.25,pluck(ch[p]+12,.9,6),.05*(1 if i%2==0 else .7),(-1)**i*.45,.55)
-Mu=L.copy();Mh=H.copy();L[:]=Ls;H[:]=Hs
-for b in range(8):
-  a=A+b*2
-  for i in range(4):
-    if not(b==7 and i>1):K(a+i*.5,.42 if b in(2,) else .56)
-    put(a+i*.5+.25,hat(),.10,.25)
-  if b not in(2,):
-    for q in(.5,1.5):put(a+q,snap(),.10,-.1,.35)
-L+=Mu*pump[:,None];H+=Mh*pump[:,None]
+# --- Treibender Beat ohne Melodie
+def satt(x,g):return np.tanh(x*g)/np.tanh(g)
+def tritt():
+  t=t_(.3);return satt(np.sin(2*np.pi*(47*t+(210-47)/45*(1-np.exp(-45*t))))*np.exp(-t*8.5)+.25*rg.normal(size=len(t))*np.exp(-t*500),2.6)
+def wumm(m,d):
+  t=t_(d);f=hz(m);x=sum(np.sin(2*np.pi*f*n*(1+q)*t)/n for n in(1,2,3,4,5) for q in(-.004,.004));return satt(x*.6,2.2)*np.minimum(1,t/.004)*np.minimum(1,(d-t)/.03)
+def klatsch():
+  x=rausch(.22,900,7500,lambda t:np.exp(-t*24));t=t_(.22);return x*(1+1.2*np.exp(-((t-.011)/.004)**2)+1.2*np.exp(-((t-.023)/.004)**2))
+GR=33
+def beat(A,B,bpm):
+  "Treibender Beat ohne Melodie: Kick, Bass auf den Zwischenschlägen, Klatscher, Hi-Hats"
+  b=60/bpm;i=0
+  while A+i*b<B-.05:
+    a=A+i*b;T=i//8%4;m=GR+(0,0,3,-2)[T];voll=i%16<15
+    if voll:put(a,tritt(),.62)
+    if i%2:put(a,klatsch(),.20,0,.25)
+    for q,g in((.25,.6),(.5,1),(.75,.8)):
+      if a+q*b<B-.02:put(a+q*b,wumm(m+(12 if i%4==3 and q==.75 else 0),b*.22),.15*g)
+    for q,g in((0,.35),(.25,.5),(.5,1),(.75,.6)):
+      if a+q*b<B:put(a+q*b,hat(),.13*g,.3*(-1)**i)
+    i+=1
+def einschlag(a,g=1):put(a,tritt(),.8*g,0,.5);put(a,rausch(.8,1800,12000,lambda t:np.exp(-t*7)),.10*g,0,.5);t=t_(.9);put(a,np.sin(2*np.pi*(38*t+30/5*(1-np.exp(-5*t))))*np.exp(-t*4),.45*g)
+einschlag(0);beat(0,3.3,132);einschlag(4.5);beat(4.5,20.3,132);einschlag(20.5);beat(20.5,25.2,132)
 # --- Klänge zum Bild
 put(4.5,kick(),.5,0,.5);put(4.5,rausch(1.3,2500,12000,lambda t:np.exp(-t*4.2)),.09,0,.7)
 put(6.3,whoosh(.5),.11,.3,.2,True)
@@ -69,13 +69,12 @@ for i in range(18):put(18.4+i*.028,tick(1300+i*70),.045,i/9-1,.25)
 for i,m in enumerate([69,74,78]):put(19.05+i*.07,pluck(m,1.3,4),.10,.2*(i-1),.6)
 put(20.42,rausch(.5,500,6000,lambda t:(t/.5)**2.4),.13,0,.3,True)
 put(20.5,kick(),.62,0,.5)
-for m in(38,50,57,62,66,69,74):put(20.5,pluck(m,2.5,1.5),.085,(m%5-2)*.2,.8);
-for m in(62,66,69):put(20.5,pad(m,2.5),.05,0,.6)
 for i,m in enumerate([81,86]):put(21.12+i*.14,pluck(m,1.7,3),.07,.3*(-1)**i,.9)
+for a in(21.6,23.25):einschlag(a,.6)
 # --- Raum
 n=int(1.7*SR);ir=np.stack([flt(rg.normal(size=n),250,6500)*np.exp(-np.arange(n)/SR*4.2) for _ in(0,1)],1);ir/=np.sqrt((ir**2).sum(0));F=2**21
 W=np.stack([np.fft.irfft(np.fft.rfft(H[:,c],F)*np.fft.rfft(ir[:,c],F),F)[:N] for c in(0,1)],1)
 Y=L+W*.55;Y[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];f=int(.35*SR);Y[-f:]*=np.linspace(1,0,f)[:,None]**1.5
 Y=np.tanh(Y/np.abs(Y).max()*1.7)/np.tanh(1.7)*.89
 w=wave.open('ton_roh.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((Y*32767).astype('<i2').tobytes())
-for i in range(23):print(i,round(20*np.log10(np.sqrt((Y[i*SR:(i+1)*SR]**2).mean())+1e-9),1),end=' | ')
+for i in range(25):print(i,round(20*np.log10(np.sqrt((Y[i*SR:(i+1)*SR]**2).mean())+1e-9),1),end=' | ')

@@ -1,0 +1,5 @@
+bau/
+fertig/
+f[0-9]*/
+p/
+__pycache__/

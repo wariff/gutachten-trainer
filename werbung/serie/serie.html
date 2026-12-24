@@ -1,0 +1,170 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Hand;src:url(caveat-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#fbfbfd;font-family:"Inter Display",Inter,sans-serif;color:#1e2130;font-feature-settings:"ss03","cv11"}
+#buehne,#welt{position:absolute;inset:0;transform-origin:0 0}#buehne{overflow:hidden}
+.e{position:absolute;transform-origin:0 50%}
+.bahn{position:absolute;left:-1200px;width:3600px}
+.w{display:inline-block;white-space:pre;position:relative}
+.g{font-weight:650;letter-spacing:-.042em;line-height:1.04}
+.t{font-weight:500;letter-spacing:-.022em}
+.hand{font-family:Hand;color:#23408f;line-height:142px;font-size:112px}
+.m{position:absolute;left:-.12em;right:-.12em;top:.1em;bottom:.04em;border-radius:.2em;z-index:-1;transform-origin:0 50%}
+svg{position:absolute;overflow:visible}
+</style><div id=buehne><div id=welt></div></div><script>
+const Q=new URLSearchParams(location.search),N=+Q.get('n');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),k=(x,a,b)=>cl((x-a)/(b-a)),out=x=>1-(1-x)**4,ein=x=>x**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+const fd=(t,w=14,z=1)=>{if(t<=0)return 0;const x=w*t;if(z>=1)return 1-Math.exp(-x)*(1+x);const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*x)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))};
+class Sp{constructor(v){this.v=this.c=v;this.e=[]}to(t,v,w=8,z=1){this.e.push([t,v-this.c,w,z]);this.c=v;return this}at(t){let v=this.v;for(const[a,d,w,z]of this.e)v+=d*fd(t-a,w,z);return v}}
+const I='#1e2130',A='#4f46e5',R='#d8402f',G='#1c6b48',S='#666b80',L='#e4e4ee';
+const W=document.getElementById('welt'),B=[];           // B: Zeichner, je Bild aufgerufen
+const el=(html,x,y,st='',c='',p=W)=>{const e=document.createElement('div');e.className='e '+c;e.innerHTML=html;e.style.cssText=`left:${x}px;top:${y}px;${st}`;p.append(e);return e};
+const an=f=>(B.push(f),f);
+// ein- und ausblenden mit Feder
+const auf=(e,a,b=1e9,o={})=>an(t=>{const{dy=70,s=0,w=17,z=1,ex=.2,ey=-40}=o;if(t<a||t>=b){e.style.visibility='hidden';return}const p=fd(t-a,w,z),q=ein(k(t,b-ex,b));e.style.visibility='visible';e.style.opacity=cl((t-a)/.09)*(1-q);const u=(1-cl(p))*9+q*9;e.style.filter=u>.2?`blur(${u}px)`:'none';e.style.transform=`translateY(${(1-p)*dy+q*ey}px) scale(${1-(1-p)*s})`});
+// Satz: *Wort* wird markiert. Wörter erscheinen zwischen a und b, im Takt der Stimme
+const satz=(s,x,y,w,a,b,st='',c='t',mf='#d9d7fb',ma=null)=>{const e=el('',x,y,`width:${w}px;isolation:isolate;${st}`,c),ws=[];let ges=s.replace(/\*/g,'').length,pos=0,m=0;
+ s.split(' ').forEach(o=>{const mk=/^\*|\*$/.test(o)||m;if(/^\*/.test(o))m=1;const r=o.replace(/\*/g,'');if(/\*[.,?!]?$/.test(o)&&(o.length>1))m=0;const d=document.createElement('span');d.className='w';d.textContent=r;if(mk){d.style.zIndex=1;const h=document.createElement('i');h.className='m';h.style.background=mf;d.append(h);d.mk=h}e.append(d,' ');d.t0=a+(b-a)*pos/ges;pos+=r.length+1;ws.push(d)});
+ an(t=>ws.forEach(d=>{const p=a===b?+(t>=a):fd(t-d.t0+.06,24);d.style.opacity=a===b?p:cl((t-d.t0+.06)/.08);d.style.transform=`translateY(${(1-p)*30}px)`;d.style.filter=p<.96?`blur(${(1-p)*7}px)`:'none';if(d.mk)d.mk.style.transform=`scaleX(${out(k(t,(ma??d.t0)+.12,(ma??d.t0)+.45))})`}));e.ws=ws;return e};
+const linie=(p,x,y,f,w,a,d=.35,z='',pa=W)=>{const e=el(`<svg width=10 height=10><path d="${p}" fill=none stroke="${f}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round /></svg>`,x,y,z,'',pa),q=e.querySelector('path'),l=q.getTotalLength();q.style.strokeDasharray=l+1;an(t=>{const u=out(k(t,a,a+d));q.style.strokeDashoffset=(l+1)*(1-u);q.style.opacity=u>0?1:0});return e};
+const HOOK='font-size:134px;width:850px';
+let z,c,D,cam,pz,tref=[0];
+const kamera=(...l)=>{cam=new Sp(0);l.forEach(([t,y,w])=>cam.to(t-.12,y,w||8.5))};
+// Randlinie mit Punkt, läuft durch alle Szenen
+const rand=(f,bis)=>{const e=el('',80,-1200,`width:5px;height:12000px;background:${f}`);an(t=>e.style.opacity=1-k(t,bis-.3,bis));return e};
+// Uhr: Ring läuft drei Schritte ab
+const uhr=(a,b,x,y,f=A)=>{const r=92,u=2*Math.PI*r,e=el(`<svg width=240 height=240 viewBox="0 0 240 240"><circle cx=120 cy=120 r=${r} fill=none stroke="${f}" stroke-opacity=.16 stroke-width=16 /><circle id=ur cx=120 cy=120 r=${r} fill=none stroke="${f}" stroke-width=16 stroke-linecap=round transform="rotate(-90 120 120)" stroke-dasharray=${u} /></svg><b style="position:absolute;width:240px;text-align:center;top:64px;font-size:96px;line-height:112px;color:${f};font-weight:650;font-variant-numeric:tabular-nums"></b>`,x,y,'width:240px;height:240px;transform-origin:50% 50%');const q=e.querySelector('#ur'),n=e.querySelector('b');
+ auf(e,a,b+.02,{ex:.1});const s=(b-a-.15)/3;an(t=>{const v=k(t,a+.1,b);q.style.strokeDashoffset=u*v;const i=Math.min(2,Math.floor(cl((t-a-.1)/s,0,2.99)));n.textContent=3-i;n.style.transform=`scale(${1+.28*Math.exp(-((t-a-.1)-i*s)*9)})`})};
+// Kleines Ende: nur Logo und Name, keine Werbung
+const ende=(y)=>{const t0=c.cta[0],cx=540,cy=y+700,f=el('',0,0,`background:${A}`),K=el('<svg viewBox="0 0 64 64" width=300 height=300><path d="M42.6 20.4A16 16 0 1 0 47 32" fill=none stroke="#fff" stroke-width=5 stroke-linecap=round /><path d="M39 34V54" stroke="#4f46e5" stroke-width=10 /><path d="M30 32H48.5M39 32V52" fill=none stroke="#cfcdfa" stroke-width=5 stroke-linecap=round stroke-linejoin=round /></svg>',cx-150,y+500,'z-index:50;width:300px;height:300px'),[l1,lb,l2]=K.querySelectorAll('path');for(const l of[l1,l2]){l._l=l.getTotalLength()+1;l.style.strokeDasharray=l._l}
+ tref.push(t0);an(t=>{const p=fd(t-t0,11),g=p*3600;f.style.cssText=`position:absolute;left:${cx-g/2}px;top:${cy-g/2}px;width:${g}px;height:${g}px;border-radius:${50-40*p}%;background:${A};z-index:50;visibility:${t>t0?'visible':'hidden'}`;K.style.visibility=t>t0+.05?'visible':'hidden';const u=io(k(t,t0+.05,t0+.42)),v=out(k(t,t0+.25,t0+.55));l1.style.strokeDashoffset=l1._l*(1-u);l2.style.strokeDashoffset=l2._l*(1-v);l2.style.opacity=v>0?1:0;lb.style.opacity=k(t,t0+.23,t0+.28)});
+ auf(el('Gutachten<span style="color:#cac8f7">trainer</span>',0,y+800,'z-index:51;width:1080px;text-align:center;white-space:nowrap;font-size:92px;color:#fff','g'),t0+.28)};
+// Abgewandelter Fall: Frage bleibt offen, Antwort in die Kommentare
+const DR={1:{t:'B schubst A vom *Rad.* A bricht sich den *Arm.*',f:'Wie lautet dein Obersatz?',g:70},2:{t:'B hat *bezahlt.* Das Auto steht noch beim *Händler.*',f:'Wem gehört es jetzt?',g:84},3:{t:'Der Detektiv hat *nichts* *gesehen.*',u:'T stellt das Parfüm zurück.',f:'Wie ist es jetzt?',g:98},4:{t:'Dieselbe Jacke für 50 € im *Onlineshop.*',u:'Du klickst auf „Kaufen“.',f:'Wie ist es jetzt?',g:98},5:{t:'T reißt O das Handy weg und wirft es direkt in den *Fluss.*',f:'Ist das eine Wegnahme?',g:78},6:{t:'Fahranfänger A übersieht ein *Stoppschild.*',u:'„Ich bin doch noch ungeübt!“',f:'Fahrlässig oder nicht?',g:80}};
+const flasche='<svg width=90 height=130 viewBox="0 0 90 130"><rect x=8 y=44 width=74 height=82 rx=14 fill="#f2a7b8"/><rect x=8 y=84 width=74 height=42 rx=14 fill="#e0708c"/><rect x=30 y=22 width=30 height=24 fill="#c9cad2"/><rect x=24 y=0 width=42 height=26 rx=6 fill="#1e2130"/></svg>';
+const auto=`<svg width=760 height=330 viewBox="0 0 760 330"><path d="M40 210Q40 150 110 138L220 118L300 40Q320 20 360 20H500Q540 20 565 50L620 122Q720 130 725 210V240Q725 262 700 262H60Q40 262 40 240Z" fill="${A}"/><path d="M262 118L322 58Q334 48 352 48H402V118ZM428 48H496Q520 48 534 66L572 118H428Z" fill="#dcdafb"/><circle cx=190 cy=258 r=62 fill="${I}"/><circle cx=190 cy=258 r=26 fill="#cfd0da"/><circle cx=590 cy=258 r=62 fill="${I}"/><circle cx=590 cy=258 r=26 fill="#cfd0da"/><rect x=690 y=168 width=36 height=26 rx=10 fill="#ffd86b"/></svg>`;
+const dreh=y=>{const d=DR[N],du=N>4,F=du?'#fff':I,mf=du?A:'#d9d7fb',z1=c.z1[0],yi=y+(d.u?850:830);
+ const kopf=el(c.du1?'Jetzt du:':'Okay, aber jetzt:',150,y+215,`font-size:66px;font-weight:650;letter-spacing:-.03em;color:${du?'#a8a3ff':A};white-space:nowrap`);auf(kopf,(c.du1||c.z1)[0]-.05);
+ satz(d.t,150,y+310,820,z1+(c.du1?0:.5),c.z1[1]-.2,`font-size:${d.t.length>50?96:108}px;color:${F}`,'g',mf);
+ if(d.u)auf(el(d.u,150,y+760,`font-size:60px;font-weight:600;letter-spacing:-.025em;color:${du?'#cfd2e2':S};white-space:nowrap`),c.z2[0]);
+ const bild=(h,x,yy,st='')=>{const e=el(h,x,yi+yy,st);return e};
+ if(N==1){const e=bild(`<svg width=520 height=330 viewBox="0 0 520 330" fill=none stroke-linecap=round stroke-linejoin=round><g stroke="${I}" stroke-width=16><circle cx=110 cy=215 r=92 /><circle cx=405 cy=215 r=92 /></g><path d="M110 215L185 85H345L240 215ZM185 85L240 215M345 85L405 215" stroke="${A}" stroke-width=16 /><path d="M160 60H212M345 85L332 36H380" stroke="${I}" stroke-width=16 /></svg>`,150,0);auf(e,z1+.1);const kn=c.z1[0]+.75;tref.push(kn);e.style.transformOrigin='405px 307px';an(t=>{const p=fd(t-kn,9,.5);e.style.rotate=p*34+'deg';e.style.translate=`${p*90}px ${-p*10}px`});const st=bild(`<svg width=200 height=200 viewBox="-100 -100 200 200"><path d="M0 -95L22 -38L78 -62L46 -10L95 22L36 28L30 88L-6 42L-58 76L-40 18L-95 -4L-38 -22L-52 -78L-12 -40Z" fill="#ffd86b" stroke="${I}" stroke-width=8 stroke-linejoin=round /></svg>`,760,40,'width:200px;height:200px');auf(st,kn,1e9,{s:.7,z:.45})}
+ if(N==2){const e=bild(auto.replace('width=760 height=330','width=600 height=260'),150,70);auf(e,z1+.2);const h=bild('Händler',620,-20,`background:${I};color:#fff;font-size:50px;font-weight:650;letter-spacing:-.025em;padding:16px 34px;border-radius:20px`);auf(h,z1+1.6,1e9,{s:.3,z:.6})}
+ if(N==3){const r=bild('',150,250,`width:800px;height:18px;border-radius:9px;background:${I}`);auf(r,z1+.3);[0,1,2,4].forEach(i=>{const e=bild(flasche,190+i*155,120);auf(e,z1+.35+i*.06)});const e=bild(flasche,0,0);an(t=>{const p=io(k(t,c.z2[0]+.1,c.z2[0]+1));e.style.visibility=t>c.z2[0]?'visible':'hidden';e.style.transform=`translate(${1150+(655-1150)*p}px,${120-Math.sin(p*Math.PI)*110}px) rotate(${(1-p)*20}deg)`})}
+ if(N==4){const e=bild(`<div style="position:absolute;inset:0;border-radius:44px;background:#fff;box-shadow:0 0 0 10px ${I}"></div>`+jacke('#2f6f8f',40,24,.6)+`<div class=g style="position:absolute;left:330px;top:34px;font-size:96px;white-space:nowrap">50 €</div>`,155,10,'width:640px;height:320px');auf(e,z1+.6);const b=bild('Kaufen',485,170,`background:${A};color:#fff;width:270px;text-align:center;font-size:56px;font-weight:650;letter-spacing:-.025em;padding:20px 0 24px;border-radius:28px;transform-origin:50% 50%`);auf(b,z1+.7);an(t=>{const q=Math.exp(-(((t-c.z2[0]-.75)/.09)**2));b.style.scale=1-.12*q;b.style.background=t>c.z2[0]+.75?G:A})}
+ if(N==5){const ha=bild(`<svg width=110 height=190><rect x=5 y=5 width=100 height=180 rx=22 fill="#fff"/><rect x=16 y=20 width=78 height=140 rx=10 fill="${A}"/></svg>`,0,0,'width:110px;height:190px;transform-origin:50% 50%');const s=c.z1[0]+1.5;an(t=>{const p=k(t,s,s+1.1);ha.style.visibility=t>s&&p<1?'visible':'hidden';ha.style.transform=`translate(${180+430*p}px,${60-Math.sin(p*2.3)*170+p*p*330}px) rotate(${p*300}deg)`});const wa=[0,1].map(i=>bild(`<svg width=1400 height=200><path d="M0 30${'q50 -44 100 0t100 0'.repeat(7)}V200H0Z" fill="${i?'#3f7fb0':'#2b5f8a'}"/></svg>`,-160,215+i*42,'width:1400px;height:200px'));an(t=>wa.forEach((e,i)=>{e.style.visibility=t>z1?'visible':'hidden';e.style.opacity=cl((t-z1)/.2);e.style.transform=`translateX(${Math.sin(t*1.6+i*2)*50-100}px)`;e.style.clipPath=`inset(-60px 0 ${40+i*42}px 0)`}))}
+ if(N==6){const e=bild('<svg width=330 height=330 viewBox="0 0 330 330"><path d="M97 5H233L325 97V233L233 325H97L5 233V97Z" fill="#c9302c" stroke="#fff" stroke-width=12 /><text x=165 y=200 text-anchor=middle font-size=104 font-weight=700 fill="#fff" letter-spacing=-2>STOP</text></svg>',330,25,'width:330px;height:330px;transform-origin:50% 100%');an(t=>{const p=fd(t-z1-.9,13,.45);e.style.visibility=t>z1+.9?'visible':'hidden';e.style.transform=`rotate(${(1-p)*-24}deg) scale(${.6+.4*p})`})}
+ const fr=el(d.f,150,y+1235,`font-size:${d.g}px;color:${F};white-space:nowrap`,'g');auf(fr,c.z3[0]-.04);
+ const kb=el(`<span style="position:absolute;left:44px;top:38px;width:76px;height:62px;border-radius:24px 24px 24px 6px;background:#fff"></span>${[0,1,2].map(i=>`<i style="position:absolute;left:${60+i*18}px;top:62px;width:11px;height:11px;border-radius:50%;background:${A}"></i>`).join('')}<span style="position:absolute;left:150px;top:0;line-height:136px;white-space:nowrap">Schreib’s in die Kommentare</span>`,150,y+1370,`width:800px;height:140px;border-radius:70px 70px 70px 20px;background:${A};color:#fff;font-size:50px;font-weight:650;letter-spacing:-.03em`);const pt=kb.querySelectorAll('i');tref.push(c.k[0]);an(t=>{const p=fd(t-c.k[0],16,.6);kb.style.visibility=t>c.k[0]-.02?'visible':'hidden';kb.style.transform=`scale(${.7+.3*p})`;pt.forEach((q,i)=>q.style.transform=`translateY(${-9*Math.max(0,Math.sin((t-c.k[0])*9-i*.8))}px)`)});
+ cam.to((c.du1||c.z1)[0]-.2,y,8.5);ende(y)};
+const haken=(x,y,a,s=1)=>{const e=el('<svg viewBox="0 0 24 24" width=100% height=100%><circle cx=12 cy=12 r=12 fill="#1c6b48"/><path d="M6.5 12.5L10.5 16.5L17.5 8.5" fill=none stroke="#fff" stroke-width=2.6 stroke-linecap=round stroke-linejoin=round /></svg>',x,y,`width:${84*s}px;height:${84*s}px;transform-origin:50% 50%`);an(t=>{e.style.visibility=t>a?'visible':'hidden';e.style.transform=`scale(${fd(t-a,18,.55)})`});return e};
+const karte=(h,x,y,w,st='')=>el(h,x,y,`width:${w}px;background:#fff;border-radius:36px;box-shadow:0 0 0 3px ${L},0 40px 70px -40px #1e213040;${st}`);
+
+/* ---------- Reihe 1: Findest du den Fehler? ---------- */
+const FE={1:{hook:['Dieser Satz','kostet dich','Punkte.'],z:['A hat sich wegen','Diebstahls strafbar','gemacht, weil er das','Fahrrad mitnahm.'],rot:[[0,'A hat sich'],[2,'weil']],n1:'Ergebnis zuerst',n2:'Das ist Urteilsstil.',
+ regel:'Im Gutachten kommt zuerst die *Frage.*',neu:'A *könnte* sich wegen Diebstahls (§ 242 I StGB) strafbar gemacht haben, *indem* er das Fahrrad mitnahm.'},
+2:{hook:['Du hast ein','Auto gekauft!'],hook2:['Gehört dir','trotzdem nicht!'],z:['B ist Eigentümer,','weil er das Auto','gekauft hat.'],rot:[[2,'gekauft']],n1:'Verpflichtet nur',n2:'Eigentum? Noch nicht.',
+ regel:'Eigentum braucht *Einigung* *und* *Übergabe.*',neu:'B könnte das Eigentum durch *Einigung* *und* *Übergabe* nach *§ 929 S. 1 BGB* erworben haben.'}};
+function fehler(){const f=FE[N],E=c.fehler[0],Y1=0,Z0=f.hook2?690:760;
+ const pa=el('',-1200,-1400,'width:3600px;height:4000px;background:url(papier.png)','');const li=el('',-1200,Z0-142*6+116,`width:3600px;height:4000px;background:repeating-linear-gradient(#8fa3bd66 0 3px,#0000 3px 142px)`);
+ const auz=c.regel[0]-.15;tref.push(auz,E);
+ const ro=el('',80,-1400,`width:5px;height:4000px;background:#cf5a50`);
+ // Hook steht ab dem ersten Bild
+ const h=el(f.hook.join('<br>'),150,250,`font-size:${f.hook2?122:146}px;white-space:nowrap`,'g');
+ const sz=c.satz[0],wa=f.hook2?sz:c.hook[0]+.05,we=f.hook2?c.satz[1]:sz-.12;if(f.hook2){const h2=el(f.hook2.join('<br>'),150,250+320,`font-size:112px;white-space:nowrap;color:${R}`,'g');auf(h2,c.hook2[0],c.ein[0]);
+  const au=el(auto,170,1000,'width:760px;height:330px');an(t=>{const q=ein(k(t,c.ein[0]-.35,c.ein[0]+.1));au.style.transform=`translate(${(1-fd(t+.25,5))*-700+q*1100}px,${Math.sin(t*9)*2}px)`;au.style.visibility=q<1?'visible':'hidden'});an(t=>{const q=ein(k(t,c.ein[0]-.2,c.ein[0]+.02));h.style.opacity=1-q;h.style.filter=q?`blur(${q*9}px)`:'none'});const kl=el('In der Klausur steht dann:',150,470,'font-size:58px;font-weight:550;color:#5a5648;letter-spacing:-.02em;white-space:nowrap');auf(kl,c.ein[0]);
+ }else an(t=>{h.style.transform=`scale(${1+.02*Math.sin(Math.min(t,1)*3.1)})`});
+ // Handschrift folgt der Stimme
+ const ges=f.z.join('').length;let q0=0;const zs=f.z.map((s,i)=>{const e=el(s,150,Z0+i*142,'white-space:nowrap;padding:0 12px','hand');const a=wa+(we-wa)*q0/ges,ha=sz+(c.satz[1]-sz)*q0/ges;q0+=s.length;const b=wa+(we-wa)*q0/ges,hb=sz+(c.satz[1]-sz)*q0/ges;e.a=a;e.b=b-.05;
+  if(!f.hook2){const m=el('',148,Z0+i*142+26,`height:100px;background:#ffd86b;border-radius:14px;mix-blend-mode:multiply`);an(t=>{const w=e.offsetWidth+4;m.style.width=w+'px';m.style.transform=`scaleX(${k(t,ha,hb)})`;m.style.opacity=.75*(1-k(t,E-.1,E+.15))})}an(t=>{e.style.clipPath=`inset(-40px ${(1-k(t,e.a,e.b))*100}% -40px 0)`});return e});
+ const st=el(`<svg width=10 height=10><g transform="rotate(${N==1?62:44})"><path d="M-4 -4Q0 3 4 -4L10 -40H-10Z" fill="#c9cad2"/><path d="M-10 -38L-34 -150H34L10 -38Z" fill="#a9abb5"/><rect x=-36 y=-420 width=72 height=272 rx=8 fill="#2a2d3d"/><rect x=-38 y=-440 width=76 height=26 fill="#d5d6dc"/><rect x=-37 y=-1500 width=74 height=1062 rx=30 fill="#1e2130"/><rect x=-20 y=-1480 width=12 height=1030 rx=6 fill="#5b6078"/></g></svg>`,0,0);
+ const rs=el('',0,0,'width:0;height:0');const br=zs.map(e=>0);an(t=>{if(!br[0])zs.forEach((e,i)=>br[i]=e.offsetWidth-12);let i=zs.findIndex(e=>t<e.b);if(i<0)i=zs.length-1;const e=zs[i],p=k(t,e.a,e.b),kom=1-fd(t-wa+(f.hook2?.45:.32),f.hook2?10:13),weg=ein(k(t,we+.05,we+.4));let x=162+br[i]*p,y=Z0+i*142+112;if(p>0&&p<1){x+=Math.sin(t*61)*4;y+=Math.sin(t*47)*16+Math.sin(t*83)*7-8}st.style.transform=`translate(${x+(kom+weg)*700}px,${y-(kom+weg)*900}px)`;st.style.visibility=weg<1&&t>wa-.5?'visible':'hidden'});
+ // Frage und Uhr
+ const yf=Z0+f.z.length*142+50;const fr=el('Findest du<br>den Fehler?',150,yf,'font-size:96px;white-space:nowrap','g');auf(fr,c.frage[0],E-.02,{ex:.1});uhr((c.du||c.frage)[1]+.06,E-.05,690,yf-16,R);
+ // Rotstift
+ const malen=()=>{f.rot.forEach(([i,w],j)=>{const e=zs[i],s=e.textContent,o=s.indexOf(w),r=document.createRange();r.setStart(e.firstChild,o);r.setEnd(e.firstChild,o+w.length);const save=W.style.transform;W.style.transform='none';const b=r.getBoundingClientRect();W.style.transform=save;const x=b.left,y=Z0+i*142+128,w2=b.width;linie(`M0 6Q${w2/2} -8 ${w2} 4M${w2-10} 22Q${w2/2} 12 8 24`,x,y,R,9,E+j*.35,.45,'',rs)})};window.nach=malen;
+ const n1=el(f.n1,150,yf,`font-size:104px;color:${R};white-space:nowrap`,'g');auf(n1,E+.25);const n2=el(f.n2,150,yf+130,'font-size:66px;white-space:nowrap;color:#1e2130','t');auf(n2,c.stil[0]);
+ // Rand öffnet sich
+ const ap=el('',-1200,-1400,'width:3600px;height:9000px;background:#fbfbfd');const bl=el('',80,-1400,'width:5px;height:9000px;background:#cac8f7');an(t=>{const p=fd(t-auz,10)*2600;ap.style.clipPath=`inset(0 ${Math.max(0,2317-p)}px 0 ${Math.max(0,1280-p)}px)`;ap.style.visibility=bl.style.visibility=t>auz?'visible':'hidden'});
+ satz(f.regel,150,330,820,c.regel[0],c.regel[1],'font-size:122px','g');
+ if(N==1){satz(f.neu,150,Y1+860,810,c.neu[0],c.neu[1],'font-size:68px;line-height:98px');haken(150,1400,c.neu[1]+.1,1.1);
+  const da=el('Erst danach prüfst du.',270,1412,'font-size:62px;font-weight:600;letter-spacing:-.025em;white-space:nowrap');auf(da,c.danach[0]);kamera([c.neu[0],170,6])}
+ else{satz(f.neu,150,Y1+900,810,c.para[0],c.para[1],'font-size:68px;line-height:98px');haken(150,1340,c.para[1]+.05,1.1);
+  const y=2100;const kz=(o,h,u,x,a)=>{const e=karte(`<div style="font-size:50px;font-weight:650;letter-spacing:-.025em">${h}</div><div style="font-size:42px;color:${S};margin-top:10px;letter-spacing:-.01em">${u}</div>`,150,y+o,800,'padding:44px 48px');auf(e,a,1e9,{s:.08,z:.8});const n=el(x,820,y+o+34,`font-size:110px;color:${A};line-height:110px`,'g');auf(n,a+.08)};
+  const ue=el('Zwei Geschäfte',150,y-190,'font-size:112px;white-space:nowrap','g');auf(ue,c.danach[0]-.1);
+  kz(0,'Kaufvertrag','§ 433 BGB: verpflichtet','1',c.danach[0]+.25);kz(235,'Übereignung','§ 929 BGB: überträgt','2',c.danach[0]+.85);
+  const tr=el('Trennungsprinzip',150,y+500,`font-size:100px;color:${A};white-space:nowrap`,'g');auf(tr,c.trenn[0]);kamera([c.danach[0],y-560])}
+ dreh(N==1?1650:2950)}
+
+/* ---------- Reihe 2: Mini-Fall ---------- */
+const jacke=(f,x,y,s,extra='')=>`<svg style="left:${x}px;top:${y}px" width=${400*s} height=${460*s} viewBox="0 0 400 460"><path d="M140 20L58 60L8 372Q6 384 18 386L62 392Q74 394 76 382L98 210V430Q98 440 108 440H292Q302 440 302 430V210L324 382Q326 394 338 392L382 386Q394 384 392 372L342 60L260 20Q200 66 140 20Z" fill="${f}"/><path d="M200 48V440" stroke="#ffffff66" stroke-width=5 /><path d="M140 20Q200 100 260 20L286 34Q200 150 114 34Z" fill="#00000030"/>${extra}</svg>`;
+function fall(){const T=N==3,F=T?{hook:'Diebstahl, *obwohl* T den Laden *nie* *verlassen* hat?',j:'Vollendet',n:'Versucht',ok:0}:{hook:'Muss dir der Laden die Jacke zum *falschen* *Preis* verkaufen?',j:'Ja',n:'Nein',ok:1};
+ const H=1500,V=c.antwort[0];tref.push(V);rand('#cac8f7',c.cta[0]);
+ satz(F.hook,150,240,820,0,0,'font-size:'+(T?116:112)+'px','g','#ffd9d2',.25);
+ const y0=T?830:830;
+ if(T){// Jacke, Parfüm wandert in die Tasche; Detektiv und Kasse
+  const g=el(jacke(A,0,0,1.25,'<rect x=212 y=286 width=78 height=92 rx=10 fill="#372fb5"/><path d="M212 300H290" stroke="#ffffff70" stroke-width=5 />'),330,y0,'width:500px;height:575px');
+  const fl=el('<svg width=90 height=130 viewBox="0 0 90 130"><rect x=8 y=44 width=74 height=82 rx=14 fill="#f2a7b8"/><rect x=8 y=84 width=74 height=42 rx=14 fill="#e0708c"/><rect x=30 y=22 width=30 height=24 fill="#c9cad2"/><rect x=24 y=0 width=42 height=26 rx=6 fill="#1e2130"/></svg>',0,0);
+  const ta=el('<svg width=98 height=104><path d="M0 0H98V92Q98 104 86 104H12Q0 104 0 92Z" fill="#372fb5"/><path d="M0 4H98" stroke="#ffffff70" stroke-width=6 /></svg>',595,y0+372);
+  an(t=>{const p=io(k(t,c.a[0]+.55,c.a[1]-.25)),x=890+(600-890)*p,y=y0+40+296*p-Math.sin(p*Math.PI)*170;fl.style.transform=`translate(${x}px,${y+-Math.abs(Math.sin(t*7.4))*46*(1-p)}px) rotate(${4+(1-p)*12}deg)`;});
+  const s1=el('Bezahlen will T nicht.',150,1430,'font-size:62px;font-weight:600;letter-spacing:-.025em;white-space:nowrap');auf(s1,c.b[0],c.c[0]+.1);
+  const de=el(`<div style="width:300px;height:120px;border-radius:60px;background:${I};color:#fff;font-size:54px;font-weight:600;letter-spacing:-.02em;text-align:center;line-height:116px">Detektiv</div>`,0,0);
+  an(t=>{const p=fd(t-c.c[0]-.35,13,.6);de.style.visibility=t>c.c[0]+.3?'visible':'hidden';de.style.transform=`translate(${1150-460*p}px,${y0+150}px)`;const w=Math.exp(-Math.max(0,t-c.c[0]-.5)*7)*(t>c.c[0]+.5);g.style.transform=ta.style.transform=`translateX(${-Math.sin((t-c.c[0])*40)*12*w}px)`});
+  const s2=el('Noch vor der Kasse erwischt.',150,1425,'font-size:62px;font-weight:600;letter-spacing:-.025em;white-space:nowrap');auf(s2,c.c[0]+.15);
+ }else{// Schaufenster mit Preisschild
+  el(`<div style="width:760px;height:660px;border-radius:36px;background:#ecebfb;box-shadow:inset 0 0 0 10px ${I}"></div><div style="position:absolute;left:-20px;top:-26px;width:800px;height:96px;border-radius:26px;background:repeating-linear-gradient(90deg,${A} 0 80px,#fff 80px 160px);box-shadow:0 0 0 6px ${I}"></div>`,170,y0+20);
+  el(jacke('#2f6f8f',0,0,.98),205,y0+165,'width:410px;height:470px');
+  const pr=el('',610,y0+230,'width:290px;height:150px;border-radius:26px;background:#fff;box-shadow:0 0 0 6px #1e2130;font-size:100px;text-align:center;line-height:146px;white-space:nowrap;transform-origin:20px 20px','g');const fs=el('statt 500 €',622,y0+410,`font-size:58px;font-weight:650;color:${R};letter-spacing:-.03em;white-space:nowrap`);
+  pr.textContent='50 €';an(t=>{const s=Math.exp(-Math.max(0,t-c.a2[0])*2.4)*(t>c.a2[0]);pr.style.transform=`rotate(${5+Math.sin(t*2.2)*1.5+Math.sin((t-c.a2[0])*13)*13*s}deg) scale(${1+.16*s})`});auf(fs,c.b[0]+.55);
+  const bu=el('„Die nehm ich!“',150,y0+640,`padding:30px 46px;border-radius:52px 52px 52px 12px;background:${A};color:#fff;font-size:68px;font-weight:600;letter-spacing:-.025em;white-space:nowrap`);an(t=>{const p=fd(t-c.c2[0],17,.6);bu.style.visibility=t>c.c2[0]?'visible':'hidden';bu.style.transform=`scale(${.6+.4*p})`})}
+ // Abstimmung
+ const fr=el(T?'Vollendet oder nur versucht?':'Kaufvertrag: ja oder nein?',150,H+300,'font-size:124px;width:820px','g');auf(fr,c.frage[0]-.1);
+ const ks=[F.j,F.n].map((s,i)=>{const a=i?c.frage2[0]:c.frage[0]+.3,ok=i==F.ok,e=karte(`<span style="position:absolute;left:48px;top:0;line-height:180px">${s}</span>`,150,H+650+i*215,800,'height:180px;font-size:80px;font-weight:650;letter-spacing:-.035em;transform-origin:50% 50%');an(t=>{const p=fd(t-a,16,.75),d=fd(t-V,14),u=t>V?1:0;e.style.visibility=t>a?'visible':'hidden';e.style.opacity=ok?1:1-.72*d;e.style.transform=`translateY(${(1-p)*90}px) scale(${1+(ok?.05*fd(t-V,16,.45):-.04*d)+(u?0:.012*Math.sin((t-a)*5+i*3))})`;e.style.background=ok&&u?G:'#fff';e.style.color=ok&&u?'#fff':I});return e});
+ uhr(c.du[1]+.08,V-.04,700,H+1090);
+ // Erklärung
+ const X=2*H+0;
+ if(T){satz('In der *Tasche* hat T schon eigenen Gewahrsam.',150,X+270,820,c.x[0],c.x[1],'font-size:108px','g');
+  const e=el(jacke(A,0,0,1.05,'<rect x=212 y=286 width=78 height=92 rx=10 fill="#372fb5"/>'),150,X+800,'width:420px;height:483px');auf(e,c.x[0]+.1);
+  const ri=linie('M95 0A95 95 0 1 1 94 0M190 95H290',317,X+1055,R,10,c.x2[0]-.1,.6);const en=el('Gewahrsams-<br>enklave',625,X+1085,`font-size:62px;line-height:68px;color:${R};white-space:nowrap`,'g');auf(en,c.x2[0]+.2);
+  const Z=X+H;satz('Der Detektiv schaut zu?',150,Z+290,820,c.y[0],c.y[1],'font-size:118px','g');const eg=el('Egal.',150,Z+570,`font-size:240px;color:${A};white-space:nowrap`,'g');auf(eg,c.y2[0],1e9,{s:.3,z:.6});satz('Diebstahl muss *nicht* *heimlich* sein.',150,Z+890,800,c.y3[0],c.y3[1],'font-size:84px;line-height:104px;font-weight:600');
+  kamera([c.frage[0],H],[c.x[0],X],[c.y[0],Z]);dreh(Z+H)}
+ else{satz('Das Preisschild ist *kein* *Angebot.*',150,X+270,820,c.x[0],c.x[1],'font-size:120px','g');satz('Der Laden lädt dich nur ein, *selbst* eins zu machen.',150,X+720,800,c.x2[0],c.x2[1],'font-size:84px;line-height:106px;font-weight:600');
+  const Z=X+H;const iv=satz('Invitatio ad offerendum',150,Z+280,840,c.y[0],c.y[0]+1.3,`font-size:128px;color:${A}`,'g');
+  const kk=(s,x,y,a,f)=>{const e=el(s,x,Z+y,`width:230px;height:130px;border-radius:32px;background:${f};color:#fff;font-size:54px;font-weight:650;letter-spacing:-.025em;text-align:center;line-height:126px`);auf(e,a,1e9,{s:.2,z:.7})};kk('Du',150,860,c.y2[0]-.15,A);kk('Laden',720,860,c.y2[0]-.05,I);
+  linie('M0 0H270M240 -28L270 0L240 28',415,Z+925,A,11,c.y2[0]+.15,.4);const an1=el('Angebot',430,Z+840,`font-size:52px;font-weight:650;color:${A};letter-spacing:-.025em`);auf(an1,c.y2[0]+.2);
+  linie('M0 0L70 70M70 0L0 70',800,Z+1040,R,16,c.y2[0]+.95,.3);const ab=el('Darf ablehnen.',150,Z+1150,'font-size:104px;white-space:nowrap','g');auf(ab,c.y2[0]+.8);
+  kamera([c.frage[0],H],[c.x[0],X],[c.y[0],Z]);dreh(Z+H)}}
+
+/* ---------- Reihe 3: Definition mit Lücke ---------- */
+function definition(){const M=N==5,O=M?{hook:'Welches Wort *fehlt* hier?',v:'Wegnahme ist der Bruch fremden und die Begründung neuen, nicht notwendigerweise',n:'Gewahrsams.',w:['alleinigen','dauerhaften','tätereigenen']}:{hook:'Ein *falsches* Wort und die Definition ist hin.',v:'Fahrlässig handelt, wer die im Verkehr',n:'Sorgfalt außer Acht lässt.',w:['übliche','mögliche','erforderliche']};
+ const V=c.antwort[0];tref.push(V);document.body.style.background=I;const bg=el('',-1200,-1400,`width:3600px;height:12000px;background:${I}`);rand('#4a4f6b',c.cta[0]);
+ satz(O.hook,150,230,850,0,0,'font-size:'+(M?122:118)+'px;color:#fff','g',A,.25);
+ const y=M?560:640,fs=M?72:80,lh=fs*(M?1.33:1.36);
+ const d=el('',150,y,`width:830px;color:#fff;font-size:${fs}px;line-height:${lh}px`,'t');const wo=[];const add=(s,a,b)=>{const l=s.length;let p=0;s.split(' ').forEach(w=>{const e=document.createElement('span');e.className='w';e.textContent=w;d.append(e,' ');e.t0=a+(b-a)*p/l;p+=w.length+1;wo.push(e)})};
+ add(O.v,c.d1[0],(c.d2||c.d1)[1]);const lu=document.createElement('span');lu.className='w';lu.style.cssText=`width:${M?430:500}px;height:${fs*1.24}px;vertical-align:middle;border-radius:22px;margin:0 4px`;lu.innerHTML='&nbsp;';d.append(lu,' ');add(O.n,c.d3[0],c.d3[1]);
+ // Text steht von Anfang an blass da, die Stimme macht ihn hell
+ an(t=>{wo.forEach(e=>{const p=out(k(t,e.t0-.05,e.t0+.15));e.style.opacity=.42+.58*p});const u=fd(t-V,15);const pu=.5+.5*Math.sin(t*6);lu.style.background=t>V?A:'#ffffff14';lu.style.boxShadow=t>V?`0 0 0 ${10*Math.exp(-(t-V)*5)}px #4f46e588`:`inset 0 0 0 5px rgba(168,163,255,${.55+.45*pu})`});
+ let P;window.nach=()=>{const s=W.style.transform;W.style.transform='none';const b=lu.getBoundingClientRect();W.style.transform=s;P=[b.left,b.top,b.width,b.height]};
+ const yw=M?1165:1105;O.w.forEach((s,i)=>{const e=el(s,0,0,`font-size:${fs}px;line-height:${fs*1.24}px;height:${fs*1.24}px;font-weight:600;letter-spacing:-.025em;white-space:nowrap;padding:0 26px;border-radius:22px;color:#fff;transform-origin:50% 50%`),a=c['w'+(i+1)][0],ok=i==2;const hx=150,hy=yw+i*(fs*1.24+18);
+  an(t=>{e.style.visibility=t>a?'visible':'hidden';if(!P)return;const p=fd(t-a,17,.7),mx=P[0]+(P[2]-e.offsetWidth)/2;let x=hx,yy=hy+(1-p)*120,r=0,o=cl((t-a)/.08);
+   if(ok){const q=fd(t-V+.12,15,.85);x+=(mx-hx)*q;yy+=(P[1]-hy)*q;e.style.background=t>V-.12?'#0000':'#343952'}else{// probiert die Lücke und prallt ab
+    const h=a+.18,q=Math.sin(Math.PI*k(t,h,h+.62));x+=(mx-hx)*q;yy+=(P[1]+10-hy)*q;const w=t>h+.31?Math.exp(-(t-h-.31)*8):0;r=Math.sin((t-h)*38)*7*w;e.style.background=t>h+.31?'#6b2b2b':'#343952';o*=1-.55*k(t,h+.5,h+.8);o*=1-fd(t-V,14)}
+   e.style.opacity=o;e.style.transform=`translate(${x}px,${yy}px) rotate(${r}deg) scale(${.7+.3*p})`})});
+ uhr(c.w3[1]+.05,V-.08,740,yw+60,'#a8a3ff');
+ const H=1500;
+ if(M){satz('Der Gewahrsam kann auch direkt an einen *Dritten* gehen.',150,H+260,820,c.x[0],c.x[1]-.5,'font-size:104px;color:#fff','g',A);
+  const kr=(s,x,yy,f,a)=>{const e=el(s,x,H+yy,`width:240px;height:240px;border-radius:50%;background:${f};color:#fff;font-size:52px;font-weight:650;letter-spacing:-.025em;text-align:center;line-height:236px;transform-origin:50% 50%`);auf(e,a,1e9,{s:.3,z:.7})};const xa=c.x[0]+.5;kr('Opfer',150,1000,'#474c61',xa);kr('Täter',430,760,'#343952',xa+.12);kr('Dritter',710,1000,A,xa+.24);
+  linie('M0 0Q155 150 310 0M268 8L310 0L304 44',395,H+1215,'#a8a3ff',10,xa+.5,.4);const ob=el('',0,0,`width:64px;height:64px;border-radius:18px;background:#ffd166;transform-origin:50% 50%`);an(t=>{const p=io(k(t,xa+.75,xa+1.6));ob.style.visibility=t>xa+.3?'visible':'hidden';ob.style.transform=`translate(${238+560*p}px,${H+1150+Math.sin(p*Math.PI)*120}px) rotate(${p*180}deg)`});
+  const Z=2*H;const b=(s,yy,a,f='#fff',g=126)=>{const e=el(s,150,Z+yy,`font-size:${g}px;color:${f};white-space:nowrap;line-height:1.02`,'g');auf(e,a,1e9,{s:.1})};b('Merk dir:',300,c.y[0],'#a8a3ff',76);b('Alter<br>Gewahrsam weg.',420,c.y1[0],'#fff',116);b('Neuer<br>Gewahrsam da.',710,c.y2[0],'#fff',116);b('Egal bei wem.',1010,c.y3[0],'#ffd166',124);
+  kamera([c.x[0],H],[c.y[0],Z]);dreh(Z+H)}
+ else{satz('Üblich ist nur, was *alle* machen.',150,H+270,820,c.x[0],c.x[1],'font-size:116px;color:#fff','g',A);
+  // Alle liegen unter der gesetzlichen Linie
+  const hs=[210,250,190,230,205];hs.forEach((h,i)=>{const e=el('',170+i*158,H+1230-h,`width:118px;height:${h}px;border-radius:24px 24px 10px 10px;background:#4a4f6b;transform-origin:50% 100%`);an(t=>{const p=fd(t-c.x[0]-.5-i*.09,15,.7);e.style.transform=`scaleY(${p})`})});
+  linie('M0 0H800',150,H+880,'#ffd166',12,c.x2[0]+.1,.5);const er=el('erforderlich',150,H+790,'font-size:60px;font-weight:650;color:#ffd166;letter-spacing:-.03em');auf(er,c.x2[0]+.2);const ub=el('üblich',150,H+1255,'font-size:60px;font-weight:650;color:#b9bdd0;letter-spacing:-.03em');auf(ub,c.x[0]+.8);
+  const Z=2*H;const gs=karte(`<div style="font-size:92px;color:${A};line-height:1" class=g>§ 276 II BGB</div><div style="font-size:66px;line-height:92px;margin-top:44px;letter-spacing:-.022em;font-weight:500;color:${I}">Fahrlässig handelt, wer die im Verkehr <b style="color:${A};font-weight:700">erforderliche</b> Sorgfalt außer Acht lässt.</div>`,130,Z+560,850,'padding:64px 56px');auf(gs,c.y1[0]-.1,1e9,{s:.1,z:.75,dy:160});const sg=el('Steht genau so<br>im Gesetz.',150,Z+290,'font-size:112px;color:#fff;white-space:nowrap','g');auf(sg,c.y[0]);
+  kamera([c.x[0],H],[c.y[0],Z]);dreh(Z+H)}}
+
+window.bereit=async()=>{z=await(await fetch(`bau/${N}.json`)).json();c=z.c;D=z.D;c.cta=[c.k[1]+.4,D];pz=new Sp(1);Object.entries(c).filter(([n])=>!/^(stopp|cta|k)$/.test(n)).forEach(([n,[t]],i)=>pz.to(t-.03,i%2?1.055:.985,26,.8));await document.fonts.load('112px Hand');await document.fonts.ready;await Promise.all([400,500,550,600,650,700].map(w=>document.fonts.load(w+' 60px "Inter Display"')));
+ N<3?fehler():N<5?fall():definition();if(N<3){const im=new Image;im.src='papier.png';await im.decode()}window.nach?.();if(c.stopp){const e=document.createElement('div');e.innerHTML={1:'Halt!',3:'Stopp!',4:'Falsches<br>Preis-<br>schild!',5:'Ein Wort<br>fehlt!',6:'Ein<br>falsches<br>Wort!'}[N];e.className='g';e.style.cssText=`position:absolute;inset:0;background:${R};color:#fff;text-align:center;letter-spacing:-.05em;line-height:1.02;padding-top:${N<4?580:N==5?560:430}px`;document.getElementById('buehne').append(e);const h=c.hook[0]-.03;tref.push(h);an(t=>{const q=ein(k(t,h-.02,h+.13));e.style.transform=`translateY(${-q*1950}px)`;e.style.fontSize=(N<4?320:N==5?230:220)*(1+.18*Math.exp(-t*14)+(N==6?.12*Math.exp(-Math.max(0,t-.75)*9)*(t>.75):0))+'px';e.style.visibility=q<1?'visible':'hidden'})}window.info={D,tref}};
+window.seek=t=>{let st=0;for(const h of tref)if(t>=h)st+=(h?.045:.16)*Math.exp(-(t-h)*(h?9:11));const y=cam.at(t),s=pz.at(Math.min(t,c.cta[0]))+st;W.style.transform=`translate(540px,${860+Math.sin(t*1.1)*3}px) scale(${s}) translate(-540px,${-800-y}px)`;for(const f of B)f(t)};
+</script>
