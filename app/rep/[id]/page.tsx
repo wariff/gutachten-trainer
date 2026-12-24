@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { fallZugriff } from "@/lib/campus";
 import { store } from "@/lib/db";
 import { oeffentlicheFaelle, type OeffentlicherFall } from "@/lib/faelle";
-import { aktuelleNutzerId } from "@/lib/sitzung";
+import { vorschau } from "@/lib/vorschau-faelle";
+import { aktuelleNutzerId, hatKonto } from "@/lib/sitzung";
 import { EXPERTEN, fachgebietVon } from "@/lib/agenten/experten";
+import FallGesperrt from "../../KontoSperre";
 import Rep from "./Rep";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function RepSeite({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  let fall: OeffentlicherFall | null = oeffentlicheFaelle().find((f) => f.id === id) ?? null;
+  const alle = oeffentlicheFaelle();
+  let fall: OeffentlicherFall | null = alle.find((f) => f.id === id) ?? null;
+  if (fall && !vorschau(alle).includes(fall) && !(await hatKonto())) return <FallGesperrt fall={fall} weiter={`/rep/${id}`} />;
   if (!fall) {
     const uid = await aktuelleNutzerId();
     const f = uid ? await store().fall(id) : null;

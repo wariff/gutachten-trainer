@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { SEITE_URL, seiteMeta } from "@/lib/seite";
 import { notFound } from "next/navigation";
 import { oeffentlicheFaelle, type OeffentlicherFall } from "@/lib/faelle";
+import { vorschau } from "@/lib/vorschau-faelle";
 import { fallZugriff } from "@/lib/campus";
 import { store } from "@/lib/db";
-import { aktuelleNutzerId } from "@/lib/sitzung";
+import { aktuelleNutzerId, hatKonto } from "@/lib/sitzung";
+import FallGesperrt from "../../KontoSperre";
 import JsonLd from "../../JsonLd";
 import Training from "./Training";
 
@@ -53,7 +55,11 @@ export default async function FallSeite({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const faelle = oeffentlicheFaelle();
+  const alle = oeffentlicheFaelle();
+  const gast = !(await hatKonto());
+  const faelle = gast ? vorschau(alle) : alle; // auch „vorher/nachher“ nur aus dem sichtbaren Teil
+  const gesperrt = gast ? alle.find((f) => f.id === id && !faelle.includes(f)) : null;
+  if (gesperrt) return <FallGesperrt fall={gesperrt} weiter={`/fall/${id}`} />;
   const i = faelle.findIndex((f) => f.id === id);
   if (i < 0 && id !== "eigen") {
     const kurs = await kursFall(id);

@@ -32,6 +32,12 @@ export async function aktuelleNutzerId(): Promise<string | null> {
   return token ? store().sitzungNutzer(hash(token)) : null;
 }
 
+/** Gehört die aktuelle Sitzung zu einem Konto? Anonyme Sitzungen zählen nicht. */
+export async function hatKonto(): Promise<boolean> {
+  const id = await aktuelleNutzerId();
+  return !!id && !!(await store().konto(id)).email;
+}
+
 /** Nutzer:in der aktuellen Sitzung; legt bei Bedarf eine anonyme Sitzung an (nur in Route-Handlern). */
 export async function nutzerId(): Promise<string> {
   const vorhanden = await aktuelleNutzerId();

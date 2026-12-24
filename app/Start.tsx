@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { FallKarte } from "@/lib/faelle";
+import { vorschau } from "@/lib/vorschau-faelle";
 import { gebiet, NIVEAU_LABEL, unterGebiet } from "@/lib/format";
 import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
 import { naechsteFaelle } from "@/lib/naechste-faelle";
@@ -54,10 +55,6 @@ export default function Start({ faelle }: { faelle: FallKarte[] }) {
 }
 
 function Gast({ faelle }: { faelle: FallKarte[] }) {
-  // Zwei Fälle je Rechtsgebiet als Kostprobe
-  const auswahl = [...new Set(faelle.map((f) => gebiet(f.rechtsgebiet)))].flatMap(
-    (g) => faelle.filter((f) => gebiet(f.rechtsgebiet) === g).slice(0, 2),
-  );
   return (
     <div className="nur-gast">
       <header className="seitenkopf">
@@ -106,12 +103,15 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
       <section className="block">
         <div className="kopf">
           <h2 className="label">Fälle aus allen drei Rechtsgebieten</h2>
-          <Link href="/faelle" className="textlink">
-            Alle {faelle.length} Fälle
+          <Link
+            href="/anmelden?modus=registrieren&weiter=%2Ffaelle"
+            className="textlink"
+          >
+            Alle {faelle.length} Fälle mit Konto
           </Link>
         </div>
         <ul className="fallliste">
-          {auswahl.map((f) => (
+          {vorschau(faelle).map((f) => (
             <FallZeile
               key={f.id}
               fall={f}

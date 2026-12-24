@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { fallKarten } from "@/lib/faelle";
+import { vorschau } from "@/lib/vorschau-faelle";
 import { KONTO_HINWEIS, SEITE_URL } from "@/lib/seite";
 import Shell from "./Shell";
 import GlasBrechung from "./GlasBrechung";
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Zaehler />
         <GlasLicht />
         <GlasBrechung />
-        <Shell faelle={fallKarten()}>{children}</Shell>
+        <Shell alleFaelle={fallKarten()} vorschauIds={vorschau(fallKarten()).map((f) => f.id)}>{children}</Shell>
       </body>
     </html>
   );
