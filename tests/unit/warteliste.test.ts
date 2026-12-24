@@ -15,7 +15,7 @@ import { GET as bestaetigen } from "@/app/auth/bestaetigen/route";
 import { anmeldungAbschliessen, linkSenden } from "@/lib/auth";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
-import { phaseAm, START } from "@/lib/start";
+import { phase, phaseAm, START } from "@/lib/start";
 
 const TAG = 864e5;
 let mails: { to: string[]; subject: string; text: string; html: string }[] = [];
@@ -46,6 +46,16 @@ describe("Phasen", () => {
     expect(phaseAm(Date.parse("2027-01-30T22:59:59Z"))).toBe("warteliste");
     expect(phaseAm(Date.parse("2027-01-30T23:00:00Z"))).toBe("frueh");
     expect(phaseAm(Date.parse("2027-01-31T23:00:00Z"))).toBe("offen");
+  });
+});
+
+describe("Schalter", () => {
+  it("bleibt ohne Mailversand offen, sonst käme niemand auf die Liste", () => {
+    expect(phase()).toBe("warteliste");
+    vi.stubEnv("RESEND_API_KEY", "");
+    expect(phase()).toBe("offen");
+    vi.stubEnv("WARTELISTE", "1");
+    expect(phase()).toBe("warteliste");
   });
 });
 
