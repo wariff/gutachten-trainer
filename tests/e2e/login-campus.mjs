@@ -150,12 +150,31 @@ await schritt("Abmelden und wieder anmelden → gleiches Konto", async () => {
   if (!k.campus.some((c) => c.orgId === org.id)) throw new Error(JSON.stringify(k));
 });
 
+await schritt("Anmelden und Registrieren sind getrennt: Anmelden legt kein Konto an", async () => {
+  const c = await b.newContext();
+  const s = await c.newPage();
+  await s.goto(`${BASE}/anmelden?weiter=%2Ffaelle`, { waitUntil: "networkidle" });
+  if ((await s.locator("h1").innerText()) !== "Anmelden") throw new Error("Überschrift Anmelden");
+  if (await s.getByRole("checkbox").count()) throw new Error("Newsletter gehört nur zur Registrierung");
+  await s.fill("input[type=email]", "unbekannt@example.org");
+  await s.click("button.primaer");
+  await s.waitForSelector("text=Noch kein Konto?");
+  if (await s.locator(".hinweis a").count()) throw new Error("Link für unbekanntes Konto");
+  await s.click("text=Jetzt registrieren");
+  if (new URL(s.url()).pathname !== "/registrieren" || !s.url().includes("weiter=%2Ffaelle")) throw new Error(s.url());
+  if ((await s.locator("h1").innerText()) !== "Konto erstellen") throw new Error("Überschrift Registrieren");
+  if ((await s.inputValue("input[type=email]")) !== "unbekannt@example.org") throw new Error("E-Mail ging verloren");
+  await s.goto(`${BASE}/anmelden?modus=registrieren&weiter=%2Ffaelle`);
+  if (!s.url().includes("/registrieren?weiter=%2Ffaelle")) throw new Error(`alte Adresse: ${s.url()}`);
+  await c.close();
+});
+
 await schritt("Newsletter: Haken beim Registrieren wirkt erst nach Bestätigung, Herkunft und Abmeldelink stimmen", async () => {
   // Eigene Browserkennung ohne „Headless“, sonst zählt der Besucherzähler nicht
   const c = await b.newContext({ userAgent: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) Safari/604.1 e2e" });
   const s = await c.newPage();
   await s.goto(`${BASE}/?utm_source=tiktok`, { waitUntil: "networkidle" });
-  await s.goto(`${BASE}/anmelden?modus=registrieren`, { waitUntil: "networkidle" });
+  await s.goto(`${BASE}/registrieren`, { waitUntil: "networkidle" });
   if (await s.getByRole("checkbox").isChecked()) throw new Error("Haken ist vorausgewählt");
   await s.fill("input[type=email]", "leserin@example.org");
   await s.getByRole("checkbox").check();

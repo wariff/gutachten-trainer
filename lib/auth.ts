@@ -21,19 +21,27 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const istEmail = (e: string) => EMAIL.test(e) && e.length <= 254;
 
 /** Nur relative Pfade als Rücksprungziel (keine offenen Weiterleitungen); nie zurück auf die Anmeldeseite selbst. */
-export const sichererPfad = (p: string | null | undefined) => (p && /^\/(?!\/)[\w\-/?=&%.]*$/.test(p) && !/^\/anmelden(?:[/?]|$)/.test(p) ? p : "/einstellungen");
+export const sichererPfad = (p: string | null | undefined) => (p && /^\/(?!\/)[\w\-/?=&%.]*$/.test(p) && !/^\/(?:anmelden|registrieren)(?:[/?]|$)/.test(p) ? p : "/einstellungen");
 
 const anon = () => createClient(env.supabaseUrl()!, env.supabaseAnon()!, { auth: { persistSession: false, autoRefreshToken: false } });
 
-export async function linkSenden(email: string, basisUrl: string, weiter: string): Promise<{ devLink?: string }> {
+/**
+ * `nurBestehend` (Anmelden): legt kein neues Konto an. Ohne Konto geht keine Mail raus, die Antwort bleibt aber gleich,
+ * damit niemand ausprobieren kann, wer ein Konto hat.
+ */
+export async function linkSenden(email: string, basisUrl: string, weiter: string, nurBestehend = false): Promise<{ devLink?: string }> {
   const m = authModus();
   const ziel = `${basisUrl}/auth/bestaetigen?weiter=${encodeURIComponent(sichererPfad(weiter))}`;
   if (m === "supabase") {
-    const { error } = await anon().auth.signInWithOtp({ email, options: { emailRedirectTo: ziel, shouldCreateUser: true } });
-    if (error) throw new Error(error.message);
+    const { error } = await anon().auth.signInWithOtp({ email, options: { emailRedirectTo: ziel, shouldCreateUser: !nurBestehend } });
+    if (error && !(nurBestehend && error.code === "otp_disabled")) {
+      if (/rate|security purposes/i.test(error.message)) throw new AuthFehler("Bitte warte eine Minute, bevor du die nächste Mail anforderst.", 429);
+      throw new Error(error.message);
+    }
     return {};
   }
   if (m === "dev") {
+    if (nurBestehend && !(await store().kontoPerEmail(email))) return {};
     const token = versiegle({ email: email.toLowerCase(), ablauf: Date.now() + 15 * 60_000 });
     const link = `${ziel}&dev=${encodeURIComponent(token)}`;
     console.info(`[Login-Link für ${email}] ${link}`);

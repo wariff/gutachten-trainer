@@ -74,7 +74,7 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
         </p>
         <div className="konto-cta abstand-oben">
           <Link
-            href="/anmelden?modus=registrieren"
+            href="/registrieren"
             className="primaer gross pulsieren"
           >
             Kostenlos Konto erstellen
@@ -107,7 +107,7 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
         <div className="kopf">
           <h2 className="label">Fälle aus allen drei Rechtsgebieten</h2>
           <Link
-            href="/anmelden?modus=registrieren&weiter=%2Ffaelle"
+            href="/registrieren?weiter=%2Ffaelle"
             className="textlink"
           >
             Alle {faelle.length} Fälle mit Konto
@@ -165,7 +165,7 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
           </div>
         </dl>
         <Link
-          href="/anmelden?modus=registrieren"
+          href="/registrieren"
           className="primaer nach-liste"
         >
           Kostenlos Konto erstellen

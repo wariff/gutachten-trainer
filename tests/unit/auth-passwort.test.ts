@@ -2,12 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const calls: { fn: string; args: unknown }[] = [];
 let anmeldeFehler: { code?: string; status?: number; message: string } | null = null;
+let otpFehler: { code?: string; message: string } | null = null;
 let signUpIdentities: unknown[] = [{ id: "x" }];
 
 vi.mock("@supabase/supabase-js", () => ({
   createClient: vi.fn((_url: string, _key: string, opt: { auth: { storage?: { setItem: (k: string, v: string) => void; getItem: (k: string) => string | null } } }) => ({
     auth: {
       signUp: async (a: unknown) => (calls.push({ fn: "signUp", args: a }), { data: { user: { id: "u1", identities: signUpIdentities } }, error: null }),
+      signInWithOtp: async (a: unknown) => (calls.push({ fn: "otp", args: a }), { error: otpFehler }),
       signInWithPassword: async (a: unknown) => (calls.push({ fn: "signIn", args: a }), anmeldeFehler ? { data: {}, error: anmeldeFehler } : { data: { user: { id: "auth-1", email: "A@Example.org" } }, error: null }),
       resetPasswordForEmail: async (e: string, o: unknown) => (calls.push({ fn: "reset", args: [e, o] }), { error: null }),
       admin: { updateUserById: async (id: string, a: unknown) => (calls.push({ fn: "update", args: [id, a] }), { error: null }) },
@@ -24,11 +26,12 @@ vi.mock("@supabase/supabase-js", () => ({
   })),
 }));
 
-import { googleAbschliessen, googleStart, passwortAnmelden, passwortFehler, passwortSetzen, registrieren, sichererPfad } from "@/lib/auth";
+import { googleAbschliessen, googleStart, linkSenden, passwortAnmelden, passwortFehler, passwortSetzen, registrieren, sichererPfad } from "@/lib/auth";
 
 beforeEach(() => {
   calls.length = 0;
   anmeldeFehler = null;
+  otpFehler = null;
   signUpIdentities = [{ id: "x" }];
   process.env.SUPABASE_URL = "https://abc.supabase.co";
   process.env.SUPABASE_ANON_KEY = "anon";
@@ -91,4 +94,23 @@ describe("Google (PKCE)", () => {
     expect(await googleAbschliessen("code-1", "falsch")).toBeNull();
     expect(await googleAbschliessen("code-1", "")).toBeNull();
   });
+});
+
+describe("Anmeldelink: Anmelden legt kein Konto an, Registrieren schon", () => {
+  const anlegen = () => (calls.at(-1)!.args as { options: { shouldCreateUser: boolean } }).options.shouldCreateUser;
+  it("unterscheidet beide Fälle und verrät nicht, ob es das Konto gibt", async () => {
+    await linkSenden("a@example.org", "https://x.de", "/faelle");
+    expect(anlegen()).toBe(true);
+    otpFehler = { code: "otp_disabled", message: "Signups not allowed for otp" };
+    expect(await linkSenden("a@example.org", "https://x.de", "/faelle", true)).toEqual({});
+    expect(anlegen()).toBe(false);
+    await expect(linkSenden("a@example.org", "https://x.de", "/faelle")).rejects.toThrow();
+  });
+  it("meldet echte Versandfehler auch beim Anmelden", async () => {
+    otpFehler = { code: "unexpected_failure", message: "Error sending magic link email" };
+    await expect(linkSenden("a@example.org", "https://x.de", "/", true)).rejects.toThrow(/Error sending/);
+    otpFehler = { code: "over_email_send_rate_limit", message: "For security purposes, you can only request this after 40 seconds." };
+    await expect(linkSenden("a@example.org", "https://x.de", "/", true)).rejects.toMatchObject({ status: 429 });
+  });
+  it("führt nach dem Login nie auf die Registrierung zurück", () => expect(sichererPfad("/registrieren?weiter=%2F")).toBe("/einstellungen"));
 });
