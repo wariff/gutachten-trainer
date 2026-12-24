@@ -1,5 +1,5 @@
 ---
-titel: Minderjährige im Vertragsrecht: §§ 104 ff. BGB und Taschengeldparagraph
+titel: Minderjährige im Vertrag: §§ 104 ff. BGB und Taschengeldparagraph
 beschreibung: Geschäftsfähigkeit, lediglich rechtlicher Vorteil, schwebende Unwirksamkeit und § 110 BGB – so prüfst du Verträge mit Minderjährigen.
 datum: 2026-12-19
 rechtsgebiet: Zivilrecht
