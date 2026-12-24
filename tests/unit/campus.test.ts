@@ -5,7 +5,7 @@ import { speicherStore } from "@/lib/db/speicher";
 import {
   beitretenPerCode, campusTopfCent, campusUebersicht, CampusFehler, domainBeitritt, effektiverPlan, einladungErstellen, fallZugriff, kursFallAnlegen, kursStatistik, MIN_GRUPPE, organisationAnlegen,
 } from "@/lib/campus";
-import { mitDeckel, monat, verbrauche } from "@/lib/kontingent";
+import { mitDeckel, monat, verbrauche, zeitraumVon } from "@/lib/kontingent";
 import { kostenBuchen } from "@/lib/llm/budget";
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -120,7 +120,7 @@ describe("Kostentopf der Hochschule", () => {
     for (const n of [2, 3, 4]) { await konto(id(n), `s${n}@uni-test.de`); await domainBeitritt(id(n), `s${n}@uni-test.de`); }
     await vorgang(2); await vorgang(3); await vorgang(2);
     await expect(vorgang(4)).rejects.toThrow(/deiner Hochschule .+ aufgebraucht.+eigenen Abo sofort/);
-    expect((await store().nutzung(id(4), monat())).ki_kosten).toBeUndefined();
+    expect((await store().nutzung(id(4), (await zeitraumVon(id(4))).start)).ki_kosten).toBeUndefined();
     const u = (await campusUebersicht(LEHR))[0] as { topf: number };
     expect(u.topf).toBe(100);
     await store().aboSetzen(id(4), { plan: "plus" });

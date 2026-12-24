@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   if (!(await istAdmin())) return <AdminLogin />;
   const m = monat();
-  const { konten, anonym } = await store().adminKonten(m);
+  const { konten, anonym } = await store().adminKonten();
   const besuche = await uebersicht().then((u) => u.tage.find((t) => t.tag === tagIn()) ?? null).catch(() => null);
   const quellen = await herkunft().catch(() => null);
   const newsletter = await store().newsletterListe().then((l) => l.length).catch(() => null);

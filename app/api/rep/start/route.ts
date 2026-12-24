@@ -15,15 +15,16 @@ export async function POST(req: Request) {
   const niveau = ["grundlagen", "fortgeschritten", "examen"].includes(String(v.body.niveau)) ? (v.body.niveau as "examen") : null;
   if (!v.body.fallId || !niveau) return fehler("Fall und Niveau fehlen.");
   const userId = await nutzerId();
+  let buchung;
   try {
-    await verbrauche(userId, "rep");
+    buchung = await verbrauche(userId, "rep");
   } catch (e) {
     return fehlerAntwort(e);
   }
   try {
     return NextResponse.json(await mitDeckel(userId, () => repStarten({ userId, caseId: v.body.fallId!, niveau, schluessel: v.schluessel })));
   } catch (e) {
-    await erstatte(userId, "rep");
+    await erstatte(userId, buchung);
     return fehlerAntwort(e);
   }
 }

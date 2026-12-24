@@ -4,17 +4,21 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PLAENE, type Plan } from "@/lib/plaene";
 import { NEWSLETTER_TEXT, newsletterSetzen } from "@/lib/newsletter";
+import { tagText } from "@/lib/zeitraum";
+import PunkteKauf from "./PunkteKauf";
 import { exportiereAlles, loescheAlles } from "@/lib/speicher";
 
 export default function Einstellungen() {
   const [geloescht, setGeloescht] = useState(false);
   const [schluessel, setSchluessel] = useState<string | null>(null);
-  const [abo, setAbo] = useState<{ plan: Plan; planName: string; limits: Record<string, number>; nutzung: Record<string, number>; deckel?: number; periodeEnde: string | null; kunde: boolean } | null>(null);
+  const [abo, setAbo] = useState<{ plan: Plan; planName: string; limits: Record<string, number>; nutzung: Record<string, number>; deckel?: number; neustart?: string; punkte?: number; punkteKauf?: boolean; periodeEnde: string | null; kunde: boolean } | null>(null);
   const [aboFehler, setAboFehler] = useState<string | null>(null);
   const [geraetKey, setGeraetKey] = useState("");
   const [geraetStatus, setGeraetStatus] = useState<string | null>(null);
   const [konto, setKonto] = useState<{ angemeldet: boolean; email: string | null; campus: { name: string; rolle: string }[]; passwortMoeglich?: boolean } | null>(null);
   const erfolg = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("abo") === "erfolg";
+
+  const punkteErfolg = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("punkte") === "erfolg";
 
   useEffect(() => {
     const sid = new URLSearchParams(window.location.search).get("session_id");
@@ -66,6 +70,7 @@ export default function Einstellungen() {
         </p>
       </header>
 
+      {punkteErfolg && <p className="hinweis">Danke für deinen Kauf. Deine Punkte erscheinen unten, sobald die Zahlung bestätigt ist. Mit Karte geht das sofort.</p>}
       {erfolg && <p className="hinweis">Danke, dein Abo ist aktiv. Erzeuge unten einen Zugangsschlüssel und bewahre ihn auf, damit du dein Abo auf anderen Geräten nutzen kannst.</p>}
       <section className="einstellung">
         <div>
@@ -110,7 +115,7 @@ export default function Einstellungen() {
               )}
             </ul>
           )}
-          {abo?.deckel !== undefined && <p className="hint">Alles startet am Ersten jedes Monats neu. <Link href="/preise#nutzungsgrenze" className="textlink">Was ist die Nutzungsgrenze?</Link></p>}
+          {abo?.deckel !== undefined && <p className="hint">{abo.neustart && `Am ${tagText(abo.neustart)} startet alles neu.`} <Link href="/preise#nutzungsgrenze" className="textlink">Was ist die Nutzungsgrenze?</Link></p>}
           {abo?.periodeEnde && <p className="hint">Nächste Abrechnung bzw. Laufzeitende: {new Date(abo.periodeEnde).toLocaleDateString("de-DE")}</p>}
           {aboFehler && <p className="fehler">{aboFehler}</p>}
         </div>
@@ -120,6 +125,7 @@ export default function Einstellungen() {
           <Link className="primaer" href="/preise">{abo && abo.plan === "free" ? `Upgrade ab ${PLAENE.plus.preisMonat?.toLocaleString("de-DE")} €` : "Preise"}</Link>
         )}
       </section>
+      {abo && (abo.punkteKauf || !!abo.punkte) && <PunkteKauf punkte={abo.punkte ?? 0} kauf={!!abo.punkteKauf} />}
       <section className="einstellung">
         <div>
           <strong>Daten exportieren</strong>

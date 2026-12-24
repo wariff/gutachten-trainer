@@ -1,7 +1,7 @@
 // Legt Produkte, Preise (mit lookup_keys) und das Kundenportal in Stripe an. Idempotent.
 // Aufruf: STRIPE_SECRET_KEY=sk_test_… npm run stripe:setup   (zuerst im Testmodus!)
 import Stripe from "stripe";
-import { PLAENE, PREIS_KEYS, lookupKey, type PreisKey } from "../lib/plaene.ts";
+import { PLAENE, PREIS_KEYS, PUNKTE_PAKETE, lookupKey, type PaketKey, type PreisKey } from "../lib/plaene.ts";
 
 const key = process.env.STRIPE_SECRET_KEY;
 if (!key) throw new Error("STRIPE_SECRET_KEY fehlt.");
@@ -38,6 +38,19 @@ for (const k of Object.keys(PREIS_KEYS) as PreisKey[]) {
   });
   preisIds.push(p.id);
   console.log(`Preis ${lk}: angelegt (${p.id}, ${(d.betrag / 100).toFixed(2)} €/${d.intervall})`);
+}
+
+// Punktepakete: einmalige Zahlung.
+const punkte = alle.data.find((x) => x.metadata?.gt_punkte === "1") ?? (await s.products.create({
+  name: "Gutachten-Trainer Punkte", description: "Zusätzliche Trainings, Korrekturen und Besprechungen, ohne Ablauf zum Monatsende.", metadata: { gt_punkte: "1" },
+}));
+for (const k of Object.keys(PUNKTE_PAKETE) as PaketKey[]) {
+  const lk = lookupKey(k);
+  const { betrag, punkte: n } = PUNKTE_PAKETE[k];
+  const vorhanden = (await s.prices.list({ lookup_keys: [lk], limit: 1 })).data[0];
+  if (vorhanden?.unit_amount === betrag) { console.log(`Preis ${lk}: vorhanden (${vorhanden.id})`); continue; }
+  const p = await s.prices.create({ product: punkte.id, currency: "eur", unit_amount: betrag, nickname: `${n} Punkte`, lookup_key: lk, transfer_lookup_key: true, tax_behavior: "inclusive" });
+  console.log(`Preis ${lk}: angelegt (${p.id})`);
 }
 
 // Kundenportal: kündigen, Tarif wechseln, Zahlungsmethode, Rechnungen.

@@ -20,8 +20,9 @@ export async function POST(req: Request) {
   const fokus = (v.body.fokus ?? []).map((f) => String(f).slice(0, 3000)).slice(0, 3);
 
   const userId = await nutzerId();
+  let buchung;
   try {
-    await verbrauche(userId, "training");
+    buchung = await verbrauche(userId, "training");
   } catch (e) {
     return fehlerAntwort(e); // nichts verbraucht → nichts erstatten
   }
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
     }));
     return NextResponse.json({ analyseToken: versiegleAnalyse(analyse, ctx), analyse: oeffentlicheAnalyse(analyse) });
   } catch (e) {
-    await erstatte(userId, "training");
+    await erstatte(userId, buchung);
     return fehlerAntwort(e);
   }
 }

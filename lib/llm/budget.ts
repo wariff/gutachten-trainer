@@ -40,9 +40,12 @@ export async function kostenBuchen(route: string, modell: string, u: Nutzung) {
   const menge = Math.ceil(cent * GENAU);
   const konto = aktuellesKonto();
   const monat = new Date().toISOString().slice(0, 7);
+  const aufKonto = !konto ? [] : konto.punkte ? [store().nutzungErhoehen(konto.userId, "punkte", "ki_rest", -menge)] : [
+    store().nutzungErhoehen(konto.userId, konto.zeitraum, "ki_kosten", menge),
+    ...(konto.campusTopf ? [store().zaehlerErhoehen(konto.campusTopf, monat, menge)] : []),
+  ];
   const r = await Promise.allSettled([
-    ...(konto ? [store().nutzungErhoehen(konto.userId, monat, "ki_kosten", menge)] : []),
-    ...(konto?.campusTopf ? [store().zaehlerErhoehen(konto.campusTopf, monat, menge)] : []),
+    ...aufKonto,
     store().zaehlerErhoehen(SCHLUESSEL, tag, menge),
     store().zaehlerErhoehen(SCHLUESSEL, tag.slice(0, 7), menge),
     store().kiNutzungSpeichern({

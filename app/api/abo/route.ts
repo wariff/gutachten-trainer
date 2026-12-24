@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/db";
-import { deckelProzent, KI_KOSTEN, monat } from "@/lib/kontingent";
+import { deckelProzent, KI_KOSTEN } from "@/lib/kontingent";
 import { aktuelleNutzerId } from "@/lib/sitzung";
 import { PLAENE } from "@/lib/plaene";
-import { effektiverPlan } from "@/lib/campus";
+import { wirksamerPlan } from "@/lib/campus";
+import { punkteAktiv, punkteStand } from "@/lib/punkte";
+import { zeitraum } from "@/lib/zeitraum";
 import { ereignisVerarbeiten, stripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -29,8 +31,10 @@ export async function GET(req: Request) {
     }
   }
   const s = store();
-  const [abo, nutzung, plan, konto] = await Promise.all([s.abo(userId), s.nutzung(userId, monat()), effektiverPlan(userId), s.konto(userId)]);
+  const [{ plan, abo }, konto, punkte] = await Promise.all([wirksamerPlan(userId), s.konto(userId), punkteStand(userId)]);
+  const { start, ende } = zeitraum(abo);
+  const nutzung = await s.nutzung(userId, start);
   const deckel = deckelProzent(nutzung, plan);
   delete nutzung[KI_KOSTEN]; // Beträge bleiben intern, sichtbar ist nur der Anteil
-  return NextResponse.json({ deckel, plan, eigenerPlan: abo.plan, angemeldet: !!konto.email, planName: PLAENE[plan].name, limits: PLAENE[plan].limits, nutzung, periodeEnde: abo.periodeEnde, kunde: !!abo.stripeCustomerId });
+  return NextResponse.json({ neustart: ende, punkte, punkteKauf: punkteAktiv() && plan !== "free", deckel, plan, eigenerPlan: abo.plan, angemeldet: !!konto.email, planName: PLAENE[plan].name, limits: PLAENE[plan].limits, nutzung, periodeEnde: abo.periodeEnde, kunde: !!abo.stripeCustomerId });
 }

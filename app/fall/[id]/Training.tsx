@@ -514,7 +514,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
                   )}
                 </button>
               </div>
-              <Restanzeige art="auswertung" stand={ergebnis ?? methodik} />
+              <Restanzeige art="auswertung" eigen={!fall} stand={ergebnis ?? methodik} />
               <p className="hint klein">
                 Jeder Absatz zählt als eine Zeile, damit die Randbemerkungen an
                 der richtigen Stelle stehen.

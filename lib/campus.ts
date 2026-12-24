@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { URSACHE_LABEL, type Fehlerursache } from "./agenten/schemas";
 import { store } from "./db";
-import type { Einladung, FallDB, Mitgliedschaft, Organisation, Rolle } from "./db/typen";
+import type { Abo, Einladung, FallDB, Mitgliedschaft, Organisation, Rolle } from "./db/typen";
 import { findeKonzept, KONZEPTE } from "./konzepte";
 import type { Plan } from "./plaene";
 
@@ -37,15 +37,15 @@ export async function topfProzent(org: Organisation, monat: string): Promise<num
 }
 
 /** Wirksamer Plan. Ein eigenes Abo geht immer vor, die Campus-Lizenz wertet nur Free auf. */
-export async function wirksamerPlan(userId: string): Promise<{ plan: Plan; org: Organisation | null }> {
+export async function wirksamerPlan(userId: string): Promise<{ plan: Plan; org: Organisation | null; abo: Abo }> {
   const s = store();
-  const eigen = (await s.abo(userId)).plan;
-  if (eigen !== "free") return { plan: eigen, org: null };
+  const abo = await s.abo(userId);
+  if (abo.plan !== "free") return { plan: abo.plan, org: null, abo };
   for (const m of await s.mitgliedschaften(userId)) {
     const o = await s.org(m.orgId);
-    if (o && lizenzAktiv(o)) return { plan: "campus", org: o };
+    if (o && lizenzAktiv(o)) return { plan: "campus", org: o, abo };
   }
-  return { plan: eigen, org: null };
+  return { plan: abo.plan, org: null, abo };
 }
 
 export const effektiverPlan = async (userId: string): Promise<Plan> => (await wirksamerPlan(userId)).plan;

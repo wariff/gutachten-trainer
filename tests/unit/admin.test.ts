@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { adminSecretStimmt, adminToken, adminTokenGueltig } from "@/lib/admin";
+import { zeitraumVon } from "@/lib/kontingent";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
 
@@ -30,9 +31,9 @@ describe("Betreiber-Zugang", () => {
     const s = store();
     await s.kontoVerknuepfen("u1", "a1", "a@example.org");
     await s.nutzerSichern("anon");
-    await s.nutzungErhoehen("u1", "2026-12", "auswertung", 2);
+    await s.nutzungErhoehen("u1", (await zeitraumVon("u1")).start, "auswertung", 2);
     await s.aboSetzen("u1", { plan: "plus" });
-    const { konten } = await s.adminKonten("2026-12");
+    const { konten } = await s.adminKonten();
     expect(konten).toHaveLength(1);
     expect(konten[0]).toMatchObject({ email: "a@example.org", plan: "plus", nutzung: { auswertung: 2 } });
   });

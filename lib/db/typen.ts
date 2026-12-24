@@ -57,7 +57,10 @@ export type Organisation = {
 export type Mitgliedschaft = { orgId: string; userId: string; rolle: Rolle; beigetretenAm: string };
 export type Einladung = { code: string; orgId: string; rolle: Exclude<Rolle, "admin">; maxNutzungen: number; genutzt: number; ablauf: string | null };
 
-export type Abo = { plan: "free" | "plus" | "examen"; stripeCustomerId: string | null; periodeEnde: string | null; email: string | null };
+export type Abo = { plan: "free" | "plus" | "examen"; stripeCustomerId: string | null; periodeEnde: string | null; email: string | null;
+  /** Beginn des Abos und Anlage des Kontos: bestimmen den Monatszeitraum (lib/zeitraum.ts). */
+  anker: string | null; erstelltAm: string | null;
+};
 
 /** Zeile der Betreiber-Übersicht. */
 export type AdminKonto = {
@@ -121,15 +124,16 @@ export interface Store {
   orgSetzen(id: string, o: Partial<Omit<Organisation, "id">>): Promise<void>;
   /** Diagnosen aller Abgaben der angegebenen Nutzer:innen (für anonymisierte Kursstatistik). */
   diagnosenVon(userIds: string[], seit: string): Promise<{ caseId: string; diagnose: DiagnoseDB }[]>;
-  /** Betreiber-Übersicht: alle Konten mit E-Mail samt Verbrauch im Monat, dazu die Zahl anonymer Sitzungen. */
-  adminKonten(monat: string): Promise<{ konten: AdminKonto[]; anonym: number }>;
+  /** Betreiber-Übersicht: alle Konten mit E-Mail samt Verbrauch im laufenden Zeitraum (dazu Guthaben als "punkte"), dazu die Zahl anonymer Sitzungen. */
+  adminKonten(): Promise<{ konten: AdminKonto[]; anonym: number }>;
   abo(userId: string): Promise<Abo>;
   aboSetzen(userId: string, a: Partial<Abo>): Promise<void>;
   nutzerPerStripeKunde(customerId: string): Promise<string | null>;
   /** true, wenn das Ereignis neu ist (und jetzt als verarbeitet markiert wurde). */
   stripeEreignisNeu(id: string, typ: string): Promise<boolean>;
-  nutzung(userId: string, monat: string): Promise<Record<string, number>>;
-  nutzungErhoehen(userId: string, monat: string, art: string, menge: number): Promise<number>;
+  /** `zeitraum`: erster Tag des laufenden Zeitraums oder "punkte". */
+  nutzung(userId: string, zeitraum: string): Promise<Record<string, number>>;
+  nutzungErhoehen(userId: string, zeitraum: string, art: string, menge: number): Promise<number>;
   art: "supabase" | "speicher";
   fall(id: string): Promise<FallDB | null>;
   faelle(): Promise<FallDB[]>;

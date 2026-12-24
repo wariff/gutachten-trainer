@@ -1,4 +1,4 @@
-/** Pläne und Kontingente (pro Kalendermonat). Preise: Endpreise in Euro. */
+/** Pläne und Kontingente (pro Monat ab Abo-Beginn, siehe lib/zeitraum.ts). Preise: Endpreise in Euro. */
 export type Plan = "free" | "plus" | "examen" | "campus";
 export type Kontingentart = "auswertung" | "eigen" | "training" | "ocr_seiten" | "rep";
 
@@ -52,10 +52,21 @@ export const PREIS_KEYS = {
   examen_jahr: { plan: "examen", intervall: "year", betrag: 28900 },
 } as const;
 export type PreisKey = keyof typeof PREIS_KEYS;
-export const lookupKey = (k: PreisKey) => `gt_${k}`;
+export const lookupKey = (k: PreisKey | PaketKey) => `gt_${k}`;
 export const planAusLookupKey = (lk: string | null | undefined): Plan | null => {
   const k = lk?.replace(/^gt_/, "") as PreisKey | undefined;
   return k && k in PREIS_KEYS ? PREIS_KEYS[k].plan : null;
 };
+
+/** Punkte zum Nachkaufen, wenn das Kontingent oder die Kostengrenze erreicht ist (nicht in Free). Beträge in Cent. */
+export const PUNKTE_PAKETE = {
+  punkte_10: { punkte: 10, betrag: 499 },
+  punkte_25: { punkte: 25, betrag: 999 },
+} as const;
+export type PaketKey = keyof typeof PUNKTE_PAKETE;
+/** Preis je Vorgang. Ein eigener Sachverhalt braucht eine Korrektur und eine neue Musterlösung, zusammen 10 Punkte. */
+export const PUNKTE_PREIS: Partial<Record<Kontingentart, number>> = { training: 1, auswertung: 3, eigen: 7, rep: 12 };
+/** Höchstens so viel KI-Kosten deckt ein Punkt. Liegt unter dem Nettoerlös je Punkt in jedem Paket. */
+export const PUNKT_DECKEL_CENT = 25;
 
 export const euro = (n: number) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", minimumFractionDigits: n % 1 ? 2 : 0 });

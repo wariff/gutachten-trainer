@@ -32,9 +32,9 @@ export async function POST(req: Request) {
   if (typeof ctx === "string") return fehler(ctx);
 
   const userId = await nutzerId();
-  let plan;
+  let buchung;
   try {
-    plan = (await verbrauche(userId, "auswertung")).plan;
+    buchung = await verbrauche(userId, "auswertung");
   } catch (e) {
     return fehlerAntwort(e); // nichts verbraucht → nichts erstatten
   }
@@ -45,9 +45,9 @@ export async function POST(req: Request) {
       analyse: oeffneAnalyse(body.analyseToken, ctx),
       hausarbeit: !!body.hausarbeit,
     }));
-    return NextResponse.json(istFree(plan) ? kurzKorrektur(k) : k);
+    return NextResponse.json(istFree(buchung.plan) ? kurzKorrektur(k) : k);
   } catch (e) {
-    await erstatte(userId, "auswertung");
+    await erstatte(userId, buchung);
     return fehlerAntwort(e);
   }
 }

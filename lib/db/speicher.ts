@@ -1,4 +1,5 @@
 import { kostenSumme, quellenSumme } from "./quellen";
+import { zeitraum } from "../zeitraum";
 import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -53,17 +54,17 @@ export function speicherStore(): Store {
     async repSitzung(id) { const r = repSitzungen.get(id); return r ? structuredClone(r) : null; },
     async repSitzungSpeichern(r) { repSitzungen.set(r.id, structuredClone(r)); },
     async repAbgeschlossen(u, c) { return [...repSitzungen.values()].some((r) => r.userId === u && r.caseId === c && r.abgeschlossen); },
-    async adminKonten(monat) {
+    async adminKonten() {
       const liste = [...konten.values()].filter((k) => k.email);
       return {
         anonym: 0,
         konten: await Promise.all(liste.map(async (k) => {
           const a = await this.abo(k.userId);
-          return { userId: k.userId, email: k.email!, plan: a.plan, periodeEnde: a.periodeEnde, stripeCustomerId: a.stripeCustomerId, erstelltAm: null, campus: [...mitglieder.values()].some((m) => m.userId === k.userId), nutzung: await this.nutzung(k.userId, monat) };
+          return { userId: k.userId, email: k.email!, plan: a.plan, periodeEnde: a.periodeEnde, stripeCustomerId: a.stripeCustomerId, erstelltAm: a.erstelltAm, campus: [...mitglieder.values()].some((m) => m.userId === k.userId), nutzung: { ...(await this.nutzung(k.userId, zeitraum(a).start)), punkte: (await this.nutzung(k.userId, "punkte")).guthaben ?? 0 } };
         })),
       };
     },
-    async abo(u) { return abos.get(u) ?? { plan: "free", stripeCustomerId: null, periodeEnde: null, email: null }; },
+    async abo(u) { return abos.get(u) ?? { plan: "free", stripeCustomerId: null, periodeEnde: null, email: null, anker: null, erstelltAm: null }; },
     async aboSetzen(u, a) { abos.set(u, { ...(await this.abo(u)), ...a }); },
     async nutzerPerStripeKunde(c) { for (const [u, a] of abos) if (a.stripeCustomerId === c) return u; return null; },
     async stripeEreignisNeu(id) { if (ereignisse.has(id)) return false; ereignisse.add(id); return true; },
