@@ -12,6 +12,9 @@ import { hatEntwurf, useLernstand } from "@/lib/speicher";
 import Einblick from "./Einblick";
 import FallZeile from "./FallZeile";
 import ObersatzProbe from "./ObersatzProbe";
+import { usePhase } from "./StartPhase";
+import Warteliste from "./Warteliste";
+import { START_TEXT } from "@/lib/start";
 
 const TIPPS: Record<string, string> = {
   subsumtion:
@@ -56,6 +59,7 @@ export default function Start({ faelle }: { faelle: FallKarte[] }) {
 }
 
 function Gast({ faelle }: { faelle: FallKarte[] }) {
+  const offen = usePhase() === "offen";
   return (
     <div className="nur-gast">
       <header className="seitenkopf">
@@ -72,7 +76,8 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
           KI Zeile für Zeile, mit Randbemerkungen und einer Punktespanne von 0
           bis 18.
         </p>
-        <div className="konto-cta abstand-oben">
+        {!offen && <div className="abstand-oben"><Warteliste /></div>}
+        {offen && <div className="konto-cta abstand-oben">
           <Link
             href="/registrieren"
             className="primaer gross pulsieren"
@@ -96,7 +101,7 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
               Anmelden
             </Link>
           </p>
-        </div>
+        </div>}
       </header>
 
       <ObersatzProbe />
@@ -107,10 +112,10 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
         <div className="kopf">
           <h2 className="label">Fälle aus allen drei Rechtsgebieten</h2>
           <Link
-            href="/registrieren?weiter=%2Ffaelle"
+            href={offen ? "/registrieren?weiter=%2Ffaelle" : "/faelle"}
             className="textlink"
           >
-            Alle {faelle.length} Fälle mit Konto
+            {offen ? `Alle ${faelle.length} Fälle mit Konto` : `Alle ${faelle.length} Fälle ab dem ${START_TEXT}`}
           </Link>
         </div>
         <ul className="fallliste">
@@ -165,10 +170,10 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
           </div>
         </dl>
         <Link
-          href="/registrieren"
+          href={offen ? "/registrieren" : "/warteliste"}
           className="primaer nach-liste"
         >
-          Kostenlos Konto erstellen
+          {offen ? "Kostenlos Konto erstellen" : "Auf die Warteliste"}
         </Link>
       </section>
     </div>

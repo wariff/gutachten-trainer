@@ -513,6 +513,17 @@ a.primaer { align-self: flex-start; }
 .konto-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .konto-cta-vorteile { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--ink-soft); }
 .konto-cta-vorteile li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.warteliste { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; max-width: 560px; }
+.warteliste > p { margin: 0; }
+.warteliste-start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-weight: 600; color: var(--ink); }
+.warteliste-start span { font-weight: 400; font-size: 0.875rem; color: var(--muted); }
+.warteliste form { width: 100%; }
+.warteliste label { display: block; margin-bottom: 6px; font-size: 0.875rem; font-weight: 500; }
+.warteliste-zeile { display: flex; align-items: stretch; gap: 8px; }
+.warteliste-zeile input { flex: 1; min-width: 0; height: 48px; margin: 0; }
+.warteliste-zeile .primaer { flex: none; height: 48px; margin: 0; }
+.warteliste-vorteil { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; color: var(--ink-soft); }
+@media (max-width: 520px) { .warteliste-zeile { flex-direction: column; } .warteliste-zeile input { flex: none; width: 100%; } .warteliste-zeile .primaer { width: 100%; } }
 .konto-sperre { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 32px 0; padding: 24px; border: 1px solid var(--hair-strong); border-radius: var(--r-md); background: var(--karte); }
 .konto-sperre h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
 .konto-sperre > p { color: var(--ink-soft); max-width: 60ch; }

@@ -177,6 +177,13 @@ export interface Store {
   newsletterAnmelden(userId: string, email: string, einwilligung: string): Promise<void>;
   newsletterAbmelden(wer: { userId: string } | { token: string }): Promise<void>;
   newsletterListe(): Promise<NewsletterEintrag[]>;
+  /** Warteliste: `neu` = Adresse war noch nicht eingetragen. Unbestätigte Einträge verfallen nach 14 Tagen. */
+  wartelisteEintragen(email: string, einwilligung: string): Promise<{ token: string; bestaetigt: boolean; neu: boolean }>;
+  /** false, wenn es den Eintrag nicht (mehr) gibt. */
+  wartelisteBestaetigen(token: string): Promise<boolean>;
+  wartelisteAbmelden(token: string): Promise<void>;
+  wartelisteBestaetigt(email: string): Promise<boolean>;
+  wartelisteListe(): Promise<NewsletterEintrag[]>;
   erklaerungAnlegen(e: Erklaerung): Promise<void>;
   /** Neueste zuerst, höchstens 100. */
   erklaerungen(): Promise<Erklaerung[]>;

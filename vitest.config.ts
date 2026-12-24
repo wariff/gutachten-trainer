@@ -3,5 +3,5 @@ import path from "node:path";
 
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname) } },
-  test: { include: ["tests/**/*.test.ts"] },
+  test: { env: { WARTELISTE: "0" }, include: ["tests/**/*.test.ts"] },
 });

@@ -30,7 +30,7 @@ const kosten = (k: AdminKonto) => (k.nutzung.ki_kosten ?? 0) / 1000;
 /** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
 const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
 
-export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, erklaerungen, ki, deckel }: { erklaerungen: Erklaerung[] | null; deckel: Record<string, number>; ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
+export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, warteliste, erklaerungen, ki, deckel }: { erklaerungen: Erklaerung[] | null; deckel: Record<string, number>; ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; warteliste: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
   const [suche, setSuche] = useState("");
   const [plan, setPlan] = useState("alle");
   const [sortierung, setSortierung] = useState<"neu" | "nutzung" | "kosten">("neu");
@@ -94,14 +94,14 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
         {quellen?.length ? (
           <div className="admin-tabelle-rahmen">
             <table className="admin-tabelle">
-              <thead><tr><th>Quelle</th><th className="zahl">Besucher</th><th className="zahl">Neue Konten</th></tr></thead>
+              <thead><tr><th>Quelle</th><th className="zahl">Besucher</th><th className="zahl">Neue Konten und Warteliste</th></tr></thead>
               <tbody>
                 {quellen.map((q) => <tr key={q.quelle}><td>{q.quelle === "direkt" ? "Direkt oder nicht erkennbar" : q.quelle === "unbekannt" ? "Ohne gezählten Besuch" : q.quelle}</td><td className="zahl">{q.besucher}</td><td className="zahl">{q.konten}</td></tr>)}
               </tbody>
             </table>
           </div>
         ) : <p className="hint">{quellen ? "Noch keine Daten." : "Herkunft gerade nicht verfügbar."}</p>}
-        <p className="artikel-hinweis">Letzte 30 Tage, Besucher je Tag einmal gezählt. Neue Konten werden der Quelle vom selben Tag zugerechnet. Eigene Links für genaue Zahlen: <code>gutachten-trainer.de/?utm_source=tiktok</code>, ebenso mit <code>instagram</code>, <code>youtube</code>, <code>reddit</code>, <code>whatsapp</code>, <code>fachschaft</code> oder <code>newsletter</code>.</p>
+        <p className="artikel-hinweis">Letzte 30 Tage, Besucher je Tag einmal gezählt. Neue Konten und Einträge in die Warteliste (auch unbestätigte) werden der Quelle vom selben Tag zugerechnet. Eigene Links für genaue Zahlen: <code>gutachten-trainer.de/?utm_source=tiktok</code>, ebenso mit <code>instagram</code>, <code>youtube</code>, <code>reddit</code>, <code>whatsapp</code>, <code>fachschaft</code> oder <code>newsletter</code>.</p>
       </section>
 
       <section className="admin-block">
@@ -118,6 +118,14 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="admin-block admin-newsletter">
+        <div>
+          <h2>Warteliste</h2>
+          <p className="hint">{warteliste === null ? "Gerade nicht verfügbar." : warteliste === 1 ? "1 bestätigte Adresse." : `${warteliste} bestätigte Adressen.`} Lade die Liste vor jedem Versand neu und setze in jede Mail den persönlichen Abmeldelink.</p>
+        </div>
+        {!!warteliste && <a className="sekundaer" href="/api/admin/warteliste" download>Liste laden (CSV)</a>}
       </section>
 
       <section className="admin-block admin-newsletter">

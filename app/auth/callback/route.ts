@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { anmeldungAbschliessen, googleAbschliessen, PKCE_COOKIE, sichererPfad } from "@/lib/auth";
+import { anmeldungOderWarteliste, googleAbschliessen, PKCE_COOKIE, sichererPfad } from "@/lib/auth";
 import { appUrl } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   c.delete({ name: PKCE_COOKIE, path: "/auth/callback" });
   const nutzer = await googleAbschliessen(url.searchParams.get("code") ?? "", verifier);
   if (!nutzer) return NextResponse.redirect(`${basis}/anmelden?fehler=google`);
-  await anmeldungAbschliessen(nutzer.authId, nutzer.email);
+  if (!(await anmeldungOderWarteliste(nutzer.authId, nutzer.email))) return NextResponse.redirect(`${basis}/registrieren?fehler=warteliste`);
   const ziel = sichererPfad(url.searchParams.get("weiter"));
   return NextResponse.redirect(`${basis}${ziel}${ziel.includes("?") ? "&" : "?"}login=ok`);
 }

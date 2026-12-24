@@ -6,7 +6,7 @@ import type { OeffentlicherFall, Schwierigkeit } from "@/lib/faelle";
 import { gebiet, NIVEAU_LABEL } from "@/lib/format";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
 import FallZeile from "../FallZeile";
-import { KontoHinweis } from "../KontoSperre";
+import { KontoHinweis } from "../KontoHinweis";
 
 type Status = "alle" | "offen" | "bearbeitet";
 type KursFall = { kurs: string; id: string; titel: string; rechtsgebiet: string };
