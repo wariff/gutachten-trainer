@@ -6,8 +6,10 @@ export const metadata: Metadata = { title: "Anmelden · Gutachten-Trainer" };
 
 export default function Page() {
   return (
-    <Suspense>
-      <Anmelden />
-    </Suspense>
+    <div className="anmelde-seite">
+      <Suspense>
+        <Anmelden />
+      </Suspense>
+    </div>
   );
 }
