@@ -1197,3 +1197,25 @@ kbd { font-size: 0.72rem; }
   60% { transform: translateX(-3px); } 80% { transform: translateX(2px); }
 }
 @keyframes ringFuellen { from { --p: 0; } }
+
+/* ===== Insel v2: Logo links vom Namen; beim Einklappen fährt es über den Namen nach rechts und wischt ihn weg ===== */
+.topbar.insel {
+  --wisch: 0.62s;
+  --wisch-kurve: cubic-bezier(0.5, 0, 0.18, 1);
+}
+/* Gruppe (Logo 26px + 8px + Name) zentriert: Name 17px rechts der Mitte, Logo davor */
+.topbar.insel .insel-marke {
+  transform: translate(calc(-50% + 17px), -50%);
+  clip-path: inset(-4px -4px -4px 0);
+  opacity: 1;
+  transition: clip-path calc(var(--wisch) * 0.72) var(--wisch-kurve) 0.06s;
+}
+.topbar.insel .insel-logo {
+  left: 50%;
+  transform: translate(calc((var(--marke-b) + 34px) / -2), -50%);
+  transition: left var(--wisch) cubic-bezier(0.5, 0, 0.12, 1.12), transform var(--wisch) cubic-bezier(0.5, 0, 0.12, 1.12);
+}
+.topbar.insel .insel-satz { transition: opacity 0.2s ease, transform 0.35s var(--feder); transition-delay: 0s; }
+.topbar.insel.kompakt .insel-marke { opacity: 1; transform: translate(calc(-50% + 17px), -50%); clip-path: inset(-4px -4px -4px 100%); transition-delay: 0.1s; }
+.topbar.insel.kompakt .insel-logo { left: calc(100% - 13px - 26px); transform: translate(0, -50%); }
+.topbar.insel.kompakt .insel-satz { transition-delay: calc(var(--wisch) * 0.8), calc(var(--wisch) * 0.8); }
