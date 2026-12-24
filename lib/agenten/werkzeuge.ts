@@ -60,7 +60,7 @@ export const lernermodellSchreiben = (userId: string): Werkzeug => ({
   name: "lernermodell_schreiben",
   beschreibung: "Hinterlegt eine kurze Tutor-Notiz zu einem Konzept (z. B. beobachtete Fehlvorstellung). Ändert nicht die Beherrschung.",
   eingabe: {
-    konzept: { type: "string", description: `Konzept-ID, eine von: ${KONZEPTE.map((k) => k.id).join(", ")}` },
+    konzept: { type: "string", description: "Konzept-ID aus der Liste in den gemeinsamen Regeln" },
     notiz: { type: "string", description: "Höchstens 20 Wörter" },
   },
   async ausfuehren(e) {

@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export default async function Bild({ params }: { params: Promise<{ slug: string }> }) {
   const a = artikel((await params).slug);
   return new ImageResponse(
-    <Karte eyebrow={a ? `${a.rechtsgebiet} · Blog` : "Blog"} titel={a?.titel ?? "Gutachten-Trainer Blog"} unten="gutachten-trainer.de/blog · Schemata, Definitionen, Klausurtipps" />,
+    <Karte titel={a?.titel ?? "Blog"} zeile={a ? `Blogbeitrag, ${a.rechtsgebiet}` : "Schemata, Definitionen und Klausurtipps"} unten="gutachten-trainer.de/blog" />,
     size,
   );
 }

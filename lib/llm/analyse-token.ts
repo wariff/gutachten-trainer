@@ -4,7 +4,9 @@ import { hash, oeffne, versiegle } from "./token";
 
 type Inhalt = { analyse: Analyse; ctx: string };
 
-const ctxHash = (c: FallKontext) => hash(`${c.fallId ?? ""}|${c.sachverhalt}|${c.fallfrage}`);
+/** Bei Bibliotheksfällen zählen Absätze nicht mit, damit laufende Trainings eine neue Gliederung des Textes überstehen. */
+const ctxHash = (c: FallKontext) =>
+  hash(`${c.fallId ?? ""}|${c.fallId ? c.sachverhalt.replace(/\s+/g, " ") : c.sachverhalt}|${c.fallfrage}`);
 
 export const versiegleAnalyse = (analyse: Analyse, ctx: FallKontext) => versiegle({ analyse, ctx: ctxHash(ctx) } satisfies Inhalt);
 

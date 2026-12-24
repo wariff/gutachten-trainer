@@ -2,105 +2,134 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { OeffentlicherFall } from "@/lib/faelle";
-import { gebiet, unterGebiet } from "@/lib/format";
+import type { OeffentlicherFall, Schwierigkeit } from "@/lib/faelle";
+import { gebiet, NIVEAU_LABEL } from "@/lib/format";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
+import FallZeile from "../FallZeile";
 
 type Status = "alle" | "offen" | "bearbeitet";
+type KursFall = { kurs: string; id: string; titel: string; rechtsgebiet: string };
 
 export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) {
   const { verlauf, bestwert, geladen } = useLernstand();
   const [filter, setFilter] = useState("Alle");
+  const [niveau, setNiveau] = useState<Schwierigkeit | "alle">("alle");
   const [status, setStatus] = useState<Status>("alle");
   const [suche, setSuche] = useState("");
-  const [kursFaelle, setKursFaelle] = useState<{ kurs: string; id: string; titel: string; rechtsgebiet: string }[]>([]);
+  const [kursFaelle, setKursFaelle] = useState<KursFall[]>([]);
   useEffect(() => {
-    fetch("/api/campus").then((r) => r.json()).then((d) => setKursFaelle((d.kurse ?? []).flatMap((k: { org: { name: string }; faelle: { id: string; titel: string; rechtsgebiet: string }[] }) => k.faelle.map((f) => ({ ...f, kurs: k.org.name }))))).catch(() => {});
+    fetch("/api/campus")
+      .then((r) => r.json())
+      .then((d) =>
+        setKursFaelle(
+          (d.kurse ?? []).flatMap((k: { org: { name: string }; faelle: Omit<KursFall, "kurs">[] }) =>
+            k.faelle.map((f) => ({ ...f, kurs: k.org.name })),
+          ),
+        ),
+      )
+      .catch(() => {});
   }, []);
-  const gebiete = ["Alle", ...Array.from(new Set(faelle.map((f) => gebiet(f.rechtsgebiet))))];
 
-  const liste = faelle.filter((f) => {
-    if (filter !== "Alle" && gebiet(f.rechtsgebiet) !== filter) return false;
-    const fertig = !!verlauf[f.id]?.length;
-    if (status === "offen" && fertig) return false;
-    if (status === "bearbeitet" && !fertig) return false;
-    return !suche || `${f.titel} ${f.rechtsgebiet} ${f.sachverhalt}`.toLowerCase().includes(suche.toLowerCase());
-  });
+  const gebiete = [...new Set(faelle.map((f) => gebiet(f.rechtsgebiet)))];
+  const fertig = (f: OeffentlicherFall) => !!verlauf[f.id]?.length;
+  const passt = (f: OeffentlicherFall) =>
+    (niveau === "alle" || f.schwierigkeit === niveau) &&
+    (status === "alle" || (status === "bearbeitet") === fertig(f)) &&
+    (!suche || `${f.titel} ${f.rechtsgebiet} ${f.sachverhalt} ${f.fallfrage}`.toLowerCase().includes(suche.toLowerCase()));
+  const gruppen = gebiete
+    .filter((g) => filter === "Alle" || g === filter)
+    .map((g) => {
+      const alle = faelle.filter((f) => gebiet(f.rechtsgebiet) === g);
+      return { g, alle, liste: alle.filter(passt) };
+    })
+    .filter((x) => x.liste.length);
 
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Fallbibliothek</div>
-        <h1>Alle Fälle</h1>
-        <p className="lead">Kurze Fälle zu den Grundlagen – jeweils mit vertraulicher Lösungsskizze als Maßstab für die Korrektur.</p>
+        <h1>Fallbibliothek</h1>
+        <p className="lead">
+          {faelle.length} Fälle vom Einstieg bis zum Examen. Zu jedem ist eine Lösungsskizze hinterlegt, an der sich die Korrektur
+          orientiert.
+        </p>
       </header>
 
       {kursFaelle.length > 0 && (
         <section className="kurs-faelle">
           <h2 className="label">Fälle deines Kurses</h2>
-          <div className="fallgitter">
+          <ul className="fallliste">
             {kursFaelle.map((f) => (
-              <Link key={f.id} href={`/fall/${f.id}`} className="fallkarte">
-                <span className="fk-kopf">
-                  <span className="label">{f.kurs}</span>
-                  <span className="status gut">Kurs</span>
-                </span>
-                <strong>{f.titel}</strong>
-                <span className="fk-unter">{f.rechtsgebiet}</span>
-              </Link>
+              <FallZeile key={f.id} fall={{ ...f, fallfrage: "" }} text={f.kurs} href={`/fall/${f.id}`} stand="Kurs" />
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
       <div className="filterleiste">
-        <div className="chips" role="tablist" aria-label="Rechtsgebiet">
-          {gebiete.map((g) => (
-            <button key={g} role="tab" aria-selected={filter === g} className={`chip ${filter === g ? "an" : ""}`} onClick={() => setFilter(g)}>
+        <div className="chips" role="group" aria-label="Rechtsgebiet">
+          {["Alle", ...gebiete].map((g) => (
+            <button key={g} aria-pressed={filter === g} className={`chip ${filter === g ? "an" : ""}`} onClick={() => setFilter(g)}>
               {g}
             </button>
           ))}
         </div>
         <div className="filter-rechts">
-          <select value={status} onChange={(e) => setStatus(e.target.value as Status)} aria-label="Status">
-            <option value="alle">Alle Status</option>
-            <option value="offen">Offen</option>
-            <option value="bearbeitet">Bearbeitet</option>
+          <select value={niveau} onChange={(e) => setNiveau(e.target.value as Schwierigkeit | "alle")} aria-label="Niveau">
+            <option value="alle">Alle Niveaus</option>
+            {Object.entries(NIVEAU_LABEL).map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
           </select>
-          <input className="suchfeld" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Suchen …" aria-label="Fälle durchsuchen" />
+          <select value={status} onChange={(e) => setStatus(e.target.value as Status)} aria-label="Status">
+            <option value="alle">Jeder Status</option>
+            <option value="offen">Nur offene</option>
+            <option value="bearbeitet">Nur bearbeitete</option>
+          </select>
+          <input className="suchfeld" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Suchen" aria-label="Fälle durchsuchen" />
         </div>
       </div>
 
-      <div className="fallgitter">
-        {liste.map((f) => {
-          const bw = bestwert(f.id);
-          const versuche = verlauf[f.id]?.length ?? 0;
-          const entwurf = geladen && bw === null && hatEntwurf(f.id);
-          return (
-            <Link key={f.id} href={`/training/${f.id}`} className="fallkarte">
-              <span className="fk-kopf">
-                <span className="label">{gebiet(f.rechtsgebiet)}</span>
-                <span className={`status ${bw !== null ? (bw >= 7 ? "gut" : "mittel") : entwurf ? "entwurf" : ""}`}>
-                  {bw !== null ? `${bw} P.` : entwurf ? "Entwurf" : "Offen"}
-                </span>
-              </span>
-              <strong>{f.titel}</strong>
-              <span className="fk-unter">{unterGebiet(f.rechtsgebiet)}</span>
-              <span className="fk-text">{f.sachverhalt}</span>
-              <span className="fk-fuss">
-                {versuche ? `${versuche} Versuch${versuche > 1 ? "e" : ""}` : "Noch nicht bearbeitet"}
-                <span className="kachel-pfeil">→</span>
+      {gruppen.map(({ g, alle, liste }) => (
+        <section key={g} className="fallgruppe">
+          <div className="kopf">
+            <h2 className="label">{g}</h2>
+            <span className="anz">
+              {alle.filter(fertig).length} von {alle.length} bearbeitet
+            </span>
+          </div>
+          <ul className="fallliste">
+            {liste.map((f) => (
+              <FallZeile
+                key={f.id}
+                fall={f}
+                text={f.sachverhalt}
+                bestwert={bestwert(f.id)}
+                entwurf={geladen && bestwert(f.id) === null && hatEntwurf(f.id)}
+              />
+            ))}
+          </ul>
+        </section>
+      ))}
+      {!gruppen.length && <p className="leer">Zu dieser Auswahl gibt es keinen Fall.</p>}
+
+      <section className="fallgruppe">
+        <div className="kopf">
+          <h2 className="label">Eigene Aufgabe</h2>
+        </div>
+        <ul className="fallliste">
+          <li>
+            <Link href="/neu" className="fallzeile eigen">
+              <span className="punkt entwurf" aria-hidden />
+              <span className="fz-titel">
+                <strong>Eigene Klausur hochladen</strong>
+                <span className="fz-text">Text, PDF, Word oder Foto. Ohne Lösungsskizze ist die Punktespanne weniger sicher.</span>
               </span>
             </Link>
-          );
-        })}
-        <Link href="/neu" className="fallkarte eigen">
-          <span className="label">Eigene Aufgabe</span>
-          <strong>+ Hochladen oder einfügen</strong>
-          <span className="fk-text">Foto, PDF oder Word – auch Handschrift. Ohne geprüfte Lösungsskizze ist die Punktespanne unsicherer.</span>
-        </Link>
-      </div>
-      {!liste.length && <p className="leer">Keine Fälle für diese Auswahl.</p>}
+          </li>
+        </ul>
+      </section>
     </>
   );
 }

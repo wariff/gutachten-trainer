@@ -41,7 +41,7 @@ export async function generateMetadata({
       robots: { index: false },
     };
   return seiteMeta(
-    `Übungsfall „${fall.titel}“ – ${fall.rechtsgebiet.split(" – ")[0]} im Gutachtenstil`,
+    `Übungsfall „${fall.titel}“: ${fall.rechtsgebiet.split(" – ")[0]} im Gutachtenstil`,
     kuerze(`${fall.fallfrage} Löse den Fall im Gutachtenstil und erhalte eine zeilengenaue KI-Korrektur mit Punkteschätzung.`, 160),
     `/fall/${fall.id}`,
   );

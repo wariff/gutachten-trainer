@@ -7,6 +7,8 @@ import type { LoeserAusgabe } from "@/lib/agenten/schemas";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { lese, schreibe, useLernstand } from "@/lib/speicher";
 import { SYNC_EVENT } from "@/lib/sync";
+import ModusWahl from "../../ModusWahl";
+import Sachverhalt from "../../Sachverhalt";
 import UpgradeHinweis from "../../UpgradeHinweis";
 import Vorlesen from "../../Vorlesen";
 
@@ -36,6 +38,12 @@ const NIVEAUS: {
     text: "Definitionen auswendig, Schwerpunkte und Meinungsstreit wie in der mündlichen Prüfung.",
   },
 ];
+/** Urteil über die letzte Antwort: Wort und Zeichen, nie nur eine Farbe. */
+const URTEIL: Record<string, [zeichen: string, wort: string]> = {
+  richtig: ["positiv", "Richtig"],
+  teilweise: ["mittel", "Teilweise richtig"],
+  falsch: ["gravierend", "Noch nicht richtig"],
+};
 const NIVEAU_KEY = "gutachten-trainer:niveau";
 const SITZUNG_KEY = (fall: string) => `gutachten-trainer:rep:${fall}`;
 
@@ -69,6 +77,7 @@ export default function Rep({
   const [laedt, setLaedt] = useState<"start" | "antwort" | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const [muster, setMuster] = useState<LoeserAusgabe | null>(null);
+  const [tab, setTab] = useState<"sv" | "chat" | "plan">("chat"); // nur auf schmalen Bildschirmen
   const endeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -139,7 +148,7 @@ export default function Rep({
         {
           rolle: "ich",
           text: hilfe
-            ? "Ich komme nicht weiter – kannst du mir helfen?"
+            ? "Ich komme nicht weiter. Kannst du mir helfen?"
             : eingabe,
           zeit: new Date().toISOString(),
         },
@@ -180,22 +189,22 @@ export default function Rep({
       <nav className="krumen" aria-label="Brotkrumen">
         <Link href="/faelle">Fallbibliothek</Link> <span>/</span> {fall.titel}
       </nav>
-      <div className="eyebrow">Rep-Fallbesprechung · {fall.rechtsgebiet}</div>
       <h1>{fall.titel}</h1>
-      <div className="modus-zeile">
-        <span className="modus-pille an">Rep-Besprechung</span>
-        <Link className="modus-pille" href={`/training/${fall.id}`}>
-          Geführt
-        </Link>
-        <Link className="modus-pille" href={`/fall/${fall.id}`}>
-          Klausur schreiben
-        </Link>
+      <ul className="meta">
+        <li>{fall.rechtsgebiet.replace(" – ", ", ")}</li>
+        {sitzung && (
+          <li>
+            Niveau {NIVEAUS.find((n) => n.id === sitzung.niveau)?.label}
+          </li>
+        )}
+      </ul>
+      <ModusWahl fallId={fall.id} aktiv="rep">
         {sitzung && (
           <button className="textlink gedimmt" onClick={neu}>
-            Neu beginnen
+            Neu starten
           </button>
         )}
-      </div>
+      </ModusWahl>
     </header>
   );
 
@@ -210,7 +219,7 @@ export default function Rep({
               sachverhalt={fall.sachverhalt}
               fallfrage={fall.fallfrage}
             />
-            <p className="sv-text">{fall.sachverhalt}</p>
+            <Sachverhalt text={fall.sachverhalt} />
             <div className="frage">
               <span className="label">Fallfrage</span>
               {fall.fallfrage}
@@ -220,19 +229,19 @@ export default function Rep({
             <h2 className="label">So läuft die Besprechung</h2>
             <ol>
               <li>
-                Dein Repetitor geht den Fall Punkt für Punkt mit dir durch – mit
-                Fragen, nicht mit Vorträgen.
+                Dein Repetitor geht den Fall Punkt für Punkt mit dir durch. Er
+                fragt, statt vorzutragen.
               </li>
               <li>
-                Fachlich steht die {experte} dahinter; jede Antwort prüft vorher
-                die Kritik-Instanz.
+                Fachlich steht die {experte} dahinter. Jede Antwort wird
+                gegengeprüft, bevor du sie siehst.
               </li>
               <li>
                 Hängst du fest, hilft er stufenweise. Erklärt wird erst, wenn du
                 es selbst versucht hast.
               </li>
               <li>
-                Am Ende: Musterlösung auf Examensniveau und der Fall als
+                Am Ende siehst du die Musterlösung und schreibst den Fall als
                 Klausur.
               </li>
             </ol>
@@ -263,8 +272,8 @@ export default function Rep({
             </button>
             {laedt && (
               <p className="hint">
-                Beim ersten Mal pro Fall entsteht die geprüfte Musterlösung –
-                das kann 1–3 Minuten dauern.
+                Beim ersten Mal pro Fall entsteht die geprüfte Musterlösung. Das
+                kann ein bis drei Minuten dauern.
               </p>
             )}
             {fehler && <UpgradeHinweis text={fehler} />}
@@ -279,23 +288,50 @@ export default function Rep({
   return (
     <>
       {kopf}
+      <div className="tabs" role="tablist">
+        {(["sv", "chat", "plan"] as const).map((t) => (
+          <button
+            key={t}
+            role="tab"
+            aria-selected={tab === t}
+            className={tab === t ? "an" : ""}
+            onClick={() => setTab(t)}
+          >
+            {t === "sv"
+              ? "Sachverhalt"
+              : t === "chat"
+                ? "Besprechung"
+                : `Plan (${erledigt}/${sitzung.punkte.length})`}
+          </button>
+        ))}
+      </div>
       <div className="rep-layout">
-        <aside className="spalte sachverhalt-spalte">
+        <aside
+          className={`spalte sachverhalt-spalte ${tab === "sv" ? "mobil-an" : ""}`}
+        >
           <h2 className="label">Sachverhalt</h2>
           <Vorlesen sachverhalt={fall.sachverhalt} fallfrage={fall.fallfrage} />
-          <p className="sv-text klein">{fall.sachverhalt}</p>
+          <Sachverhalt text={fall.sachverhalt} klein />
           <div className="frage">
             <span className="label">Fallfrage</span>
             {fall.fallfrage}
           </div>
         </aside>
 
-        <section className="rep-chat" aria-live="polite">
+        <section
+          className={`spalte rep-chat ${tab === "chat" ? "mobil-an" : ""}`}
+          aria-live="polite"
+        >
           {sitzung.verlauf.map((n, i) => (
             <div
               key={i}
-              className={`blase ${n.rolle === "ich" ? "ich" : "tutor"} ${n.bewertung ? `b-${n.bewertung}` : ""}`}
+              className={`blase ${n.rolle === "ich" ? "ich" : "tutor"}`}
             >
+              {n.bewertung && URTEIL[n.bewertung] && (
+                <span className={`tag ${URTEIL[n.bewertung][0]}`}>
+                  {URTEIL[n.bewertung][1]}
+                </span>
+              )}
               {n.erklaerung && (
                 <div className="erklaerung">
                   <span className="label">Erklärung</span>
@@ -309,8 +345,7 @@ export default function Rep({
           ))}
           {laedt === "antwort" && (
             <div className="blase tutor denkt">
-              <span className="spinner" aria-hidden /> Repetitor denkt nach,
-              Kritik prüft …
+              <span className="spinner" aria-hidden /> Der Repetitor denkt nach
             </div>
           )}
           <div ref={endeRef} />
@@ -319,11 +354,16 @@ export default function Rep({
           {sitzung.abgeschlossen ? (
             <div className="rep-ende">
               <h2>Fall besprochen</h2>
-              <p className="hint">
-                {erledigt} Prüfungspunkte ·{" "}
-                {sitzung.punkte.reduce((s, p) => s + p.hilfen, 0)} Hilfen · Dein
-                Lernermodell wurde aktualisiert.
-              </p>
+              <ul className="meta">
+                <li>
+                  <b>{erledigt}</b> Prüfungspunkte
+                </li>
+                <li>
+                  <b>{sitzung.punkte.reduce((s, p) => s + p.hilfen, 0)}</b>{" "}
+                  Hilfen
+                </li>
+                <li>Dein Fehlerprofil ist aktualisiert</li>
+              </ul>
               <div className="knopfreihe">
                 <Link className="primaer" href={`/fall/${fall.id}`}>
                   Jetzt als Klausur schreiben
@@ -346,7 +386,7 @@ export default function Rep({
               {muster && (
                 <div className="muster abstand-oben">
                   <p className="hint">
-                    Verfasst von der {experte}, geprüft von der Kritik-Instanz.
+                    Verfasst von der {experte} und gegengeprüft.
                   </p>
                   {muster.pruefungspunkte.map((p, i) => (
                     <div key={i} className="muster-punkt">
@@ -385,7 +425,7 @@ export default function Rep({
                   }
                 }}
                 rows={3}
-                placeholder="Deine Antwort … (Enter senden, Umschalt+Enter neue Zeile)"
+                placeholder="Deine Antwort"
                 aria-label="Deine Antwort"
               />
               <div className="knopfreihe">
@@ -400,12 +440,13 @@ export default function Rep({
                 >
                   Ich komme nicht weiter
                 </button>
+                <span className="hint taste">Enter sendet</span>
               </div>
             </form>
           )}
         </section>
 
-        <aside className="spalte rep-plan">
+        <aside className={`spalte rep-plan ${tab === "plan" ? "mobil-an" : ""}`}>
           <h2 className="label">Besprechungsplan</h2>
           <ol className="leiter">
             {sitzung.punkte.map((p) => (
@@ -420,7 +461,11 @@ export default function Rep({
                 }
               >
                 <span className="sprosse">
-                  {p.status === "erledigt" ? "✓" : p.nr}
+                  {p.status === "erledigt" ? (
+                    <span className="haken" aria-label="erledigt" />
+                  ) : (
+                    p.nr
+                  )}
                 </span>
                 <div>
                   <strong>
@@ -430,23 +475,23 @@ export default function Rep({
                         : "Noch verdeckt")}
                   </strong>
                   {p.status !== "offen" && (
-                    <p>
-                      {p.schwerpunkt === "hoch" ? "Schwerpunkt · " : ""}
-                      {p.versuche} Versuche
-                      {p.hilfen ? ` · ${p.hilfen} Hilfen` : ""}
-                    </p>
+                    <ul className="meta">
+                      {p.schwerpunkt === "hoch" && <li>Schwerpunkt</li>}
+                      <li>
+                        {p.versuche} {p.versuche === 1 ? "Versuch" : "Versuche"}
+                      </li>
+                      {p.hilfen > 0 && (
+                        <li>
+                          {p.hilfen} {p.hilfen === 1 ? "Hilfe" : "Hilfen"}
+                        </li>
+                      )}
+                    </ul>
                   )}
                 </div>
               </li>
             ))}
           </ol>
-          <p className="hint">
-            Niveau: {NIVEAUS.find((n) => n.id === sitzung.niveau)?.label} ·
-            Fachlich: {experte}
-            {sitzung.selbstkorrekturen
-              ? ` · ${sitzung.selbstkorrekturen}× selbst korrigiert`
-              : ""}
-          </p>
+          <p className="hint">Fachlich: {experte}</p>
         </aside>
       </div>
     </>

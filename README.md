@@ -8,6 +8,7 @@
 - **Auswertung:** Rohpunkte je Rasterdimension → Note **im Code** (`lib/noten.ts`) als Spanne ±1; höchstens 12 Randbemerkungen mit Schweregrad (rot/orange/grau/grün), „vertretbar“-Kennzeichen, Satzgerüste, Übersehenes, Arbeitsempfehlungen.
 - **Nachbereitung:** die 3 schwächsten Abschnitte werden automatisch zu einem neuen Schritt-Training.
 - **Schutz:** keine Musterlösungen (Prompt-Regeln + Output-Filter > 60 Wörter am Stück), Hausarbeits-Sperre (Methodik-Modus), Prompt-Injection-Abwehr, Rate-Limits, Kostenbudget.
+- **Fallbibliothek:** 36 Übungsfälle vom Einstieg bis zum Examen, jeder mit Lösungsskizze. Die Empfehlung bringt zuerst Neues, holt schwache Fälle nach einer Woche zurück und schickt am Ende in eine zweite Runde (`lib/naechste-faelle.ts`).
 - Wissensbasis in `lib/wissen/` (Raster, Fehlerkatalog, Formulierungsgerüste, Eselsbrücken).
 
 ## Agenten-Team
@@ -17,6 +18,8 @@
 | **Fach-Expert:innen** je Rechtsgebiet – Zivilrecht, Strafrecht, Staatsrecht/Grundrechte, Verwaltungsrecht (`lib/agenten/experten.ts`) | Personas mit Jahrzehnten Lehr-, Richter- und Prüfungserfahrung; schreiben die Musterlösung ihres Gebiets und beantworten Fachfragen | Opus 5.5 (Lösung), Sonnet 5.5 (Fragen) |
 | **Kritik & Lösungen** | prüft jede Musterlösung (max. 2 Rückgaben) und jeden Zug des Repetitors vor der Ausgabe | Opus 5.5 / Sonnet 5.5 |
 | **Repetitor** (`lib/agenten/repetitor.ts`, Seite `/rep/[id]`) | Fallbesprechung im Dialog wie im Rep: eine Frage pro Zug, Hilfe in Stufen, Erklärung erst nach eigenen Versuchen, Niveau Grundlagen / Fortgeschritten / Examen, fragt bei Bedarf die Fach-Expert:in | Sonnet 5.5 |
+
+Didaktik und Sprechweise von Tutor und Repetitor stehen an einer Stelle (`lib/agenten/didaktik.ts`): erst der eigene Gedanke, ein Schritt pro Zug, nach dem Warum fragen, ganze Sätze ohne Floskeln. `lib/qualitaet/sprache.ts` räumt Reste (Gedankenstriche, Lob-Floskeln, Fettungen) ohne weiteren KI-Aufruf weg.
 
 Selbstprüfung jedes Repetitor-Zugs: Entwurf → Kritik + Code-Check auf wörtliche Übernahmen aus der Musterlösung → ggf. Überarbeitung. Am Ende aktualisiert die Besprechung das Lernermodell und gibt die Musterlösung frei. Kontingent: Free 1, Plus 10, Examen/Campus 30 Besprechungen pro Monat.
 
@@ -70,9 +73,10 @@ Nie `AUTH_DEV_LINKS` setzen. Variablen greifen erst nach einem neuen Deployment 
 
 | Pfad | Inhalt |
 |---|---|
-| `/` | Start: Weitermachen, Empfehlung, Fortschritt, Fokus-Tipp |
+| `/` | Ohne Konto: Vorstellung mit Beispielkorrektur und Bilder-Karussell. Mit Konto: Weitermachen, nächster Fall, Fortschritt |
 | `/faelle` | Fallbibliothek mit Filter, Status und Suche |
 | `/training/[id]` | Schritt-für-Schritt-Modus mit Hint-Leiter und Auswertung (`?modus=nachbereitung`) |
+| `/rep/[id]` | Fallbesprechung mit dem Repetitor |
 | `/fall/[id]` | Freier Modus: ganze Lösung schreiben und auswerten |
 | `/neu` | Upload-Assistent: Aufgabe/Bearbeitung → OCR → Prüfen → Modus |
 | `/einstellungen` | Datenexport, Löschung, Hausarbeits-Hinweis |
@@ -94,7 +98,8 @@ GT-Monogramm: Der Kopf des T bildet den Querbalken im Bauch des G. Dateien: `pub
 
 | Datei | Zweck |
 |---|---|
-| `lib/faelle.ts` | Beispielfälle inkl. Lösungsskizzen – hier neue Fälle ergänzen |
+| `lib/fallbibliothek/*.ts` | Übungsfälle mit Lösungsskizzen, Niveau und Konzepten. Hier neue Fälle ergänzen, danach `npm run seed:sql` und `supabase/seed.sql` in Supabase ausführen |
+| `lib/konzepte.ts` | Konzepte für Lernermodell und Merksätze |
 | `lib/korrektur.ts` | System-Prompt, Bewertungsschema, Fehlerkategorien |
 | `lib/ratelimit.ts` | Rate-Limit pro IP (`RATE_LIMIT_PRO_STUNDE`, optional Upstash) |
 | `app/api/korrektur/route.ts` | API-Route: ruft Claude mit erzwungenem Tool-Output auf |
@@ -102,14 +107,24 @@ GT-Monogramm: Der Kopf des T bildet den Querbalken im Bauch des G. Dateien: `pub
 | `app/fall/[id]/Training.tsx` | Editor, Randbemerkungen, Ergebnis |
 | `lib/speicher.ts` | Lernstand im Browser (Profil, Verlauf, Entwürfe) |
 
-## Roadmap (Stand)
+## Gestaltung
 
-| Phase | Inhalt | Status |
-|---|---|---|
-| P0 | Wissensbasis, neues Auswertungsschema, Note im Code | ✅ |
-| P1 | Supabase (Auth, DB, Storage EU), Profil serverseitig | offen – braucht Supabase-Projekt |
-| P2 | Schritt-für-Schritt-Modus, Hint-Leiter, Eselsbrücken | ✅ |
-| P3 | Upload DOCX/PDF/Foto, OCR, Prüfschritt | ✅ (ohne Speicherung) |
-| P4 | Stripe, Planlimits, Rechtstexte | teilweise: Limits/Budget/Hausarbeits-Sperre ✅, Stripe offen |
-| P5 | Nachbereitungsmodus, Eval-Suite | ✅ (Eval-Bestand erweitern) |
-| P6/P7 | Campus-Dashboard, Referendariats-Modus | offen |
+Eine handgeschriebene Datei, `app/globals.css`, mit Tokens am Anfang. Regeln:
+
+- **Indigo ist die Tinte** (`--akzent`): Aktionen und aktive Zustände, sonst nichts.
+- **Bewertung nie nur über Farbe:** gefüllter Punkt = gravierend, Ring = mittel, kleiner Punkt = gering, Haken = gelungen, immer mit Wort daneben. Farbe steckt im Zeichen und im Wort, nicht in der Fläche.
+- **Korrekturrand** wie auf Papier: links der Text, rechts die Anmerkung auf Höhe der Zeile. Punkte auf der 18er-Skala mit Notenstufen.
+- Prüfen: `npm run e2e` (Klickpfade), `npm run einblick` (Karussell-Bilder aus der echten Oberfläche neu erzeugen).
+
+Als Prüflisten dienten [Hallmark](https://github.com/Nutlope/hallmark) (MIT), [Astryx](https://github.com/meta/astryx) (MIT, Rollenmodell für Statusfarben) und „unslop“ von Damir Sokolovsky (@heydamir), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Übernommen wurden Regeln, kein Code.
+
+## Stand
+
+| Bereich | Status |
+|---|---|
+| Wissensbasis, Auswertungsschema, Note im Code | läuft |
+| Schritt-für-Schritt-Modus, Repetitor, Klausur, Nachbereitung | läuft |
+| Upload (PDF, Word, Foto, Handschrift), ohne Speicherung der Dateien | läuft |
+| Supabase (Login, Lernstand, Fälle), Stripe (Abos), Campus-Lizenzen | läuft |
+| Fachliche Prüfung der Lösungsskizzen durch Jurist:innen (`geprueftVon`) | offen |
+| Eval-Bestand erweitern, Referendariats-Modus | offen |

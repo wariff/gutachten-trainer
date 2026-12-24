@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { OeffentlicherFall } from "@/lib/faelle";
+import { NIVEAU_LABEL } from "@/lib/format";
 import type { Korrektur } from "@/lib/korrektur";
 import type { OeffentlicheAnalyse } from "@/lib/llm/analyse-token";
 import type { SchrittFeedback } from "@/lib/llm/schemas";
@@ -20,6 +21,8 @@ import { eselsbrueckenFuer } from "@/lib/wissen/eselsbruecken";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
 import UpgradeHinweis from "../../UpgradeHinweis";
+import ModusWahl from "../../ModusWahl";
+import Sachverhalt from "../../Sachverhalt";
 import Vorlesen from "../../Vorlesen";
 
 type Hint = { stufe: 1 | 2 | 3 | 4; text: string; zeilen?: number[] };
@@ -206,7 +209,7 @@ export default function SchrittTraining({
       const eb = eselsbrueckenFuer(meta.schema);
       aendere((s) => ({
         ...s,
-        hints: [...s.hints, { stufe: 1, text: eb.join(" · ") }],
+        hints: [...s.hints, { stufe: 1, text: eb.join(" ") }],
       }));
       return;
     }
@@ -315,26 +318,21 @@ export default function SchrittTraining({
         <Link href="/faelle">Fallbibliothek</Link> <span>/</span>{" "}
         {fall ? fall.titel : "Eigener Sachverhalt"}
       </nav>
-      <div className="eyebrow">
-        {nachbereitung ? "Nachbereitung" : "Schritt für Schritt"}
-      </div>
       <h1>{fall ? fall.titel : "Eigener Sachverhalt"}</h1>
-      <div className="modus-zeile">
-        {fall && (
-          <Link className="modus-pille" href={`/rep/${fallId}`}>
-            Rep-Besprechung
-          </Link>
-        )}
-        <span className="modus-pille an">Geführt</span>
-        <Link className="modus-pille" href={`/fall/${fallId}`}>
-          Frei schreiben
-        </Link>
+      {(fall || nachbereitung) && (
+        <ul className="meta">
+          {fall && <li>{fall.rechtsgebiet.replace(" – ", ", ")}</li>}
+          {fall?.schwierigkeit && <li>{NIVEAU_LABEL[fall.schwierigkeit]}</li>}
+          {nachbereitung && <li>Nachbereitung</li>}
+        </ul>
+      )}
+      <ModusWahl fallId={fallId} aktiv="training" mitRep={!!fall}>
         {stand && (
           <button className="textlink gedimmt" onClick={neuStarten}>
             Neu starten
           </button>
         )}
-      </div>
+      </ModusWahl>
     </header>
   );
 
@@ -352,7 +350,7 @@ export default function SchrittTraining({
                   sachverhalt={fall.sachverhalt}
                   fallfrage={fall.fallfrage}
                 />
-                <p className="sv-text">{fall.sachverhalt}</p>
+                <Sachverhalt text={fall.sachverhalt} />
                 <div className="frage">
                   <span className="label">Fallfrage</span>
                   {fall.fallfrage}
@@ -366,7 +364,7 @@ export default function SchrittTraining({
                     rows={8}
                     value={sv}
                     onChange={(e) => setSv(e.target.value)}
-                    placeholder="Sachverhalt einfügen – oder hochladen unter „Neu“."
+                    placeholder="Sachverhalt einfügen"
                   />
                 </label>
                 <label>
@@ -378,24 +376,25 @@ export default function SchrittTraining({
                   />
                 </label>
                 <Link className="textlink" href="/neu">
-                  Aufgabe als Foto, PDF oder Word hochladen →
+                  Aufgabe als Foto, PDF oder Word hochladen
                 </Link>
               </>
             )}
           </div>
           <aside className="erklaer">
-            <h2 className="label">So läuft’s</h2>
+            <h2 className="label">So läuft das Training</h2>
             <ol>
               <li>
-                Der Fall wird in Prüfungsschritte zerlegt – die Titel bleiben
+                Der Fall wird in Prüfungsschritte zerlegt. Die Titel bleiben
                 verdeckt, bis du es selbst versucht hast.
               </li>
               <li>
                 Du schreibst jeden Schritt selbst und bekommst kurzes Feedback.
               </li>
               <li>
-                Hängst du fest, hilft die Hint-Leiter in vier Stufen – von der
-                Eselsbrücke bis zum Satzgerüst. Nie die fertige Lösung.
+                Hängst du fest, gibt es Hinweise in vier Stufen, von der
+                Eselsbrücke bis zum Satzgerüst. Die fertige Lösung ist nie
+                dabei.
               </li>
               <li>Am Ende gibt es eine Auswertung mit Randbemerkungen.</li>
             </ol>
@@ -468,19 +467,26 @@ export default function SchrittTraining({
                     : `Schritt ${i + 1}`
                 }
               >
-                {s.erledigt ? "✓" : i + 1}
+                {s.erledigt ? (
+                  <span className="haken" aria-label={`Schritt ${i + 1}, erledigt`} />
+                ) : (
+                  i + 1
+                )}
               </button>
             </li>
           ))}
         </ol>
-        <div className="schritt-stats">
-          <span>
-            {erledigt}/{stand.schritte.length} Schritte
-          </span>
-          <span title="Sinkt mit jedem genutzten Hinweis – beeinflusst nicht die Note">
-            Training-Score {trainingScore}
-          </span>
-        </div>
+        <ul className="meta">
+          <li>
+            <b>
+              {erledigt} von {stand.schritte.length}
+            </b>{" "}
+            Schritten
+          </li>
+          <li title="Sinkt mit jedem genutzten Hinweis, zählt aber nicht für die Punkte">
+            Training-Score <b>{trainingScore}</b>
+          </li>
+        </ul>
       </div>
 
       <div className="tabs" role="tablist">
@@ -540,15 +546,15 @@ export default function SchrittTraining({
           {schritt && meta && (
             <>
               <div className="schritt-titel">
-                <span className="label">
-                  Schritt {stand.aktuell + 1} von {stand.schritte.length}
-                  {titelSichtbar(stand.aktuell) && (
-                    <em className={`sp-${meta.schwerpunkt}`}>
-                      {" "}
-                      · Schwerpunkt {meta.schwerpunkt}
-                    </em>
-                  )}
-                </span>
+                <ul className="meta">
+                  <li>
+                    Schritt {stand.aktuell + 1} von {stand.schritte.length}
+                  </li>
+                  {titelSichtbar(stand.aktuell) &&
+                    meta.schwerpunkt === "hoch" && (
+                      <li className="tag schwerpunkt">Schwerpunkt</li>
+                    )}
+                </ul>
                 <h2>
                   {titelSichtbar(stand.aktuell)
                     ? meta.titel
@@ -593,7 +599,7 @@ export default function SchrittTraining({
               <div className="aktion">
                 <span className="hint">
                   {schritt.text.trim().length} Zeichen
-                  <span className="taste"> · Strg/⌘ + Enter</span>
+                  <span className="taste"> (Strg/⌘ + Enter prüft)</span>
                 </span>
                 <button
                   className="primaer"
@@ -633,7 +639,7 @@ export default function SchrittTraining({
                         }
                         onClick={() => geheZu(stand.aktuell + 1)}
                       >
-                        Weiter zu Schritt {stand.aktuell + 2} →
+                        Weiter zu Schritt {stand.aktuell + 2}
                       </button>
                     ) : (
                       <button
@@ -646,7 +652,7 @@ export default function SchrittTraining({
                     )}
                     {!schritt.feedback.weiter && (
                       <span className="hint">
-                        Tipp: erst nachbessern, dann weiter.
+                        Besser erst nachbessern, dann weitergehen
                       </span>
                     )}
                   </div>
@@ -661,7 +667,7 @@ export default function SchrittTraining({
         <aside
           className={`spalte hilfe-spalte ${tab === "hilfe" ? "mobil-an" : ""}`}
         >
-          <h2 className="label">Hint-Leiter</h2>
+          <h2 className="label">Hinweise</h2>
           <ol className="leiter">
             {STUFEN.map((name, i) => {
               const h = schritt?.hints[i];
@@ -697,12 +703,11 @@ export default function SchrittTraining({
             ) : (schritt?.hints.length ?? 0) >= 4 ? (
               "Alle Hilfen genutzt"
             ) : (
-              `Hilfe Stufe ${(schritt?.hints.length ?? 0) + 1}: ${STUFEN[schritt?.hints.length ?? 0]}`
+              `Stufe ${(schritt?.hints.length ?? 0) + 1}: ${STUFEN[schritt?.hints.length ?? 0]}`
             )}
           </button>
           <p className="hint">
-            Jede Hilfe senkt den Training-Score, nicht die Note. Stufe 1 kostet
-            nichts.
+            Ab Stufe 2 senkt jeder Hinweis den Training-Score, nicht die Punkte.
           </p>
           <div className="abschluss">
             <button
@@ -712,7 +717,7 @@ export default function SchrittTraining({
             >
               {laedt === "auswertung"
                 ? "Wird ausgewertet …"
-                : "Jetzt auswerten lassen →"}
+                : "Jetzt auswerten lassen"}
             </button>
           </div>
         </aside>
@@ -724,7 +729,7 @@ export default function SchrittTraining({
           <div className="skeleton w90" />
           <div className="skeleton w70" />
           <p className="hint">
-            Die Auswertung wird erstellt – meist 20–40 Sekunden.
+            Die Auswertung wird erstellt. Das dauert meist 20 bis 40 Sekunden.
           </p>
         </section>
       )}
@@ -737,9 +742,14 @@ export default function SchrittTraining({
             verlauf={(verlauf[fallId] ?? []).map((v) => v.punkte)}
             onNachbereiten={nachbereiten}
             kopf={
-              <p className="hint">
-                Training-Score: {trainingScore} · {hintsGesamt} Hinweise genutzt
-              </p>
+              <ul className="meta abstand-unten">
+                <li>
+                  Training-Score <b>{trainingScore}</b>
+                </li>
+                <li>
+                  <b>{hintsGesamt}</b> Hinweise genutzt
+                </li>
+              </ul>
             }
           />
         </div>

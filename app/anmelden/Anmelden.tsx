@@ -86,7 +86,7 @@ export default function Anmelden() {
   if (gesendet) {
     const text =
       gesendet === "registrieren" ? (
-        <>Fast geschafft: Wir haben dir eine Mail an <b>{email}</b> geschickt. Tippe dort auf den Button, um deine Adresse zu bestätigen – danach bist du angemeldet.</>
+        <>Fast geschafft: Wir haben dir eine Mail an <b>{email}</b> geschickt. Tippe dort auf den Button, um deine Adresse zu bestätigen. Danach bist du angemeldet.</>
       ) : gesendet === "vergessen" ? (
         <>Wir haben dir an <b>{email}</b> einen Link geschickt, mit dem du ein neues Passwort festlegst. Er ist 15 Minuten gültig.</>
       ) : (
@@ -156,7 +156,7 @@ export default function Anmelden() {
 
         <form className="anmelde-form" onSubmit={absenden}>
           {modus === "vergessen" && <p className="hint">Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</p>}
-          {modus === "link" && <p className="hint">Wir schicken dir einen Anmeldelink per E-Mail – ganz ohne Passwort.</p>}
+          {modus === "link" && <p className="hint">Wir schicken dir einen Anmeldelink per E-Mail. Ein Passwort brauchst du nicht.</p>}
           <label>
             E-Mail-Adresse
             <input type="email" required autoComplete={modus === "registrieren" ? "email" : "username"} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="du@uni-beispiel.de" />
@@ -207,7 +207,6 @@ export default function Anmelden() {
 function Kopf() {
   return (
     <header className="seitenkopf">
-      <div className="eyebrow">Konto</div>
       <h1>Anmelden</h1>
       <p className="lead">Dein bisheriger Lernstand auf diesem Gerät wird übernommen.</p>
     </header>

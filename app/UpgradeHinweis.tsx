@@ -15,7 +15,7 @@ export default function UpgradeHinweis({ text }: { text: string }) {
         <>
           {" "}
           <Link href={`/anmelden?weiter=${encodeURIComponent(pfad)}`} className="textlink">
-            Jetzt anmelden →
+            Jetzt anmelden
           </Link>
         </>
       )}
@@ -23,7 +23,7 @@ export default function UpgradeHinweis({ text }: { text: string }) {
         <>
           {" "}
           <Link href="/preise" className="textlink">
-            Pläne ansehen →
+            Pläne ansehen
           </Link>
         </>
       )}

@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { euro, PLAENE, type Plan, type PreisKey } from "@/lib/plaene";
 
+const ZWECK: Partial<Record<Plan, string>> = { free: "Zum Ausprobieren", plus: "Für Übungen und Semesterklausuren", examen: "Für die Examensvorbereitung" };
+
 export default function Preise() {
   const [jaehrlich, setJaehrlich] = useState(false);
   const [aktuell, setAktuell] = useState<Plan | null>(null);
@@ -46,10 +48,9 @@ export default function Preise() {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Preise</div>
-        <h1>Weniger als eine korrigierte Übungsklausur im Rep.</h1>
-        <p className="lead">Feedback in Minuten, statt wochenlang auf eine Korrektur zu warten. Kostenlos starten, Monatsabos jederzeit zum Monatsende kündbar.</p>
-        {abgebrochen && <p className="hinweis abstand-oben">Bezahlung abgebrochen – es wurde nichts berechnet.</p>}
+        <h1>Weniger als eine korrigierte Übungsklausur im Rep</h1>
+        <p className="lead">Feedback in Minuten, statt wochenlang auf eine Korrektur zu warten. Der Einstieg ist kostenlos, Monatsabos sind jederzeit zum Monatsende kündbar.</p>
+        {abgebrochen && <p className="hinweis abstand-oben">Bezahlung abgebrochen, es wurde nichts berechnet.</p>}
       </header>
 
       <div className="intervall" role="tablist" aria-label="Abrechnung">
@@ -69,13 +70,15 @@ export default function Preise() {
           const istAktuell = aktuell === p;
           return (
             <section key={p} className={`preiskarte ${p === "examen" ? "hervor" : ""}`}>
-              {p === "examen" && <span className="label empfohlen">Für die Examensvorbereitung</span>}
-              <h2>{plan.name}</h2>
+              <div>
+                <h2>{plan.name}</h2>
+                <p className="preis-zweck">{ZWECK[p]}</p>
+              </div>
               <div className="preis">
                 <strong>{preis === null ? "0 €" : euro(preis)}</strong>
-                <span>{preis === null ? "für immer" : jaehrlich ? `pro Jahr · ${euro(Math.round((preis / 12) * 100) / 100)}/Monat` : "pro Monat"}</span>
+                <span>{preis === null ? "für immer" : jaehrlich ? `pro Jahr, das sind ${euro(Math.round((preis / 12) * 100) / 100)} im Monat` : "pro Monat"}</span>
               </div>
-              {p === "examen" && <p className="aufpreis">Nur {euro(Math.round(aufpreis * 100) / 100)} im Monat mehr als Plus – für das Dreifache an Korrekturen und Handschrift-Erkennung.</p>}
+              {p === "examen" && <p className="aufpreis">Nur {euro(Math.round(aufpreis * 100) / 100)} im Monat mehr als Plus, dafür das Dreifache an Korrekturen und Handschrift-Erkennung.</p>}
               <ul>
                 {plan.vorteile.map((v) => (
                   <li key={v}>{v}</li>

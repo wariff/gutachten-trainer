@@ -11,9 +11,10 @@
     "eval": "RUN_EVALS=1 vitest run tests/eval",
     "e2e": "node tests/e2e/ablauf.mjs",
     "normen:import": "node scripts/normen-import.mts",
-    "seed:sql": "node scripts/seed-sql.mts",
+    "seed:sql": "esbuild scripts/seed-sql.mts --bundle --platform=node --format=esm --packages=external --log-level=warning --outfile=node_modules/.cache/seed-sql.mjs && node node_modules/.cache/seed-sql.mjs",
     "stripe:setup": "node scripts/stripe-setup.mts",
     "db:migrate": "node scripts/db-migrate.mts",
+    "einblick": "node scripts/einblick-bilder.mjs",
     "blog:entwurf": "esbuild scripts/blog-entwurf.mts --bundle --platform=node --format=esm --packages=external --log-level=warning --outfile=node_modules/.cache/blog-entwurf.mjs && node node_modules/.cache/blog-entwurf.mjs"
   },
   "dependencies": {

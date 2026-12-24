@@ -8,6 +8,7 @@ const BASE = process.env.BASE_URL || "http://localhost:3000";
 const AUSGABE = process.env.SCREENSHOTS || "";
 const b = await chromium.launch();
 const ctx = await b.newContext({ deviceScaleFactor: 2 });
+ctx.setDefaultTimeout(8000);
 const seite = await ctx.newPage();
 const fenster = seite.getByRole("dialog");
 const schritt = async (msg, fn) => {
@@ -39,7 +40,7 @@ await schritt("Free: Fenster nach Login, Parameter entfernt, Neuladen zeigt nich
 
 for (const [name, zu] of [
   ["×", () => seite.getByRole("button", { name: "Schließen", exact: true }).click()],
-  ["„Vielleicht später“", () => seite.getByRole("button", { name: /Vielleicht später/ }).click()],
+  ["„Weiter mit Free“", () => seite.getByRole("button", { name: "Weiter mit Free" }).click()],
   ["Escape", () => seite.keyboard.press("Escape")],
   ["Klick daneben", () => seite.mouse.click(5, 5)],
 ]) {
@@ -119,7 +120,7 @@ await schritt("Handy: Fenster passt in die Breite und ist bis unten erreichbar",
   await h.waitForTimeout(400);
   if (AUSGABE) await h.screenshot({ path: `${AUSGABE}/upsell-handy.png` });
   pruefe(await d.evaluate((x) => x.scrollWidth <= x.clientWidth), "Inhalt breiter als das Fenster");
-  await h.getByRole("button", { name: /Vielleicht später/ }).click();
+  await h.getByRole("button", { name: "Weiter mit Free" }).click();
   await d.waitFor({ state: "detached" });
 });
 

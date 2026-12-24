@@ -5,6 +5,8 @@ import { euro, PLAENE, type PreisKey } from "@/lib/plaene";
 
 type Abo = { plan: string; limits: Record<string, number>; nutzung: Record<string, number> };
 
+const JA = <span className="haken" role="img" aria-label="enthalten" />;
+const NEIN = <span className="hint">nein</span>;
 const ersparnis = (monat: number, jahr: number) => Math.round((1 - jahr / (monat * 12)) * 100);
 
 /**
@@ -66,7 +68,7 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
 
   const free = PLAENE.free.limits;
   const genutzt = abo?.nutzung?.auswertung ?? 0;
-  const zeile = (label: string, f: number | string, p: number | string, e: number | string) => (
+  const zeile = (label: string, f: React.ReactNode, p: React.ReactNode, e: React.ReactNode) => (
     <tr>
       <th scope="row">{label}</th>
       <td>{f}</td>
@@ -86,12 +88,12 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
         <strong>{P.name}</strong>
         <div className="upsell-preis">
           {euro(Math.round(proMonat * 100) / 100)}
-          <span> / Monat</span>
+          <span> im Monat</span>
         </div>
         <p className="upsell-klein">
           {jaehrlich ? (
             <>
-              {euro(P.preisJahr!)} jährlich · <b>{ersparnis(P.preisMonat!, P.preisJahr!)} % gespart</b>
+              {euro(P.preisJahr!)} jährlich, <b>{ersparnis(P.preisMonat!, P.preisJahr!)} % gespart</b>
             </>
           ) : (
             "monatlich kündbar"
@@ -111,10 +113,9 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
           ×
         </button>
 
-        <div className="eyebrow">Dein Free-Plan</div>
-        <h2 id="upsell-titel">Mehr Klausuren schreiben, mehr Feedback bekommen.</h2>
+        <h2 id="upsell-titel">Mehr Klausuren schreiben, mehr Feedback bekommen</h2>
         <p className="upsell-lead">
-          Im Free-Plan siehst du nur die drei wichtigsten Anmerkungen zu deiner Lösung – der Rest der Korrektur, die Musterlösung und der Tutor bleiben
+          Im Free-Plan siehst du nur die drei wichtigsten Anmerkungen zu deiner Lösung. Der Rest der Korrektur, die Musterlösung und der Tutor bleiben
           gesperrt. Mit Plus oder Examen bekommst du zu deutlich mehr Bearbeitungen vollständiges Feedback.
         </p>
 
@@ -140,19 +141,19 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
             </tr>
           </thead>
           <tbody>
-            {zeile("Korrekturen / Monat", free.auswertung, PLAENE.plus.limits.auswertung, PLAENE.examen.limits.auswertung)}
-            {zeile("Vollständige Randkorrektur", "Top 3", "✓", "✓")}
-            {zeile("Musterlösung & Tutor-Rückfragen", "–", "✓", "✓")}
+            {zeile("Korrekturen im Monat", free.auswertung, PLAENE.plus.limits.auswertung, PLAENE.examen.limits.auswertung)}
+            {zeile("Vollständige Randkorrektur", "Top 3", JA, JA)}
+            {zeile("Musterlösung und Rückfragen an den Tutor", NEIN, JA, JA)}
             {zeile("Rep-Fallbesprechungen", free.rep, PLAENE.plus.limits.rep, PLAENE.examen.limits.rep)}
             {zeile("Geführte Trainings", free.training, PLAENE.plus.limits.training, PLAENE.examen.limits.training)}
-            {zeile("Upload als PDF/Word", "–", "✓", "✓")}
-            {zeile("Handschrift-Erkennung", "–", "–", `${PLAENE.examen.limits.ocr_seiten} Seiten / Monat`)}
+            {zeile("Upload als PDF oder Word", NEIN, JA, JA)}
+            {zeile("Handschrift-Erkennung", NEIN, NEIN, `${PLAENE.examen.limits.ocr_seiten} Seiten im Monat`)}
           </tbody>
         </table>
 
         <div className="upsell-umschalter" role="group" aria-label="Abrechnung">
           <button className={jaehrlich ? "an" : ""} onClick={() => setJaehrlich(true)}>
-            Jährlich <span className="upsell-spar">bis {Math.max(ersparnis(PLAENE.plus.preisMonat!, PLAENE.plus.preisJahr!), ersparnis(PLAENE.examen.preisMonat!, PLAENE.examen.preisJahr!))} % günstiger</span>
+            Jährlich <span className="upsell-spar">bis −{Math.max(ersparnis(PLAENE.plus.preisMonat!, PLAENE.plus.preisJahr!), ersparnis(PLAENE.examen.preisMonat!, PLAENE.examen.preisJahr!))} %</span>
           </button>
           <button className={!jaehrlich ? "an" : ""} onClick={() => setJaehrlich(false)}>
             Monatlich
@@ -168,11 +169,11 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
         <ul className="upsell-vertrauen">
           <li>Sichere Zahlung über Stripe; die verfügbaren Zahlungsarten siehst du dort vor dem Kauf</li>
           <li>Endpreise. Verlängert sich automatisch, jederzeit zum Ende der Laufzeit in deinen Einstellungen kündbar</li>
-          <li>Dein Lernstand bleibt erhalten – egal in welchem Plan</li>
+          <li>Dein Lernstand bleibt in jedem Plan erhalten</li>
         </ul>
 
         <button className="textlink upsell-spaeter" onClick={onSchliessen}>
-          Vielleicht später – weiter mit Free
+          Weiter mit Free
         </button>
       </div>
     </div>

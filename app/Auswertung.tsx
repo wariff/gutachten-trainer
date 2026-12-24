@@ -8,7 +8,7 @@ import {
   type Randbemerkung,
   SCHWERE_LABEL,
 } from "@/lib/korrektur";
-import { notenstufe } from "@/lib/noten";
+import { NOTENSTUFEN, notenstufe } from "@/lib/noten";
 import { findeFehler } from "@/lib/wissen/fehlerkatalog";
 import { RASTER } from "@/lib/wissen/raster";
 
@@ -60,11 +60,9 @@ export default function Auswertung({
   useEffect(() => {
     if (k.spanne.min === k.spanne.max)
       void hochzaehlen(punkteRef.current, k.punkte);
-    const zeilen = korrigiertRef.current?.querySelectorAll(
-      ".zeile[class*='s-']",
-    );
-    if (zeilen)
-      void versetztEinblenden([...zeilen].slice(0, 20), {
+    const anmerkungen = korrigiertRef.current?.querySelectorAll(".rb");
+    if (anmerkungen)
+      void versetztEinblenden([...anmerkungen].slice(0, 20), {
         x: -8,
         y: 0,
         abstand: 70,
@@ -97,30 +95,31 @@ export default function Auswertung({
       </h2>
 
       <div className="ergebnis-kopf">
-        <div
-          className="ring"
-          style={{ ["--p" as string]: `${(k.punkte / 18) * 100}` }}
-        >
+        <p className="punkte-zeile">
           <strong ref={punkteRef}>
             {k.spanne.min === k.spanne.max
               ? k.punkte
               : `${k.spanne.min}–${k.spanne.max}`}
           </strong>
           <span>Punkte</span>
-        </div>
-        <div>
-          <div className="note">{stufe.label}</div>
-          <p className="hint">
-            Übungseinschätzung: {k.spanne.min}–{k.spanne.max} Punkte ·{" "}
-            {k.rohpunkteSumme}/100 Rohpunkte
-            {k.erwartungshorizontUnsicher &&
-              " · Erwartungshorizont unsicher (keine geprüfte Lösungsskizze)"}
-          </p>
-          <p className="votum">{k.votum}</p>
+          <span className="note">{stufe.label}</span>
+        </p>
+        <Punkteskala {...k.spanne} />
+        <p className="votum">{k.votum}</p>
+        <ul className="meta">
+          <li>Übungseinschätzung, keine Note</li>
+          <li>
+            <b>{k.rohpunkteSumme}</b> von 100 Rohpunkten
+          </li>
           {verlauf && verlauf.length > 1 && (
-            <p className="hint">Verlauf: {verlauf.join(" → ")} Punkte</p>
+            <li>
+              Bisher <b>{verlauf.join(", ")}</b> Punkte
+            </li>
           )}
-        </div>
+          {k.erwartungshorizontUnsicher && (
+            <li>Ohne geprüfte Lösungsskizze, daher weniger sicher</li>
+          )}
+        </ul>
       </div>
 
       {k.methodikModus && (
@@ -130,16 +129,6 @@ export default function Auswertung({
           Eigenständigkeitserklärung.
         </p>
       )}
-
-      <div
-        className="schwere-leiste"
-        aria-label="Randbemerkungen nach Schweregrad"
-      >
-        <span className="tag gravierend">{zaehler.gravierend} gravierend</span>
-        <span className="tag mittel">{zaehler.mittel} mittel</span>
-        <span className="tag gering">{zaehler.gering} gering</span>
-        <span className="tag positiv">{zaehler.positiv} gelungen</span>
-      </div>
 
       <div className="zwei">
         {k.staerken.length > 0 && (
@@ -165,6 +154,23 @@ export default function Auswertung({
       </div>
 
       <h3>Deine Lösung mit Randbemerkungen</h3>
+      <ul
+        className="schwere-leiste"
+        aria-label="Randbemerkungen nach Schweregrad"
+      >
+        {(
+          [
+            ["gravierend", "gravierend"],
+            ["mittel", "mittel"],
+            ["gering", "gering"],
+            ["positiv", "gelungen"],
+          ] as const
+        ).filter(([id]) => zaehler[id] > 0).map(([id, label]) => (
+          <li key={id} className={`tag ${id}`}>
+            <b>{zaehler[id]}</b> {label}
+          </li>
+        ))}
+      </ul>
       <div className="korrigiert" ref={korrigiertRef}>
         {text.split("\n").map((zeile, i) => {
           const rb = proZeile.get(i + 1) || [];
@@ -190,11 +196,9 @@ export default function Auswertung({
                             r.kategorie as keyof typeof KATEGORIE_LABEL
                           ] ?? r.kategorie)}
                       {r.schwere !== "positiv" && (
-                        <em> · {SCHWERE_LABEL[r.schwere]}</em>
+                        <em>{SCHWERE_LABEL[r.schwere]}</em>
                       )}
-                      {r.vertretbar && (
-                        <em className="vertretbar"> · vertretbar</em>
-                      )}
+                      {r.vertretbar && <em>vertretbar</em>}
                     </b>
                     {r.kommentar}
                     {r.formulierungsgeruest && (
@@ -252,9 +256,7 @@ export default function Auswertung({
 
       {k.empfehlungen.length > 0 && (
         <div className="next">
-          <span className="label">
-            Arbeitsempfehlungen für die Nachbereitung
-          </span>
+          <h3>Damit arbeitest du weiter</h3>
           <ol>
             {k.empfehlungen.map((e, i) => (
               <li key={i}>{e}</li>
@@ -265,7 +267,9 @@ export default function Auswertung({
               className="primaer"
               onClick={() => onNachbereiten(abschnitte)}
             >
-              {abschnitte.length} schwächste Abschnitte neu schreiben
+              {abschnitte.length === 1
+                ? "Schwächsten Abschnitt neu schreiben"
+                : `Die ${abschnitte.length} schwächsten Abschnitte neu schreiben`}
             </button>
           )}
         </div>
@@ -280,30 +284,53 @@ export default function Auswertung({
   );
 }
 
-/** Free-Plan: zeigt, wie viel der vollständigen Korrektur ausgeblendet ist. Die Platzhalter sind kein echter Text. */
+/** Notenskala von 0 bis 18 Punkten, gegliedert nach Notenstufen. Gefüllt ist die geschätzte Spanne. */
+export function Punkteskala({ min, max }: { min: number; max: number }) {
+  return (
+    <div
+      className="skala"
+      role="img"
+      aria-label={`Notenskala von 0 bis 18 Punkten, geschätzt ${min === max ? min : `${min} bis ${max}`} Punkte`}
+    >
+      {[...NOTENSTUFEN].reverse().map((n) => (
+        <div
+          key={n.label}
+          className={`skala-stufe ${max >= n.min && min <= n.max ? "an" : ""}`}
+        >
+          <span className="skala-felder">
+            {Array.from({ length: n.max - n.min + 1 }, (_, i) => n.min + i).map(
+              (p) => (
+                <i
+                  key={p}
+                  className={p >= min && p <= max ? "an" : ""}
+                  style={{ ["--i" as string]: p - min }}
+                />
+              ),
+            )}
+          </span>
+          <span>
+            {n.min === n.max ? n.min : `${n.min}–${n.max}`}
+            {n.max > 0 && <small>{n.label}</small>}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Free-Plan: sagt, wie viele Anmerkungen der vollständigen Korrektur ausgeblendet sind. */
 export function VorschauGesperrt({ anzahl }: { anzahl: number }) {
   return (
     <div className="vorschau-gesperrt">
-      <div className="vorschau-zeilen" aria-hidden>
-        {[
-          "Zeile 4 · Aufbau: Obersatz nennt die Anspruchsgrundlage nicht vollständig …",
-          "Zeile 9 · Subsumtion: Hier fehlt die Auseinandersetzung mit dem Sachverhalt …",
-          "Zeile 15 · Definition: Die verwendete Definition ist unpräzise, besser …",
-        ].map((t, i) => (
-          <p key={i}>{t}</p>
-        ))}
-      </div>
-      <div className="vorschau-inhalt">
-        <strong>+ {anzahl} weitere Anmerkungen zu deiner Lösung</strong>
-        <p>
-          Du siehst die drei wichtigsten Punkte. Mit einem Abo bekommst du die
-          vollständige Randkorrektur, alle Hinweise des Tutors, Rückfragen und
-          die Musterlösung zum Vergleich.
-        </p>
-        <a className="primaer" href="/preise">
-          Vollständige Korrektur freischalten
-        </a>
-      </div>
+      <strong>{anzahl === 1 ? "Eine weitere Anmerkung" : `${anzahl} weitere Anmerkungen`} zu deiner Lösung</strong>
+      <p>
+        Du siehst die drei wichtigsten Punkte. Mit einem Abo bekommst du die
+        vollständige Randkorrektur, alle Hinweise des Tutors, Rückfragen und
+        die Musterlösung zum Vergleich.
+      </p>
+      <a className="primaer" href="/preise">
+        Vollständige Korrektur freischalten
+      </a>
     </div>
   );
 }

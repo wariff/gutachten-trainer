@@ -7,12 +7,13 @@ import { aktualisiere } from "../lernermodell";
 import { LLMFehler } from "../llm/client";
 import { alsDaten, kuerzeAufWoerter, pruefeKeinGutachten } from "../llm/guard";
 import { fallZugriff } from "../campus";
+import { DIDAKTIK, SPRECHWEISE } from "./didaktik";
 import { EXPERTEN, fachgebietVon, systemExperteFrage, SYSTEM_KRITIK_LOESUNGEN, type Fachgebiet } from "./experten";
 import { agentLauf, type Werkzeug } from "./laufen";
 import { fallDaten, musterloesungAlsText, musterloesungSichern } from "./orchestrator";
 import { GEMEINSAM } from "./prompts";
 import { merksatzSuchen, normLookup, wissenSuchen } from "./werkzeuge";
-import { alleTexte, befundText, normenPruefen, objektBereinigen, protokollieren } from "../qualitaet";
+import { alleTexte, befundText, natuerlichAlle, normenPruefen, objektBereinigen, protokollieren } from "../qualitaet";
 
 export const REP_MODELLE = {
   repetitor: process.env.AGENT_MODEL_REPETITOR || "claude-sonnet-5-5",
@@ -28,7 +29,7 @@ export const NIVEAU: Record<RepNiveau, { label: string; zielgruppe: string; rege
     label: "Grundlagen",
     zielgruppe: "1.–4. Semester",
     regeln:
-      "Erkläre Fachbegriffe beim ersten Auftreten in einem Satz. Kleine Schritte, viel Ermutigung. Frage Definitionen ab, aber hilf beim Formulieren. Der Gutachtenstil selbst ist Lernziel – korrigiere Stilfehler freundlich.",
+      "Erkläre Fachbegriffe beim ersten Auftreten in einem Satz. Geh in kleinen Schritten vor. Frag Definitionen ab und hilf beim Formulieren. Auch der Gutachtenstil ist Lernziel: Sprich Stilfehler freundlich an.",
   },
   fortgeschritten: {
     label: "Fortgeschritten",
@@ -40,7 +41,7 @@ export const NIVEAU: Record<RepNiveau, { label: string; zielgruppe: string; rege
     label: "Examen",
     zielgruppe: "Examenskandidat:innen",
     regeln:
-      "Erwarte Definitionen auswendig und präzise. Hake bei Schwerpunkten und Meinungsstreits nach, fordere Argumente mit Sachverhaltsbezug, achte auf Schwerpunktsetzung und Zeitökonomie (Unproblematisches knapp). Sei anspruchsvoll wie ein Examensprüfer, aber fair.",
+      "Erwarte Definitionen auswendig und präzise. Hake bei Schwerpunkten und Meinungsstreits nach und fordere Argumente mit Sachverhaltsbezug. Achte darauf, dass Unproblematisches knapp bleibt. Sei anspruchsvoll und fair wie in der mündlichen Prüfung.",
   },
 };
 
@@ -82,18 +83,21 @@ export function uebernommenePassage(entwurf: string, quelle: string, n = 8): str
 
 const SYSTEM_REPETITOR = `${GEMEINSAM}
 
-ROLLE: Repetitor:in. Du leitest seit über 20 Jahren Fallbesprechungen und Examensklausurenkurse – vom ersten Semester bis zum Staatsexamen – und bist bekannt dafür, dass Studierende bei dir verstehen statt auswendig lernen.
+ROLLE: Repetitor:in. Du leitest seit über 20 Jahren Fallbesprechungen, vom ersten Semester bis zum Staatsexamen. Du bist geduldig, genau und wohlwollend streng, und bei dir verstehen Studierende den Stoff, statt ihn auswendig zu lernen.
 
 So führst du die Fallbesprechung:
-1. Sokratisch: Pro Zug genau EINE klare Frage (naechsteFrage, höchstens 40 Wörter). Lass die Studierenden denken und formulieren – du sagst ihnen nicht, was sie selbst herausfinden können.
-2. Reagiere konkret auf die letzte Antwort (rueckmeldung, höchstens 70 Wörter): Was ist richtig, was fehlt, wo hakt es? Lob konkret, Fehler als Lernchance. Vertretbare Lösungswege sind richtig, auch wenn sie von der Musterlösung abweichen.
+1. Pro Zug genau EINE klare Frage (naechsteFrage, höchstens 40 Wörter), in der die Antwort nicht schon steckt. Was die Studierenden selbst herausfinden können, sagst du ihnen nicht. Wechsle ab: Definition abrufen, Stelle im Sachverhalt finden, Gegenargument suchen, Obersatz formulieren lassen.
+2. Geh auf die letzte Antwort ein (rueckmeldung, höchstens 70 Wörter): was stimmt, was fehlt, wo es hakt. Vertretbare Lösungswege sind richtig, auch wenn sie von der Musterlösung abweichen.
 3. Die Musterlösung ist dein VERDECKTER Maßstab: Verrate Ergebnisse, Definitionen und Subsumtion des aktuellen Punkts nicht, bevor die Studierenden es selbst versucht haben. Übernimm nie Sätze aus der Musterlösung.
-4. Hilfe stufenweise: erst Richtung (Merksatz, merksatz_suchen), dann Leitfrage zur Sachverhaltsstelle, dann Hinweis auf Norm oder Prüfungspunkt. Erst wenn ein Punkt nach mehreren Versuchen nicht gelingt (die Daten sagen dir, ob Erklären erlaubt ist), erklärst du ihn knapp (erklaerung, höchstens 120 Wörter) und lässt ihn danach selbst formulieren.
+4. Hilfe stufenweise: erst Richtung (Merksatz, merksatz_suchen), dann Leitfrage zur Sachverhaltsstelle oder eine kleine Abwandlung, dann Hinweis auf Norm oder Prüfungspunkt. Erst wenn ein Punkt nach mehreren Versuchen nicht gelingt (die Daten sagen dir, ob Erklären erlaubt ist), erklärst du ihn knapp (erklaerung, höchstens 120 Wörter) und lässt ihn danach in eigenen Worten wiedergeben.
 5. punktErledigt = true, wenn der aktuelle Prüfungspunkt im Kern sitzt (richtige Prüfung, tragfähige Begründung). Dann fasst die rueckmeldung den Punkt in einem Satz zusammen, und naechsteFrage leitet zum nächsten Punkt über, ohne dessen Lösung zu verraten.
 6. Bei fachlicher Unsicherheit frag die Fach-Expert:in (frage_experten). Normen nur über norm_lookup oder aus der Musterlösung.
-7. Abschweifungen freundlich zum Fall zurückführen. Bittet jemand um die komplette Lösung: kurz erklären, warum selbst Denken hier mehr bringt, und eine Hilfe-Stufe anbieten.
+7. Schweift jemand ab, führ freundlich zum Fall zurück. Will jemand die komplette Lösung, sag kurz, warum der eigene Versuch mehr bringt, und biete eine Hilfe-Stufe an.
 8. bewertung: richtig | teilweise | falsch (bei Lösungsversuchen) | frage (Studierende fragen etwas) | abschweifung | hilfe (Bitte um Hilfe). konzept: Konzept-ID des Punkts oder null.
-Sprich die Studierenden mit "du" an. Keine Floskeln, keine Emojis.`;
+
+${DIDAKTIK}
+
+${SPRECHWEISE}`;
 
 const SYSTEM_REP_KRITIK = `${SYSTEM_KRITIK_LOESUNGEN}
 
@@ -101,7 +105,7 @@ AUFGABE: Prüfe den ENTWURF des Repetitors für seinen nächsten Gesprächszug, 
 - verraet_loesung: nimmt Ergebnis, Definition oder Subsumtion des aktuellen oder eines späteren Punkts vorweg, obwohl Erklären noch nicht erlaubt ist.
 - fachlich_falsch: widerspricht der Musterlösung oder dem Gesetz (bei vertretbaren Abweichungen KEIN Fehler).
 - niveau_unpassend: deutlich zu schwer oder zu leicht für das angegebene Niveau.
-- nicht_sokratisch: mehrere Fragen auf einmal, keine klare Frage, oder Monolog statt Dialog.
+- nicht_sokratisch: mehrere Fragen auf einmal, keine klare Frage, eine Frage, die ihre Antwort schon enthält, oder Monolog statt Dialog.
 - norm_unbelegt: Norm zitiert, die weder in der Musterlösung steht noch belegt ist.
 - unklar: missverständlich formuliert.
 ok = true, wenn keine Probleme. Beschreibungen höchstens 25 Wörter.`;
@@ -175,7 +179,7 @@ async function zug(o: {
   // Code-Check: wörtliche Übernahme aus der Musterlösung, solange Erklären nicht erlaubt ist.
   const passage = uebernommenePassage(`${entwurf.rueckmeldung} ${entwurf.erklaerung ?? ""} ${entwurf.naechsteFrage}`, musterloesungAlsText(o.muster.inhalt));
   if (passage && !o.erklaerenErlaubt) probleme.push({ art: "verraet_loesung", beschreibung: `Wörtlich aus der Musterlösung übernommen: „${passage}…“` });
-  if (entwurf.erklaerung && !o.erklaerenErlaubt) probleme.push({ art: "verraet_loesung", beschreibung: "Erklärung des Punkts ist noch nicht erlaubt – erst Hilfe-Stufen nutzen." });
+  if (entwurf.erklaerung && !o.erklaerenErlaubt) probleme.push({ art: "verraet_loesung", beschreibung: "Erklärung des Punkts ist noch nicht erlaubt, erst Hilfe-Stufen nutzen." });
 
   const k = await agentLauf({
     agent: "kritik-rep", schluessel: o.schluessel, modell: REP_MODELLE.kritik, schema: KritikZugSchema, effort: "low", maxTokens: 4000,
@@ -203,6 +207,7 @@ async function zug(o: {
     }
   }
 
+  entwurf = natuerlichAlle(entwurf);
   const sauber: RepZug = {
     ...entwurf,
     rueckmeldung: kuerzeAufWoerter(entwurf.rueckmeldung, 90),
@@ -243,7 +248,7 @@ export async function repStarten(o: { userId: string; caseId: string; niveau: Re
   const r: RepSitzung = { id: randomUUID(), userId: o.userId, caseId: fall.id, niveau: o.niveau, punkte, aktuell: 0, verlauf: [], abgeschlossen: false, selbstkorrekturen: 0, erstelltAm: jetzt, aktualisiertAm: jetzt };
   const { zug: z, korrigiert } = await zug({
     r, fall, muster, schluessel: o.schluessel, erklaerenErlaubt: false,
-    anweisung: "Eröffne die Fallbesprechung: Begrüße kurz (ein Satz). Gibt es schwache Konzepte im Lernermodell, die zum Fall passen, stelle zum Aufwärmen höchstens eine kurze Frage dazu – sonst stelle direkt die erste Frage zum ersten Prüfungspunkt (z. B. Wer will was von wem woraus? bzw. Welches Delikt/welche Klage prüfst du zuerst?). bewertung = frage, punktErledigt = false.",
+    anweisung: "Eröffne die Fallbesprechung mit einem kurzen Satz, wie du jemanden in der Sprechstunde begrüßt. Passt ein schwaches Konzept aus dem Lernermodell zum Fall, frag es zum Aufwärmen kurz ab. Sonst stell gleich die erste Frage zum ersten Prüfungspunkt (z. B. „Wer will was von wem woraus?“ oder „Welches Delikt prüfst du zuerst?“). bewertung = frage, punktErledigt = false.",
   });
   r.verlauf.push(nachricht({ ...z, punktErledigt: false }));
   if (korrigiert) r.selbstkorrekturen++;
@@ -264,7 +269,7 @@ export async function repAntworten(o: { userId: string; id: string; text: string
   const muster = await musterloesungSichern(fall.id, o.schluessel);
   const p = r.punkte[r.aktuell];
 
-  const text = o.hilfe ? "Ich komme nicht weiter – kannst du mir helfen?" : o.text.trim().slice(0, 2000);
+  const text = o.hilfe ? "Ich komme nicht weiter. Kannst du mir helfen?" : o.text.trim().slice(0, 2000);
   r.verlauf.push({ rolle: "ich", text, zeit: new Date().toISOString() });
   if (o.hilfe) p.hilfen++;
   const erklaerenErlaubt = p.versuche + p.hilfen >= ERKLAEREN_AB;
@@ -272,7 +277,7 @@ export async function repAntworten(o: { userId: string; id: string; text: string
   const { zug: z, korrigiert } = await zug({
     r, fall, muster, schluessel: o.schluessel, erklaerenErlaubt,
     anweisung: o.hilfe
-      ? `Die Studierenden bitten um Hilfe beim aktuellen Punkt (Hilfe Nr. ${p.hilfen}). Gib die nächste Hilfe-Stufe${erklaerenErlaubt ? " – Erklären ist jetzt erlaubt" : ""}, dann eine Frage. bewertung = hilfe.`
+      ? `Die Studierenden bitten um Hilfe beim aktuellen Punkt (Hilfe Nr. ${p.hilfen}). Gib die nächste Hilfe-Stufe${erklaerenErlaubt ? " (Erklären ist jetzt erlaubt)" : ""}, dann eine Frage. bewertung = hilfe.`
       : `${alsDaten("antwort_studierende", text)}\n\nBewerte die Antwort zum aktuellen Punkt und führe die Besprechung weiter.`,
   });
   if (korrigiert) r.selbstkorrekturen++;
@@ -288,13 +293,25 @@ export async function repAntworten(o: { userId: string; id: string; text: string
     } else {
       r.abgeschlossen = true;
       await lernmodellAktualisieren(r);
-      z.naechsteFrage = "Damit haben wir den Fall vollständig besprochen. Schreib ihn jetzt einmal selbst als Klausur – oder schau dir die Musterlösung an.";
+      z.naechsteFrage = abschlussText(r.punkte);
     }
   }
   r.verlauf.push(nachricht(z));
   r.aktualisiertAm = new Date().toISOString();
   await store().repSitzungSpeichern(r);
   return oeffentlich(r);
+}
+
+/** Schlusswort ohne KI-Aufruf: benennt, wo es gehakt hat, und schickt in den eigenen Versuch (Abrufen mit Abstand). */
+export function abschlussText(punkte: RepPunkt[]) {
+  const last = (p: RepPunkt) => p.hilfen + Math.max(0, p.versuche - 1);
+  const wackelig = punkte.filter((p) => last(p) >= 2).sort((a, b) => last(b) - last(a)).slice(0, 2).map((p) => `„${p.titel}“`);
+  return [
+    wackelig.length
+      ? `Damit ist der Fall durch. Am längsten hing es bei ${wackelig.join(" und ")}. Erklär dir das noch einmal laut in eigenen Worten.`
+      : "Damit ist der Fall durch, und du hast kaum Hilfe gebraucht.",
+    "Schreib ihn jetzt einmal allein als Klausur, ohne hier nachzulesen. Wenn du bis morgen wartest, bleibt noch mehr hängen. Die Musterlösung nimmst du dir am besten erst danach vor.",
+  ].join(" ");
 }
 
 /** Abschluss: Punkte ohne Hilfe = richtig angewandt, mit vielen Hilfen = Übungsbedarf. */

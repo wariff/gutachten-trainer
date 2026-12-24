@@ -11,13 +11,13 @@ export const metadata: Metadata = seiteMeta(
 
 const SCHRITTE = [
   ["Obersatz", "Formuliere die zu prüfende Hypothese im Konjunktiv: Wer will was von wem woraus?", "„B könnte gegen A einen Anspruch auf … aus § 433 I 1 BGB haben.“"],
-  ["Definition", "Bestimme abstrakt, was das Tatbestandsmerkmal bedeutet – ohne Bezug zum Fall.", "„Eine Willenserklärung ist …“"],
+  ["Definition", "Bestimme abstrakt, was das Tatbestandsmerkmal bedeutet, noch ohne Bezug zum Fall.", "„Eine Willenserklärung ist …“"],
   ["Subsumtion", "Ordne die Fakten des Sachverhalts der Definition zu. Hier entstehen die meisten Punkte.", "„Hier hat A … Damit …“"],
   ["Ergebnis", "Halte das Zwischenergebnis im Indikativ fest und beantworte den Obersatz.", "„Somit liegt ein Angebot vor.“"],
 ];
 
 const ERKLAERUNG: Record<string, string> = {
-  urteilsstil: "Das Ergebnis steht vorne und wird danach begründet – an problematischen Stellen ein Fehler.",
+  urteilsstil: "Das Ergebnis steht vorne und wird danach begründet. An problematischen Stellen ist das ein Fehler.",
   obersatz: "Es bleibt unklar, was geprüft wird, oder die Norm fehlt.",
   definition: "Das Merkmal wird subsumiert, ohne vorher abstrakt bestimmt zu sein.",
   subsumtion: "Der Sachverhalt wird nur behauptet statt unter die Definition gefasst.",
@@ -32,9 +32,8 @@ export default function Leitfaden() {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Leitfaden</div>
         <h1>Der Gutachtenstil in vier Schritten</h1>
-        <p className="lead">Daran misst die Korrektur jede Lösung – und daran kannst du dich beim Schreiben entlanghangeln.</p>
+        <p className="lead">Daran misst die Korrektur jede Lösung, und daran kannst du dich beim Schreiben entlanghangeln.</p>
       </header>
 
       <ol className="leitfaden">

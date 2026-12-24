@@ -14,10 +14,9 @@ export default function Page() {
     <Suspense
       fallback={
         <header className="seitenkopf">
-          <div className="eyebrow">Campus</div>
           <h1>Campus-Lizenz deiner Hochschule</h1>
           <p className="lead">
-            Fakultäten und Lehrstühle stellen ihren Studierenden den Gutachten-Trainer im vollen Umfang zur Verfügung – mit eigenen Kursfällen
+            Fakultäten und Lehrstühle stellen ihren Studierenden den Gutachten-Trainer im vollen Umfang zur Verfügung, mit eigenen Kursfällen
             und anonymisierten Statistiken.
           </p>
         </header>

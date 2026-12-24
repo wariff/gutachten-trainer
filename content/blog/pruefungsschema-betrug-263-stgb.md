@@ -3,7 +3,7 @@ titel: Betrug, § 263 StGB: Prüfungsschema, Definitionen und Klausurprobleme
 beschreibung: Täuschung, Irrtum, Vermögensverfügung, Schaden – das Betrugsschema mit Definitionen, Abgrenzung zum Trickdiebstahl und Dreiecksbetrug.
 datum: 2026-12-24
 rechtsgebiet: Strafrecht
-fall:
+fall: stgb-betrug-konzertkarten
 schlagworte: Betrug, § 263 StGB, Prüfungsschema, Täuschung, Vermögensverfügung, Vermögensschaden, Dreiecksbetrug, Trickdiebstahl
 status: veroeffentlicht
 ---

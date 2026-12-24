@@ -60,20 +60,22 @@ export default async function ArtikelSeite({ params }: { params: Promise<{ slug:
   return (
     <article className="artikel">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, krumen]).replace(/</g, "\\u003c") }} />
-      <Link href="/blog" className="textlink">← Alle Artikel</Link>
+      <Link href="/blog" className="textlink">Alle Artikel</Link>
       <header className="seitenkopf artikel-kopf">
-        <div className="eyebrow">{a.rechtsgebiet}</div>
         <h1>{a.titel}</h1>
         <p className="lead">{a.beschreibung}</p>
-        <div className="blog-meta">{datumDE(a.datum)} · {lesezeit(a.inhalt)} Min. Lesezeit</div>
+        <div className="meta">
+          <span>{a.rechtsgebiet}</span>
+          <span>{datumDE(a.datum)}</span>
+          <span>{lesezeit(a.inhalt)} Min. Lesezeit</span>
+        </div>
       </header>
       <div className="prosa" dangerouslySetInnerHTML={{ __html: html(a.inhalt) }} />
       {fall && (
         <aside className="artikel-cta">
-          <div className="eyebrow">Jetzt üben</div>
-          <h2>{fall.titel}</h2>
-          <p>Wende das Gelernte direkt an: Schreib die Lösung im Gutachtenstil und lass sie von der KI auswerten.</p>
-          <Link href={`/training/${fall.id}`} className="primaer">Fall starten →</Link>
+          <h2>Fall zum Thema: {fall.titel}</h2>
+          <p>Schreib die Lösung im Gutachtenstil und lass sie von der KI auswerten.</p>
+          <Link href={`/training/${fall.id}`} className="primaer">Fall starten</Link>
         </aside>
       )}
       <p className="artikel-hinweis">
@@ -81,7 +83,7 @@ export default async function ArtikelSeite({ params }: { params: Promise<{ slug:
       </p>
       {weitere.length > 0 && (
         <nav className="artikel-weitere" aria-label="Weitere Artikel">
-          <div className="eyebrow">Weiterlesen</div>
+          <h2 className="label">Weiterlesen</h2>
           <ul>
             {weitere.map((w) => (
               <li key={w.slug}><Link href={`/blog/${w.slug}`} className="textlink">{w.titel}</Link></li>
