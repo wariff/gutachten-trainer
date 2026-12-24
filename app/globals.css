@@ -989,6 +989,7 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .vorlesen-welle i:nth-child(3) { animation-delay: 0.3s; }
 .vorlesen:not(.an) .vorlesen-welle i, .vorlesen-knopf[aria-label^="Sachverhalt"] .vorlesen-welle i { animation-play-state: paused; }
 @keyframes welle { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.vorlesen .vorlesen-stimme { width: auto; max-width: 180px; min-height: 0; }
 .vorlesen-balken { flex: 1 1 80px; min-width: 60px; height: 4px; border-radius: 4px; background: var(--hair); overflow: hidden; }
 .vorlesen-balken span { display: block; height: 100%; background: var(--akzent); }
 

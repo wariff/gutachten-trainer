@@ -1,38 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { deutscheStimmen, sprechSaetze, stimmName } from "@/lib/vorlesen";
 
-/** Bevorzugt hochwertige deutsche Stimmen (Siri/Premium/Enhanced/Google/Microsoft Natural). */
-function besteStimme(): SpeechSynthesisVoice | null {
-  const alle = window.speechSynthesis
-    .getVoices()
-    .filter((v) => v.lang?.toLowerCase().startsWith("de"));
-  if (!alle.length) return null;
-  const punkte = (v: SpeechSynthesisVoice) => {
-    const n = v.name.toLowerCase();
-    let p = 0;
-    if (/premium|enhanced|erweitert|siri/.test(n)) p += 5;
-    if (/natural|neural|online/.test(n)) p += 4;
-    if (/google/.test(n)) p += 3;
-    if (/anna|helena|petra|markus|yannick|katja|conrad/.test(n)) p += 1;
-    if (v.lang === "de-DE") p += 1;
-    if (v.localService) p += 0.5;
-    return p;
-  };
-  return [...alle].sort((a, b) => punkte(b) - punkte(a))[0];
-}
-
-/** Text in Sätze zerlegen – kurze Stücke laufen auf iOS zuverlässiger als ein langer Block. */
-function saetze(text: string): string[] {
-  return (
-    text.replace(/\s+/g, " ").match(/[^.!?…]+(?:[.!?…]+["“”«»‘’]?|$)/g) ?? [
-      text,
-    ]
-  )
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
+const MERKER = "gt-stimme";
 const TEMPI = [1, 1.15, 1.3, 0.9];
 
 /** „Vorlesen“: ein Erzähler liest Sachverhalt und Fallfrage vor (Sprachausgabe des Geräts). */
@@ -46,14 +17,26 @@ export default function Vorlesen({
   const [moeglich, setMoeglich] = useState(false);
   const [status, setStatus] = useState<"aus" | "laeuft" | "pause">("aus");
   const [tempo, setTempo] = useState(1);
+  const [stimmen, setStimmen] = useState<SpeechSynthesisVoice[]>([]);
+  const [wahl, setWahl] = useState("");
   const [fortschritt, setFortschritt] = useState(0);
   const lauf = useRef(0);
+  const stelle = useRef(0); // laufender Satz, damit ein Wechsel von Tempo oder Stimme nicht von vorn beginnt
 
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
     setMoeglich(true);
-    window.speechSynthesis.getVoices(); // Stimmenliste anstoßen (lädt in Chrome asynchron)
-    return () => window.speechSynthesis.cancel();
+    const synth = window.speechSynthesis;
+    const laden = () => setStimmen(deutscheStimmen(synth.getVoices()));
+    laden();
+    synth.addEventListener?.("voiceschanged", laden); // Chrome lädt die Liste verzögert
+    try {
+      setWahl(localStorage.getItem(MERKER) ?? "");
+    } catch {}
+    return () => {
+      synth.removeEventListener?.("voiceschanged", laden);
+      synth.cancel();
+    };
   }, []);
 
   // Beim Fallwechsel stoppen
@@ -70,16 +53,18 @@ export default function Vorlesen({
     setFortschritt(0);
   }
 
-  function starten(abTempo = tempo) {
+  function starten(abTempo = tempo, uri = wahl, ab = 0) {
     const synth = window.speechSynthesis;
     synth.cancel();
+    synth.resume(); // sonst bleibt Chrome nach einem Wechsel in der Pause stumm
     const id = ++lauf.current;
     const teile = [
-      ...saetze(sachverhalt),
-      ...(fallfrage ? ["Fallfrage.", ...saetze(fallfrage)] : []),
+      ...sprechSaetze(sachverhalt),
+      ...(fallfrage ? ["Fallfrage.", ...sprechSaetze(fallfrage)] : []),
     ];
-    const stimme = besteStimme();
-    let i = 0;
+    const liste = deutscheStimmen(synth.getVoices());
+    const stimme = liste.find((v) => v.voiceURI === uri) ?? liste[0];
+    let i = ab;
     const weiter = () => {
       if (id !== lauf.current) return;
       if (i >= teile.length) {
@@ -96,7 +81,8 @@ export default function Vorlesen({
       }
       u.rate = abTempo;
       u.onend = () => {
-        i++;
+        if (id !== lauf.current) return;
+        stelle.current = ++i;
         setFortschritt(i / teile.length);
         weiter();
       };
@@ -105,8 +91,9 @@ export default function Vorlesen({
       };
       synth.speak(u);
     };
+    stelle.current = ab;
     setStatus("laeuft");
-    setFortschritt(0);
+    setFortschritt(ab / teile.length);
     try {
       weiter();
     } catch {
@@ -129,7 +116,15 @@ export default function Vorlesen({
   function tempoWechseln() {
     const neu = TEMPI[(TEMPI.indexOf(tempo) + 1) % TEMPI.length];
     setTempo(neu);
-    if (status !== "aus") starten(neu); // neues Tempo gilt sofort (von vorn)
+    if (status !== "aus") starten(neu, wahl, stelle.current);
+  }
+
+  function stimmeWechseln(uri: string) {
+    setWahl(uri);
+    try {
+      localStorage.setItem(MERKER, uri);
+    } catch {}
+    starten(tempo, uri, stelle.current);
   }
 
   if (!moeglich) return null;
@@ -203,6 +198,20 @@ export default function Vorlesen({
           >
             Stopp
           </button>
+          {stimmen.length > 1 && (
+            <select
+              className="vorlesen-stimme"
+              aria-label="Stimme wählen"
+              value={stimmen.some((v) => v.voiceURI === wahl) ? wahl : stimmen[0].voiceURI}
+              onChange={(e) => stimmeWechseln(e.target.value)}
+            >
+              {stimmen.map((v) => (
+                <option key={v.voiceURI} value={v.voiceURI}>
+                  {stimmName(v.name)}
+                </option>
+              ))}
+            </select>
+          )}
           <span className="vorlesen-balken" aria-hidden>
             <span style={{ width: `${Math.round(fortschritt * 100)}%` }} />
           </span>
