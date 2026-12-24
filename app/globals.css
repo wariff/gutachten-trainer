@@ -1294,3 +1294,8 @@ kbd { font-size: 0.72rem; }
 }
 @keyframes pilleDehnen { 0% { scale: 1 1; } 35% { scale: 0.97 1.18; } 70% { scale: 1.01 0.96; } 100% { scale: 1 1; } }
 @keyframes pilleTropfen { 0% { opacity: 1; } 40% { opacity: 0.6; } 100% { opacity: 1; } }
+
+/* Tastenkürzel-Hinweise nur mit Maus/Trackpad (auf Touch-Geräten ohne Tastatur sinnlos) */
+@media (hover: none), (pointer: coarse) {
+  .seitenleiste kbd, .seitenleiste .tasten { display: none; }
+}
