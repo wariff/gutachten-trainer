@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { euro, PLAENE, REP_ANTWORTEN, TUTOR_FRAGEN_JE_KORREKTUR, type Plan, type PreisKey } from "@/lib/plaene";
+import { euro, PLAENE, PUNKTE_PAKETE, PUNKTE_PREIS, REP_ANTWORTEN, TUTOR_FRAGEN_JE_KORREKTUR, type Plan, type PreisKey } from "@/lib/plaene";
 
 const ZWECK: Partial<Record<Plan, string>> = { free: "Zum Ausprobieren", plus: "Für Übungen und Semesterklausuren", examen: "Für die Examensvorbereitung" };
 
-export default function Preise() {
+export default function Preise({ punkte }: { punkte: boolean }) {
   const [jaehrlich, setJaehrlich] = useState(false);
   const [aktuell, setAktuell] = useState<Plan | null>(null);
   const [laedt, setLaedt] = useState<string | null>(null);
@@ -105,7 +105,7 @@ export default function Preise() {
         <dl className="angaben">
           <div>
             <dt>Neuer Monat</dt>
-            <dd>Alle Kontingente starten am Ersten jedes Monats neu, auch beim Jahresabo. Nicht Genutztes verfällt.</dd>
+            <dd>Alle Kontingente starten jeden Monat an dem Tag neu, an dem dein Abo begonnen hat, auch beim Jahresabo. In Free zählt der Tag deiner Registrierung. Nicht Genutztes verfällt.</dd>
           </div>
           <div>
             <dt>Je Vorgang</dt>
@@ -114,9 +114,17 @@ export default function Preise() {
           <div>
             <dt>Nutzungsgrenze</dt>
             <dd>
-              Jede KI-Antwort verursacht Rechenkosten. Pro Konto und Monat sind sie begrenzt: {euro(PLAENE.free.deckelCent / 100)} in Free, {euro(PLAENE.plus.deckelCent / 100)} in Plus und {euro(PLAENE.examen.deckelCent / 100)} in Examen. Nach unserer Schätzung reicht das bei Texten üblicher Länge für alle Kontingente. Bei vielen sehr langen Texten kann die Grenze früher erreicht sein, dann pausieren die KI-Funktionen bis zum nächsten Monat. Deinen Stand siehst du in den Einstellungen.
+              Jede KI-Antwort verursacht Rechenkosten. Pro Konto und Monat sind sie begrenzt: {euro(PLAENE.free.deckelCent / 100)} in Free, {euro(PLAENE.plus.deckelCent / 100)} in Plus und {euro(PLAENE.examen.deckelCent / 100)} in Examen. Nach unserer Schätzung reicht das bei Texten üblicher Länge für alle Kontingente. Bei vielen sehr langen Texten kann die Grenze früher erreicht sein, dann pausieren die KI-Funktionen, bis dein nächster Monat beginnt. Deinen Stand siehst du in den Einstellungen.
             </dd>
           </div>
+          {punkte && (
+            <div>
+              <dt>Punkte</dt>
+              <dd>
+                Kontingent aufgebraucht? In Plus, Examen und Campus kannst du Punkte nachkaufen: {Object.values(PUNKTE_PAKETE).map((x) => `${x.punkte} für ${euro(x.betrag / 100)}`).join(" oder ")}. Ein Training kostet {PUNKTE_PREIS.training} Punkt, eine Korrektur {PUNKTE_PREIS.auswertung}, eine Korrektur zu einem eigenen Sachverhalt {PUNKTE_PREIS.auswertung! + PUNKTE_PREIS.eigen!} und eine Rep-Fallbesprechung {PUNKTE_PREIS.rep}. Punkte verfallen nicht zum Monatswechsel.
+              </dd>
+            </div>
+          )}
         </dl>
       </section>
       <p className="hint abstand-oben">

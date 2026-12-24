@@ -22,6 +22,7 @@ import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
 import UpgradeHinweis from "../../UpgradeHinweis";
 import ModusWahl from "../../ModusWahl";
+import Restanzeige from "../../Restanzeige";
 import Sachverhalt from "../../Sachverhalt";
 import Vorlesen from "../../Vorlesen";
 
@@ -426,6 +427,7 @@ export default function SchrittTraining({
                 "Training starten"
               )}
             </button>
+            <Restanzeige art="training" />
             {fehler && <UpgradeHinweis text={fehler} />}
           </aside>
         </div>
@@ -719,6 +721,7 @@ export default function SchrittTraining({
                 ? "Wird ausgewertet …"
                 : "Jetzt auswerten lassen"}
             </button>
+            <Restanzeige art="auswertung" stand={stand.korrektur} />
           </div>
         </aside>
       </div>

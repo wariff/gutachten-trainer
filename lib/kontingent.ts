@@ -4,15 +4,29 @@ import { tagIn } from "./besucher";
 import { store } from "./db";
 import { env } from "./env";
 import { effektiverPlan, topfProzent, topfSchluessel, wirksamerPlan } from "./campus";
+import type { Organisation } from "./db/typen";
 import { imKonto } from "./llm/konto";
-import { PLAENE, type Kontingentart, type Plan } from "./plaene";
+import { KI_REST, PUNKTE, punkteAktiv, punkteEinsetzen, punkteStand, punkteZurueck } from "./punkte";
+import { zeitraum, tagText } from "./zeitraum";
+import { PLAENE, PUNKTE_PREIS, type Kontingentart, type Plan } from "./plaene";
 
+/** Kalendermonat, gilt nur noch für den Kostentopf der Hochschulen. */
 export const monat = (d = new Date()) => d.toISOString().slice(0, 7);
+const naechsterErster = (d = new Date()) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString().slice(0, 10);
 
-const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-const monatsname = (d = new Date()) => MONATE[d.getUTCMonth()];
-const weiterAb = (plan: Plan) =>
-  `Ab dem 1. ${MONATE[(new Date().getUTCMonth() + 1) % 12]} geht es weiter${plan === "free" || plan === "plus" ? ", mit einem größeren Plan sofort" : plan === "campus" ? ", mit einem eigenen Abo sofort" : ""}. Deine Texte bleiben gespeichert.`;
+/** Laufender Monatszeitraum des Kontos. */
+export const zeitraumVon = async (userId: string) => zeitraum(await store().abo(userId));
+
+function weiterAb(plan: Plan, tag: string) {
+  const punkte = punkteAktiv();
+  const sofort = {
+    free: "mit einem größeren Plan",
+    plus: punkte ? "mit Punkten oder einem größeren Plan" : "mit einem größeren Plan",
+    campus: punkte ? "mit Punkten oder einem eigenen Abo" : "mit einem eigenen Abo",
+    examen: punkte ? "mit Punkten" : null,
+  }[plan];
+  return `Ab dem ${tagText(tag)} geht es weiter${sofort ? `, ${sofort} sofort` : ""}. Deine Texte bleiben gespeichert.`;
+}
 
 export class KontingentFehler extends Error {
   status = 402;
@@ -100,35 +114,60 @@ async function freeZurueck(art: Kontingentart, menge: number) {
   if (geraet) await s.zaehlerErhoehen(`free-geraet:${art}:${geraet}`, tag, -menge);
 }
 
-/** Prüft das Monatskontingent und zählt bei Erfolg hoch. Wirft KontingentFehler (HTTP 402). */
-export async function verbrauche(userId: string, art: Kontingentart, menge = 1): Promise<{ plan: Plan; verbraucht: number; limit: number }> {
-  const s = store();
-  await loginSicherstellen(userId);
-  const plan = await effektiverPlan(userId);
-  const limit = PLAENE[plan].limits[art];
-  const vorher = (await s.nutzung(userId, monat()))[art] ?? 0;
-  if (vorher + menge > limit) {
-    throw new KontingentFehler(
-      limit === 0
-        ? `${art === "eigen" ? "Korrekturen zu eigenen Sachverhalten" : TEXT[art]} sind im Plan ${PLAENE[plan].name} nicht enthalten.`
-        : `Dein Kontingent für ${monatsname()} ist aufgebraucht: ${vorher} von ${limit} ${TEXT[art]}. ${weiterAb(plan)}`,
-      plan
-    );
-  }
-  if (plan === "free" && art !== "eigen") await freeSchutz(art, menge); // eigene Sachverhalte zählen dort schon als Auswertung
-  const verbraucht = await s.nutzungErhoehen(userId, monat(), art, menge);
-  if (verbraucht > limit) {
-    // Gleichzeitige Anfragen: nur so viele durchlassen, wie das Kontingent erlaubt.
-    await erstatte(userId, art, menge);
-    throw new KontingentFehler(`Dein Kontingent für ${monatsname()} ist aufgebraucht: ${limit} von ${limit} ${TEXT[art]}. ${weiterAb(plan)}`, plan);
-  }
-  return { plan, verbraucht, limit };
+/** Was ein Vorgang gekostet hat: `punkte` > 0, wenn er aus gekauften Punkten bezahlt wurde. Wird für die Erstattung gebraucht. */
+export type Buchung = { plan: Plan; art: Kontingentart; menge: number; zeitraum: string; verbraucht: number; limit: number; punkte: number };
+
+/** Meldung, wenn die Kostengrenze des Kontos oder der Topf der Hochschule erreicht ist, sonst null. */
+async function kostenSperre({ plan, org }: { plan: Plan; org: Organisation | null }, nutzung: Record<string, number>, ende: string) {
+  if ((nutzung[KI_KOSTEN] ?? 0) >= PLAENE[plan].deckelCent * 1000) return `Du hast die Nutzungsgrenze für diesen Monat erreicht. ${weiterAb(plan, ende)}`;
+  if (org && (await topfProzent(org, monat())) >= 100) return `Das gemeinsame KI-Kontingent deiner Hochschule für diesen Monat ist aufgebraucht. ${weiterAb(plan, naechsterErster())}`;
+  return null;
 }
 
-/** Bei fehlgeschlagener Verarbeitung Kontingent zurückgeben. */
-export async function erstatte(userId: string, art: Kontingentart, menge = 1) {
-  await store().nutzungErhoehen(userId, monat(), art, -menge);
-  if (art !== "eigen" && (await effektiverPlan(userId)) === "free") await freeZurueck(art, menge).catch(() => {});
+/**
+ * Prüft Monatskontingent und Kostengrenze und zählt bei Erfolg hoch. Reicht eines davon nicht, werden Punkte eingesetzt
+ * (nicht in Free, nicht mit `ohnePunkte`). Wirft sonst KontingentFehler (HTTP 402).
+ */
+export async function verbrauche(userId: string, art: Kontingentart, menge = 1, { ohnePunkte = false } = {}): Promise<Buchung> {
+  const s = store();
+  await loginSicherstellen(userId);
+  const w = await wirksamerPlan(userId);
+  const { plan } = w;
+  const { start, ende } = zeitraum(w.abo);
+  const limit = PLAENE[plan].limits[art];
+  const nutzung = await s.nutzung(userId, start);
+  const vorher = nutzung[art] ?? 0;
+  const buchung = { plan, art, menge, zeitraum: start, limit };
+  const aufgebraucht = (n: number) => `Dein Kontingent für diesen Monat ist aufgebraucht: ${n} von ${limit} ${TEXT[art]}. ${weiterAb(plan, ende)}`;
+
+  let meldung: string;
+  if (vorher + menge > limit) {
+    meldung = limit === 0 ? `${art === "eigen" ? "Korrekturen zu eigenen Sachverhalten" : TEXT[art]} sind im Plan ${PLAENE[plan].name} nicht enthalten.` : aufgebraucht(vorher);
+  } else {
+    const sperre = await kostenSperre(w, nutzung, ende);
+    if (!sperre) {
+      if (plan === "free" && art !== "eigen") await freeSchutz(art, menge); // eigene Sachverhalte zählen dort schon als Auswertung
+      const verbraucht = await s.nutzungErhoehen(userId, start, art, menge);
+      if (verbraucht <= limit) return { ...buchung, verbraucht, punkte: 0 };
+      // Gleichzeitige Anfragen: nur so viele durchlassen, wie das Kontingent erlaubt.
+      await erstatte(userId, { ...buchung, verbraucht, punkte: 0 });
+      meldung = aufgebraucht(limit);
+    } else meldung = sperre;
+  }
+  const preis = plan === "free" || ohnePunkte ? 0 : (PUNKTE_PREIS[art] ?? 0) * menge;
+  if (preis) {
+    if (await punkteEinsetzen(userId, preis)) return { ...buchung, verbraucht: vorher, punkte: preis };
+    const guthaben = await punkteStand(userId);
+    if (guthaben > 0) meldung += ` Dein Guthaben von ${guthaben} ${guthaben === 1 ? "Punkt" : "Punkten"} reicht nicht, nötig sind ${preis}.`;
+  }
+  throw new KontingentFehler(meldung, plan);
+}
+
+/** Bei fehlgeschlagener Verarbeitung Kontingent oder Punkte zurückgeben. */
+export async function erstatte(userId: string, b: Buchung) {
+  if (b.punkte) return punkteZurueck(userId, b.punkte);
+  await store().nutzungErhoehen(userId, b.zeitraum, b.art, -b.menge);
+  if (b.art !== "eigen" && b.plan === "free") await freeZurueck(b.art, b.menge).catch(() => {});
 }
 
 /** Zähler der tatsächlichen KI-Kosten je Konto und Monat, in Tausendstel Cent (gebucht in llm/budget.ts). */
@@ -143,15 +182,14 @@ export const deckelProzent = (nutzung: Record<string, number>, plan: Plan) =>
  * Tokenkosten und schützt damit auch dann, wenn einzelne Vorgänge teurer sind als geschätzt. Ein begonnener Vorgang läuft zu Ende.
  */
 export async function mitDeckel<T>(userId: string, fn: () => Promise<T>): Promise<T> {
-  const { plan, org } = await wirksamerPlan(userId);
-  const verbraucht = (await store().nutzung(userId, monat()))[KI_KOSTEN] ?? 0;
-  if (verbraucht >= PLAENE[plan].deckelCent * 1000) {
-    throw new KontingentFehler(`Du hast die Nutzungsgrenze für ${monatsname()} erreicht. ${weiterAb(plan)}`, plan);
-  }
-  if (org && (await topfProzent(org, monat())) >= 100) {
-    throw new KontingentFehler(`Das gemeinsame KI-Kontingent deiner Hochschule für ${monatsname()} ist aufgebraucht. ${weiterAb(plan)}`, plan);
-  }
-  return imKonto(userId, fn, org && topfSchluessel(org.id));
+  const w = await wirksamerPlan(userId);
+  const { start, ende } = zeitraum(w.abo);
+  const rechnung = { userId, zeitraum: start, campusTopf: w.org && topfSchluessel(w.org.id), punkte: false };
+  // Aus Punkten bezahlte Vorgänge haben ihr eigenes KI-Budget, auch für spätere Antworten und Rückfragen.
+  if (w.plan !== "free" && ((await store().nutzung(userId, PUNKTE))[KI_REST] ?? 0) > 0) return imKonto({ ...rechnung, punkte: true }, fn);
+  const sperre = await kostenSperre(w, await store().nutzung(userId, start), ende);
+  if (sperre) throw new KontingentFehler(sperre, w.plan);
+  return imKonto(rechnung, fn);
 }
 
 export async function planVon(userId: string): Promise<Plan> {

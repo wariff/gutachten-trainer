@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
-import { deckelProzent, KI_KOSTEN, mitDeckel, monat, verbrauche } from "@/lib/kontingent";
+import { deckelProzent, KI_KOSTEN, mitDeckel, verbrauche, zeitraumVon } from "@/lib/kontingent";
 import { kostenBuchen } from "@/lib/llm/budget";
 import { PLAENE, PREIS_KEYS, REP_ANTWORTEN, TUTOR_FRAGEN_JE_KORREKTUR } from "@/lib/plaene";
 
@@ -38,9 +38,9 @@ describe("Kostengrenze je Konto", () => {
     let laeufe = 0;
     const vorgang = () => mitDeckel(uid, async () => { laeufe++; await kostenBuchen("t", "claude-opus-5-5", teuer); });
     for (let i = 0; i < 6; i++) await vorgang(); // 6 × 1,84 € = 11,04 €
-    await expect(vorgang()).rejects.toThrow(/Nutzungsgrenze für .+ erreicht\. Ab dem 1\. .+Plan sofort\. Deine Texte bleiben gespeichert/);
+    await expect(vorgang()).rejects.toThrow(/Nutzungsgrenze für diesen Monat erreicht\. Ab dem \d+\. .+Plan sofort\. Deine Texte bleiben gespeichert/);
     expect(laeufe).toBe(6);
-    expect(deckelProzent(await store().nutzung(uid, monat()), "plus")).toBe(100);
+    expect(deckelProzent(await store().nutzung(uid, (await zeitraumVon(uid)).start), "plus")).toBe(100);
     await store().aboSetzen(uid, { plan: "examen" });
     await vorgang(); // größerer Plan: geht sofort weiter
   });
@@ -48,7 +48,7 @@ describe("Kostengrenze je Konto", () => {
     const zwei = "00000000-0000-4000-8000-0000000000c2";
     await store().nutzerSichern(zwei);
     await Promise.all([mitDeckel(uid, () => kostenBuchen("t", "claude-opus-5-5", teuer)), mitDeckel(zwei, () => kostenBuchen("t", "claude-haiku-5-5", teuer))]);
-    const k = async (u: string) => (await store().nutzung(u, monat()))[KI_KOSTEN];
+    const k = async (u: string) => (await store().nutzung(u, (await zeitraumVon(u)).start))[KI_KOSTEN];
     expect(await k(uid)).toBe(184_000);
     expect(await k(zwei)).toBe(4_600);
   });
@@ -64,20 +64,20 @@ describe("Kontingente", () => {
   it("lässt gleichzeitig nur so viele Anfragen durch wie erlaubt", async () => {
     const r = await Promise.allSettled(Array.from({ length: 6 }, () => verbrauche(uid, "rep")));
     expect(r.filter((x) => x.status === "fulfilled")).toHaveLength(2);
-    expect((await store().nutzung(uid, monat())).rep).toBe(2);
+    expect((await store().nutzung(uid, (await zeitraumVon(uid)).start)).rep).toBe(2);
   });
   const post = () => abgabe(new Request("http://localhost/api", { method: "POST", body: JSON.stringify({ caseId: "eigen", sachverhalt: "A verkauft B ein Fahrrad. ".repeat(4), fallfrage: "?", gliederung: "A. Anspruch aus § 433 BGB", text: "B könnte einen Anspruch haben. ".repeat(6) }) }));
   it("begrenzt eigene Sachverhalte, ohne dabei eine Korrektur zu verbrauchen", async () => {
-    await store().nutzungErhoehen(uid, monat(), "eigen", 1);
+    await store().nutzungErhoehen(uid, (await zeitraumVon(uid)).start, "eigen", 1);
     const r = await post();
     expect(r.status).toBe(402);
     expect((await r.json()).fehler).toContain("1 von 1 eigenen Sachverhalten");
-    expect((await store().nutzung(uid, monat())).auswertung).toBe(0);
+    expect((await store().nutzung(uid, (await zeitraumVon(uid)).start)).auswertung).toBe(0);
   });
   it("erstattet beides, wenn die KI ausfällt", async () => {
     kiFehler = true;
     expect((await post()).status).toBe(502);
-    expect(await store().nutzung(uid, monat())).toMatchObject({ auswertung: 0, eigen: 0 });
+    expect(await store().nutzung(uid, (await zeitraumVon(uid)).start)).toMatchObject({ auswertung: 0, eigen: 0 });
   });
 });
 
@@ -113,7 +113,7 @@ it.each(["schritt", "hinweis"])("stoppt an der Kostengrenze auch im laufenden Tr
   const ctx = await fallKontextAsync({ fallId }, uid);
   if (typeof ctx === "string") throw new Error(ctx);
   const analyseToken = versiegleAnalyse({ schritte: [{}] } as never, ctx);
-  await store().nutzungErhoehen(uid, monat(), KI_KOSTEN, PLAENE.plus.deckelCent * 1000);
+  await store().nutzungErhoehen(uid, (await zeitraumVon(uid)).start, KI_KOSTEN, PLAENE.plus.deckelCent * 1000);
   const a = await POST(new Request("http://localhost/api", { method: "POST", body: JSON.stringify({ fallId, analyseToken, idx: 0, stufe: 2, text: "Das Angebot liegt in der Nachricht des A." }) }));
   expect(a.status).toBe(402);
   expect((await a.json()).fehler).toContain("Nutzungsgrenze");

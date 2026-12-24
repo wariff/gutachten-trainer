@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
-import { monat } from "@/lib/kontingent";
+import { zeitraumVon } from "@/lib/kontingent";
 import { PLAENE } from "@/lib/plaene";
 
 const uid = "00000000-0000-4000-8000-0000000000b1";
@@ -22,7 +22,7 @@ const routen = [
 
 describe.each(routen)("Monatskontingent im Free-Plan: $art", ({ art, post, body }) => {
   const limit = PLAENE.free.limits[art];
-  const genutzt = async () => (await store().nutzung(uid, monat()))[art] ?? 0;
+  const genutzt = async () => (await store().nutzung(uid, (await zeitraumVon(uid)).start))[art] ?? 0;
   beforeEach(async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     process.env.ANTHROPIC_API_KEY ??= "test";
@@ -31,7 +31,7 @@ describe.each(routen)("Monatskontingent im Free-Plan: $art", ({ art, post, body 
   });
 
   it("bleibt nach Erreichen des Limits gesperrt", async () => {
-    await store().nutzungErhoehen(uid, monat(), art, limit);
+    await store().nutzungErhoehen(uid, (await zeitraumVon(uid)).start, art, limit);
     for (let i = 0; i < 2; i++) expect((await post(anfrage(body))).status).toBe(402);
     expect(await genutzt()).toBe(limit);
   });

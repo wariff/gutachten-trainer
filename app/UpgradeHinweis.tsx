@@ -9,6 +9,7 @@ export default function UpgradeHinweis({ text }: { text: string }) {
   const login = /melde dich an/i.test(text);
   const limit = /aufgebraucht|erreicht|ausgeschöpft/i.test(text);
   const upgrade = !login && /Plan|Abo/.test(text);
+  const punkte = limit && /mit Punkten/.test(text);
   const [, titel, rest] = (limit && text.match(/^(.+?[.!?])\s+(\D[\s\S]*)$/)) || [null, null, text];
   return (
     <div className={limit ? "limit-box" : "fehler"} role="alert">
@@ -32,6 +33,11 @@ export default function UpgradeHinweis({ text }: { text: string }) {
           </>
         )}
       </p>
+      {punkte && (
+        <Link href="/einstellungen#punkte" className="sekundaer">
+          Punkte kaufen
+        </Link>
+      )}
       {upgrade && limit && (
         <Link href="/preise" className="sekundaer">
           Pläne ansehen

@@ -1,7 +1,8 @@
+import { aeltesterStart, zeitraum } from "../zeitraum";
 import { kostenSumme, quellenSumme } from "./quellen";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { bibliotheksFall, bibliotheksSkizze, bibliothek } from "./bibliothek";
-import type { Abgabe, DiagnoseDB, Einladung, FallDB, Mitgliedschaft, Organisation, Store } from "./typen";
+import type { Abo, Abgabe, DiagnoseDB, Einladung, FallDB, Mitgliedschaft, Organisation, Store } from "./typen";
 
 /** Supabase-Speicher (Region EU). Nur serverseitig mit Service-Role-Key verwenden. */
 export function supabaseStore(url: string, serviceKey: string): Store {
@@ -98,30 +99,38 @@ export function supabaseStore(url: string, serviceKey: string): Store {
         diagnose: { submissionId: r.submission_id as string, fehler: r.fehler, richtig: r.richtig, rohpunkte: r.rohpunkte, punkteSchaetzung: r.punkte_schaetzung, punkteMin: r.punkte_min, punkteMax: r.punkte_max, tutorFeedback: r.tutor_feedback, modell: r.modell } as DiagnoseDB,
       }));
     },
-    async adminKonten(monat) {
-      const nutzer = ok(await db.from("users").select("id, konto_email, abo_plan, abo_periode_ende, stripe_customer_id, erstellt_am").not("konto_email", "is", null).order("erstellt_am", { ascending: false }).limit(2000)) ?? [];
-      const zaehler = ok(await db.from("usage_counters").select("user_id, art, anzahl").eq("monat", monat).limit(20000)) ?? [];
+    async adminKonten() {
+      const nutzer = ok(await db.from("users").select("id, konto_email, abo_plan, abo_periode_ende, abo_anker, stripe_customer_id, erstellt_am").not("konto_email", "is", null).order("erstellt_am", { ascending: false }).limit(2000)) ?? [];
+      const zaehler = ok(await db.from("usage_counters").select("user_id, monat, art, anzahl").gte("monat", aeltesterStart()).not("art", "like", "kauf:%").limit(20000)) ?? [];
       const campus = new Set((ok(await db.from("org_members").select("user_id").limit(20000)) ?? []).map((m: { user_id: string }) => m.user_id));
       const anonym = (await db.from("users").select("id", { count: "exact", head: true }).is("konto_email", null)).count ?? 0;
       const nutzung = new Map<string, Record<string, number>>();
-      for (const z of zaehler as { user_id: string; art: string; anzahl: number }[]) nutzung.set(z.user_id, { ...(nutzung.get(z.user_id) ?? {}), [z.art]: z.anzahl });
+      for (const z of zaehler as { user_id: string; monat: string; art: string; anzahl: number }[]) {
+        const k = `${z.user_id}|${z.monat}`;
+        nutzung.set(k, { ...(nutzung.get(k) ?? {}), [z.art]: z.anzahl });
+      }
+      const verbrauch = (n: { id: string; abo_plan: Abo["plan"] | null; abo_anker: string | null; abo_periode_ende: string | null; erstellt_am: string | null }) => {
+        const { start } = zeitraum({ plan: n.abo_plan ?? "free", anker: n.abo_anker, periodeEnde: n.abo_periode_ende, erstelltAm: n.erstellt_am });
+        return { ...(nutzung.get(`${n.id}|${start}`) ?? {}), punkte: nutzung.get(`${n.id}|punkte`)?.guthaben ?? 0 };
+      };
       return {
         anonym,
         konten: nutzer.map((n) => ({
           userId: n.id, email: n.konto_email, plan: n.abo_plan ?? "free", periodeEnde: n.abo_periode_ende ?? null, stripeCustomerId: n.stripe_customer_id ?? null,
-          erstelltAm: n.erstellt_am ?? null, campus: campus.has(n.id), nutzung: nutzung.get(n.id) ?? {},
+          erstelltAm: n.erstellt_am ?? null, campus: campus.has(n.id), nutzung: verbrauch(n),
         })),
       };
     },
     async abo(u) {
-      const r = ok(await db.from("users").select("abo_plan, stripe_customer_id, abo_periode_ende, email_rechnung").eq("id", u).maybeSingle());
-      return { plan: r?.abo_plan ?? "free", stripeCustomerId: r?.stripe_customer_id ?? null, periodeEnde: r?.abo_periode_ende ?? null, email: r?.email_rechnung ?? null };
+      const r = ok(await db.from("users").select("abo_plan, stripe_customer_id, abo_periode_ende, abo_anker, email_rechnung, erstellt_am").eq("id", u).maybeSingle());
+      return { plan: r?.abo_plan ?? "free", stripeCustomerId: r?.stripe_customer_id ?? null, periodeEnde: r?.abo_periode_ende ?? null, email: r?.email_rechnung ?? null, anker: r?.abo_anker ?? null, erstelltAm: r?.erstellt_am ?? null };
     },
     async aboSetzen(u, a) {
       const z: Record<string, unknown> = {};
       if (a.plan !== undefined) { z.abo_plan = a.plan; z.abo_status = a.plan; }
       if (a.stripeCustomerId !== undefined) z.stripe_customer_id = a.stripeCustomerId;
       if (a.periodeEnde !== undefined) z.abo_periode_ende = a.periodeEnde;
+      if (a.anker !== undefined) z.abo_anker = a.anker;
       if (a.email !== undefined) z.email_rechnung = a.email;
       ok(await db.from("users").upsert({ id: u, ...z }));
     },

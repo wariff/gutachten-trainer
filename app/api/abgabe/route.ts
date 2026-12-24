@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { abgabeVerarbeiten, eigenenFallAnlegen } from "@/lib/agenten/orchestrator";
 import { store } from "@/lib/db";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
-import { erstatte, mitDeckel, verbrauche } from "@/lib/kontingent";
+import { erstatte, mitDeckel, verbrauche, type Buchung } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 import { istFree, kurzErgebnis } from "@/lib/vorschau";
 
@@ -29,16 +29,12 @@ export async function POST(req: Request) {
   if (!eigen && !(await store().fall(b.caseId!))) return fehler("Unbekannter Fall.", 404);
 
   const userId = await nutzerId();
-  let plan;
+  const buchungen: Buchung[] = [];
   try {
-    plan = (await verbrauche(userId, "auswertung")).plan;
-    if (eigen) {
-      await verbrauche(userId, "eigen").catch(async (e) => {
-        await erstatte(userId, "auswertung");
-        throw e;
-      });
-    }
+    buchungen.push(await verbrauche(userId, "auswertung"));
+    if (eigen) buchungen.push(await verbrauche(userId, "eigen"));
   } catch (e) {
+    for (const b of buchungen) await erstatte(userId, b);
     return fehlerAntwort(e);
   }
   try {
@@ -47,10 +43,9 @@ export async function POST(req: Request) {
       return { caseId, r: await abgabeVerarbeiten({ userId, schluessel: v.schluessel, caseId, gliederung, text, ocrQuelle: b.ocrQuelle ?? null }) };
     });
     // Free: Kurzkorrektur (schwerste Anmerkungen); der Rest bleibt auf dem Server.
-    return NextResponse.json(istFree(plan) ? { ...kurzErgebnis(r), caseId } : { ...r, caseId, vollversion: true });
+    return NextResponse.json(istFree(buchungen[0].plan) ? { ...kurzErgebnis(r), caseId } : { ...r, caseId, vollversion: true });
   } catch (e) {
-    await erstatte(userId, "auswertung");
-    if (eigen) await erstatte(userId, "eigen");
+    for (const b of buchungen) await erstatte(userId, b);
     return fehlerAntwort(e);
   }
 }

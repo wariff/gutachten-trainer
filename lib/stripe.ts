@@ -1,7 +1,8 @@
 import { konfigurierteUrl } from "./seite";
 import Stripe from "stripe";
 import { store } from "./db";
-import { lookupKey, planAusLookupKey, type Plan, type PreisKey } from "./plaene";
+import { lookupKey, planAusLookupKey, PUNKTE_PAKETE, type PaketKey, type Plan, type PreisKey } from "./plaene";
+import { paketGutschreiben } from "./punkte";
 
 let _stripe: Stripe | null = null;
 
@@ -33,6 +34,35 @@ export async function checkoutStarten(o: { userId: string; preis: PreisKey; basi
   return session.url!;
 }
 
+/** Einmaliger Kauf eines Punktepakets. */
+export async function punkteCheckout(o: { userId: string; paket: PaketKey; basisUrl: string; email: string }) {
+  const s = stripe();
+  const preise = await s.prices.list({ lookup_keys: [lookupKey(o.paket)], active: true, limit: 1 });
+  if (!preise.data.length) throw new Error(`Preis ${lookupKey(o.paket)} fehlt – npm run stripe:setup ausführen.`);
+  const { stripeCustomerId } = await store().abo(o.userId);
+  const metadata = { user_id: o.userId, paket: o.paket };
+  const session = await s.checkout.sessions.create({
+    mode: "payment",
+    line_items: [{ price: preise.data[0].id, quantity: 1 }],
+    client_reference_id: o.userId,
+    ...(stripeCustomerId ? { customer: stripeCustomerId } : { customer_email: o.email }),
+    metadata,
+    payment_intent_data: { metadata },
+    locale: "de",
+    success_url: `${o.basisUrl}/einstellungen?punkte=erfolg&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${o.basisUrl}/einstellungen#punkte`,
+  });
+  return session.url!;
+}
+
+/** Bezahltes Punktepaket gutschreiben. Bei SEPA und Ähnlichem kommt das Geld später: erst dann gibt es die Punkte. */
+async function punkteKaufVerarbeiten(cs: Stripe.Checkout.Session): Promise<string> {
+  const paket = cs.metadata?.paket;
+  if (!cs.client_reference_id || !paket || !Object.hasOwn(PUNKTE_PAKETE, paket)) return "kein Punktepaket";
+  if (cs.payment_status !== "paid") return "Zahlung offen";
+  return (await paketGutschreiben(cs.client_reference_id, paket as PaketKey, cs.id)) ? "punkte" : "bereits verarbeitet";
+}
+
 export async function portalStarten(userId: string, basisUrl: string) {
   const abo = await store().abo(userId);
   if (!abo.stripeCustomerId) throw new Error("Kein Abo vorhanden.");
@@ -56,9 +86,23 @@ const periodeEnde = (sub: Stripe.Subscription) => {
   return ende ? new Date(ende * 1000).toISOString() : null;
 };
 
+/**
+ * Der erste Beginn bleibt für die Dauer des Abos bestehen. Stripe setzt den Abrechnungstag beim Wechsel zwischen Monat
+ * und Jahr neu; sonst ließen sich die Kontingente durch Hin- und Herwechseln auffüllen.
+ */
+async function ankerFuer(userId: string, sub: Stripe.Subscription) {
+  const abo = await store().abo(userId);
+  if (abo.plan !== "free" && abo.anker) return abo.anker;
+  return sub.billing_cycle_anchor ? new Date(sub.billing_cycle_anchor * 1000).toISOString() : null;
+}
+
 /** Webhook-Ereignis verarbeiten (idempotent über event.id). */
 export async function ereignisVerarbeiten(e: Stripe.Event): Promise<string> {
   const s = store();
+  if (e.type === "checkout.session.completed" || e.type === "checkout.session.async_payment_succeeded") {
+    const cs = e.data.object as Stripe.Checkout.Session;
+    if (cs.mode === "payment") return punkteKaufVerarbeiten(cs); // eigener Schutz gegen doppelte Gutschrift
+  }
   if (!(await s.stripeEreignisNeu(e.id, e.type))) return "bereits verarbeitet";
 
   switch (e.type) {
@@ -70,7 +114,7 @@ export async function ereignisVerarbeiten(e: Stripe.Event): Promise<string> {
       await s.aboSetzen(userId, { stripeCustomerId: String(cs.customer), email: cs.customer_details?.email ?? null });
       if (cs.subscription) {
         const sub = await stripe().subscriptions.retrieve(String(cs.subscription));
-        await s.aboSetzen(userId, { plan: planAusAbo(sub), periodeEnde: periodeEnde(sub) });
+        await s.aboSetzen(userId, { plan: planAusAbo(sub), periodeEnde: periodeEnde(sub), anker: await ankerFuer(userId, sub) });
       }
       return "checkout";
     }
@@ -84,6 +128,7 @@ export async function ereignisVerarbeiten(e: Stripe.Event): Promise<string> {
         stripeCustomerId: String(sub.customer),
         plan: e.type === "customer.subscription.deleted" ? "free" : planAusAbo(sub),
         periodeEnde: periodeEnde(sub),
+        anker: await ankerFuer(userId, sub),
       });
       return e.type;
     }

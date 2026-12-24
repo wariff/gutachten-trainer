@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { seiteMeta } from "@/lib/seite";
 import { BETREIBER as B } from "@/lib/betreiber";
-import { PLAENE, euro } from "@/lib/plaene";
+import { PLAENE, PUNKT_DECKEL_CENT, PUNKTE_PAKETE, euro } from "@/lib/plaene";
+import { punkteAktiv } from "@/lib/punkte";
 import RechtsSeite from "../RechtsSeite";
 
 export const metadata: Metadata = seiteMeta(
@@ -28,13 +29,17 @@ export default function Agb() {
           {B.kleinunternehmer ? " (keine Umsatzsteuer gemäß § 19 UStG)" : " inkl. gesetzlicher Umsatzsteuer"}.
         </li>
         <li>Abos verlängern sich automatisch um die gewählte Laufzeit und sind jederzeit zum Ende des Abrechnungszeitraums kündbar (über „Abo verwalten“).</li>
-        <li>Die Zahlung erfolgt im Voraus über Stripe. Monatliche Kontingente (z. B. Anzahl der Auswertungen) ergeben sich aus der Preisseite und verfallen am Monatsende.</li>
-        <li>Zusätzlich gilt je Konto eine monatliche Obergrenze für die Rechenkosten der KI-Funktionen: {euro(PLAENE.free.deckelCent / 100)} in Free, {euro(PLAENE.plus.deckelCent / 100)} in Plus und {euro(PLAENE.examen.deckelCent / 100)} in Examen. Ist sie erreicht, stehen die KI-Funktionen erst im nächsten Kalendermonat wieder zur Verfügung; alle übrigen Funktionen und gespeicherten Texte bleiben nutzbar. Der aktuelle Stand ist in den Einstellungen einsehbar.</li>
+        <li>Die Zahlung erfolgt im Voraus über Stripe. Monatliche Kontingente (z. B. Anzahl der Auswertungen) ergeben sich aus der Preisseite. Sie beginnen jeden Monat an dem Kalendertag neu, an dem das Abo begonnen hat, ohne Abo am Tag der Registrierung (fehlt der Tag in einem Monat, am letzten Tag). Nicht genutzte Kontingente verfallen dann.</li>
+        <li>Zusätzlich gilt je Konto eine monatliche Obergrenze für die Rechenkosten der KI-Funktionen: {euro(PLAENE.free.deckelCent / 100)} in Free, {euro(PLAENE.plus.deckelCent / 100)} in Plus und {euro(PLAENE.examen.deckelCent / 100)} in Examen. Ist sie erreicht, stehen die KI-Funktionen erst mit Beginn des nächsten Monatszeitraums wieder zur Verfügung; alle übrigen Funktionen und gespeicherten Texte bleiben nutzbar. Der aktuelle Stand ist in den Einstellungen einsehbar.</li>
+        {punkteAktiv() && (
+          <li>Wer Plus, Examen oder eine Campus-Lizenz nutzt, kann Punkte als Einmalkauf erwerben: {Object.values(PUNKTE_PAKETE).map((x) => `${x.punkte} Punkte für ${euro(x.betrag / 100)}`).join(", ")}. Punkte werden erst eingesetzt, wenn das Kontingent oder die Obergrenze erreicht ist; wie viele ein Vorgang kostet, steht auf der Preisseite. Jeder Punkt deckt Rechenkosten bis {euro(PUNKT_DECKEL_CENT / 100)}. Punkte verfallen nicht zum Monatswechsel, sind nicht übertragbar und lassen sich nur mit einem der genannten Pläne einsetzen.</li>
+        )}
       </ul>
       <h2>§ 5 Widerrufsrecht für Verbraucher:innen</h2>
       <p>
         Du kannst deinen Vertrag binnen 14 Tagen ohne Angabe von Gründen widerrufen. Die Frist beginnt mit Vertragsschluss. Zur Ausübung genügt eine eindeutige Erklärung (z. B. E-Mail an {B.email}). Im Fall des Widerrufs erstatten wir alle Zahlungen unverzüglich, spätestens binnen 14 Tagen. Hast du verlangt, dass die Leistung während der Widerrufsfrist beginnt, zahlst du einen angemessenen Betrag für die bis zum Widerruf erbrachten Leistungen. [Muster-Widerrufsformular und Belehrung anwaltlich prüfen lassen.]
       </p>
+      {punkteAktiv() && <p>Beim Kauf von Punkten erstatten wir innerhalb der Widerrufsfrist alle noch nicht eingesetzten Punkte. Für eingesetzte Punkte erlischt das Widerrufsrecht, wenn du dem sofortigen Beginn zugestimmt und bestätigt hast, dass du dein Widerrufsrecht damit verlierst.</p>}
       <h2>§ 6 Pflichten der Nutzer:innen</h2>
       <p>Untersagt sind insbesondere: die Nutzung für Prüfungs- oder Hausarbeitsleistungen entgegen der jeweiligen Prüfungsordnung, das Hochladen fremder urheberrechtlich geschützter Klausuren ohne Berechtigung, Versuche, Schutzmechanismen zu umgehen, sowie automatisierte Massenabfragen.</p>
       <h2>§ 7 Haftung</h2>

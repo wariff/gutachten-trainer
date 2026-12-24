@@ -1143,3 +1143,7 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
   .seitenleiste { background: var(--side); }
   .nav-pille { background: var(--akzent-soft); }
 }
+/* Punkte nachkaufen */
+.punkte-box .check { margin: 16px 0 12px; max-width: 60ch; }
+.punkte-box .check input { flex: none; }
+.punkte-pakete { display: flex; flex-wrap: wrap; gap: 12px; }

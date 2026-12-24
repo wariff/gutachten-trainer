@@ -140,7 +140,7 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
               return (
                 <tr key={k.userId}>
                   <td className="admin-mail" title={k.userId}>{k.email}</td>
-                  <td data-label="Plan"><span className={`admin-plan p-${p}`}>{PLAN_NAME[p] ?? p}</span></td>
+                  <td data-label="Plan"><span className={`admin-plan p-${p}`}>{PLAN_NAME[p] ?? p}</span>{!!k.nutzung.punkte && <small> + {k.nutzung.punkte} Pkt.</small>}</td>
                   <td data-label="Abo bis">{datum(k.periodeEnde)}</td>
                   {ARTEN.map(([a, name]) => {
                     const n = k.nutzung[a] ?? 0;
@@ -157,7 +157,7 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
           </tbody>
         </table>
       </div>
-      <p className="artikel-hinweis">Der Verbrauch gilt für den laufenden Monat. Rot markiert: Kontingent oder Kostengrenze erreicht. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
+      <p className="artikel-hinweis">Der Verbrauch gilt für den laufenden Monat des Kontos, gerechnet ab Abo-Beginn oder Registrierung. Aus Punkten bezahlte KI-Kosten stehen nur in der Gesamtsumme oben. Rot markiert: Kontingent oder Kostengrenze erreicht. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
     </div>
   );
 }

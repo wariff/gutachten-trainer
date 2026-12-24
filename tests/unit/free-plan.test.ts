@@ -52,20 +52,20 @@ describe("Free-Schutz im Kontingent", () => {
   it("Tagesbudget aller Free-Nutzer greift kontoübergreifend und Fehlschläge werden erstattet", async () => {
     vi.stubEnv("LOGIN_PFLICHT", "0");
     vi.stubEnv("FREE_TAGESBUDGET_AUSWERTUNG", "2");
-    const { verbrauche, erstatte } = await import("@/lib/kontingent");
+    const { verbrauche, erstatte, zeitraumVon } = await import("@/lib/kontingent");
     await verbrauche("konto-a", "auswertung");
-    await verbrauche("konto-b", "auswertung");
+    const b = await verbrauche("konto-b", "auswertung");
     await expect(verbrauche("konto-c", "auswertung")).rejects.toThrow(/für heute ausgeschöpft/);
-    await erstatte("konto-b", "auswertung");
+    await erstatte("konto-b", b);
     await expect(verbrauche("konto-c", "auswertung")).resolves.toMatchObject({ plan: "free" });
-    expect((await store().nutzung("konto-c", new Date().toISOString().slice(0, 7))).auswertung).toBe(1);
+    expect((await store().nutzung("konto-c", (await zeitraumVon("konto-c")).start)).auswertung).toBe(1);
   });
   it("Monatslimit erreicht → Zähler bleibt stehen (kein Gratis-Nachschub)", async () => {
     vi.stubEnv("LOGIN_PFLICHT", "0");
-    const { verbrauche } = await import("@/lib/kontingent");
+    const { verbrauche, zeitraumVon } = await import("@/lib/kontingent");
     for (let i = 0; i < 3; i++) await verbrauche("konto-x", "auswertung");
     await expect(verbrauche("konto-x", "auswertung")).rejects.toThrow(/Kontingent für/);
-    expect((await store().nutzung("konto-x", new Date().toISOString().slice(0, 7))).auswertung).toBe(3);
+    expect((await store().nutzung("konto-x", (await zeitraumVon("konto-x")).start)).auswertung).toBe(3);
   });
 });
 

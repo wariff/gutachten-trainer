@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { seiteMeta } from "@/lib/seite";
+import { punkteAktiv } from "@/lib/punkte";
 import Preise from "./Preise";
 
 export const metadata: Metadata = seiteMeta(
@@ -9,5 +10,5 @@ export const metadata: Metadata = seiteMeta(
 );
 
 export default function Page() {
-  return <Preise />;
+  return <Preise punkte={punkteAktiv()} />;
 }

@@ -43,9 +43,10 @@ async function werkzeugAufrufen(name: string, a: Json, k: Kontext) {
     case "abgabe_einreichen": {
       const gl = s(a.gliederung).trim(), t = s(a.text).trim();
       if (gl.length < 20 || t.length < 100) return text("Gliederung (mind. 20 Zeichen) und Text (mind. 100 Zeichen) sind nötig.", true);
-      await verbrauche(k.userId, "auswertung");
+      // Punkte setzt niemand unbemerkt aus einem Chat heraus ein.
+      const buchung = await verbrauche(k.userId, "auswertung", 1, { ohnePunkte: true });
       const r = await mitDeckel(k.userId, () => abgabeVerarbeiten({ userId: k.userId, schluessel: k.schluessel, caseId: s(a.fall_id), gliederung: gl.slice(0, 4000), text: t.slice(0, 20000), ocrQuelle: "mcp" })).catch(async (e) => {
-        await erstatte(k.userId, "auswertung");
+        await erstatte(k.userId, buchung);
         throw e;
       });
       const fehler = r.fehler.map((f) => `- ${f.label} (${f.schwere}${f.zeile ? `, Zeile ${f.zeile}` : ""}): ${f.ursache}`).join("\n");
