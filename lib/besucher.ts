@@ -16,7 +16,7 @@ const geheimnis = () => process.env.ANALYSE_SECRET || env.supabaseService() || z
 export const tagIn = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 export const tagMinus = (tag: string, n: number) => new Date(Date.parse(`${tag}T00:00:00Z`) - n * 86400000).toISOString().slice(0, 10);
 
-const BEREICHE = new Set(["neu", "faelle", "profil", "leitfaden", "blog", "preise", "campus", "training", "rep", "fall", "anmelden", "einstellungen", "ueber", "impressum", "datenschutz", "agb"]);
+const BEREICHE = new Set(["neu", "faelle", "profil", "leitfaden", "blog", "preise", "campus", "training", "rep", "fall", "anmelden", "registrieren", "einstellungen", "ueber", "impressum", "datenschutz", "agb"]);
 
 /** Nur bekannte Bereiche; Unterseiten (z. B. eigene Fälle mit ID) werden zum Bereich zusammengefasst. */
 export function bereich(pfad: unknown): string | null {

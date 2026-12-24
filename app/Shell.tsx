@@ -468,7 +468,7 @@ export default function Shell({
           )}
           {gast && (
             <Link
-              href="/anmelden?modus=registrieren&weiter=%2Ffaelle"
+              href="/registrieren?weiter=%2Ffaelle"
               className="nav-mehr"
             >
               {alleFaelle.length - faelle.length} weitere Fälle mit Konto
@@ -507,7 +507,7 @@ export default function Shell({
           ) : (
             <Link
               href={`/anmelden?weiter=${encodeURIComponent(pfad)}`}
-              className={`nav-item ${pfad === "/anmelden" ? "an" : ""}`}
+              className={`nav-item ${pfad === "/anmelden" || pfad === "/registrieren" ? "an" : ""}`}
               data-tip="Anmelden"
             >
               <Icon name="person" /> <span className="nav-text">Anmelden</span>

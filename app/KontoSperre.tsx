@@ -9,7 +9,7 @@ export function KontoHinweis({ titel, text, weiter }: { titel: string; text: str
     <section className="konto-sperre">
       <h2>{titel}</h2>
       <p>{text}</p>
-      <Link href={`/anmelden?modus=registrieren&weiter=${ziel}`} className="primaer">
+      <Link href={`/registrieren?weiter=${ziel}`} className="primaer">
         Kostenlos Konto erstellen
       </Link>
       <p className="konto-cta-login">

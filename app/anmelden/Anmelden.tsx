@@ -8,19 +8,24 @@ const ABSENDER = "login@gutachten-trainer.de";
 const WARTEN = 60; // Sekunden bis zum erneuten Senden (Supabase-Mindestabstand)
 const PASSWORT_MIN = 8;
 
-type Modus = "passwort" | "registrieren" | "link" | "vergessen";
-type Gesendet = "link" | "registrieren" | "vergessen";
+type Seite = "anmelden" | "registrieren";
+type Art = "passwort" | "link" | "vergessen";
+/** Welche Mail verschickt wurde (bestimmt Text und „Erneut senden“). */
+type Gesendet = { seite: Seite; art: Art };
 
 const FEHLER: Record<string, string> = {
   link: "Der Link ist ungültig oder abgelaufen. Fordere einfach einen neuen an.",
   google: "Die Anmeldung mit Google hat nicht geklappt. Bitte versuche es erneut oder nutze E-Mail.",
 };
 
-export default function Anmelden() {
+/** Anmelden und Registrieren: zwei Adressen, ein Formular. Beim Wechsel bleibt die eingegebene E-Mail stehen. */
+export default function Anmelden({ start }: { start: Seite }) {
   const p = useSearchParams();
   const router = useRouter();
   const weiter = p.get("weiter") ?? "/einstellungen";
-  const [modus, setModus] = useState<Modus>(p.get("modus") === "registrieren" ? "registrieren" : "passwort");
+  const [seite, setSeite] = useState<Seite>(start);
+  const [art, setArt] = useState<Art>("passwort");
+  const neu = seite === "registrieren";
   const [email, setEmail] = useState("");
   const [passwort, setPasswort] = useState("");
   const [zeigen, setZeigen] = useState(false);
@@ -38,7 +43,7 @@ export default function Anmelden() {
   }, []);
   // Ohne Supabase (Entwicklung) gibt es nur den Link.
   useEffect(() => {
-    if (methoden && !methoden.passwort) setModus("link");
+    if (methoden && !methoden.passwort) setArt("link");
   }, [methoden]);
   useEffect(() => {
     if (rest <= 0) return;
@@ -46,12 +51,21 @@ export default function Anmelden() {
     return () => clearTimeout(t);
   }, [rest]);
 
-  const wechseln = (m: Modus) => {
-    setModus(m);
+  const zuArt = (a: Art) => {
+    setArt(a);
     setFehler(null);
   };
+  const zuSeite = (z: Seite) => {
+    setSeite(z);
+    setGesendet(null);
+    setRest(0);
+    zuArt(methoden?.passwort === false ? "link" : "passwort");
+    const w = p.get("weiter");
+    window.history.replaceState(null, "", `/${z}${w ? `?weiter=${encodeURIComponent(w)}` : ""}`);
+    document.title = `${z === "registrieren" ? "Registrieren" : "Anmelden"} · Gutachten-Trainer`;
+  };
 
-  async function absenden(e?: React.FormEvent, art: Modus = modus) {
+  async function absenden(e?: React.FormEvent) {
     e?.preventDefault();
     setErneut(gesendet !== null);
     setLaedt(true);
@@ -59,25 +73,25 @@ export default function Anmelden() {
     try {
       const r =
         art === "link"
-          ? await fetch("/api/auth/link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, weiter }) })
+          ? await fetch("/api/auth/link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, weiter, nurBestehend: !neu }) })
           : await fetch("/api/auth/passwort", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ aktion: art === "passwort" ? "anmelden" : art, email, passwort, weiter }),
+              body: JSON.stringify({ aktion: art === "vergessen" ? "vergessen" : seite, email, passwort, weiter }),
             });
       const d = await r.json();
       if (!r.ok) {
         setFehler(d.fehler ?? "Das hat nicht geklappt.");
         return;
       }
-      if (art === "passwort") {
+      if (art === "passwort" && !neu) {
         router.replace(d.ziel);
         router.refresh();
         return;
       }
-      if (art === "registrieren" || newsletter) newsletterVormerken(email, newsletter);
+      if (neu) newsletterVormerken(email, newsletter);
       setDevLink(d.devLink ?? null);
-      setGesendet(art as Gesendet);
+      setGesendet({ seite, art });
       setRest(WARTEN);
     } catch {
       setFehler("Keine Verbindung. Bitte versuche es erneut.");
@@ -88,16 +102,16 @@ export default function Anmelden() {
 
   if (gesendet) {
     const text =
-      gesendet === "registrieren" ? (
-        <>Fast geschafft: Wir haben dir eine Mail an <b>{email}</b> geschickt. Tippe dort auf den Button, um deine Adresse zu bestätigen. Danach bist du angemeldet.</>
-      ) : gesendet === "vergessen" ? (
-        <>Wir haben dir an <b>{email}</b> einen Link geschickt, mit dem du ein neues Passwort festlegst. Er ist 15 Minuten gültig.</>
+      gesendet.art === "vergessen" ? (
+        <>Gibt es zu <b>{email}</b> ein Konto, ist ein Link unterwegs, mit dem du ein neues Passwort festlegst. Er ist 15 Minuten gültig.</>
+      ) : gesendet.seite === "registrieren" ? (
+        <>{erneut ? "Neue Mail unterwegs an" : "Fast geschafft: Wir haben eine Mail geschickt an"} <b>{email}</b>. Tippe dort auf den Button, um dein Konto zu bestätigen. Danach bist du angemeldet. Der Link ist 15 Minuten gültig.</>
       ) : (
-        <>{erneut ? "Neuer Link unterwegs" : "Wir haben dir einen Link"} an <b>{email}</b> geschickt. Er ist 15 Minuten gültig.</>
+        <>Gibt es zu <b>{email}</b> ein Konto, ist {erneut ? "ein neuer" : "dein"} Anmeldelink unterwegs. Er ist 15 Minuten gültig.</>
       );
     return (
       <>
-        <Kopf />
+        <Kopf titel={gesendet.seite === "registrieren" ? "Bestätige deine E-Mail" : "Sieh in dein Postfach"} />
         <div className="leer-box">
           <p>{text}</p>
           <div className="spam-hinweis" role="note">
@@ -107,7 +121,7 @@ export default function Anmelden() {
               <li>Absender ist <b>Gutachten-Trainer &lt;{ABSENDER}&gt;</b>. Markiere die Mail als „Kein Spam“, dann kommen künftige Mails direkt an.</li>
               <li>Prüfe die Schreibweise deiner Adresse.</li>
             </ul>
-            <button className="textlink" onClick={() => absenden(undefined, gesendet)} disabled={rest > 0 || laedt}>
+            <button className="textlink" onClick={() => absenden()} disabled={rest > 0 || laedt}>
               {rest > 0 ? `Erneut senden in ${rest} s` : "Mail erneut senden"}
             </button>
           </div>
@@ -120,7 +134,15 @@ export default function Anmelden() {
               </a>
             </p>
           )}
-          <button className="textlink" onClick={() => { setGesendet(null); setRest(0); setModus("passwort"); }}>
+          {gesendet.seite === "anmelden" && (
+            <p className="hint">
+              Noch kein Konto?{" "}
+              <button className="textlink" onClick={() => zuSeite("registrieren")}>
+                Jetzt registrieren
+              </button>
+            </p>
+          )}
+          <button className="textlink" onClick={() => zuSeite("anmelden")}>
             Zurück zur Anmeldung
           </button>
         </div>
@@ -128,18 +150,29 @@ export default function Anmelden() {
     );
   }
 
-  const mitPasswort = modus === "passwort" || modus === "registrieren";
-  const knopf = { passwort: "Anmelden", registrieren: "Konto erstellen", link: "Login-Link senden", vergessen: "Link zum Zurücksetzen senden" }[modus];
+  const knopf = art === "vergessen" ? "Link zum Zurücksetzen senden" : neu ? "Konto erstellen" : art === "link" ? "Anmeldelink senden" : "Anmelden";
 
   return (
     <>
-      <Kopf />
+      <Kopf
+        titel={art === "vergessen" ? "Passwort vergessen" : neu ? "Konto erstellen" : "Anmelden"}
+        text={art === "vergessen" ? undefined : neu ? "Kostenlos starten. Dein bisheriger Lernstand auf diesem Gerät wird übernommen." : "Schön, dass du wieder da bist. Melde dich mit deinem bestehenden Konto an."}
+      />
       <div className="anmelde-karte">
-        {methoden?.google && (
+        {art !== "vergessen" && (
+          <div className="anmelde-tabs" role="tablist" aria-label="Anmelden oder registrieren">
+            {(["anmelden", "registrieren"] as const).map((z) => (
+              <button key={z} type="button" role="tab" aria-selected={seite === z} className={seite === z ? "an" : ""} onClick={() => zuSeite(z)}>
+                {z === "anmelden" ? "Anmelden" : "Registrieren"}
+              </button>
+            ))}
+          </div>
+        )}
+        {methoden?.google && art !== "vergessen" && (
           <>
             <a className="google-knopf" href={`/api/auth/google?weiter=${encodeURIComponent(weiter)}`}>
               <GoogleLogo />
-              Mit Google fortfahren
+              Mit Google {neu ? "registrieren" : "anmelden"}
             </a>
             <div className="oder">
               <span>oder mit E-Mail</span>
@@ -147,33 +180,23 @@ export default function Anmelden() {
           </>
         )}
 
-        {methoden?.passwort !== false && modus !== "vergessen" && (
-          <div className="anmelde-tabs" role="tablist">
-            {(["passwort", "registrieren", "link"] as const).map((m) => (
-              <button key={m} type="button" role="tab" aria-selected={modus === m} className={modus === m ? "an" : ""} onClick={() => wechseln(m)}>
-                {m === "passwort" ? "Anmelden" : m === "registrieren" ? "Registrieren" : "Ohne Passwort"}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <form className="anmelde-form" onSubmit={absenden}>
-          {modus === "vergessen" && <p className="hint">Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</p>}
-          {modus === "link" && <p className="hint">Wir schicken dir einen Anmeldelink per E-Mail. Ein Passwort brauchst du nicht.</p>}
+        <form className="anmelde-form" onSubmit={(e) => absenden(e)}>
+          {art === "vergessen" && <p className="hint">Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</p>}
+          {art === "link" && <p className="hint">{neu ? "Du brauchst kein Passwort: Wir schicken dir zum Anmelden jedes Mal einen Link per E-Mail." : "Wir schicken dir einen Anmeldelink per E-Mail. Ein Passwort brauchst du nicht."}</p>}
           <label>
             E-Mail-Adresse
-            <input type="email" required autoComplete={modus === "registrieren" ? "email" : "username"} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="du@uni-beispiel.de" />
+            <input type="email" required autoComplete={neu ? "email" : "username"} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="du@uni-beispiel.de" />
           </label>
-          {mitPasswort && (
+          {art === "passwort" && (
             <label>
               Passwort
               <span className="passwort-feld">
                 <input
                   type={zeigen ? "text" : "password"}
                   required
-                  minLength={modus === "registrieren" ? PASSWORT_MIN : undefined}
+                  minLength={neu ? PASSWORT_MIN : undefined}
                   maxLength={72}
-                  autoComplete={modus === "registrieren" ? "new-password" : "current-password"}
+                  autoComplete={neu ? "new-password" : "current-password"}
                   value={passwort}
                   onChange={(e) => setPasswort(e.target.value)}
                 />
@@ -183,11 +206,11 @@ export default function Anmelden() {
               </span>
             </label>
           )}
-          {modus === "registrieren" && <p className="hint">Mindestens {PASSWORT_MIN} Zeichen. Danach bestätigst du einmalig deine E-Mail-Adresse.</p>}
-          {(modus === "registrieren" || modus === "link") && (
+          {neu && art === "passwort" && <p className="hint">Mindestens {PASSWORT_MIN} Zeichen. Danach bestätigst du einmalig deine E-Mail-Adresse.</p>}
+          {neu && (
             <p className="hint">Mit deiner Hochschuladresse wirst du automatisch einer Campus-Lizenz deiner Hochschule zugeordnet, falls es eine gibt.</p>
           )}
-          {(modus === "registrieren" || modus === "link") && (
+          {neu && (
             <label className="einwilligung">
               <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} />
               <span>{NEWSLETTER_TEXT} (freiwillig)</span>
@@ -197,15 +220,21 @@ export default function Anmelden() {
             {laedt ? "Bitte warten …" : knopf}
           </button>
           {fehler && <p className="fehler">{fehler}</p>}
-          {modus === "passwort" && (
-            <button type="button" className="textlink" onClick={() => wechseln("vergessen")}>
+          {art === "passwort" && !neu && (
+            <button type="button" className="textlink" onClick={() => zuArt("vergessen")}>
               Passwort vergessen?
             </button>
           )}
-          {modus === "vergessen" && (
-            <button type="button" className="textlink" onClick={() => wechseln("passwort")}>
+          {art === "vergessen" ? (
+            <button type="button" className="textlink" onClick={() => zuArt("passwort")}>
               Zurück zur Anmeldung
             </button>
+          ) : (
+            methoden?.passwort && (
+              <button type="button" className="textlink" onClick={() => zuArt(art === "link" ? "passwort" : "link")}>
+                {art === "link" ? (neu ? "Doch mit Passwort registrieren" : "Mit Passwort anmelden") : neu ? "Ohne Passwort registrieren" : "Anmeldelink per E-Mail schicken"}
+              </button>
+            )
           )}
         </form>
       </div>
@@ -213,11 +242,11 @@ export default function Anmelden() {
   );
 }
 
-function Kopf() {
+function Kopf({ titel, text }: { titel: string; text?: string }) {
   return (
     <header className="seitenkopf">
-      <h1>Anmelden</h1>
-      <p className="lead">Dein bisheriger Lernstand auf diesem Gerät wird übernommen.</p>
+      <h1>{titel}</h1>
+      {text && <p className="lead">{text}</p>}
     </header>
   );
 }
