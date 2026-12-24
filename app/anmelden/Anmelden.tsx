@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { NEWSLETTER_TEXT, newsletterVormerken } from "@/lib/newsletter";
 
 const ABSENDER = "login@gutachten-trainer.de";
 const WARTEN = 60; // Sekunden bis zum erneuten Senden (Supabase-Mindestabstand)
@@ -29,6 +30,7 @@ export default function Anmelden() {
   const [devLink, setDevLink] = useState<string | null>(null);
   const [rest, setRest] = useState(0);
   const [erneut, setErneut] = useState(false);
+  const [newsletter, setNewsletter] = useState(false); // nie vorausgewählt
   const [methoden, setMethoden] = useState<{ google: boolean; passwort: boolean } | null>(null);
 
   useEffect(() => {
@@ -73,6 +75,7 @@ export default function Anmelden() {
         router.refresh();
         return;
       }
+      if (art === "registrieren" || newsletter) newsletterVormerken(email, newsletter);
       setDevLink(d.devLink ?? null);
       setGesendet(art as Gesendet);
       setRest(WARTEN);
@@ -183,6 +186,12 @@ export default function Anmelden() {
           {modus === "registrieren" && <p className="hint">Mindestens {PASSWORT_MIN} Zeichen. Danach bestätigst du einmalig deine E-Mail-Adresse.</p>}
           {(modus === "registrieren" || modus === "link") && (
             <p className="hint">Mit deiner Hochschuladresse wirst du automatisch einer Campus-Lizenz deiner Hochschule zugeordnet, falls es eine gibt.</p>
+          )}
+          {(modus === "registrieren" || modus === "link") && (
+            <label className="einwilligung">
+              <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} />
+              <span>{NEWSLETTER_TEXT} (freiwillig)</span>
+            </label>
           )}
           <button className="primaer" disabled={laedt}>
             {laedt ? "Bitte warten …" : knopf}

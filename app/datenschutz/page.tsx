@@ -34,7 +34,10 @@ export default function Datenschutz() {
           <b>Missbrauchsschutz:</b> IP-Adresse für Nutzungslimits, kurzzeitig im Arbeitsspeicher. Für die Begrenzung kostenloser KI-Auswertungen pro Gerät bilden wir aus IP-Adresse und Browserkennung eine verschlüsselte Tageskennung (die IP-Adresse selbst speichern wir nicht) und löschen sie nach spätestens drei Tagen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
         </li>
         <li>
-          <b>Besucherstatistik:</b> Wir zählen Besuche ohne Cookies und ohne Speicherung im Browser. Aus IP-Adresse und Browserkennung bilden wir eine verschlüsselte Tageskennung, um Mehrfachaufrufe zu erkennen; IP-Adressen speichern wir dafür nicht. Kennungen früherer Tage löschen wir beim nächsten Seitenaufruf, übrig bleiben nur Summen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Reichweitenmessung).
+          <b>Besucherstatistik:</b> Wir zählen Besuche ohne Cookies und ohne Speicherung im Browser. Aus IP-Adresse und Browserkennung bilden wir eine verschlüsselte Tageskennung, um Mehrfachaufrufe zu erkennen; IP-Adressen speichern wir dafür nicht. Kennungen früherer Tage löschen wir beim nächsten Seitenaufruf, übrig bleiben nur Summen. Außerdem zählen wir, über welche Plattform oder Website Besuche kommen und wie viele neue Konten daraus entstehen; auch davon bleiben nur Tagessummen ohne Bezug zu deinem Konto. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Reichweitenmessung).
+        </li>
+        <li>
+          <b>Newsletter:</b> Nur wenn du ausdrücklich zustimmst, nutzen wir deine bestätigte E-Mail-Adresse für unseren Newsletter. Zum Nachweis speichern wir Zeitpunkt und Wortlaut deiner Einwilligung. Setzt du den Haken schon beim Registrieren, merkt sich dein Browser das, bis du deine Adresse bestätigt hast. Du kannst jederzeit für die Zukunft widerrufen, über den Link in jeder Mail oder in den Einstellungen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, für den Nachweis lit. f DSGVO.
         </li>
         <li>
           <b>Campus-Lizenzen:</b> Bei Teilnahme über deine Hochschule sehen Lehrende deine E-Mail-Adresse und Rolle sowie anonymisierte Statistiken ab 5 aktiven Teilnehmenden – keine Einzelergebnisse.

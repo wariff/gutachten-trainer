@@ -1,3 +1,4 @@
+import { quellenSumme } from "./quellen";
 import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -18,7 +19,14 @@ export function speicherStore(): Store {
   const protokollListe: QualitaetEintrag[] = [];
   const daten = new Map<string, Map<string, { wert: unknown; t: string }>>();
   const allgemein = new Map<string, number>();
-  const besuchTage = new Map<string, { kennungen: Set<string>; aufrufe: number; seiten: Map<string, number> }>();
+  const besuchTage = new Map<string, { kennungen: Map<string, string>; aufrufe: number; seiten: Map<string, number> }>();
+  const quellen = new Map<string, { tag: string; quelle: string; besucher: number; konten: number }>(); // key tag|quelle
+  const quelleErhoehen = (tag: string, quelle: string, feld: "besucher" | "konten") => {
+    const q = quellen.get(`${tag}|${quelle}`) ?? { tag, quelle, besucher: 0, konten: 0 };
+    q[feld]++;
+    quellen.set(`${tag}|${quelle}`, q);
+  };
+  const newsletter = new Map<string, { email: string; einwilligung: string; seit: string; abgemeldet: boolean; token: string }>();
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
   const zaehler = new Map<string, number>();
@@ -139,11 +147,25 @@ export function speicherStore(): Store {
       allgemein.set(k, n);
       return n;
     },
-    async besuchZaehlen(tag, kennung, pfad) {
-      const t = besuchTage.get(tag) ?? { kennungen: new Set<string>(), aufrufe: 0, seiten: new Map<string, number>() };
-      t.kennungen.add(kennung); t.aufrufe++; t.seiten.set(pfad, (t.seiten.get(pfad) ?? 0) + 1);
+    async besuchZaehlen(tag, kennung, pfad, quelle) {
+      const t = besuchTage.get(tag) ?? { kennungen: new Map<string, string>(), aufrufe: 0, seiten: new Map<string, number>() };
+      if (!t.kennungen.has(kennung)) { t.kennungen.set(kennung, quelle); quelleErhoehen(tag, quelle, "besucher"); }
+      t.aufrufe++; t.seiten.set(pfad, (t.seiten.get(pfad) ?? 0) + 1);
       besuchTage.set(tag, t);
     },
+    async besuchKonto(tag, kennung) { quelleErhoehen(tag, besuchTage.get(tag)?.kennungen.get(kennung) ?? "unbekannt", "konten"); },
+    async besuchQuellen(ab) { return quellenSumme([...quellen.values()].filter((q) => q.tag >= ab)); },
+    async newsletterAktiv(u) { const n = newsletter.get(u); return !!n && !n.abgemeldet; },
+    async newsletterAnmelden(u, email, einwilligung) {
+      const alt = newsletter.get(u);
+      if (alt && !alt.abgemeldet && alt.email === email) return;
+      newsletter.set(u, { email, einwilligung, seit: new Date().toISOString(), abgemeldet: false, token: alt?.token ?? crypto.randomUUID() });
+    },
+    async newsletterAbmelden(wer) {
+      const n = "userId" in wer ? newsletter.get(wer.userId) : [...newsletter.values()].find((x) => x.token === wer.token);
+      if (n) n.abgemeldet = true;
+    },
+    async newsletterListe() { return [...newsletter.values()].filter((n) => !n.abgemeldet).map(({ email, seit, token }) => ({ email, seit, token })); },
     async besuche(tageAb, seitenAb) {
       const summe = new Map<string, number>();
       for (const [tag, t] of besuchTage) if (tag >= seitenAb) for (const [p, n] of t.seiten) summe.set(p, (summe.get(p) ?? 0) + n);

@@ -606,6 +606,8 @@ a.primaer { align-self: flex-start; }
 .anmelde-form, .code-form { display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
 .anmelde-karte { max-width: 460px; display: flex; flex-direction: column; gap: 20px; }
 .anmelde-karte .anmelde-form { max-width: none; }
+.anmelde-form .einwilligung { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; font-size: 0.875rem; font-weight: 400; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+.anmelde-form .einwilligung input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--akzent); }
 .anmelde-form > .textlink { align-self: flex-start; }
 .google-knopf { width: 100%; min-height: 48px; gap: 12px; }
 .oder { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.8125rem; }
@@ -684,6 +686,10 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .admin-filter { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
 .admin-filter .suchfeld { flex: 1 1 220px; width: auto; }
 .admin-anzahl { font-size: 0.8125rem; color: var(--muted); margin-left: auto; }
+.admin-block { margin-bottom: 32px; }
+.admin-block h2 { font-size: 1.125rem; margin-bottom: 12px; }
+.admin-newsletter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.admin-newsletter h2 { margin-bottom: 2px; }
 .admin-tabelle-rahmen { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--hair); border-radius: var(--r-md); background: var(--karte); }
 .admin-tabelle { width: 100%; border-collapse: collapse; font-size: 0.875rem; white-space: nowrap; }
 .admin-tabelle th { text-align: left; font-size: 0.8125rem; color: var(--muted); font-weight: 500; padding: 12px 16px; border-bottom: 1px solid var(--hair); background: var(--side); }

@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { kontoZaehlen } from "./besucher";
 import { store } from "./db";
 import { env } from "./env";
 import { domainBeitritt } from "./campus";
@@ -91,6 +92,7 @@ export async function anmeldungAbschliessen(authId: string | null, email: string
     userId = frei ? aktuell : crypto.randomUUID();
     await s.nutzerSichern(userId);
     await s.kontoVerknuepfen(userId, authId, email);
+    await kontoZaehlen();
   }
   await sitzungStarten(userId); // neues Token nach Login (Session-Fixation vermeiden)
   await domainBeitritt(userId, email);

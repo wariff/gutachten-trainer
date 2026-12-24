@@ -85,7 +85,5 @@ async function upstash(url: string, token: string, schluessel: string, limit: nu
   };
 }
 
-export function clientIp(req: Request) {
-  const xff = req.headers.get("x-forwarded-for");
-  return (xff?.split(",")[0] || req.headers.get("x-real-ip") || "unbekannt").trim();
-}
+export const ipAus = (h: { get(name: string): string | null }) => (h.get("x-forwarded-for")?.split(",")[0] || h.get("x-real-ip") || "unbekannt").trim();
+export const clientIp = (req: Request) => ipAus(req.headers);

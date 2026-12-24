@@ -1,3 +1,4 @@
+import { quellenSumme } from "./quellen";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { bibliotheksFall, bibliotheksSkizze, bibliothek } from "./bibliothek";
 import type { Abgabe, DiagnoseDB, Einladung, FallDB, Mitgliedschaft, Organisation, Store } from "./typen";
@@ -249,8 +250,32 @@ export function supabaseStore(url: string, serviceKey: string): Store {
     async zaehlerErhoehen(schluessel, zeitraum, menge) {
       return ok(await db.rpc("zaehler_erhoehen", { p_schluessel: schluessel, p_zeitraum: zeitraum, p_menge: menge })) as number;
     },
-    async besuchZaehlen(tag, kennung, pfad) {
-      ok(await db.rpc("besuch_zaehlen", { p_tag: tag, p_kennung: kennung, p_pfad: pfad }));
+    async besuchZaehlen(tag, kennung, pfad, quelle) {
+      ok(await db.rpc("besuch_zaehlen", { p_tag: tag, p_kennung: kennung, p_pfad: pfad, p_quelle: quelle }));
+    },
+    async besuchKonto(tag, kennung) { ok(await db.rpc("besuch_konto", { p_tag: tag, p_kennung: kennung })); },
+    async besuchQuellen(ab) { return quellenSumme(ok(await db.from("besuch_quellen").select("quelle, besucher, konten").gte("tag", ab)) ?? []); },
+    async newsletterAktiv(u) {
+      return !!ok(await db.from("newsletter").select("user_id").eq("user_id", u).is("abgemeldet_am", null).maybeSingle());
+    },
+    async newsletterAnmelden(u, email, einwilligung) {
+      // Bestehende Einwilligung nicht überschreiben: Zeitpunkt und Wortlaut sind der Nachweis.
+      const da = ok(await db.from("newsletter").select("email").eq("user_id", u).is("abgemeldet_am", null).maybeSingle());
+      if (da?.email === email) return;
+      ok(await db.from("newsletter").upsert({ user_id: u, email, einwilligung, eingewilligt_am: new Date().toISOString(), abgemeldet_am: null }));
+    },
+    async newsletterAbmelden(wer) {
+      const q = db.from("newsletter").update({ abgemeldet_am: new Date().toISOString() }).is("abgemeldet_am", null);
+      ok(await ("userId" in wer ? q.eq("user_id", wer.userId) : q.eq("token", wer.token)));
+    },
+    async newsletterListe() {
+      const alle: { email: string; eingewilligt_am: string; token: string }[] = [];
+      for (let von = 0; ; von += 1000) { // Supabase liefert höchstens 1000 Zeilen je Abfrage
+        const teil = ok(await db.from("newsletter").select("email, eingewilligt_am, token").is("abgemeldet_am", null).order("user_id").range(von, von + 999)) ?? [];
+        alle.push(...teil);
+        if (teil.length < 1000) break;
+      }
+      return alle.map((r) => ({ email: r.email, seit: r.eingewilligt_am, token: r.token }));
     },
     async besuche(tageAb, seitenAb) {
       const [tage, seiten] = await Promise.all([

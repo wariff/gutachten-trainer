@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PLAENE, type Plan } from "@/lib/plaene";
+import { NEWSLETTER_TEXT, newsletterSetzen } from "@/lib/newsletter";
 import { exportiereAlles, loescheAlles } from "@/lib/speicher";
 
 export default function Einstellungen() {
@@ -80,6 +81,7 @@ export default function Einstellungen() {
           </Link>
         )}
       </section>
+      {konto?.angemeldet && <Newsletter />}
       {konto?.passwortMoeglich && <PasswortFestlegen />}
       <section className="einstellung abo-box">
         <div>
@@ -183,6 +185,35 @@ export default function Einstellungen() {
         </div>
       </section>
     </>
+  );
+}
+
+/** Einwilligung in den Newsletter geben oder widerrufen. */
+function Newsletter() {
+  const [aktiv, setAktiv] = useState<boolean | null>(null);
+  const [laedt, setLaedt] = useState(false);
+  const [fehler, setFehler] = useState(false);
+  useEffect(() => {
+    fetch("/api/newsletter").then((r) => r.json()).then((d) => setAktiv(!!d.aktiv)).catch(() => setFehler(true));
+  }, []);
+
+  async function umschalten() {
+    setLaedt(true);
+    const r = await newsletterSetzen(!aktiv).catch(() => null);
+    setFehler(!r?.ok);
+    if (r?.ok) setAktiv(!aktiv);
+    setLaedt(false);
+  }
+
+  return (
+    <section className="einstellung">
+      <div>
+        <strong>Newsletter</strong>
+        <p className="hint">{aktiv ? "Du bekommst den Newsletter. Abmelden kannst du dich hier oder über den Link in jeder Mail." : NEWSLETTER_TEXT}</p>
+        {fehler && <p className="fehler">Das hat nicht geklappt. Bitte versuche es erneut.</p>}
+      </div>
+      <button className="sekundaer" onClick={umschalten} disabled={aktiv === null || laedt}>{aktiv ? "Abmelden" : "Newsletter bestellen"}</button>
+    </section>
   );
 }
 
