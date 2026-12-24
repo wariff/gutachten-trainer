@@ -1,5 +1,5 @@
 export type IconName =
-  | "start" | "uni" | "person" | "stern" | "neu" | "zahnrad" | "bibliothek" | "profil" | "buch" | "info" | "plus" | "lupe" | "pfeil" | "zufall" | "ein" | "aus";
+  | "start" | "uni" | "person" | "stern" | "neu" | "zahnrad" | "bibliothek" | "profil" | "buch" | "info" | "plus" | "lupe" | "pfeil" | "zufall" | "ein" | "aus" | "pause" | "abspielen";
 
 const PFADE: Record<IconName, string> = {
   start: "M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5",
@@ -18,6 +18,8 @@ const PFADE: Record<IconName, string> = {
   zufall: "M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5",
   ein: "M3 4h18v16H3zM9 4v16M15 10l-2 2 2 2",
   aus: "M3 4h18v16H3zM9 4v16M13 10l2 2-2 2",
+  pause: "M9 5v14M15 5v14",
+  abspielen: "M8 5l11 7-11 7z",
 };
 
 export default function Icon({ name, size = 16 }: { name: IconName; size?: number }) {

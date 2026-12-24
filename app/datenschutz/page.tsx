@@ -19,7 +19,7 @@ export default function Datenschutz() {
       <h2>2. Welche Daten wir verarbeiten und warum</h2>
       <ul>
         <li>
-          <b>Konto:</b> E-Mail-Adresse für den Login per E-Mail-Link; Sitzungs-Cookie (nur technisch notwendig). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+          <b>Konto:</b> E-Mail-Adresse für den Login per E-Mail-Link; Sitzungs-Cookie sowie ein Merker im Browser, dass du angemeldet bist (beides nur technisch notwendig). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
         </li>
         <li>
           <b>Lerninhalte:</b> Deine Lösungen, Gliederungen, Gespräche mit dem Repetitor/Tutor, Fehlerprofil und Lernstand – um dir Feedback zu geben und das Training anzupassen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.

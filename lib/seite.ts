@@ -11,6 +11,12 @@ export function konfigurierteUrl(): string | null {
   return /^https:\/\/gutachten-trainer\.vercel\.app$/i.test(v) ? HAUPTADRESSE : v;
 }
 
+/**
+ * Merker im Browser, dass hier zuletzt ein Konto angemeldet war. Er enthält keine Kontodaten und liegt
+ * bewusst außerhalb von „gutachten-trainer:“, damit er nicht mit dem Konto abgeglichen wird.
+ */
+export const KONTO_HINWEIS = "gt:konto";
+
 /** Öffentliche Basisadresse für Sitemap, Canonical-Links und strukturierte Daten. */
 export const SEITE_URL = konfigurierteUrl() ?? HAUPTADRESSE;
 

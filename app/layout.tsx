@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { oeffentlicheFaelle } from "@/lib/faelle";
-import { SEITE_URL } from "@/lib/seite";
+import { KONTO_HINWEIS, SEITE_URL } from "@/lib/seite";
 import Shell from "./Shell";
 import GlasBrechung from "./GlasBrechung";
 import GlasLicht from "./GlasLicht";
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
+const KONTO_SKRIPT = `try{if(localStorage.getItem("${KONTO_HINWEIS}"))document.documentElement.classList.add("hat-konto")}catch(e){}`;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -26,8 +28,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de">
+    <html lang="de" suppressHydrationWarning>
       <body>
+        {/* Vor dem ersten Bild: Wer zuletzt angemeldet war, bekommt die Klasse „hat-konto“ (blendet Gäste-Inhalte aus). */}
+        <script dangerouslySetInnerHTML={{ __html: KONTO_SKRIPT }} />
         <Zaehler />
         <GlasLicht />
         <GlasBrechung />

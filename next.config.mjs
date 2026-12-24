@@ -30,7 +30,11 @@ const kopfzeilen = [
 const nextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: kopfzeilen }];
+    return [
+      { source: "/:path*", headers: kopfzeilen },
+      // Karussell-Bilder der Startseite: einen Tag im Browser halten, danach im Hintergrund auffrischen.
+      { source: "/einblick/:datei*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+    ];
   },
 };
 

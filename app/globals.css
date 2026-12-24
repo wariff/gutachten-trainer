@@ -1349,3 +1349,163 @@ kbd { font-size: 0.72rem; }
 .admin-leer { text-align: center; color: var(--muted); padding: 28px; }
 @media (min-width: 1300px) { .admin-zahlen { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 640px) { .admin-zahlen { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== Buttons v3: flach statt Glanz =====
+   Eine Aktionsfarbe (--knopf) für Hauptknöpfe und aktive Pillen; Hover, Druck und Schatten leiten sich daraus ab.
+   Kein Verlauf, keine Spiegelung, kein Relief. Sekundärknöpfe bleiben mattes Glas, aber ohne Glanzkante. */
+:root {
+  --knopf: #4f46e5;
+  --knopf-text: #ffffff;
+}
+.primaer::before, .sekundaer::before, .chip::before, .google-knopf::before { display: none; }
+.primaer, .chip.an, .modus-pille.an, .schritt-pille.an {
+  background: var(--knopf); color: var(--knopf-text); border: 1px solid transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 10px 20px -12px var(--knopf);
+}
+.schritt-pille.an { box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06); box-shadow: 0 0 0 3px color-mix(in srgb, var(--knopf) 20%, transparent); }
+.primaer:not(:disabled):hover {
+  background: var(--knopf); background: color-mix(in srgb, var(--knopf) 88%, #000);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1), 0 14px 24px -12px var(--knopf);
+}
+.primaer:not(:disabled):active {
+  background: var(--knopf); background: color-mix(in srgb, var(--knopf) 78%, #000);
+  transform: scale(0.97); filter: none; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.primaer:disabled { box-shadow: none; transform: none; filter: none; }
+.primaer:focus-visible, .sekundaer:focus-visible, .chip:focus-visible, .modus-pille:focus-visible { outline: 2px solid var(--knopf); outline-offset: 2px; }
+.sekundaer, .chip, .google-knopf {
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+.sekundaer:hover, .chip:not(.an):hover, .google-knopf:hover {
+  background-color: #fff; color: var(--ink);
+  border-color: rgba(15, 23, 42, 0.22); border-color: color-mix(in srgb, var(--knopf) 45%, transparent);
+  transform: translateY(-1px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 20px -14px rgba(15, 23, 42, 0.3);
+}
+.sekundaer:active, .chip:active, .google-knopf:active { transform: scale(0.97); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+.sekundaer.gefahr:hover { border-color: rgba(178, 59, 59, 0.45); }
+.modus-pille:not(.an):hover { border-color: rgba(15, 23, 42, 0.22); border-color: color-mix(in srgb, var(--knopf) 45%, transparent); }
+.chip.an:hover { color: var(--knopf-text); }
+@media (prefers-reduced-transparency: reduce) {
+  .primaer { background: var(--knopf); }
+}
+@keyframes hinweisPuls {
+  0%, 100% { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 10px 20px -12px var(--knopf), 0 0 0 0 color-mix(in srgb, var(--knopf) 40%, transparent); }
+  50% { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 10px 20px -12px var(--knopf), 0 0 0 10px color-mix(in srgb, var(--knopf) 0%, transparent); }
+}
+
+/* ===== Einblick: Bilder-Karussell auf der Startseite (nur ohne Konto) ===== */
+.hat-konto .einblick { display: none; }
+.einblick { --dauer: 6.5s; margin-top: 8px; }
+.einblick + .start-grid { margin-top: 44px; }
+.einblick-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.einblick-kopf p { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 60ch; }
+.einblick-knoepfe { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.einblick-knoepfe button {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid rgba(15, 23, 42, 0.12); background: rgba(255, 255, 255, 0.72); color: var(--ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s, background-color 0.18s, opacity 0.18s;
+}
+.einblick-knoepfe button:not(:disabled):hover { background: #fff; border-color: rgba(15, 23, 42, 0.22); border-color: color-mix(in srgb, var(--knopf) 45%, transparent); transform: translateY(-1px); }
+.einblick-knoepfe button:not(:disabled):active { transform: scale(0.94); }
+.einblick-knoepfe button:disabled { opacity: 0.35; cursor: default; }
+.einblick-knoepfe button:focus-visible, .einblick-punkte button:focus-visible, .einblick-bahn:focus-visible { outline: 2px solid var(--knopf); outline-offset: 2px; }
+.einblick-knoepfe .zurueck .icon { transform: scaleX(-1); }
+.einblick-pause { color: var(--ink-soft); margin-right: 4px; }
+
+.einblick-bahn {
+  display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  /* Platz für die Schatten der Karten, nach außen wieder ausgeglichen */
+  padding: 6px 4px 30px; margin: -6px -4px -14px; scroll-padding-inline: 4px;
+  border-radius: 20px;
+  /* Die Bilder dürfen die Seite nicht verbreitern: Eigenbreite 0, gestreckt auf die Spalte (plus die 2 × 4px Rand). */
+  width: 0; min-width: calc(100% + 8px);
+}
+.einblick-bahn::-webkit-scrollbar { display: none; }
+.einblick-folie {
+  flex: 0 0 min(86%, 860px); margin: 0; scroll-snap-align: start;
+  display: flex; flex-direction: column;
+  border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--hair);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 22px 44px -28px rgba(15, 23, 42, 0.32);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+.einblick-folie:not(.an) { opacity: 0.5; transform: scale(0.975); cursor: pointer; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.einblick-folie:not(.an):hover { opacity: 0.75; }
+/* Fensterleiste über dem Bild */
+.einblick-folie::before {
+  content: ""; display: block; height: 30px; flex-shrink: 0; border-bottom: 1px solid var(--hair);
+  background:
+    radial-gradient(circle at 18px 50%, #d5dae3 4.5px, transparent 5.5px),
+    radial-gradient(circle at 34px 50%, #d5dae3 4.5px, transparent 5.5px),
+    radial-gradient(circle at 50px 50%, #d5dae3 4.5px, transparent 5.5px),
+    #f8fafc;
+}
+.einblick-bild { aspect-ratio: 16 / 10; background: var(--sunk); border-bottom: 1px solid var(--hair); }
+.einblick-bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; user-select: none; }
+.einblick-folie figcaption { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px 18px; }
+.einblick-folie figcaption strong { font-size: 1.05rem; font-weight: 500; color: var(--ink); }
+.einblick-folie figcaption span { font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
+
+.einblick-punkte { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.einblick-punkte button { height: 28px; padding: 0 4px; display: grid; place-items: center; }
+.einblick-punkte .punkt {
+  display: block; width: 8px; height: 8px; border-radius: 999px; overflow: hidden;
+  background: rgba(15, 23, 42, 0.2);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s;
+}
+.einblick-punkte button:hover .punkt { background: rgba(15, 23, 42, 0.36); }
+.einblick-punkte button.an .punkt { width: 36px; background: rgba(15, 23, 42, 0.14); }
+.einblick-punkte .punkt i { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--knopf); transform-origin: left center; transform: scaleX(0); }
+.einblick-punkte button.an .punkt i { transform: scaleX(1); }
+/* Automatischer Wechsel: Der aktive Punkt füllt sich; am Ende blättert das Karussell weiter. */
+.einblick.auto .einblick-punkte button.an .punkt i { animation: einblickFuellen var(--dauer) linear both; }
+@media (hover: hover) { .einblick.auto:hover .einblick-punkte button.an .punkt i { animation-play-state: paused; } }
+@keyframes einblickFuellen { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (max-width: 700px) {
+  .einblick-kopf { align-items: flex-start; }
+  .einblick-knoepfe button:not(.einblick-pause) { display: none; } /* auf dem Handy wird gewischt */
+  .einblick-bahn { gap: 12px; }
+  .einblick-folie { flex-basis: 84%; border-radius: 16px; }
+  .einblick-folie::before { display: none; }
+  .einblick-bild { aspect-ratio: 3 / 4; }
+  .einblick-folie figcaption { padding: 14px 16px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .einblick-knoepfe .einblick-pause { display: none; } /* ohne Bewegung gibt es keinen automatischen Wechsel */
+  .einblick-bahn { scroll-behavior: auto; }
+}
+
+/* ===== Animationen v2 (dezent; bei „Bewegung reduzieren“ greift die globale Regel oben) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Karussell erscheint kurz nach dem Seitenkopf */
+  .einblick { animation: einblenden 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+  /* Balken (Fehlerprofil, Bewertungsraster, Fortschritt) wachsen von links, Verlaufssäulen von unten */
+  .balken span, .minibalken span { transform-origin: left center; animation: balkenWachsen 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .sparkline span { transform-origin: center bottom; animation: saeuleWachsen 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .sparkline span:nth-child(2) { animation-delay: 0.06s; }
+  .sparkline span:nth-child(3) { animation-delay: 0.12s; }
+  .sparkline span:nth-child(n + 4) { animation-delay: 0.18s; }
+  /* Ladeplatzhalter: Lichtstreifen wandert durch statt Pulsieren */
+  .laden .skeleton {
+    background: linear-gradient(90deg, var(--sunk) 0%, var(--sunk) 35%, #fff 50%, var(--sunk) 65%, var(--sunk) 100%);
+    background-size: 220% 100%; animation: lichtstreifen 1.5s ease-in-out infinite;
+  }
+  /* Textlinks: Unterstreichung zieht beim Überfahren an */
+  .textlink { transition: color 0.18s, text-decoration-color 0.18s, text-underline-offset 0.18s; }
+  .textlink:hover { text-underline-offset: 4.5px; }
+  /* Kennzahlen im Fehlerprofil blenden nacheinander ein */
+  .kennzahlen > div { animation: einblenden 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .kennzahlen > div:nth-child(2) { animation-delay: 0.06s; }
+  .kennzahlen > div:nth-child(3) { animation-delay: 0.12s; }
+  .kennzahlen > div:nth-child(4) { animation-delay: 0.18s; }
+}
+@keyframes balkenWachsen { from { transform: scaleX(0); } }
+@keyframes saeuleWachsen { from { transform: scaleY(0); } }
+@keyframes lichtstreifen { from { background-position: 100% 0; } to { background-position: -20% 0; } }

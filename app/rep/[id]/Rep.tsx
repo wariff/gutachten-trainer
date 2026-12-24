@@ -432,8 +432,10 @@ export default function Rep({
                   {p.status !== "offen" && (
                     <p>
                       {p.schwerpunkt === "hoch" ? "Schwerpunkt · " : ""}
-                      {p.versuche} Versuche
-                      {p.hilfen ? ` · ${p.hilfen} Hilfen` : ""}
+                      {p.versuche} {p.versuche === 1 ? "Versuch" : "Versuche"}
+                      {p.hilfen
+                        ? ` · ${p.hilfen} ${p.hilfen === 1 ? "Hilfe" : "Hilfen"}`
+                        : ""}
                     </p>
                   )}
                 </div>

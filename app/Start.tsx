@@ -6,6 +6,7 @@ import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
 import { useEffect, useState } from "react";
 import { beimScrollenEinblenden } from "@/lib/bewegung";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
+import Einblick from "./Einblick";
 
 const TIPPS: Record<string, string> = {
   subsumtion:
@@ -123,6 +124,8 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
           </div>
         )}
       </header>
+
+      {!angemeldet && <Einblick />}
 
       <div className="start-grid">
         {angemeldet && (

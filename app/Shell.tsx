@@ -12,6 +12,18 @@ import Icon, { IconName } from "./Icon";
 import UpsellFenster from "./UpsellFenster";
 import Logo from "./Logo";
 import { SPRUECHE } from "@/lib/sprueche";
+import { KONTO_HINWEIS } from "@/lib/seite";
+
+/** Merkt im Browser, ob ein Konto angemeldet ist (siehe Skript in layout.tsx: blendet Gäste-Inhalte sofort aus). */
+function kontoMerken(angemeldet: boolean) {
+  try {
+    if (angemeldet) localStorage.setItem(KONTO_HINWEIS, "1");
+    else localStorage.removeItem(KONTO_HINWEIS);
+  } catch {
+    /* Speicher nicht verfügbar */
+  }
+  document.documentElement.classList.toggle("hat-konto", angemeldet);
+}
 
 const SEITEN: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Start", icon: "start" },
@@ -122,12 +134,16 @@ export default function Shell({
   useEffect(() => {
     fetch("/api/auth/ich")
       .then((r) => r.json())
-      .then(setKonto)
+      .then((k) => {
+        setKonto(k);
+        kontoMerken(!!k?.angemeldet);
+      })
       .catch(() => {});
   }, [pfad]);
   async function abmelden() {
     await abgleich().catch(() => {}); // offene Änderungen vorher ins Konto sichern
     await fetch("/api/auth/abmelden", { method: "POST" });
+    kontoMerken(false);
     window.location.href = "/";
   }
 
