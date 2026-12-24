@@ -28,6 +28,9 @@ const TIPPS: Record<string, string> = {
     "Lies deine Lösung einmal laut – lange Schachtelsätze fallen dann sofort auf.",
 };
 
+const TITEL =
+  "Trainer statt Korrektor: Klausuren beim nächsten Mal selbst richtig schreiben.";
+
 export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
   const { profil, verlauf, letzter, geladen, bestwert } = useLernstand();
   const letzterFall = faelle.find((f) => f.id === letzter);
@@ -67,9 +70,12 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
         <div className="eyebrow">
           {neu ? "Gutachtenstil üben mit KI" : "Willkommen zurück"}
         </div>
-        <h1>
-          Trainer statt Korrektor: Klausuren beim nächsten Mal selbst richtig
-          schreiben.
+        <h1 className="wortweise" aria-label={TITEL}>
+          {TITEL.split(" ").map((w, i) => (
+            <span key={i} aria-hidden style={{ ["--i" as string]: i }}>
+              {w}{" "}
+            </span>
+          ))}
         </h1>
         <p className="lead">
           Löse Übungsfälle oder lade deine eigene Klausur hoch – im Examen-Plan
@@ -97,7 +103,10 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
           </div>
         ) : (
           <div className="konto-cta abstand-oben">
-            <Link href="/anmelden?modus=registrieren" className="primaer gross">
+            <Link
+              href="/anmelden?modus=registrieren"
+              className="primaer gross pulsieren"
+            >
               Kostenlos Konto erstellen
             </Link>
             <p className="konto-cta-vorteile">
@@ -116,40 +125,47 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
       </header>
 
       <div className="start-grid">
-        {letzterFall ? (
-          <Link href={`/training/${letzterFall.id}`} className="kachel gross">
-            <span className="label">Weitermachen</span>
-            <strong>{letzterFall.titel}</strong>
-            <span className="kachel-meta">
-              {letzterFall.rechtsgebiet}
-              {bestwert(letzterFall.id) !== null
-                ? ` · Bestwert ${bestwert(letzterFall.id)} P.`
-                : hatEntwurf(letzterFall.id)
-                  ? " · Entwurf vorhanden"
-                  : ""}
-            </span>
-            <span className="kachel-pfeil">→</span>
-          </Link>
-        ) : (
-          <Link href={`/training/${faelle[0].id}`} className="kachel gross">
-            <span className="label">Loslegen</span>
-            <strong>Erster Fall: {faelle[0].titel}</strong>
-            <span className="kachel-meta">
-              Ein kurzer Einstieg ins BGB – ca. 15 Minuten
-            </span>
-            <span className="kachel-pfeil">→</span>
-          </Link>
-        )}
+        {angemeldet && (
+          <>
+            {letzterFall ? (
+              <Link
+                href={`/training/${letzterFall.id}`}
+                className="kachel gross"
+              >
+                <span className="label">Weitermachen</span>
+                <strong>{letzterFall.titel}</strong>
+                <span className="kachel-meta">
+                  {letzterFall.rechtsgebiet}
+                  {bestwert(letzterFall.id) !== null
+                    ? ` · Bestwert ${bestwert(letzterFall.id)} P.`
+                    : hatEntwurf(letzterFall.id)
+                      ? " · Entwurf vorhanden"
+                      : ""}
+                </span>
+                <span className="kachel-pfeil">→</span>
+              </Link>
+            ) : (
+              <Link href={`/training/${faelle[0].id}`} className="kachel gross">
+                <span className="label">Loslegen</span>
+                <strong>Erster Fall: {faelle[0].titel}</strong>
+                <span className="kachel-meta">
+                  Ein kurzer Einstieg ins BGB – ca. 15 Minuten
+                </span>
+                <span className="kachel-pfeil">→</span>
+              </Link>
+            )}
 
-        {empfohlen && (
-          <Link href={`/training/${empfohlen.id}`} className="kachel">
-            <span className="label">
-              {offen.length ? "Empfohlen" : "Wiederholen"}
-            </span>
-            <strong>{empfohlen.titel}</strong>
-            <span className="kachel-meta">{empfohlen.rechtsgebiet}</span>
-            <span className="kachel-pfeil">→</span>
-          </Link>
+            {empfohlen && (
+              <Link href={`/training/${empfohlen.id}`} className="kachel">
+                <span className="label">
+                  {offen.length ? "Empfohlen" : "Wiederholen"}
+                </span>
+                <strong>{empfohlen.titel}</strong>
+                <span className="kachel-meta">{empfohlen.rechtsgebiet}</span>
+                <span className="kachel-pfeil">→</span>
+              </Link>
+            )}
+          </>
         )}
 
         {neu ? (
@@ -223,9 +239,15 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
             </p>
           </li>
         </ol>
-        <Link href="/faelle" className="primaer">
-          Zur Fallbibliothek
-        </Link>
+        {angemeldet ? (
+          <Link href="/faelle" className="primaer">
+            Zur Fallbibliothek
+          </Link>
+        ) : (
+          <Link href="/anmelden?modus=registrieren" className="primaer">
+            Kostenlos Konto erstellen
+          </Link>
+        )}
       </section>
     </>
   );
