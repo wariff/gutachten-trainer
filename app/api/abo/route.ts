@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/db";
 import { monat } from "@/lib/kontingent";
-import { nutzerId } from "@/lib/nutzer";
+import { aktuelleNutzerId } from "@/lib/sitzung";
 import { PLAENE } from "@/lib/plaene";
 import { effektiverPlan } from "@/lib/campus";
 import { ereignisVerarbeiten, stripe } from "@/lib/stripe";
@@ -11,7 +11,12 @@ export const dynamic = "force-dynamic";
 
 /** Abo-Status und Monatsnutzung. Mit ?session_id=… wird ein gerade abgeschlossener Checkout sofort übernommen. */
 export async function GET(req: Request) {
-  const userId = await nutzerId();
+  // Nur lesen, keine anonyme Sitzung anlegen: Eine Abfrage, die beim Login noch läuft, würde sonst das neue Login-Cookie überschreiben.
+  const userId = await aktuelleNutzerId();
+  if (!userId) {
+    const { name, limits } = PLAENE.free;
+    return NextResponse.json({ plan: "free", eigenerPlan: "free", angemeldet: false, planName: name, limits, nutzung: {}, periodeEnde: null, kunde: false });
+  }
   const sessionId = new URL(req.url).searchParams.get("session_id");
   if (sessionId && process.env.STRIPE_SECRET_KEY) {
     try {

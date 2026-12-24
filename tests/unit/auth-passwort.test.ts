@@ -50,6 +50,7 @@ describe("Passwortregeln", () => {
   it("Rücksprung zur Passwort-Seite ist ein erlaubter Pfad", () => {
     expect(sichererPfad("/einstellungen?passwort=neu")).toBe("/einstellungen?passwort=neu");
     expect(sichererPfad("//evil.com")).toBe("/einstellungen");
+    expect(sichererPfad("/anmelden?weiter=%2F")).toBe("/einstellungen");
   });
 });
 

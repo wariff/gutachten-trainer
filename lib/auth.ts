@@ -19,8 +19,8 @@ export function authModus(): "supabase" | "dev" | "aus" {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const istEmail = (e: string) => EMAIL.test(e) && e.length <= 254;
 
-/** Nur relative Pfade als Rücksprungziel (keine offenen Weiterleitungen). */
-export const sichererPfad = (p: string | null | undefined) => (p && /^\/(?!\/)[\w\-/?=&%.]*$/.test(p) ? p : "/einstellungen");
+/** Nur relative Pfade als Rücksprungziel (keine offenen Weiterleitungen); nie zurück auf die Anmeldeseite selbst. */
+export const sichererPfad = (p: string | null | undefined) => (p && /^\/(?!\/)[\w\-/?=&%.]*$/.test(p) && !/^\/anmelden(?:[/?]|$)/.test(p) ? p : "/einstellungen");
 
 const anon = () => createClient(env.supabaseUrl()!, env.supabaseAnon()!, { auth: { persistSession: false, autoRefreshToken: false } });
 

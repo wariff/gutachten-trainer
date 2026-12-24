@@ -14,6 +14,7 @@ export default function NavPille({ schluessel }: { schluessel: string }) {
     const nav = pille?.parentElement;
     if (!pille || !nav) return;
 
+    let faehrtBis = 0;
     const hin = (el: Element | null, sofort = false) => {
       const r = el?.getBoundingClientRect();
       if (!el || !r || !r.width || !r.height) {
@@ -22,6 +23,17 @@ export default function NavPille({ schluessel }: { schluessel: string }) {
       }
       const n = nav.getBoundingClientRect();
       if (sofort) pille.style.transition = "none";
+      else {
+        // Beim Gleiten kurz in die Länge ziehen (flüssiger Tropfen)
+        pille.classList.remove("faehrt");
+        void pille.offsetWidth;
+        pille.classList.add("faehrt");
+        window.clearTimeout(faehrtBis);
+        faehrtBis = window.setTimeout(
+          () => pille.classList.remove("faehrt"),
+          520,
+        );
+      }
       pille.style.width = `${r.width}px`;
       pille.style.height = `${r.height}px`;
       pille.style.transform = `translate(${r.left - n.left + nav.scrollLeft}px, ${r.top - n.top + nav.scrollTop}px)`;
@@ -35,7 +47,10 @@ export default function NavPille({ schluessel }: { schluessel: string }) {
     let erstes = pille.style.opacity === "";
     const sync = () => {
       const a = aktiv();
-      if (a) nav.querySelectorAll(".nav-item.ziel").forEach((z) => z !== a && z.classList.remove("ziel"));
+      if (a)
+        nav
+          .querySelectorAll(".nav-item.ziel")
+          .forEach((z) => z !== a && z.classList.remove("ziel"));
       hin(nav.querySelector(".nav-item.ziel") ?? a, erstes);
       erstes = false;
     };
@@ -44,7 +59,9 @@ export default function NavPille({ schluessel }: { schluessel: string }) {
     const klick = (e: MouseEvent) => {
       const el = (e.target as Element).closest(".nav-item");
       if (!el || !nav.contains(el) || el.tagName !== "A") return;
-      nav.querySelectorAll(".nav-item.ziel").forEach((z) => z.classList.remove("ziel"));
+      nav
+        .querySelectorAll(".nav-item.ziel")
+        .forEach((z) => z.classList.remove("ziel"));
       el.classList.add("ziel");
       hin(el);
     };
