@@ -83,7 +83,7 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
             ))}
           </select>
           <select value={status} onChange={(e) => setStatus(e.target.value as Status)} aria-label="Status">
-            <option value="alle">Offen und bearbeitet</option>
+            <option value="alle">Jeder Status</option>
             <option value="offen">Nur offene</option>
             <option value="bearbeitet">Nur bearbeitete</option>
           </select>

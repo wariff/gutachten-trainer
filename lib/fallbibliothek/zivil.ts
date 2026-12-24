@@ -8,7 +8,7 @@ export const ZIVIL: FallEintrag[] = [
     schwierigkeit: "anfaenger",
     konzepte: ["willenserklaerung", "rechtsbindungswille", "angebot_annahme", "gutachtenstil"],
     sachverhalt:
-      "A bietet B per WhatsApp sein gebrauchtes Fahrrad für 300 € an. B antwortet: „Abgemacht, ich hole es morgen.“ Am nächsten Tag will A das Rad nicht mehr hergeben, weil C ihm 400 € geboten hat.",
+      "A bietet B per WhatsApp sein gebrauchtes Fahrrad für 300 € an. B antwortet: „Abgemacht, ich hole es morgen.“\nAm nächsten Tag will A das Rad nicht mehr hergeben, weil C ihm 400 € geboten hat.",
     fallfrage: "Kann B von A die Übereignung und Übergabe des Fahrrads verlangen?",
     loesungsskizze: `Anspruch B gegen A aus § 433 I 1 BGB.
 I. Anspruch entstanden: wirksamer Kaufvertrag = zwei übereinstimmende, mit Bezug aufeinander abgegebene Willenserklärungen, Angebot und Annahme (§§ 145 ff. BGB).
@@ -28,7 +28,7 @@ Typische Fehler: Urteilsstil, Prüfung ohne Anspruchsgrundlage, fehlende Definit
     schwierigkeit: "fortgeschritten",
     konzepte: ["beschraenkte_geschaeftsfaehigkeit", "taschengeldparagraph", "angebot_annahme"],
     sachverhalt:
-      "Der 16-jährige M kauft ohne Wissen seiner Eltern im Elektronikmarkt des V ein Smartphone für 600 € und bezahlt es mit Geld, das er über ein Jahr aus seinem Taschengeld angespart hat. Als die Eltern davon erfahren, sind sie empört und verlangen von V die Rückzahlung des Kaufpreises.",
+      "Der 16-jährige M kauft ohne Wissen seiner Eltern im Elektronikmarkt des V ein Smartphone für 600 € und bezahlt es mit Geld, das er über ein Jahr aus seinem Taschengeld angespart hat.\nAls die Eltern davon erfahren, sind sie empört und verlangen von V die Rückzahlung des Kaufpreises.",
     fallfrage: "Ist zwischen M und V ein wirksamer Kaufvertrag zustande gekommen?",
     loesungsskizze: `Wirksamer Kaufvertrag, § 433 BGB?
 I. Einigung: Angebot und Annahme (+).
@@ -51,7 +51,7 @@ Typische Fehler: § 110 BGB nicht als Fall der Einwilligung verstanden, § 107 B
     schwierigkeit: "anfaenger",
     konzepte: ["willenserklaerung", "angebot_annahme", "anfechtung", "vertrauensschaden"],
     sachverhalt:
-      "Antiquitätenhändlerin V bietet K per E-Mail eine Biedermeier-Kommode für 1.200 € an. Eigentlich wollte sie 2.100 € verlangen, was auch dem Wert der Kommode entspricht; beim Tippen hat sie zwei Ziffern vertauscht. K hält den Preis für günstig, aber nicht für ungewöhnlich. Er antwortet: „Ich nehme das Angebot an“ und mietet für die Abholung einen Transporter für 60 €. Am nächsten Morgen bemerkt V den Fehler und schreibt K sofort, sie habe sich vertippt und fühle sich an das Geschäft nicht gebunden. Den Transporter kann K nicht mehr stornieren.",
+      "Antiquitätenhändlerin V bietet K per E-Mail eine Biedermeier-Kommode für 1.200 € an. Eigentlich wollte sie 2.100 € verlangen, was auch dem Wert der Kommode entspricht; beim Tippen hat sie zwei Ziffern vertauscht.\nK hält den Preis für günstig, aber nicht für ungewöhnlich. Er antwortet: „Ich nehme das Angebot an“ und mietet für die Abholung einen Transporter für 60 €.\nAm nächsten Morgen bemerkt V den Fehler und schreibt K sofort, sie habe sich vertippt und fühle sich an das Geschäft nicht gebunden. Den Transporter kann K nicht mehr stornieren.",
     fallfrage: "Kann K die Kommode für 1.200 € verlangen? Falls nicht: Muss V ihm die 60 € ersetzen?",
     loesungsskizze: `Frage 1: Anspruch K gegen V aus § 433 I 1 BGB.
 I. Entstanden: Kaufvertrag.
@@ -79,7 +79,7 @@ Typische Fehler: Anfechtung vor der Auslegung geprüft, Erklärungs- und Inhalts
     schwierigkeit: "fortgeschritten",
     konzepte: ["willenserklaerung", "stellvertretung", "vertreter_ohne_vertretungsmacht"],
     sachverhalt:
-      "E möchte eine Siebträgermaschine kaufen, kennt sich damit aber nicht aus. Sie bittet ihre Freundin F, bei Händler H in ihrem Namen eine passende Maschine auszusuchen und zu kaufen. Mehr als 1.000 € soll F nicht ausgeben. F entscheidet sich für ein Modell zu 1.400 € und sagt zu H: „Die nehme ich, und zwar für meine Freundin E.“ Die Preisgrenze erwähnt sie nicht. Als H von E das Geld verlangt, lehnt E den Kauf ab. So viel habe sie nie ausgeben wollen.",
+      "E möchte eine Siebträgermaschine kaufen, kennt sich damit aber nicht aus. Sie bittet ihre Freundin F, bei Händler H in ihrem Namen eine passende Maschine auszusuchen und zu kaufen. Mehr als 1.000 € soll F nicht ausgeben.\nF entscheidet sich für ein Modell zu 1.400 € und sagt zu H: „Die nehme ich, und zwar für meine Freundin E.“ Die Preisgrenze erwähnt sie nicht.\nAls H von E das Geld verlangt, lehnt E den Kauf ab. So viel habe sie nie ausgeben wollen.",
     fallfrage: "Kann H von E oder von F die Zahlung der 1.400 € verlangen?",
     loesungsskizze: `A. Anspruch H gegen E aus § 433 II BGB.
 I. Eigene Willenserklärung der E (-). Zurechnung der Erklärung der F nach § 164 I 1 BGB:
@@ -107,7 +107,7 @@ Typische Fehler: Bitte der E (Innenverhältnis) und Vollmacht nicht getrennt, Re
     schwierigkeit: "fortgeschritten",
     konzepte: ["unmoeglichkeit", "schadensersatz_statt_leistung", "fahrlaessigkeit"],
     sachverhalt:
-      "K kauft bei Galeristin V ein Ölgemälde, ein Einzelstück, für 4.000 €. Er soll es in der nächsten Woche abholen und dann bezahlen. Am Abend vor der Abholung lässt V in der Galerie eine Kerze unbeaufsichtigt brennen. Ein Vorhang fängt Feuer, das Gemälde verbrennt vollständig. K hatte das Bild bereits für 4.800 € an einen Sammler weiterverkauft und verlangt von V die 800 €, die ihm nun entgehen. V will wenigstens den Kaufpreis haben.",
+      "K kauft bei Galeristin V ein Ölgemälde, ein Einzelstück, für 4.000 €. Er soll es in der nächsten Woche abholen und dann bezahlen.\nAm Abend vor der Abholung lässt V in der Galerie eine Kerze unbeaufsichtigt brennen. Ein Vorhang fängt Feuer, das Gemälde verbrennt vollständig.\nK hatte das Bild bereits für 4.800 € an einen Sammler weiterverkauft und verlangt von V die 800 €, die ihm nun entgehen. V will wenigstens den Kaufpreis haben.",
     fallfrage:
       "1. Kann K noch die Lieferung des Gemäldes verlangen? 2. Muss K den Kaufpreis zahlen? 3. Kann K von V 800 € Schadensersatz verlangen?",
     loesungsskizze: `Frage 1: Anspruch K gegen V aus § 433 I 1 BGB.
@@ -136,7 +136,7 @@ Typische Fehler: Verschulden schon bei § 275 BGB geprüft, Schicksal der Gegenl
     schwierigkeit: "fortgeschritten",
     konzepte: ["vorvertragliches_schuldverhaeltnis", "erfuellungsgehilfe", "fahrlaessigkeit", "rechtsgutsverletzung"],
     sachverhalt:
-      "K will im Supermarkt des S einkaufen. Vor dem Kühlregal rutscht sie in einer Wasserlache aus und bricht sich das Handgelenk. Der Angestellte A hatte die Lache schon eine Stunde vorher gesehen, wollte aber erst die Getränke einräumen. S hat A sorgfältig ausgesucht und regelmäßig kontrolliert, Beanstandungen gab es nie. K hatte noch nichts in den Einkaufswagen gelegt. Für die Behandlung musste sie 300 € selbst zahlen. Diesen Betrag und ein angemessenes Schmerzensgeld verlangt sie von S.",
+      "K will im Supermarkt des S einkaufen. Vor dem Kühlregal rutscht sie in einer Wasserlache aus und bricht sich das Handgelenk.\nDer Angestellte A hatte die Lache schon eine Stunde vorher gesehen, wollte aber erst die Getränke einräumen. S hat A sorgfältig ausgesucht und regelmäßig kontrolliert, Beanstandungen gab es nie.\nK hatte noch nichts in den Einkaufswagen gelegt. Für die Behandlung musste sie 300 € selbst zahlen. Diesen Betrag und ein angemessenes Schmerzensgeld verlangt sie von S.",
     fallfrage: "Hat K gegen S Anspruch auf Ersatz der Behandlungskosten und auf Schmerzensgeld?",
     loesungsskizze: `A. Anspruch aus §§ 280 I, 311 II, 241 II BGB (culpa in contrahendo).
 1. Schuldverhältnis: noch kein Kaufvertrag. Vorvertragliches Schuldverhältnis, § 311 II Nr. 2 BGB: K betritt den Markt als mögliche Kundin und gewährt S damit die Möglichkeit, auf ihre Rechtsgüter einzuwirken (+).
@@ -160,7 +160,7 @@ Typische Fehler: Vertragliche Haftung verneint, weil noch nichts gekauft wurde; 
     schwierigkeit: "fortgeschritten",
     konzepte: ["verbraucherwiderruf"],
     sachverhalt:
-      "K bestellt für sich privat im Onlineshop der V-GmbH kabellose Kopfhörer für 180 €. In der Bestellbestätigung wird sie ordnungsgemäß über ihr Widerrufsrecht belehrt. Am 3. Mai kommt das Paket an, die Kopfhörer liegen unversiegelt im Karton. K hört zwei Lieder zur Probe und findet den Klang zu dumpf. Am 16. Mai schreibt sie der V-GmbH per E-Mail, sie widerrufe den Kauf, und gibt das Paket noch am selben Tag auf. Die V-GmbH will nur 140 € erstatten, weil die Kopfhörer ausgepackt und benutzt worden seien.",
+      "K bestellt für sich privat im Onlineshop der V-GmbH kabellose Kopfhörer für 180 €. In der Bestellbestätigung wird sie ordnungsgemäß über ihr Widerrufsrecht belehrt.\nAm 3. Mai kommt das Paket an, die Kopfhörer liegen unversiegelt im Karton. K hört zwei Lieder zur Probe und findet den Klang zu dumpf.\nAm 16. Mai schreibt sie der V-GmbH per E-Mail, sie widerrufe den Kauf, und gibt das Paket noch am selben Tag auf. Die V-GmbH will nur 140 € erstatten, weil die Kopfhörer ausgepackt und benutzt worden seien.",
     fallfrage: "Kann K von der V-GmbH die vollen 180 € zurückverlangen?",
     loesungsskizze: `Anspruch K gegen V-GmbH aus §§ 355 III 1, 357 I BGB.
 I. Widerrufsrecht, § 312g I BGB.
@@ -182,7 +182,7 @@ Typische Fehler: Frist ab Vertragsschluss gerechnet, Tag der Lieferung mitgezäh
     schwierigkeit: "examen",
     konzepte: ["sachmangel", "ruecktritt_vertrag"],
     sachverhalt:
-      "Studentin K kauft im Geschäft des Elektronikhändlers V für private Zwecke einen neuen Laptop für 900 €. Nach vier Monaten fällt immer wieder das Display aus. Ob ein Produktionsfehler oder falsche Bedienung dahintersteckt, lässt sich nicht aufklären. K bringt das Gerät zu V, schildert das Problem und bittet um Reparatur. Sechs Wochen lang geschieht trotz zweier Nachfragen nichts. Daraufhin schreibt K, sie trete vom Kauf zurück und wolle ihr Geld wiederhaben. V entgegnet, K müsse erst beweisen, dass der Laptop schon bei der Übergabe defekt war. Außerdem habe sie ihm keine Frist gesetzt.",
+      "Studentin K kauft im Geschäft des Elektronikhändlers V für private Zwecke einen neuen Laptop für 900 €. Nach vier Monaten fällt immer wieder das Display aus. Ob ein Produktionsfehler oder falsche Bedienung dahintersteckt, lässt sich nicht aufklären.\nK bringt das Gerät zu V, schildert das Problem und bittet um Reparatur. Sechs Wochen lang geschieht trotz zweier Nachfragen nichts. Daraufhin schreibt K, sie trete vom Kauf zurück und wolle ihr Geld wiederhaben.\nV entgegnet, K müsse erst beweisen, dass der Laptop schon bei der Übergabe defekt war. Außerdem habe sie ihm keine Frist gesetzt.",
     fallfrage: "Kann K von V Rückzahlung der 900 € verlangen?",
     loesungsskizze: `Anspruch K gegen V aus §§ 437 Nr. 2, 323 I, 346 I BGB.
 I. Kaufvertrag (+). Verbrauchsgüterkauf, § 474 I 1 BGB: K Verbraucherin (§ 13 BGB), V Unternehmer (§ 14 I BGB), Laptop = Ware (+).
@@ -204,7 +204,7 @@ Typische Fehler: alte Frist von sechs Monaten bei § 477 BGB, Fristsetzung nur a
     schwierigkeit: "anfaenger",
     konzepte: ["rechtsgutsverletzung", "haftungsbegruendende_kausalitaet", "fahrlaessigkeit"],
     sachverhalt:
-      "Der 25-jährige S kickt auf einer Wiese direkt neben dem Wohnhaus der E einen Fußball mit voller Wucht in Richtung eines improvisierten Tores. Er verfehlt das Tor deutlich, der Ball zertrümmert die Fensterscheibe der E. Die Reparatur kostet 450 €.",
+      "Der 25-jährige S kickt auf einer Wiese direkt neben dem Wohnhaus der E einen Fußball mit voller Wucht in Richtung eines improvisierten Tores.\nEr verfehlt das Tor deutlich, der Ball zertrümmert die Fensterscheibe der E. Die Reparatur kostet 450 €.",
     fallfrage: "Hat E gegen S einen Anspruch auf Zahlung von 450 € aus § 823 I BGB?",
     loesungsskizze: `Anspruch E gegen S aus § 823 I BGB.
 1. Rechtsgutsverletzung: Eigentum der E, Substanzverletzung der Scheibe (+).
@@ -224,7 +224,7 @@ Typische Fehler: Prüfungsreihenfolge, Fahrlässigkeit nur behauptet statt am Sa
     schwierigkeit: "anfaenger",
     konzepte: ["rechtsgutsverletzung", "gefaehrdungshaftung"],
     sachverhalt:
-      "H hält aus Freude an Hunden den Labrador Bruno. Beim Spaziergang führt sie ihn im Park an einer stabilen Leine. Als ein Eichhörnchen über den Weg läuft, reißt sich Bruno mit einem plötzlichen Satz los und springt die Joggerin J an. J stürzt und verstaucht sich den Knöchel. Ihre Sportuhr im Wert von 200 € wird dabei zerstört. H meint, sie habe alles richtig gemacht und müsse deshalb nicht zahlen.",
+      "H hält aus Freude an Hunden den Labrador Bruno. Beim Spaziergang führt sie ihn im Park an einer stabilen Leine.\nAls ein Eichhörnchen über den Weg läuft, reißt sich Bruno mit einem plötzlichen Satz los und springt die Joggerin J an. J stürzt und verstaucht sich den Knöchel. Ihre Sportuhr im Wert von 200 € wird dabei zerstört.\nH meint, sie habe alles richtig gemacht und müsse deshalb nicht zahlen.",
     fallfrage: "Kann J von H Ersatz für die Uhr und ein Schmerzensgeld verlangen?",
     loesungsskizze: `A. Anspruch J gegen H aus § 833 S. 1 BGB (Gefährdungshaftung).
 1. Rechtsgutsverletzung: Körper und Gesundheit (Knöchel), Sache (Uhr) (+).
@@ -245,7 +245,7 @@ Typische Fehler: Verschulden der Halterin geprüft, obwohl § 833 S. 1 BGB keine
     schwierigkeit: "fortgeschritten",
     konzepte: ["leistungskondiktion", "entreicherung"],
     sachverhalt:
-      "M schuldet dem Maler H 800 € und überweist den Betrag. Zwei Wochen später überweist er die 800 € noch einmal, weil er die erste Zahlung vergessen hat. H merkt nicht, dass er das Geld doppelt bekommen hat, freut sich aber über den guten Kontostand. Er gönnt sich deshalb für 500 € eine Wochenendreise, die er sonst nicht gemacht hätte. Mit den übrigen 300 € bezahlt er seine fällige Stromrechnung. Einen Monat später fällt M der Fehler auf.",
+      "M schuldet dem Maler H 800 € und überweist den Betrag. Zwei Wochen später überweist er die 800 € noch einmal, weil er die erste Zahlung vergessen hat.\nH merkt nicht, dass er das Geld doppelt bekommen hat, freut sich aber über den guten Kontostand. Er gönnt sich deshalb für 500 € eine Wochenendreise, die er sonst nicht gemacht hätte. Mit den übrigen 300 € bezahlt er seine fällige Stromrechnung.\nEinen Monat später fällt M der Fehler auf.",
     fallfrage: "Kann M von H die zweiten 800 € zurückverlangen?",
     loesungsskizze: `Anspruch M gegen H aus § 812 I 1 Alt. 1 BGB (Leistungskondiktion).
 I. Voraussetzungen.
@@ -269,7 +269,7 @@ Typische Fehler: § 814 BGB bei bloßem Vergessen bejaht, Entreicherung pauschal
     schwierigkeit: "fortgeschritten",
     konzepte: ["goa"],
     sachverhalt:
-      "N ist für drei Wochen verreist und nicht zu erreichen. Sein Nachbar G bemerkt, dass unter der Haustür des N Wasser hervorläuft. Er lässt die Tür von einem Schlüsseldienst öffnen, dreht den Haupthahn zu und beauftragt eine Firma, die das Wasser noch am selben Tag absaugt. Der Schlüsseldienst kostet 150 €, das Absaugen 400 €; G bezahlt beide Rechnungen. Ohne sein Eingreifen wäre der Holzboden im ganzen Erdgeschoss zerstört worden. Als N zurückkommt, will er nichts erstatten. Er habe G um nichts gebeten.",
+      "N ist für drei Wochen verreist und nicht zu erreichen. Sein Nachbar G bemerkt, dass unter der Haustür des N Wasser hervorläuft.\nEr lässt die Tür von einem Schlüsseldienst öffnen, dreht den Haupthahn zu und beauftragt eine Firma, die das Wasser noch am selben Tag absaugt. Der Schlüsseldienst kostet 150 €, das Absaugen 400 €; G bezahlt beide Rechnungen. Ohne sein Eingreifen wäre der Holzboden im ganzen Erdgeschoss zerstört worden.\nAls N zurückkommt, will er nichts erstatten. Er habe G um nichts gebeten.",
     fallfrage: "Kann G von N Ersatz der 550 € verlangen?",
     loesungsskizze: `Anspruch G gegen N aus §§ 677, 683 S. 1, 670 BGB (berechtigte Geschäftsführung ohne Auftrag).
 1. Geschäftsbesorgung: jede Tätigkeit rechtlicher oder tatsächlicher Art; Öffnen, Abdrehen, Absaugen (+).
@@ -291,7 +291,7 @@ Typische Fehler: Spätere Ablehnung des N als entgegenstehenden Willen gewertet,
     schwierigkeit: "fortgeschritten",
     konzepte: ["herausgabeanspruch", "gutglaeubiger_erwerb"],
     sachverhalt:
-      "E leiht seinem Bekannten L für zwei Wochen seine Systemkamera. L braucht Geld und verkauft sie über eine Kleinanzeige an D. Mit 700 € zahlt D den üblichen Gebrauchtpreis. L gibt sich als Eigentümer aus, und D hat keinen Anlass, daran zu zweifeln. D nimmt die Kamera mit. Als E davon erfährt, verlangt er sie von D heraus.",
+      "E leiht seinem Bekannten L für zwei Wochen seine Systemkamera.\nL braucht Geld und verkauft sie über eine Kleinanzeige an D. Mit 700 € zahlt D den üblichen Gebrauchtpreis. L gibt sich als Eigentümer aus, und D hat keinen Anlass, daran zu zweifeln. D nimmt die Kamera mit.\nAls E davon erfährt, verlangt er sie von D heraus.",
     fallfrage: "Kann E von D die Kamera nach § 985 BGB herausverlangen? Wie wäre es, wenn L sie dem E gestohlen hätte?",
     loesungsskizze: `Ausgangsfall: Anspruch E gegen D aus § 985 BGB.
 1. D ist Besitzer, § 854 I BGB (+).
@@ -317,7 +317,7 @@ Typische Fehler: Kaufvertrag und Übereignung vermischt, § 935 BGB beim Verleih
     schwierigkeit: "examen",
     konzepte: ["herausgabeanspruch", "gutglaeubiger_erwerb", "verwendungsersatz"],
     sachverhalt:
-      "E wird ihr E-Bike aus dem Fahrradkeller gestohlen. Der Dieb verkauft es für 1.500 € an D. Weil er einen gut gefälschten Kaufbeleg vorlegt, schöpft D keinen Verdacht. Nach zwei Monaten fällt der Motor wegen eines Materialfehlers aus. D lässt für 400 € einen neuen einbauen, ohne den das Rad nicht zu gebrauchen wäre. Außerdem lässt er den Rahmen für 120 € neongelb lackieren; den Marktwert erhöht das nicht. Kurz darauf entdeckt E ihr Rad und verlangt es zurück. D will es nur gegen Zahlung von 520 € herausgeben.",
+      "E wird ihr E-Bike aus dem Fahrradkeller gestohlen. Der Dieb verkauft es für 1.500 € an D. Weil er einen gut gefälschten Kaufbeleg vorlegt, schöpft D keinen Verdacht.\nNach zwei Monaten fällt der Motor wegen eines Materialfehlers aus. D lässt für 400 € einen neuen einbauen, ohne den das Rad nicht zu gebrauchen wäre. Außerdem lässt er den Rahmen für 120 € neongelb lackieren; den Marktwert erhöht das nicht.\nKurz darauf entdeckt E ihr Rad und verlangt es zurück. D will es nur gegen Zahlung von 520 € herausgeben.",
     fallfrage: "Kann E von D die Herausgabe des E-Bikes verlangen, und muss sie ihm dafür etwas zahlen?",
     loesungsskizze: `A. Anspruch E gegen D aus § 985 BGB.
 1. E Eigentümerin: ursprünglich (+). Kein Verlust an D: §§ 929 S. 1, 932 BGB scheitern an § 935 I 1 BGB, das Rad ist gestohlen. Die Gutgläubigkeit des D ändert daran nichts.

@@ -7,6 +7,8 @@ const ARTEN: [string, string][] = [["auswertung", "Korrekturen"], ["training", "
 const PLAN_NAME: Record<string, string> = { free: "Free", plus: "Plus", examen: "Examen", campus: "Campus" };
 const datum = (d: string | null) => (d ? new Date(d).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "–");
 
+const monatsname = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+
 /** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
 const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
 
@@ -36,7 +38,7 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
       <header className="seitenkopf admin-kopf">
         <div>
           <h1>Betreiber-Übersicht</h1>
-          <p className="hint">{monat}</p>
+          <p className="hint">{monatsname(monat)}</p>
         </div>
         <button className="sekundaer" onClick={abmelden}>Admin abmelden</button>
       </header>
@@ -94,7 +96,7 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
           </tbody>
         </table>
       </div>
-      <p className="artikel-hinweis">Verbrauch bezieht sich auf den laufenden Monat ({monat}). Rot markiert: Kontingent ausgeschöpft. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
+      <p className="artikel-hinweis">Der Verbrauch gilt für den laufenden Monat. Rot markiert: Kontingent ausgeschöpft. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
     </div>
   );
 }

@@ -7,6 +7,8 @@ import type { LoeserAusgabe } from "@/lib/agenten/schemas";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { lese, schreibe, useLernstand } from "@/lib/speicher";
 import { SYNC_EVENT } from "@/lib/sync";
+import ModusWahl from "../../ModusWahl";
+import Sachverhalt from "../../Sachverhalt";
 import UpgradeHinweis from "../../UpgradeHinweis";
 import Vorlesen from "../../Vorlesen";
 
@@ -196,20 +198,13 @@ export default function Rep({
           </li>
         )}
       </ul>
-      <div className="modus-zeile">
-        <span className="modus-pille an">Rep-Besprechung</span>
-        <Link className="modus-pille" href={`/training/${fall.id}`}>
-          Geführt
-        </Link>
-        <Link className="modus-pille" href={`/fall/${fall.id}`}>
-          Klausur schreiben
-        </Link>
+      <ModusWahl fallId={fall.id} aktiv="rep">
         {sitzung && (
           <button className="textlink gedimmt" onClick={neu}>
-            Neu beginnen
+            Neu starten
           </button>
         )}
-      </div>
+      </ModusWahl>
     </header>
   );
 
@@ -224,7 +219,7 @@ export default function Rep({
               sachverhalt={fall.sachverhalt}
               fallfrage={fall.fallfrage}
             />
-            <p className="sv-text">{fall.sachverhalt}</p>
+            <Sachverhalt text={fall.sachverhalt} />
             <div className="frage">
               <span className="label">Fallfrage</span>
               {fall.fallfrage}
@@ -316,7 +311,7 @@ export default function Rep({
         >
           <h2 className="label">Sachverhalt</h2>
           <Vorlesen sachverhalt={fall.sachverhalt} fallfrage={fall.fallfrage} />
-          <p className="sv-text klein">{fall.sachverhalt}</p>
+          <Sachverhalt text={fall.sachverhalt} klein />
           <div className="frage">
             <span className="label">Fallfrage</span>
             {fall.fallfrage}

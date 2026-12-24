@@ -106,6 +106,8 @@ select {
 .abstand-oben { margin-top: 16px; }
 .abstand-unten { margin-bottom: 16px; }
 .voll { width: 100%; justify-content: center; }
+/* Nur für Screenreader: Angaben, die das Auge schon am Zeichen erkennt */
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Rahmen: Raster, Seitenmenü ---------- */
 .app { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; transition: grid-template-columns 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -154,7 +156,7 @@ select {
 .nav-item.an { background: var(--akzent-soft); color: var(--akzent); font-weight: 500; }
 .nav-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-text small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 400; overflow: hidden; text-overflow: ellipsis; max-height: 0; opacity: 0; transition: max-height 0.2s, opacity 0.2s; }
-.nav-item.fall:hover small, .nav-item.fall.an small { max-height: 1.2em; opacity: 1; }
+.nav-item.fall.an small { max-height: 1.6em; opacity: 1; }
 .nav-item mark { background: var(--akzent-soft); color: var(--ink); border-radius: 2px; }
 .nav-item .zahl { margin-left: auto; font-size: 0.75rem; color: var(--muted); }
 .nav-item.fall { padding-left: 12px; }
@@ -167,7 +169,9 @@ select {
 .nav-subtitel .zahl { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
 .klappe { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
 .nav-sub.offen .klappe { grid-template-rows: 1fr; }
-.klappe > div { overflow: hidden; }
+/* Zugeklappt auch für Tastatur und Screenreader weg */
+.klappe > div { overflow: hidden; visibility: hidden; transition: visibility 0.22s; }
+.nav-sub.offen .klappe > div { visibility: visible; }
 .nav-leer { padding: 8px 12px; font-size: 0.875rem; color: var(--muted); }
 .nav-aktionen { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 2px; }
 
@@ -185,6 +189,7 @@ select {
 .rechtslinks a:hover { color: var(--ink); text-decoration: underline; }
 .tasten { padding: 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.75rem; }
 .tasten span { display: inline-flex; align-items: center; gap: 4px; }
+@media (max-height: 940px) { .tasten { display: none; } }
 
 /* Eingeklappt: schmale Leiste mit Icons und Tooltips */
 .eingeklappt .seitenleiste { padding-inline: 8px; overflow: visible; }
@@ -450,6 +455,10 @@ a.primaer { align-self: flex-start; }
 :is(.schritte, .wizard-schritte) li.aktiv { color: var(--ink); }
 :is(.schritte, .wizard-schritte) li.aktiv .kreis { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
 :is(.schritte, .wizard-schritte) li.fertig .kreis { border-color: var(--akzent); color: var(--akzent); }
+@media (max-width: 560px) { /* schmal: nur der aktuelle Schritt mit Namen */
+  :is(.schritte, .wizard-schritte) { gap: 8px 12px; }
+  :is(.schritte, .wizard-schritte) li:not(.aktiv) .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .tabs { display: none; }
 .blaettern { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--hair); }
 .blaettern a { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border: 1px solid var(--hair); border-radius: var(--r-md); background: var(--karte); font-weight: 500; transition: border-color 0.15s; }
@@ -594,7 +603,7 @@ a.primaer { align-self: flex-start; }
 .oder::before, .oder::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 /* Umschalter mit zwei, drei Wahlmöglichkeiten */
 .anmelde-tabs, .upsell-umschalter { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-voll); background: var(--sunk); }
-.anmelde-tabs button, .upsell-umschalter button { flex: 1; padding: 8px 12px; border-radius: var(--r-voll); font-size: 0.875rem; color: var(--ink-soft); transition: background-color 0.16s var(--kurve), color 0.16s var(--kurve); }
+.anmelde-tabs button, .upsell-umschalter button { flex: 1 1 auto; white-space: nowrap; padding: 8px clamp(4px, 2.4vw, 12px); border-radius: var(--r-voll); font-size: 0.875rem; color: var(--ink-soft); transition: background-color 0.16s var(--kurve), color 0.16s var(--kurve); }
 .anmelde-tabs button.an, .upsell-umschalter button.an { background: var(--karte); color: var(--ink); font-weight: 600; box-shadow: var(--schatten-1); }
 .passwort-feld { position: relative; display: block; }
 .passwort-feld input { padding-right: 96px; }
@@ -697,9 +706,10 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .upsell-vergleich thead th { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
 .upsell-vergleich .hervor { background: var(--akzent-soft); font-weight: 600; color: var(--ink); }
 .upsell-vergleich .haken { display: inline-flex; }
+.upsell-vergleich .haken::before { border-color: var(--akzent); }
 .upsell-umschalter { width: fit-content; margin: 0 auto 16px; }
 .upsell-umschalter button { padding-inline: 16px; }
-.upsell-spar { color: var(--richtig); font-weight: 600; margin-left: 4px; font-size: 0.8125rem; }
+.upsell-spar { color: var(--akzent); font-weight: 600; margin-left: 4px; font-size: 0.8125rem; }
 .upsell-plaene { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .upsell-plan { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px 20px 20px; border: 1px solid var(--hair-strong); border-radius: var(--r-lg); background: var(--karte); }
 .upsell-plan.empfohlen { border-color: var(--akzent); box-shadow: 0 0 0 1px var(--akzent); }
@@ -707,7 +717,7 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .upsell-preis { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .upsell-preis span { font-size: 0.875rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .upsell-klein { margin: 0 0 8px; font-size: 0.8125rem; color: var(--muted); }
-.upsell-klein b { color: var(--richtig); }
+.upsell-klein b { color: var(--ink); font-weight: 600; }
 .upsell-plan button { width: 100%; margin-top: auto; }
 .upsell-vertrauen { margin: 20px 0 8px; font-size: 0.8125rem; }
 .upsell-spaeter { display: block; margin: 8px auto 0; font-size: 0.875rem; color: var(--muted); }
@@ -727,6 +737,7 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .arbeitsbereich { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
 .sachverhalt { display: flex; flex-direction: column; gap: 16px; }
 .sv-text { font-size: 1.0625rem; line-height: 1.65; }
+.sv-text p + p { margin-top: 10px; }
 .sv-text.klein { font-size: 1rem; }
 .frage { padding-top: 16px; border-top: 1px solid var(--hair); font-weight: 500; }
 .frage .label { margin-bottom: 4px; }
@@ -904,9 +915,9 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .dropzone .fehler { margin: 0 16px 16px; }
 .dropzone input[type="file"] { display: none; }
 .ocr-review h3 { font-size: 0.9375rem; font-weight: 600; }
-.nummeriert { display: grid; grid-template-columns: 40px 1fr; border: 1px solid var(--hair-strong); border-radius: var(--r-sm); overflow: hidden; max-height: 460px; }
-.nummeriert .gutter { display: flex; flex-direction: column; padding: 12px 8px; background: var(--side); font-size: 0.8125rem; line-height: 1.7; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; overflow: hidden; }
-.nummeriert textarea { border: 0; border-radius: 0; margin: 0; min-height: 300px; line-height: 1.7; font-size: 0.9375rem; padding: 12px; resize: vertical; white-space: pre; overflow: auto; box-shadow: none; }
+.nummeriert { --zeile: 1.6rem; display: grid; grid-template-columns: 40px 1fr; border: 1px solid var(--hair-strong); border-radius: var(--r-sm); overflow: hidden; max-height: 460px; }
+.nummeriert .gutter { display: flex; flex-direction: column; padding: 12px 8px; background: var(--side); font-size: 0.8125rem; line-height: var(--zeile); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; overflow: hidden; }
+.nummeriert textarea { border: 0; border-radius: 0; margin: 0; min-height: 300px; line-height: var(--zeile); font-size: 0.9375rem; padding: 12px; resize: vertical; white-space: pre; overflow: auto; box-shadow: none; }
 .modus-karten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .modus-karte { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 24px; border: 1px solid var(--hair-strong); border-radius: var(--r-md); background: var(--karte); transition: border-color 0.2s; }
 .modus-karte:not(:disabled):hover { border-color: var(--akzent); }

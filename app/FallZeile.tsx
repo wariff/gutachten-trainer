@@ -44,11 +44,13 @@ export default function FallZeile({
         </span>
         <span className={`fz-stand ${bestwert !== null ? "fertig" : ""}`}>
           {stand ??
-            (bestwert !== null
-              ? `${bestwert} P.`
-              : entwurf
-                ? "Entwurf"
-                : "Offen")}
+            (bestwert !== null ? (
+              `${bestwert} P.`
+            ) : entwurf ? (
+              "Entwurf"
+            ) : (
+              <span className="nur-vorlesen">Offen</span>
+            ))}
         </span>
         <Icon name="pfeil" />
       </Link>

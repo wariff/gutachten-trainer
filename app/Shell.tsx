@@ -236,6 +236,22 @@ export default function Shell({
     return () => window.removeEventListener("keydown", taste);
   });
 
+  // Lange Seitenleiste: den offenen Fall in Sicht holen, ohne die Seite selbst zu bewegen (das Handy-Menü beginnt oben).
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (mobil()) return;
+    const t = setTimeout(() => {
+      const nav = navRef.current;
+      const an = nav?.querySelector<HTMLElement>(".nav-item.an");
+      if (!nav || !an) return;
+      const n = nav.getBoundingClientRect();
+      const a = an.getBoundingClientRect();
+      if (a.top < n.top + 60 || a.bottom > n.bottom - 24)
+        nav.scrollBy({ top: a.top - n.top - n.height / 2, behavior: "smooth" });
+    }, 280); // nach dem Aufklappen der Gruppe
+    return () => clearTimeout(t);
+  }, [pfad]);
+
   function hervorheben(text: string) {
     const i = suche ? text.toLowerCase().indexOf(suche.toLowerCase()) : -1;
     if (i < 0) return text;
@@ -294,7 +310,7 @@ export default function Shell({
         aria-hidden
       />
 
-      <nav className="seitenleiste" aria-label="Hauptmenü">
+      <nav className="seitenleiste" aria-label="Hauptmenü" ref={navRef}>
         <NavPille schluessel={`${pfad}|${aktiverFall ?? ""}|${eingeklappt}`} />
         <div className="nav-kopf">
           <Link href="/" className="wortmarke" aria-label="Startseite">

@@ -153,7 +153,7 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
 
         <div className="upsell-umschalter" role="group" aria-label="Abrechnung">
           <button className={jaehrlich ? "an" : ""} onClick={() => setJaehrlich(true)}>
-            Jährlich <span className="upsell-spar">bis {Math.max(ersparnis(PLAENE.plus.preisMonat!, PLAENE.plus.preisJahr!), ersparnis(PLAENE.examen.preisMonat!, PLAENE.examen.preisJahr!))} % günstiger</span>
+            Jährlich <span className="upsell-spar">bis −{Math.max(ersparnis(PLAENE.plus.preisMonat!, PLAENE.plus.preisJahr!), ersparnis(PLAENE.examen.preisMonat!, PLAENE.examen.preisJahr!))} %</span>
           </button>
           <button className={!jaehrlich ? "an" : ""} onClick={() => setJaehrlich(false)}>
             Monatlich

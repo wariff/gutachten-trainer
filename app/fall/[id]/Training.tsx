@@ -21,6 +21,8 @@ import { SYNC_EVENT } from "@/lib/sync";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
 import UpgradeHinweis from "../../UpgradeHinweis";
+import ModusWahl from "../../ModusWahl";
+import Sachverhalt from "../../Sachverhalt";
 import Vorlesen from "../../Vorlesen";
 
 const MIN_ZEICHEN = 100;
@@ -135,6 +137,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
   }, [fallId, loesung, gliederung, geladen]);
 
   const zeichen = loesung.trim().length;
+  const absaetze = loesung.trim().split(/\n+/).length;
   const glOk = gliederung.trim().length >= 20;
   const bereit =
     glOk &&
@@ -307,17 +310,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
             {fall.schwierigkeit && <li>{NIVEAU_LABEL[fall.schwierigkeit]}</li>}
           </ul>
         )}
-        <div className="modus-zeile">
-          {fall && (
-            <Link className="modus-pille" href={`/rep/${fallId}`}>
-              Rep-Besprechung
-            </Link>
-          )}
-          <Link className="modus-pille" href={`/training/${fallId}`}>
-            Geführt
-          </Link>
-          <span className="modus-pille an">Klausur schreiben</span>
-        </div>
+        <ModusWahl fallId={fallId} aktiv="fall" mitRep={!!fall} />
         <ol className="schritte" aria-label="Fortschritt">
           {["Gliederung", "Ausformulieren", "Auswertung"].map((s, i) => (
             <li
@@ -329,7 +322,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
               <span className="kreis">
                 {schritt > i + 1 ? <span className="haken" /> : i + 1}
               </span>
-              {s}
+              <span className="name">{s}</span>
             </li>
           ))}
         </ol>
@@ -346,7 +339,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 sachverhalt={fall.sachverhalt}
                 fallfrage={fall.fallfrage}
               />
-              <p className="sv-text">{fall.sachverhalt}</p>
+              <Sachverhalt text={fall.sachverhalt} />
               <div className="frage">
                 <span className="label">Fallfrage</span>
                 {fall.fallfrage}
@@ -490,7 +483,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 <span className="hint">
                   {zeichen < MIN_ZEICHEN
                     ? `Noch ${MIN_ZEICHEN - zeichen} Zeichen`
-                    : `${zeichen.toLocaleString("de-DE")} Zeichen in ${loesung.split("\n").length} Absätzen`}
+                    : `${zeichen.toLocaleString("de-DE")} Zeichen in ${absaetze === 1 ? "1 Absatz" : `${absaetze} Absätzen`}`}
                   <span className="taste"> (Strg/⌘ + Enter gibt ab)</span>
                 </span>
                 <button

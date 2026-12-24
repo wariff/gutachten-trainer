@@ -8,7 +8,7 @@ export const OEFFENTLICH: FallEintrag[] = [
     schwierigkeit: "fortgeschritten",
     konzepte: ["versammlung_schutzbereich", "grundrechtseingriff", "verhaeltnismaessigkeit"],
     sachverhalt:
-      "Studierende, alle deutsche Staatsangehörige, versammeln sich spontan vor dem Rathaus, um gegen eine kurzfristig beschlossene Gebührenerhöhung zu protestieren. Eine Anmeldung erfolgte nicht. Die Polizei löst die friedliche Versammlung allein wegen der fehlenden Anmeldung auf.",
+      "Studierende, alle deutsche Staatsangehörige, versammeln sich spontan vor dem Rathaus, um gegen eine kurzfristig beschlossene Gebührenerhöhung zu protestieren. Eine Anmeldung erfolgte nicht.\nDie Polizei löst die friedliche Versammlung allein wegen der fehlenden Anmeldung auf.",
     fallfrage: "Ist die Versammlungsfreiheit (Art. 8 I GG) der Studierenden verletzt?",
     loesungsskizze: `Art. 8 I GG
 1. Schutzbereich
@@ -30,7 +30,7 @@ Typische Fehler: Spontanversammlung übersehen, Verhältnismäßigkeit nur behau
     schwierigkeit: "anfaenger",
     konzepte: ["handlungsfreiheit", "grundrechtseingriff", "verhaeltnismaessigkeit"],
     sachverhalt:
-      "Der Bundestag beschließt ein Gesetz, das formell ordnungsgemäß zustande kommt: Wer Pedelec fährt, muss einen Helm tragen, sonst droht ein Bußgeld von 25 €. Begründet wird das mit der steigenden Zahl schwerer Kopfverletzungen und der Belastung von Rettungsdiensten und Krankenkassen. A fährt jeden Tag mit dem Pedelec zur Arbeit. Er findet Helme lästig und meint, es gehe den Staat nichts an, wenn er nur sich selbst gefährde.",
+      "Der Bundestag beschließt ein Gesetz, das formell ordnungsgemäß zustande kommt: Wer Pedelec fährt, muss einen Helm tragen, sonst droht ein Bußgeld von 25 €.\nBegründet wird das mit der steigenden Zahl schwerer Kopfverletzungen und der Belastung von Rettungsdiensten und Krankenkassen.\nA fährt jeden Tag mit dem Pedelec zur Arbeit. Er findet Helme lästig und meint, es gehe den Staat nichts an, wenn er nur sich selbst gefährde.",
     fallfrage: "Verletzt die Helmpflicht A in einem Grundrecht?",
     loesungsskizze: `I. Einschlägiges Grundrecht: Spezielle Freiheitsrechte sind nicht betroffen. Art. 12 I GG (-), der Arbeitsweg gehört nicht zur Berufstätigkeit und der Helm hat keinen Berufsbezug. Es bleibt die allgemeine Handlungsfreiheit, Art. 2 I GG, als Auffanggrundrecht.
 II. Schutzbereich: Nach h.M. jedes menschliche Tun und Unterlassen, nicht nur der Kern der Persönlichkeit. Auch Fahren ohne Helm und Selbstgefährdung sind geschützt (+).
@@ -54,7 +54,7 @@ Typische Fehler: Art. 2 I GG vor spezielleren Grundrechten geprüft, „verfassu
     schwierigkeit: "fortgeschritten",
     konzepte: ["meinungsfreiheit", "grundrechtseingriff", "verhaeltnismaessigkeit"],
     sachverhalt:
-      "Auf Vorschlag von Bürgermeister B schließt die Stadt ihr einziges Freibad. A kommentiert den Zeitungsbericht darüber im Internet: „Wer so etwas vorschlägt, hat im Rathaus nichts verloren. B ist eine glatte Fehlbesetzung und hat von Jugendpolitik keinen blassen Schimmer.“ Das Strafgericht verurteilt A wegen Beleidigung (§ 185 StGB) zu einer Geldstrafe. In den Gründen heißt es dazu nur, die Äußerung verletze B in seiner Ehre und sei deshalb strafbar. Rechtsmittel bleiben erfolglos.",
+      "Auf Vorschlag von Bürgermeister B schließt die Stadt ihr einziges Freibad.\nA kommentiert den Zeitungsbericht darüber im Internet: „Wer so etwas vorschlägt, hat im Rathaus nichts verloren. B ist eine glatte Fehlbesetzung und hat von Jugendpolitik keinen blassen Schimmer.“\nDas Strafgericht verurteilt A wegen Beleidigung (§ 185 StGB) zu einer Geldstrafe. In den Gründen heißt es dazu nur, die Äußerung verletze B in seiner Ehre und sei deshalb strafbar. Rechtsmittel bleiben erfolglos.",
     fallfrage: "Verletzt die Verurteilung A in seinem Grundrecht aus Art. 5 I 1 GG?",
     loesungsskizze: `I. Schutzbereich: Meinung = Äußerung, die durch Elemente der Stellungnahme, des Dafürhaltens geprägt ist, unabhängig davon, ob sie begründet, scharf oder verletzend ist. „Fehlbesetzung“, „keinen blassen Schimmer“: Werturteile, kein beweisbarer Tatsachenkern (+). Meinungsfreiheit gilt für jeden, auch im Internet (+).
 II. Eingriff: strafgerichtliche Verurteilung (+).
@@ -76,7 +76,7 @@ Typische Fehler: scharfe Kritik aus dem Schutzbereich ausgeschlossen, Schmähkri
     schwierigkeit: "fortgeschritten",
     konzepte: ["berufsfreiheit", "grundrechtseingriff", "verhaeltnismaessigkeit"],
     sachverhalt:
-      "Ein neues Bundesgesetz bestimmt: Eine Fahrschule darf nur noch eröffnen, wer nachweist, dass dafür im Landkreis ein Bedarf besteht. So sollen die vorhandenen Betriebe vor Konkurrenz geschützt und damit die Qualität der Ausbildung gesichert werden. F ist Deutsche und erfüllt alle fachlichen Voraussetzungen. Trotzdem darf sie nicht eröffnen, weil es im Landkreis schon genug Fahrschulen gibt. Das Gesetz ist formell verfassungsgemäß.",
+      "Ein neues Bundesgesetz bestimmt: Eine Fahrschule darf nur noch eröffnen, wer nachweist, dass dafür im Landkreis ein Bedarf besteht. So sollen die vorhandenen Betriebe vor Konkurrenz geschützt und damit die Qualität der Ausbildung gesichert werden.\nF ist Deutsche und erfüllt alle fachlichen Voraussetzungen. Trotzdem darf sie nicht eröffnen, weil es im Landkreis schon genug Fahrschulen gibt.\nDas Gesetz ist formell verfassungsgemäß.",
     fallfrage: "Verletzt die Bedarfsregelung F in ihrem Grundrecht aus Art. 12 I GG?",
     loesungsskizze: `I. Schutzbereich
 1. Persönlich: F ist Deutsche (+).
@@ -101,7 +101,7 @@ Typische Fehler: Bedarfsprüfung als subjektive Zulassungsvoraussetzung eingeord
     schwierigkeit: "examen",
     konzepte: ["kunstfreiheit", "grundrechtseingriff", "verhaeltnismaessigkeit"],
     sachverhalt:
-      "Autorin S veröffentlicht einen Roman über das Ende einer Liebe. Die Hauptfigur Jonas hat den seltenen Beruf, den Wohnort und die auffällige Narbe ihres früheren Partners P. Freunde und Kollegen erkennen P sofort. Das Buch schildert intime Einzelheiten der Beziehung und eine schwere Krankheit, über die P nie öffentlich gesprochen hat. P klagt vor den Zivilgerichten und erreicht, dass der Roman nicht mehr verbreitet werden darf. S verweist auf das Vorwort, in dem steht, alles sei frei erfunden.",
+      "Autorin S veröffentlicht einen Roman über das Ende einer Liebe.\nDie Hauptfigur Jonas hat den seltenen Beruf, den Wohnort und die auffällige Narbe ihres früheren Partners P. Freunde und Kollegen erkennen P sofort. Das Buch schildert intime Einzelheiten der Beziehung und eine schwere Krankheit, über die P nie öffentlich gesprochen hat.\nP klagt vor den Zivilgerichten und erreicht, dass der Roman nicht mehr verbreitet werden darf. S verweist auf das Vorwort, in dem steht, alles sei frei erfunden.",
     fallfrage: "Verletzt das Verbot S in ihrer Kunstfreiheit (Art. 5 III 1 GG)?",
     loesungsskizze: `I. Schutzbereich
 1. Kunst: formaler Kunstbegriff (Werktyp Roman), materialer Kunstbegriff (freie schöpferische Gestaltung, in der Eindrücke und Erlebnisse zur Anschauung gebracht werden), offener Kunstbegriff (vielfältige Deutbarkeit). Nach allen (+), kein Streitentscheid.
@@ -125,7 +125,7 @@ Typische Fehler: Schranke des Art. 5 II GG angewendet, Kunstbegriff nicht oder z
     schwierigkeit: "anfaenger",
     konzepte: ["gesetzgebungskompetenz", "gesetzgebungsverfahren"],
     sachverhalt:
-      "Der Bundestag beschließt mit großer Mehrheit ein Gesetz, nach dem Geschäfte in ganz Deutschland von Montag bis Samstag bis 24 Uhr öffnen dürfen. In der Begründung heißt es, der Handel gehöre zum Recht der Wirtschaft, und unterschiedliche Öffnungszeiten in den Ländern verwirrten die Kundschaft. Eingebracht hat den Entwurf die Bundesregierung, nachdem der Bundesrat dazu Stellung nehmen konnte. Nach dem Gesetzesbeschluss ruft der Bundesrat den Vermittlungsausschuss nicht an. Das Gesetz wird gegengezeichnet, vom Bundespräsidenten ausgefertigt und im Bundesgesetzblatt verkündet.",
+      "Der Bundestag beschließt mit großer Mehrheit ein Gesetz, nach dem Geschäfte in ganz Deutschland von Montag bis Samstag bis 24 Uhr öffnen dürfen.\nIn der Begründung heißt es, der Handel gehöre zum Recht der Wirtschaft, und unterschiedliche Öffnungszeiten in den Ländern verwirrten die Kundschaft.\nEingebracht hat den Entwurf die Bundesregierung, nachdem der Bundesrat dazu Stellung nehmen konnte. Nach dem Gesetzesbeschluss ruft der Bundesrat den Vermittlungsausschuss nicht an. Das Gesetz wird gegengezeichnet, vom Bundespräsidenten ausgefertigt und im Bundesgesetzblatt verkündet.",
     fallfrage: "Ist das Gesetz formell verfassungsgemäß?",
     loesungsskizze: `I. Gesetzgebungskompetenz
 1. Grundsatz: Länder, Art. 30, 70 I GG. Der Bund braucht einen Kompetenztitel.
@@ -150,7 +150,7 @@ Typische Fehler: Art. 74 I Nr. 11 GG nur bis „Handel“ gelesen, Zweckmäßigk
     schwierigkeit: "anfaenger",
     konzepte: ["verwaltungsakt"],
     sachverhalt:
-      "Die zuständige Behörde ordnet gegenüber Wirt W per Bescheid an, dass seine Gaststätte wegen wiederholter Lärmbeschwerden ab sofort um 23 Uhr schließen muss. W möchte wissen, wie er sich wehren kann und ob er überhaupt durch einen Verwaltungsakt betroffen ist.",
+      "Die zuständige Behörde ordnet gegenüber Wirt W per Bescheid an, dass seine Gaststätte wegen wiederholter Lärmbeschwerden ab sofort um 23 Uhr schließen muss.\nW möchte wissen, wie er sich wehren kann und ob er überhaupt durch einen Verwaltungsakt betroffen ist.",
     fallfrage: "Handelt es sich bei der Anordnung um einen Verwaltungsakt im Sinne von § 35 S. 1 VwVfG?",
     loesungsskizze: `§ 35 S. 1 VwVfG, Merkmale einzeln:
 1. Behörde = jede Stelle, die Aufgaben der öffentlichen Verwaltung wahrnimmt, § 1 IV VwVfG (+).
@@ -171,7 +171,7 @@ Typische Fehler: Merkmale nur aufgezählt und nicht definiert, Regelung vom blo�
     schwierigkeit: "fortgeschritten",
     konzepte: ["verwaltungsakt", "ermessen"],
     sachverhalt:
-      "Der Verein V möchte am Samstag auf dem Marktplatz der Stadt S einen Infostand zum Radverkehr aufbauen. Nach dem Straßengesetz des Landes braucht er dafür eine Sondernutzungserlaubnis, über die die Stadt nach Ermessen entscheidet. Solche Stände lässt sie seit Jahren zu, solange die Rettungswege frei bleiben. Auch an diesem Samstag sind noch Plätze frei. Den Antrag des V lehnt die Stadt trotzdem ab: Die verkehrspolitischen Ziele des Vereins seien überzogen und passten nicht zur Linie der Stadt.",
+      "Der Verein V möchte am Samstag auf dem Marktplatz der Stadt S einen Infostand zum Radverkehr aufbauen.\nNach dem Straßengesetz des Landes braucht er dafür eine Sondernutzungserlaubnis, über die die Stadt nach Ermessen entscheidet. Solche Stände lässt sie seit Jahren zu, solange die Rettungswege frei bleiben. Auch an diesem Samstag sind noch Plätze frei.\nDen Antrag des V lehnt die Stadt trotzdem ab: Die verkehrspolitischen Ziele des Vereins seien überzogen und passten nicht zur Linie der Stadt.",
     fallfrage: "Ist die Ablehnung rechtmäßig, und kann V die Erlaubnis verlangen?",
     loesungsskizze: `A. Rechtmäßigkeit der Ablehnung
 I. Rechtsgrundlage: Vorschrift des Landesstraßengesetzes über die Sondernutzung (Ermessen).
@@ -197,7 +197,7 @@ Typische Fehler: eigenes Ermessen an die Stelle der Behörde gesetzt, Ermessensf
     schwierigkeit: "examen",
     konzepte: ["verwaltungsakt", "ruecknahme_va", "ermessen"],
     sachverhalt:
-      "Bäckerin B beantragt beim zuständigen Bundesamt einen Zuschuss von 8.000 € für einen sparsamen Backofen. Nach dem einschlägigen Bundesgesetz bekommen ihn nur Betriebe mit höchstens zehn Beschäftigten. B gibt im Antrag richtig an, dass sie zwölf Personen beschäftigt. Der Sachbearbeiter übersieht das und bewilligt den Zuschuss. B kauft den Ofen und gibt dafür das ganze Geld aus. Von der Grenze wusste sie nichts; weder das Antragsformular noch der Bescheid erwähnen sie. Ein halbes Jahr nach der Auszahlung fällt der Fehler auf. Das Bundesamt hört B an und nimmt den Bescheid kurz darauf rückwirkend zurück.",
+      "Bäckerin B beantragt beim zuständigen Bundesamt einen Zuschuss von 8.000 € für einen sparsamen Backofen. Nach dem einschlägigen Bundesgesetz bekommen ihn nur Betriebe mit höchstens zehn Beschäftigten.\nB gibt im Antrag richtig an, dass sie zwölf Personen beschäftigt. Der Sachbearbeiter übersieht das und bewilligt den Zuschuss.\nB kauft den Ofen und gibt dafür das ganze Geld aus. Von der Grenze wusste sie nichts; weder das Antragsformular noch der Bescheid erwähnen sie.\nEin halbes Jahr nach der Auszahlung fällt der Fehler auf. Das Bundesamt hört B an und nimmt den Bescheid kurz darauf rückwirkend zurück.",
     fallfrage: "Ist die Rücknahme des Bewilligungsbescheids rechtmäßig?",
     loesungsskizze: `I. Rechtsgrundlage: § 48 I VwVfG, denn der Bescheid könnte rechtswidrig sein. § 49 VwVfG gilt für rechtmäßige Verwaltungsakte. Bundesbehörde, also VwVfG des Bundes, § 1 I VwVfG.
 II. Formelle Rechtmäßigkeit: Zuständigkeit (+), Anhörung, § 28 I VwVfG (+).
@@ -223,7 +223,7 @@ Typische Fehler: Widerruf (§ 49 VwVfG) und Rücknahme verwechselt, § 48 II 3 V
     schwierigkeit: "examen",
     konzepte: ["verwaltungsakt", "anfechtungsklage", "verhaeltnismaessigkeit"],
     sachverhalt:
-      "U betreibt einen Montagebetrieb. Seit über zwei Jahren gibt er keine Steuererklärungen ab und schuldet dem Finanzamt 60.000 €. Vereinbarte Raten zahlt er nicht, ein Konzept für die Sanierung hat er nicht. Nach Anhörung untersagt ihm die zuständige Behörde die Ausübung seines Gewerbes. Der Widerspruch bleibt erfolglos. Zwei Wochen nach Zustellung des Widerspruchsbescheids erhebt U Klage beim zuständigen Verwaltungsgericht. Kurz vor der mündlichen Verhandlung bezahlt er alle Schulden und meint, damit sei die Untersagung hinfällig.",
+      "U betreibt einen Montagebetrieb. Seit über zwei Jahren gibt er keine Steuererklärungen ab und schuldet dem Finanzamt 60.000 €. Vereinbarte Raten zahlt er nicht, ein Konzept für die Sanierung hat er nicht.\nNach Anhörung untersagt ihm die zuständige Behörde die Ausübung seines Gewerbes. Der Widerspruch bleibt erfolglos. Zwei Wochen nach Zustellung des Widerspruchsbescheids erhebt U Klage beim zuständigen Verwaltungsgericht.\nKurz vor der mündlichen Verhandlung bezahlt er alle Schulden und meint, damit sei die Untersagung hinfällig.",
     fallfrage: "Hat die Klage des U Erfolg?",
     loesungsskizze: `Die Klage hat Erfolg, soweit sie zulässig und begründet ist.
 A. Zulässigkeit

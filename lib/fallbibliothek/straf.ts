@@ -8,7 +8,7 @@ export const STRAF: FallEintrag[] = [
     schwierigkeit: "anfaenger",
     konzepte: ["fremdheit", "wegnahme", "gewahrsam", "zueignungsabsicht"],
     sachverhalt:
-      "T sieht in der Mensa ein unbeaufsichtigtes Smartphone auf dem Nachbartisch liegen. Die Eigentümerin O ist kurz zur Essensausgabe gegangen. T steckt das Handy ein, um es zu behalten, und verlässt die Mensa.",
+      "T sieht in der Mensa ein unbeaufsichtigtes Smartphone auf dem Nachbartisch liegen. Die Eigentümerin O ist kurz zur Essensausgabe gegangen.\nT steckt das Handy ein, um es zu behalten, und verlässt die Mensa.",
     fallfrage: "Strafbarkeit des T nach § 242 I StGB?",
     loesungsskizze: `§ 242 I StGB
 I. Tatbestand
@@ -35,7 +35,7 @@ Typische Fehler: Handy als Fundsache behandelt und vorschnell § 246 StGB geprü
     schwierigkeit: "fortgeschritten",
     konzepte: ["koerperliche_misshandlung", "notwehr"],
     sachverhalt:
-      "Im Club wird A von dem deutlich kräftigeren B ohne Grund am Kragen gepackt und gegen die Wand gedrückt. B holt erkennbar zum Faustschlag aus. A stößt B mit beiden Händen kräftig weg, B stürzt und erleidet eine Platzwunde am Hinterkopf.",
+      "Im Club wird A von dem deutlich kräftigeren B ohne Grund am Kragen gepackt und gegen die Wand gedrückt. B holt erkennbar zum Faustschlag aus.\nA stößt B mit beiden Händen kräftig weg, B stürzt und erleidet eine Platzwunde am Hinterkopf.",
     fallfrage: "Hat sich A nach § 223 I StGB strafbar gemacht?",
     loesungsskizze: `§ 223 I StGB
 I. Tatbestand
@@ -59,7 +59,7 @@ Typische Fehler: Notwehr schon im Tatbestand geprüft, Erforderlichkeit mit Verh
     schwierigkeit: "fortgeschritten",
     konzepte: ["versuch", "ruecktritt_versuch", "koerperliche_misshandlung"],
     sachverhalt:
-      "T will O nach einem heftigen Streit töten und sticht ihm mit einem Küchenmesser in die Schulter. Er erkennt, dass die Wunde nicht lebensgefährlich ist und dass er ohne Weiteres noch einmal zustechen könnte. Als O ihn anfleht aufzuhören, bekommt T Mitleid, wirft das Messer weg und geht. Die Wunde wird genäht und verheilt.",
+      "T will O nach einem heftigen Streit töten und sticht ihm mit einem Küchenmesser in die Schulter. Er erkennt, dass die Wunde nicht lebensgefährlich ist und dass er ohne Weiteres noch einmal zustechen könnte.\nAls O ihn anfleht aufzuhören, bekommt T Mitleid, wirft das Messer weg und geht. Die Wunde wird genäht und verheilt.",
     fallfrage: "Hat sich T strafbar gemacht? Mordmerkmale sind nicht zu prüfen.",
     loesungsskizze: `A. §§ 212 I, 22, 23 I StGB (versuchter Totschlag)
 Vorprüfung: O lebt, keine Vollendung (+). Versuch strafbar: Totschlag ist Verbrechen, §§ 23 I, 12 I StGB (+).
@@ -91,7 +91,7 @@ Typische Fehler: Rücktritt vor der Schuld geprüft, fehlgeschlagener Versuch ü
     schwierigkeit: "fortgeschritten",
     konzepte: ["mittaeterschaft", "wegnahme", "zueignungsabsicht"],
     sachverhalt:
-      "A und B wollen nachts aus dem Lagerraum eines Elektronikmarkts Fernseher stehlen. A entwickelt den Plan und besorgt den Transporter. In der Tatnacht bricht B allein das Tor auf und trägt vier Fernseher hinaus. A wartet im Wagen an der Straßenecke und hält mit B Telefonkontakt, um ihn notfalls vor Wachleuten zu warnen. Anschließend fährt er die Beute weg. Wie abgesprochen bekommt jeder zwei Geräte.",
+      "A und B wollen nachts aus dem Lagerraum eines Elektronikmarkts Fernseher stehlen. A entwickelt den Plan und besorgt den Transporter.\nIn der Tatnacht bricht B allein das Tor auf und trägt vier Fernseher hinaus. A wartet im Wagen an der Straßenecke und hält mit B Telefonkontakt, um ihn notfalls vor Wachleuten zu warnen.\nAnschließend fährt er die Beute weg. Wie abgesprochen bekommt jeder zwei Geräte.",
     fallfrage: "Hat sich A wegen Diebstahls strafbar gemacht?",
     loesungsskizze: `Vorweg: B als Tatnächster hat §§ 242 I, 243 I 2 Nr. 1 StGB verwirklicht (kurz feststellen).
 Strafbarkeit des A nach §§ 242 I, 243 I 2 Nr. 1, 25 II StGB
@@ -119,7 +119,7 @@ Typische Fehler: Zueignungsabsicht über § 25 II StGB zugerechnet, Meinungsstre
     schwierigkeit: "fortgeschritten",
     konzepte: ["unterlassungsdelikt", "garantenstellung"],
     sachverhalt:
-      "Bergführer F führt K gegen Bezahlung über einen Gletscher. K rutscht in eine Spalte, bricht sich das Bein und ruft um Hilfe. F hat Seil und Funkgerät dabei, geht aber weiter, weil er die letzte Seilbahn erreichen will. Ihm ist klar, dass K in der Nacht erfrieren kann, und er findet sich damit ab. Eine Stunde später hört Wanderer W die Rufe. Er hat ein Handy mit Empfang, ruft aber niemanden an, weil er keinen Ärger haben will. K stirbt in der Nacht an Unterkühlung. Hätte F sofort Hilfe geholt, wäre K mit an Sicherheit grenzender Wahrscheinlichkeit gerettet worden.",
+      "Bergführer F führt K gegen Bezahlung über einen Gletscher. K rutscht in eine Spalte, bricht sich das Bein und ruft um Hilfe.\nF hat Seil und Funkgerät dabei, geht aber weiter, weil er die letzte Seilbahn erreichen will. Ihm ist klar, dass K in der Nacht erfrieren kann, und er findet sich damit ab.\nEine Stunde später hört Wanderer W die Rufe. Er hat ein Handy mit Empfang, ruft aber niemanden an, weil er keinen Ärger haben will.\nK stirbt in der Nacht an Unterkühlung. Hätte F sofort Hilfe geholt, wäre K mit an Sicherheit grenzender Wahrscheinlichkeit gerettet worden.",
     fallfrage: "Wie haben sich F und W strafbar gemacht? Mordmerkmale und § 221 StGB sind nicht zu prüfen.",
     loesungsskizze: `A. Strafbarkeit des F nach §§ 212 I, 13 I StGB (Totschlag durch Unterlassen)
 I. Tatbestand
@@ -147,7 +147,7 @@ Typische Fehler: Hilfspflicht aus § 323c StGB als Garantenstellung behandelt, G
     schwierigkeit: "examen",
     konzepte: ["koerperliche_misshandlung", "identitaetsirrtum", "anstiftung"],
     sachverhalt:
-      "X will sich an O rächen. Sie zeigt T ein Foto von O, beschreibt ihm dessen täglichen Heimweg durch den Park und verspricht 500 €, wenn T den O dort mit den Fäusten verprügelt. T wartet in der Dämmerung am Weg. Zufällig kommt D vorbei, der O ähnlich sieht. T hält D für O und schlägt ihm zweimal ins Gesicht. D erleidet einen Nasenbeinbruch.",
+      "X will sich an O rächen. Sie zeigt T ein Foto von O, beschreibt ihm dessen täglichen Heimweg durch den Park und verspricht 500 €, wenn T den O dort mit den Fäusten verprügelt.\nT wartet in der Dämmerung am Weg. Zufällig kommt D vorbei, der O ähnlich sieht.\nT hält D für O und schlägt ihm zweimal ins Gesicht. D erleidet einen Nasenbeinbruch.",
     fallfrage: "Haben sich T und X wegen Körperverletzung strafbar gemacht? § 224 StGB ist nicht zu prüfen.",
     loesungsskizze: `A. Strafbarkeit des T nach § 223 I StGB (Haupttäter zuerst)
 1. Körperliche Misshandlung und Gesundheitsschädigung des D: Schläge, Nasenbeinbruch (+).
@@ -175,7 +175,7 @@ Typische Fehler: error in persona und aberratio ictus verwechselt, Anstifterin v
     schwierigkeit: "examen",
     konzepte: ["koerperliche_misshandlung", "notwehr", "erlaubnistatbestandsirrtum", "fahrlaessigkeitsdelikt"],
     sachverhalt:
-      "A geht nachts allein nach Hause. Hinter ihr nähern sich schnelle Schritte. Als sie sich umdreht, greift ein Mann gerade in seine Jacke. A glaubt, er wolle ein Messer ziehen und sie überfallen, und sprüht ihm Pfefferspray ins Gesicht. Tatsächlich wollte O ihr das Portemonnaie zurückgeben, das sie kurz zuvor verloren hatte. Er hatte ihr mehrmals laut „Sie haben etwas verloren!“ nachgerufen. Das hätte A hören können, wenn sie genauer hingehört hätte. O hat mehrere Stunden lang starke Augenschmerzen und stellt Strafantrag.",
+      "A geht nachts allein nach Hause. Hinter ihr nähern sich schnelle Schritte. Als sie sich umdreht, greift ein Mann gerade in seine Jacke. A glaubt, er wolle ein Messer ziehen und sie überfallen, und sprüht ihm Pfefferspray ins Gesicht.\nTatsächlich wollte O ihr das Portemonnaie zurückgeben, das sie kurz zuvor verloren hatte. Er hatte ihr mehrmals laut „Sie haben etwas verloren!“ nachgerufen. Das hätte A hören können, wenn sie genauer hingehört hätte.\nO hat mehrere Stunden lang starke Augenschmerzen und stellt Strafantrag.",
     fallfrage: "Hat sich A wegen Körperverletzung strafbar gemacht? § 224 StGB ist nicht zu prüfen.",
     loesungsskizze: `A. § 223 I StGB
 I. Tatbestand: körperliche Misshandlung und Gesundheitsschädigung durch das Spray (+), Vorsatz (+).
@@ -208,7 +208,7 @@ Typische Fehler: Notwehr wegen der Vorstellung der A bejaht, hypothetische Recht
     schwierigkeit: "examen",
     konzepte: ["fahrlaessigkeitsdelikt", "objektive_zurechnung"],
     sachverhalt:
-      "Lkw-Fahrer L überholt innerorts die Radfahrerin O. Er hält nur 75 cm Abstand, vorgeschrieben sind 1,50 m. O ist stark betrunken. Sie erschrickt, reißt den Lenker herum und gerät mit den Beinen unter ein Hinterrad. Beide Beine sind gebrochen. Ein Gutachten ergibt: Wegen ihrer Trunkenheit hätte O möglicherweise genauso reagiert, wenn L den vorgeschriebenen Abstand eingehalten hätte.",
+      "Lkw-Fahrer L überholt innerorts die Radfahrerin O. Er hält nur 75 cm Abstand, vorgeschrieben sind 1,50 m.\nO ist stark betrunken. Sie erschrickt, reißt den Lenker herum und gerät mit den Beinen unter ein Hinterrad. Beide Beine sind gebrochen.\nEin Gutachten ergibt: Wegen ihrer Trunkenheit hätte O möglicherweise genauso reagiert, wenn L den vorgeschriebenen Abstand eingehalten hätte.",
     fallfrage: "Hat sich L nach § 229 StGB strafbar gemacht?",
     loesungsskizze: `§ 229 StGB
 I. Tatbestand
@@ -231,7 +231,7 @@ Typische Fehler: Kausalität statt Zurechnung verneint, Mitverschulden der O ver
     schwierigkeit: "anfaenger",
     konzepte: ["fremdheit", "sachbeschaedigung"],
     sachverhalt:
-      "T ärgert sich über das kahle weiße Garagentor seiner Nachbarin N. In der Nacht besprüht er es ohne ihr Wissen mit einem großen bunten Schriftzug. Das Tor funktioniert weiterhin einwandfrei. Die Farbe lässt sich nur mit einem Spezialreiniger entfernen, bleibende Schäden entstehen dabei nicht. Eine Fachfirma verlangt dafür 350 €. T wusste, dass N die Bemalung nicht wollte, hält sie aber für eine Verschönerung. N stellt Strafantrag.",
+      "T ärgert sich über das kahle weiße Garagentor seiner Nachbarin N. In der Nacht besprüht er es ohne ihr Wissen mit einem großen bunten Schriftzug.\nDas Tor funktioniert weiterhin einwandfrei. Die Farbe lässt sich nur mit einem Spezialreiniger entfernen, bleibende Schäden entstehen dabei nicht. Eine Fachfirma verlangt dafür 350 €.\nT wusste, dass N die Bemalung nicht wollte, hält sie aber für eine Verschönerung. N stellt Strafantrag.",
     fallfrage: "Hat sich T nach § 303 StGB strafbar gemacht?",
     loesungsskizze: `A. § 303 I StGB
 1. Fremde Sache: Garagentor der N, auch unbewegliche Sachen sind erfasst (+).
@@ -258,7 +258,7 @@ Typische Fehler: Absatz 1 und 2 nicht getrennt geprüft, Beschädigen ohne Defin
     schwierigkeit: "fortgeschritten",
     konzepte: ["wegnahme", "zueignungsabsicht", "raubgewalt"],
     sachverhalt:
-      "T nähert sich O von hinten auf dem Fahrrad. Ihre Handtasche hängt lose über der Schulter. T reißt sie im Vorbeifahren so schnell an sich, dass O erst reagiert, als er schon mehrere Meter weiter ist. Er will Tasche und Inhalt behalten. Abwandlung: O bemerkt T rechtzeitig und hält die Tasche mit beiden Händen fest. T zerrt daran, bis O stürzt und loslassen muss, und fährt mit der Tasche davon.",
+      "T fährt mit dem Fahrrad von hinten auf die Fußgängerin O zu. Ihre Handtasche hängt lose über der Schulter. T reißt sie im Vorbeifahren so schnell an sich, dass O erst reagiert, als er schon mehrere Meter weiter ist. Er will Tasche und Inhalt behalten.\nAbwandlung: O bemerkt T rechtzeitig und hält die Tasche mit beiden Händen fest. T zerrt daran, bis O stürzt und loslassen muss, und fährt mit der Tasche davon.",
     fallfrage: "Wie hat sich T im Ausgangsfall und in der Abwandlung nach den §§ 242, 249 StGB strafbar gemacht?",
     loesungsskizze: `Ausgangsfall
 A. § 249 I StGB
@@ -286,7 +286,7 @@ Typische Fehler: Jedes schnelle Entreißen als Gewalt gewertet, Finalzusammenhan
     schwierigkeit: "fortgeschritten",
     konzepte: ["betrug"],
     sachverhalt:
-      "T bietet online zwei Karten für ein ausverkauftes Konzert zum Preis von 240 € an. Er besitzt keine Karten und will auch keine besorgen. Auf Nachfrage schickt er O ein Foto von Karten, das er im Internet gefunden hat, und verspricht den Versand, sobald das Geld da ist. O ist etwas misstrauisch, hält das Angebot am Ende aber für echt genug und überweist. T meldet sich nicht mehr und behält das Geld.",
+      "T bietet online zwei Karten für ein ausverkauftes Konzert zum Preis von 240 € an. Er besitzt keine Karten und will auch keine besorgen.\nAuf Nachfrage schickt er O ein Foto von Karten, das er im Internet gefunden hat, und verspricht den Versand, sobald das Geld da ist.\nO ist etwas misstrauisch, hält das Angebot am Ende aber für echt genug und überweist. T meldet sich nicht mehr und behält das Geld.",
     fallfrage: "Hat sich T nach § 263 I StGB strafbar gemacht?",
     loesungsskizze: `§ 263 I StGB
 I. Objektiver Tatbestand
@@ -309,7 +309,7 @@ Typische Fehler: Irrtum wegen des Misstrauens vorschnell verneint, Verfügung un
     schwierigkeit: "fortgeschritten",
     konzepte: ["urkunde"],
     sachverhalt:
-      "S hat am 8. Juni eine Klausur versäumt. Von einer Erkältung in der Woche davor besitzt sie noch ein ärztliches Attest, das ihr Prüfungsunfähigkeit für den 3. Juni bescheinigt. Mit einem schwarzen Stift macht sie aus der 3 eine 8 und gibt das Original im Prüfungsamt ab, damit ihr der Fehlversuch erspart bleibt. Dort fällt niemandem etwas auf. Abwandlung: S lässt das Original unverändert, ändert das Datum nur auf einer Fotokopie und gibt diese ab. Dass es eine Kopie ist, sieht man sofort.",
+      "S hat am 8. Juni eine Klausur versäumt. Von einer Erkältung in der Woche davor besitzt sie noch ein ärztliches Attest, das ihr Prüfungsunfähigkeit für den 3. Juni bescheinigt.\nMit einem schwarzen Stift macht sie aus der 3 eine 8 und gibt das Original im Prüfungsamt ab, damit ihr der Fehlversuch erspart bleibt. Dort fällt niemandem etwas auf.\nAbwandlung: S lässt das Original unverändert, ändert das Datum nur auf einer Fotokopie und gibt diese ab. Dass es eine Kopie ist, sieht man sofort.",
     fallfrage:
       "Hat sich S im Ausgangsfall und in der Abwandlung nach § 267 I StGB strafbar gemacht? §§ 277 bis 279 StGB sind nicht zu prüfen.",
     loesungsskizze: `Ausgangsfall: § 267 I StGB

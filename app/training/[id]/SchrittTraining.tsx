@@ -21,6 +21,8 @@ import { eselsbrueckenFuer } from "@/lib/wissen/eselsbruecken";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
 import UpgradeHinweis from "../../UpgradeHinweis";
+import ModusWahl from "../../ModusWahl";
+import Sachverhalt from "../../Sachverhalt";
 import Vorlesen from "../../Vorlesen";
 
 type Hint = { stufe: 1 | 2 | 3 | 4; text: string; zeilen?: number[] };
@@ -324,22 +326,13 @@ export default function SchrittTraining({
           {nachbereitung && <li>Nachbereitung</li>}
         </ul>
       )}
-      <div className="modus-zeile">
-        {fall && (
-          <Link className="modus-pille" href={`/rep/${fallId}`}>
-            Rep-Besprechung
-          </Link>
-        )}
-        <span className="modus-pille an">Geführt</span>
-        <Link className="modus-pille" href={`/fall/${fallId}`}>
-          Frei schreiben
-        </Link>
+      <ModusWahl fallId={fallId} aktiv="training" mitRep={!!fall}>
         {stand && (
           <button className="textlink gedimmt" onClick={neuStarten}>
             Neu starten
           </button>
         )}
-      </div>
+      </ModusWahl>
     </header>
   );
 
@@ -357,7 +350,7 @@ export default function SchrittTraining({
                   sachverhalt={fall.sachverhalt}
                   fallfrage={fall.fallfrage}
                 />
-                <p className="sv-text">{fall.sachverhalt}</p>
+                <Sachverhalt text={fall.sachverhalt} />
                 <div className="frage">
                   <span className="label">Fallfrage</span>
                   {fall.fallfrage}

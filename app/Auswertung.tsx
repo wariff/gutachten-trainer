@@ -165,7 +165,7 @@ export default function Auswertung({
             ["gering", "gering"],
             ["positiv", "gelungen"],
           ] as const
-        ).map(([id, label]) => (
+        ).filter(([id]) => zaehler[id] > 0).map(([id, label]) => (
           <li key={id} className={`tag ${id}`}>
             <b>{zaehler[id]}</b> {label}
           </li>
@@ -267,7 +267,9 @@ export default function Auswertung({
               className="primaer"
               onClick={() => onNachbereiten(abschnitte)}
             >
-              {abschnitte.length} schwächste Abschnitte neu schreiben
+              {abschnitte.length === 1
+                ? "Schwächsten Abschnitt neu schreiben"
+                : `Die ${abschnitte.length} schwächsten Abschnitte neu schreiben`}
             </button>
           )}
         </div>

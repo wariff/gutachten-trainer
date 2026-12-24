@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { schreibeEigenenFall } from "@/lib/speicher";
 import UpgradeHinweis from "../UpgradeHinweis";
 
@@ -82,6 +82,7 @@ function Upload({ feld, onText }: { feld: Feld; onText: (o: Ocr) => void }) {
 
 function Pruefung({ titel, text, setText, ocr }: { titel: string; text: string; setText: (t: string) => void; ocr: Ocr | null }) {
   const zeilen = text.split("\n").length;
+  const gutterRef = useRef<HTMLDivElement>(null);
   return (
     <div className="ocr-review">
       <div className="kopf">
@@ -94,12 +95,19 @@ function Pruefung({ titel, text, setText, ocr }: { titel: string; text: string; 
       </div>
       {ocr?.warnung && <p className="hinweis">{ocr.warnung}</p>}
       <div className="nummeriert">
-        <div className="gutter" aria-hidden>
+        <div className="gutter" aria-hidden ref={gutterRef}>
           {Array.from({ length: zeilen }, (_, i) => (
             <span key={i}>{i + 1}</span>
           ))}
         </div>
-        <textarea value={text} onChange={(e) => setText(e.target.value)} wrap="off" spellCheck aria-label={titel} />
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onScroll={(e) => gutterRef.current && (gutterRef.current.scrollTop = e.currentTarget.scrollTop)} // Nummern laufen mit
+          wrap="off"
+          spellCheck
+          aria-label={titel}
+        />
       </div>
     </div>
   );
@@ -169,7 +177,7 @@ function NeuFormular() {
         {["Aufgabe", "Deine Bearbeitung", "Prüfen", "Modus"].map((s, i) => (
           <li key={s} className={schritt === i + 1 ? "aktiv" : schritt > i + 1 ? "fertig" : ""}>
             <span className="kreis">{schritt > i + 1 ? <span className="haken" /> : i + 1}</span>
-            {s}
+            <span className="name">{s}</span>
           </li>
         ))}
       </ol>
