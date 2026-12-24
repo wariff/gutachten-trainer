@@ -65,7 +65,7 @@ export async function strukturiert<S extends z.ZodType>(opts: {
   });
   protokolliere(opts.schluessel, opts.route, res.model ?? modell, res.usage);
   if (res.stop_reason === "refusal") throw new LLMFehler("Die Anfrage wurde vom Modell abgelehnt.", 422);
-  if (res.stop_reason === "max_tokens") throw new LLMFehler("Antwort zu lang – bitte kürzeren Text einreichen.");
+  if (res.stop_reason === "max_tokens") throw new LLMFehler("Die Antwort wurde zu lang. Bitte reiche einen kürzeren Text ein.");
   if (!res.parsed_output) throw new LLMFehler("Antwort konnte nicht gelesen werden.");
   return res.parsed_output as z.infer<S>;
 }

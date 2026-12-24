@@ -3,6 +3,7 @@ import type { QualitaetEintrag } from "../db/typen";
 import { alleTexte, befundText, normenPruefen, objektBereinigen, type NormBefund } from "./normen";
 
 export * from "./normen";
+export * from "./sprache";
 
 /** Protokolliert eine Beanstandung. Fehler beim Speichern dürfen die Antwort nie verhindern. */
 export async function protokollieren(e: QualitaetEintrag) {

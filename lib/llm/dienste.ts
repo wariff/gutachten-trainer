@@ -1,5 +1,6 @@
 import { FEHLERKATEGORIEN, type Korrektur, nummeriere, type Randbemerkung } from "../korrektur";
 import { notenSpanne } from "../noten";
+import { natuerlichAlle } from "../qualitaet/sprache";
 import { findeFehler } from "../wissen/fehlerkatalog";
 import { RASTER, type RasterId } from "../wissen/raster";
 import { MODELLE, strukturiert } from "./client";
@@ -56,7 +57,7 @@ export async function schrittFeedback(
 ) {
   const s = a.schritte[idx];
   const methodik = a.istHausarbeit || a.istEchterRechtsfall;
-  const fb = await strukturiert({
+  const fb = natuerlichAlle(await strukturiert({
     route: "schritt",
     schluessel: o.schluessel,
     modell: o.modell ?? MODELLE.fast,
@@ -66,7 +67,7 @@ export async function schrittFeedback(
     nutzer: `${fallDaten(ctx)}\n\nAktueller Schritt ${idx + 1}/${a.schritte.length}.\n${alsDaten("schritt_text", text)}`,
     maxTokens: 4000,
     effort: "low",
-  });
+  }));
   fb.fehlerIds = fb.fehlerIds.filter((id) => findeFehler(id));
   pruefeKeinGutachten(fb);
   return fb;
@@ -74,7 +75,7 @@ export async function schrittFeedback(
 
 export async function hinweis(ctx: FallKontext, a: Analyse, idx: number, stufe: 2 | 3 | 4, text: string, o: Basis) {
   const s = a.schritte[idx];
-  const h = await strukturiert({
+  const h = natuerlichAlle(await strukturiert({
     route: "hinweis",
     schluessel: o.schluessel,
     modell: o.modell ?? MODELLE.fast,
@@ -84,7 +85,7 @@ export async function hinweis(ctx: FallKontext, a: Analyse, idx: number, stufe: 
     nutzer: `${fallDaten(ctx)}\n\nGewünschte Hinweis-Stufe: ${stufe}. Schritt ${idx + 1}: ${s.titel}\n${alsDaten("schritt_text", text || "(noch nichts geschrieben)")}`,
     maxTokens: 3000,
     effort: "low",
-  });
+  }));
   pruefeKeinGutachten(h);
   const zeilen = ctx.sachverhalt.split("\n").length;
   h.markiereZeilen = h.markiereZeilen.filter((z) => z >= 1 && z <= zeilen);
@@ -114,7 +115,7 @@ export async function werteAus(
     .filter(Boolean)
     .join("\n\n");
 
-  const roh = await strukturiert({
+  const roh = natuerlichAlle(await strukturiert({
     route: "auswertung",
     schluessel: o.schluessel,
     modell: o.modell ?? MODELLE.deep,
@@ -124,7 +125,7 @@ export async function werteAus(
     nutzer: `${fallDaten(ctx)}\n\n${alsDaten("bearbeitung", nummeriere(loesung))}`,
     maxTokens: 16000,
     effort: "medium",
-  });
+  }));
 
   // Rohpunkte klemmen, Summe und Note im Code berechnen.
   const rohpunkte = {} as Korrektur["rohpunkte"];

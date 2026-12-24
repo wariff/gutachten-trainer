@@ -9,7 +9,7 @@ export const BAUSTEINE = {
   },
   straf: {
     obersatz: "[T] könnte sich wegen [Delikt] gemäß [Norm] strafbar gemacht haben, indem er [Handlung].",
-    gefaehrlicheKV: "… gemäß §§ 223 I, 224 I Nr. [x] StGB – Variante so genau wie möglich benennen.",
+    gefaehrlicheKV: "… gemäß §§ 223 I, 224 I Nr. [x] StGB (Variante so genau wie möglich benennen).",
   },
   oeffentlich: {
     obersatz: "Die Klage hat Erfolg, soweit sie zulässig und begründet ist.",
@@ -20,8 +20,8 @@ export const BAUSTEINE = {
   },
   meinungsstreit: [
     "Problem benennen, Bezug zum Sachverhalt herstellen",
-    "Eine Ansicht … – danach läge [Ergebnis] vor.",
-    "Eine andere Ansicht … – danach läge [Ergebnis] nicht vor.",
+    "Eine Ansicht … Danach läge [Ergebnis] vor.",
+    "Eine andere Ansicht … Danach läge [Ergebnis] nicht vor.",
     "Kommen die Ansichten zu unterschiedlichen Ergebnissen, ist der Streit zu entscheiden.",
     "Gegen die erste Ansicht spricht … Für die zweite spricht … Daher ist der zweiten Ansicht zu folgen.",
   ],
@@ -58,7 +58,7 @@ export const EDITOR_BAUSTEINE: Record<Rechtsgebiet, { label: string; text: strin
   ],
   oeffentlich: [
     { label: "Obersatz", text: BAUSTEINE.oeffentlich.obersatz, tipp: "Zulässigkeit + Begründetheit" },
-    { label: "Grundrecht", text: BAUSTEINE.oeffentlich.grundrecht, tipp: "Schutzbereich – Eingriff – Rechtfertigung" },
+    { label: "Grundrecht", text: BAUSTEINE.oeffentlich.grundrecht, tipp: "Schutzbereich, Eingriff, Rechtfertigung" },
     { label: "Definition", text: "[Merkmal] ist …", tipp: "Abstrakt definieren" },
     { label: "Ergebnis", text: "Mithin ist [Merkmal] gegeben.", tipp: "Zwischenergebnis" },
   ],

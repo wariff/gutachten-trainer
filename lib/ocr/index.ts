@@ -65,6 +65,6 @@ export async function erkenne(
     text: text.trim(),
     engine,
     qualitaet: Math.round(q * 100) / 100,
-    warnung: istSchlecht(text) ? "Die Erkennung ist unsicher – bitte den Text sorgfältig prüfen und korrigieren." : undefined,
+    warnung: istSchlecht(text) ? "Die Erkennung ist unsicher. Bitte prüf den Text sorgfältig und korrigiere ihn." : undefined,
   };
 }

@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   const ctx = await fallKontextAsync(v.body, await nutzerId());
   if (typeof ctx === "string") return fehler(ctx);
   const analyse = oeffneAnalyse(v.body.analyseToken, ctx);
-  if (!analyse) return fehler("Training abgelaufen – bitte neu starten.", 410);
+  if (!analyse) return fehler("Das Training ist abgelaufen. Bitte starte es neu.", 410);
   const idx = Number(v.body.idx);
   const text = (v.body.text ?? "").trim();
   if (!Number.isInteger(idx) || !analyse.schritte[idx]) return fehler("Unbekannter Schritt.");

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
 
-type Aufruf = { agent: string; systemDynamisch?: string; nutzer: string; werkzeuge?: { name: string; ausfuehren: (e: Record<string, string>) => Promise<string> }[] };
+type Aufruf = { agent: string; system: string; systemDynamisch?: string; nutzer: string; werkzeuge?: { name: string; ausfuehren: (e: Record<string, string>) => Promise<string> }[] };
 const aufrufe: Aufruf[] = [];
 let entwuerfe: Record<string, unknown>[] = [];
 let kritik: { ok: boolean; probleme: { art: string; beschreibung: string }[] }[] = [];
@@ -26,7 +26,7 @@ vi.mock("@/lib/agenten/laufen", () => ({
   }),
 }));
 
-const { repStarten, repAntworten, repSitzungLesen, uebernommenePassage } = await import("@/lib/agenten/repetitor");
+const { abschlussText, repStarten, repAntworten, repSitzungLesen, uebernommenePassage } = await import("@/lib/agenten/repetitor");
 const { musterloesungFuerNutzer } = await import("@/lib/agenten/orchestrator");
 
 const U = "44444444-4444-4444-8444-444444444444";
@@ -102,6 +102,25 @@ describe("Repetitor", () => {
     await repAntworten({ userId: U, id: s.id, text: "falsch", hilfe: false, schluessel: "t" });
     const s4 = await repAntworten({ userId: U, id: s.id, text: "", hilfe: true, schluessel: "t" });
     expect(s4.verlauf.at(-1)!.erklaerung).toBe("Jetzt erklärt.");
+  });
+
+  it("spricht natürlich: ohne Lob als Auftakt und ohne Gedankenstriche, auch wenn das Modell sie liefert", async () => {
+    const s = await start();
+    expect(aufrufe.find((a) => a.agent === "repetitor")!.system).toMatch(/DIDAKTIK:[\s\S]*SPRECHWEISE/);
+    entwuerfe = [zug({ rueckmeldung: "Super Ansatz! Der Zugang fehlt noch – er steht im Sachverhalt.", naechsteFrage: "Fast – wann geht die Nachricht zu?" })];
+    const s2 = await repAntworten({ userId: U, id: s.id, text: "Versuch", hilfe: false, schluessel: "t" });
+    expect(s2.verlauf.at(-1)!.text).toBe("Der Zugang fehlt noch, er steht im Sachverhalt.\n\nFast. Wann geht die Nachricht zu?");
+    expect(s2.verlauf.at(-1)!.bewertung).toBe("richtig");
+  });
+
+  it("nennt am Schluss die Punkte, an denen es gehakt hat, und schickt in den eigenen Versuch", () => {
+    const p = (titel: string, versuche: number, hilfen: number) => ({ titel, versuche, hilfen, schwerpunkt: "hoch" as const, status: "erledigt" as const, konzepte: [] });
+    expect(abschlussText([p("I. Angebot", 1, 0), p("II. Annahme", 2, 0)])).toContain("kaum Hilfe gebraucht");
+    const t = abschlussText([p("I. Angebot", 3, 0), p("II. Annahme", 1, 0), p("III. Zugang", 2, 3), p("IV. Form", 1, 2)]);
+    expect(t).toContain("„III. Zugang“ und „I. Angebot“");
+    expect(t).not.toContain("IV. Form");
+    expect(t).toContain("allein als Klausur");
+    expect(t).not.toMatch(/[–—]/);
   });
 
   it("frage_experten fragt die zuständige Expertin; fremde Sitzungen sind gesperrt", async () => {

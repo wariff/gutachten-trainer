@@ -6,7 +6,7 @@ export const RASTER = [
   { id: "kenntnis", label: "Rechtskenntnis/Definitionen", max: 10 },
   { id: "subsumtion", label: "Subsumtion am Sachverhalt", max: 15 },
   { id: "schwerpunkt", label: "Schwerpunktsetzung/Argumentation", max: 15 },
-  { id: "stil", label: "Gutachtenstil (Obersatz→Ergebnis)", max: 10 },
+  { id: "stil", label: "Gutachtenstil (Obersatz bis Ergebnis)", max: 10 },
   { id: "aufbau", label: "Aufbau/Gliederung", max: 5 },
   { id: "sprache", label: "Sprache/Fachterminologie", max: 5 },
 ] as const;

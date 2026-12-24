@@ -13,7 +13,7 @@ import { findeFehler } from "../wissen/fehlerkatalog";
 import { RASTER, type RasterId } from "../wissen/raster";
 import { agentLauf } from "./laufen";
 import { SYSTEM_DIAGNOSE, SYSTEM_DIAGNOSE_KRITIK, SYSTEM_KRITIKER, SYSTEM_TUTOR } from "./prompts";
-import { alleTexte, befundText, normenPruefen, normenSichern, normMaengelText, objektBereinigen, protokollieren } from "../qualitaet";
+import { alleTexte, befundText, natuerlichAlle, normenPruefen, normenSichern, normMaengelText, objektBereinigen, protokollieren } from "../qualitaet";
 import { EXPERTEN, fachgebietVon, systemExperteLoesung } from "./experten";
 import {
   DiagnoseKritikSchema, DiagnoseSchema, type DiagnoseAusgabe, type Fehlerursache, KritikerSchema, type KritikerMangel, LoeserSchema,
@@ -160,8 +160,7 @@ export async function abgabeVerarbeiten(o: {
     maxRunden: 3,
   });
   const geprueft = await diagnoseZweitkorrektur({ schluessel: o.schluessel, fall, abgabe, muster, diagnose });
-  const ergebnis = await diagnoseAuswerten({ userId: o.userId, schluessel: o.schluessel, fall, abgabe, diagnose: geprueft.diagnose, muster, vertretbar: geprueft.vertretbar, uebersehen: geprueft.uebersehen });
-  return ergebnis;
+  return diagnoseAuswerten({ userId: o.userId, schluessel: o.schluessel, fall, abgabe, muster, ...natuerlichAlle(geprueft) });
 }
 
 /**
@@ -291,7 +290,7 @@ async function tutorLauf(o: {
 }): Promise<TutorAusgabe> {
   const lernermodell = await lernermodellLesen(o.userId).ausfuehren({});
   const diagnoseText = [
-    `Stärken: ${o.staerken.join("; ") || "–"}`,
+    `Stärken: ${o.staerken.join("; ") || "keine genannt"}`,
     ...o.fehler.map((f) => `- [${f.label}, ${f.schwere}${f.konzept ? `, Konzept ${f.konzept}` : ""}${f.zeile ? `, Zeile ${f.zeile}` : ""}] ${f.ursache}`),
   ].join("\n");
   const lauf = (zusatz?: string) => agentLauf({
@@ -302,7 +301,7 @@ async function tutorLauf(o: {
     werkzeuge: [merksatzSuchen, lernermodellSchreiben(o.userId), normLookup, wissenSuchen],
     maxRunden: 3,
   });
-  const t = await normenSichern({ agent: "tutor", bezug: o.bezug ?? null, antwort: await lauf(), ueberarbeiten: (m) => lauf(`DEIN ENTWURF WURDE ZURÜCKGEGEBEN.\n${m}`) });
+  const t = natuerlichAlle(await normenSichern({ agent: "tutor", bezug: o.bezug ?? null, antwort: await lauf(), ueberarbeiten: (m) => lauf(`DEIN ENTWURF WURDE ZURÜCKGEGEBEN.\n${m}`) }));
   const sauber: TutorAusgabe = {
     feedback: kuerzeAufWoerter(t.feedback, 120),
     rueckfragen: t.rueckfragen.slice(0, 2).map((x) => kuerzeAufWoerter(x, 40)),
