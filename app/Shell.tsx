@@ -37,10 +37,13 @@ const SEITEN: { href: string; label: string; icon: IconName }[] = [
 ];
 
 export default function Shell({
-  faelle,
+  alleFaelle,
+  vorschauIds,
   children,
 }: {
-  faelle: FallKarte[];
+  alleFaelle: FallKarte[];
+  /** Fälle, die Gäste sehen. */
+  vorschauIds: string[];
   children: React.ReactNode;
 }) {
   const pfad = usePathname();
@@ -57,6 +60,19 @@ export default function Shell({
     email: string | null;
     plan?: string;
   } | null>(null);
+  // Bis die Antwort da ist, entscheidet der Merker im Browser (auf dem Server: Gast).
+  const [gast, setGast] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(KONTO_HINWEIS)) setGast(false);
+    } catch {
+      /* Speicher nicht verfügbar */
+    }
+  }, []);
+  const faelle = useMemo(
+    () => (gast ? alleFaelle.filter((f) => vorschauIds.includes(f.id)) : alleFaelle),
+    [gast, alleFaelle, vorschauIds],
+  );
   const [upsell, setUpsell] = useState(false);
   // Dynamic Island: beim Scrollen kompakter, bei Seitenwechsel kurzer Puls.
   const [kompakt, setKompakt] = useState(false);
@@ -136,6 +152,7 @@ export default function Shell({
       .then((r) => r.json())
       .then((k) => {
         setKonto(k);
+        setGast(!k?.angemeldet);
         kontoMerken(!!k?.angemeldet);
       })
       .catch(() => {});
@@ -250,7 +267,7 @@ export default function Shell({
         nav.scrollBy({ top: a.top - n.top - n.height / 2, behavior: "smooth" });
     }, 280); // nach dem Aufklappen der Gruppe
     return () => clearTimeout(t);
-  }, [pfad]);
+  }, [pfad, gast]);
 
   function hervorheben(text: string) {
     const i = suche ? text.toLowerCase().indexOf(suche.toLowerCase()) : -1;
@@ -443,7 +460,17 @@ export default function Shell({
             );
           })}
           {suche && !treffer.length && (
-            <p className="nav-leer">Kein Fall zu „{suche}“.</p>
+            <p className="nav-leer">
+              Kein Fall zu „{suche}“{gast && " in der Vorschau"}.
+            </p>
+          )}
+          {gast && (
+            <Link
+              href="/anmelden?modus=registrieren&weiter=%2Ffaelle"
+              className="nav-mehr"
+            >
+              {alleFaelle.length - faelle.length} weitere Fälle mit Konto
+            </Link>
           )}
 
           <div className="nav-aktionen">

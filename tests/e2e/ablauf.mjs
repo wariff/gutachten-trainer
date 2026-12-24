@@ -1,6 +1,6 @@
 // Klickpfad: Fallbibliothek → Schritt-Training (3 Schritte, Hints) → Auswertung → Nachbereitung, Upload-Assistent.
 // API-Aufrufe werden gemockt. Die Abläufe sind unabhängig und laufen parallel (je eigener Browser-Kontext).
-// Start: BASE_URL=http://localhost:3000 npm run e2e
+// Start: BASE_URL=http://localhost:3000 npm run e2e (Server mit AUTH_DEV_LINKS=1, sonst fehlt das Testkonto)
 import { createRequire } from "node:module";
 // Playwright ist in der Entwicklungsumgebung global installiert (sonst: npm i -D playwright).
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -41,13 +41,21 @@ const korrektur = {
 const b = await chromium.launch();
 const fehlerListe = [];
 
+// Ein Testkonto für alle Abläufe: Ohne Konto liefert der Server nur die Vorschau mit sechs Fällen.
+const anmeldung = await b.newContext();
+const { devLink } = await (await anmeldung.request.post(`${BASE}/api/auth/link`, { data: { email: "du@beispiel.de" } })).json();
+if (!devLink) throw new Error("Kein Testkonto: Server mit AUTH_DEV_LINKS=1 starten.");
+await anmeldung.request.get(devLink, { maxRedirects: 0 });
+const MIT_KONTO = await anmeldung.storageState();
+await anmeldung.close();
+
 /** Ein Ablauf aus Schritten; nach dem ersten Fehler werden seine übrigen Schritte übersprungen. */
-async function ablauf(name, fn) {
-  const kontext = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: "de-DE" });
+async function ablauf(name, fn, { gast = false } = {}) {
+  const kontext = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: "de-DE", storageState: gast ? undefined : MIT_KONTO });
   kontext.setDefaultTimeout(8000);
   const p = await kontext.newPage();
   p.on("pageerror", (e) => fehlerListe.push(`${name}: ${e.message}`));
-  await p.route("**/api/auth/ich", (r) => r.fulfill({ json: { angemeldet: true, email: "du@beispiel.de", plan: "plus", campus: [], loginPflicht: true } }));
+  if (!gast) await p.route("**/api/auth/ich", (r) => r.fulfill({ json: { angemeldet: true, email: "du@beispiel.de", plan: "plus", campus: [], loginPflicht: true } }));
   await p.route("**/api/sync", (r) => r.fulfill({ status: 401, json: { fehler: "Nicht angemeldet." } }));
   const zeilen = [];
   let kaputt = false;
@@ -230,6 +238,31 @@ await Promise.all([
       await bild(p, "7-preise");
     });
   }),
+
+  ablauf("Gast ohne Konto", async (p, schritt) => {
+    await schritt("Bibliothek zeigt sechs Fälle und den Weg zum Konto", async () => {
+      await p.goto(`${BASE}/faelle`, { waitUntil: "networkidle" });
+      gleich(await p.locator("main .fallzeile:not(.eigen)").count(), 6, "Fälle");
+      gleich(await p.locator(".seitenleiste .nav-item.fall").count(), 6, "Fälle im Menü");
+      await p.waitForSelector("main >> text=30 weitere Fälle mit kostenlosem Konto");
+      await bild(p, "8-gast", { fullPage: true });
+    });
+    await schritt("Vorschaufall ist lesbar", async () => {
+      await p.goto(`${BASE}/training/bgb-kaufvertrag-fahrrad`, { waitUntil: "networkidle" });
+      await p.waitForSelector(".sv-text");
+    });
+    await schritt("Andere Fälle ohne Sachverhalt, auch nicht im Quelltext", async () => {
+      for (const modus of ["fall", "training", "rep"]) {
+        const t = await (await p.request.get(`${BASE}/${modus}/stgb-raub-handtasche`)).text();
+        if (!t.includes("Den Sachverhalt gibt es mit Konto") || t.includes("lose über der Schulter")) throw new Error(`/${modus} nicht gesperrt`);
+      }
+      for (const pfad of ["/faelle", "/", "/fall/bgb-minderjaehriger-handy"]) {
+        if ((await (await p.request.get(BASE + pfad)).text()).includes("lose über der Schulter")) throw new Error(`Sachverhalt in ${pfad}`);
+      }
+      await p.goto(`${BASE}/fall/stgb-raub-handtasche`, { waitUntil: "networkidle" });
+      await bild(p, "9-gesperrt");
+    });
+  }, { gast: true }),
 
   ablauf("Zugang", async (p, schritt) => {
     await schritt("MCP ohne Schlüssel: 401, Schlüssel ohne Abo: gesperrt", async () => {

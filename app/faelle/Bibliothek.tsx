@@ -6,11 +6,13 @@ import type { OeffentlicherFall, Schwierigkeit } from "@/lib/faelle";
 import { gebiet, NIVEAU_LABEL } from "@/lib/format";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
 import FallZeile from "../FallZeile";
+import { KontoHinweis } from "../KontoSperre";
 
 type Status = "alle" | "offen" | "bearbeitet";
 type KursFall = { kurs: string; id: string; titel: string; rechtsgebiet: string };
 
-export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) {
+/** `gesamt` ist nur für Gäste gesetzt: Dann enthält `faelle` bloß die Vorschau. */
+export default function Bibliothek({ faelle, gesamt }: { faelle: OeffentlicherFall[]; gesamt?: number }) {
   const { verlauf, bestwert, geladen } = useLernstand();
   const [filter, setFilter] = useState("Alle");
   const [niveau, setNiveau] = useState<Schwierigkeit | "alle">("alle");
@@ -49,8 +51,8 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
       <header className="seitenkopf">
         <h1>Fallbibliothek</h1>
         <p className="lead">
-          {faelle.length} Fälle vom Einstieg bis zum Examen. Zu jedem ist eine Lösungsskizze hinterlegt, an der sich die Korrektur
-          orientiert.
+          {gesamt ?? faelle.length} Fälle vom Einstieg bis zum Examen. Zu jedem ist eine Lösungsskizze hinterlegt, an der sich die Korrektur
+          orientiert.{gesamt && ` Hier siehst du ${faelle.length} davon als Vorschau.`}
         </p>
       </header>
 
@@ -65,39 +67,43 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
         </section>
       )}
 
-      <div className="filterleiste">
-        <div className="chips" role="group" aria-label="Rechtsgebiet">
-          {["Alle", ...gebiete].map((g) => (
-            <button key={g} aria-pressed={filter === g} className={`chip ${filter === g ? "an" : ""}`} onClick={() => setFilter(g)}>
-              {g}
-            </button>
-          ))}
-        </div>
-        <div className="filter-rechts">
-          <select value={niveau} onChange={(e) => setNiveau(e.target.value as Schwierigkeit | "alle")} aria-label="Niveau">
-            <option value="alle">Alle Niveaus</option>
-            {Object.entries(NIVEAU_LABEL).map(([id, label]) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
+      {!gesamt && (
+        <div className="filterleiste">
+          <div className="chips" role="group" aria-label="Rechtsgebiet">
+            {["Alle", ...gebiete].map((g) => (
+              <button key={g} aria-pressed={filter === g} className={`chip ${filter === g ? "an" : ""}`} onClick={() => setFilter(g)}>
+                {g}
+              </button>
             ))}
-          </select>
-          <select value={status} onChange={(e) => setStatus(e.target.value as Status)} aria-label="Status">
-            <option value="alle">Jeder Status</option>
-            <option value="offen">Nur offene</option>
-            <option value="bearbeitet">Nur bearbeitete</option>
-          </select>
-          <input className="suchfeld" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Suchen" aria-label="Fälle durchsuchen" />
+          </div>
+          <div className="filter-rechts">
+            <select value={niveau} onChange={(e) => setNiveau(e.target.value as Schwierigkeit | "alle")} aria-label="Niveau">
+              <option value="alle">Alle Niveaus</option>
+              {Object.entries(NIVEAU_LABEL).map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <select value={status} onChange={(e) => setStatus(e.target.value as Status)} aria-label="Status">
+              <option value="alle">Jeder Status</option>
+              <option value="offen">Nur offene</option>
+              <option value="bearbeitet">Nur bearbeitete</option>
+            </select>
+            <input className="suchfeld" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Suchen" aria-label="Fälle durchsuchen" />
+          </div>
         </div>
-      </div>
+      )}
 
       {gruppen.map(({ g, alle, liste }) => (
         <section key={g} className="fallgruppe">
           <div className="kopf">
             <h2 className="label">{g}</h2>
-            <span className="anz">
-              {alle.filter(fertig).length} von {alle.length} bearbeitet
-            </span>
+            {!gesamt && (
+              <span className="anz">
+                {alle.filter(fertig).length} von {alle.length} bearbeitet
+              </span>
+            )}
           </div>
           <ul className="fallliste">
             {liste.map((f) => (
@@ -113,6 +119,14 @@ export default function Bibliothek({ faelle }: { faelle: OeffentlicherFall[] }) 
         </section>
       ))}
       {!gruppen.length && <p className="leer">Zu dieser Auswahl gibt es keinen Fall.</p>}
+
+      {gesamt && (
+        <KontoHinweis
+          titel={`${gesamt - faelle.length} weitere Fälle mit kostenlosem Konto`}
+          text="Mit Konto siehst du die ganze Bibliothek, filterst nach Rechtsgebiet und Niveau und behältst deinen Lernstand auf allen Geräten. Zahlungsdaten brauchst du nicht."
+          weiter="/faelle"
+        />
+      )}
 
       <section className="fallgruppe">
         <div className="kopf">

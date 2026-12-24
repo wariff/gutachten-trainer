@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { oeffentlicheFaelle, type OeffentlicherFall } from "@/lib/faelle";
+import { vorschau } from "@/lib/vorschau-faelle";
 import { fallZugriff } from "@/lib/campus";
 import { store } from "@/lib/db";
-import { aktuelleNutzerId } from "@/lib/sitzung";
+import { aktuelleNutzerId, hatKonto } from "@/lib/sitzung";
+import FallGesperrt from "../../KontoSperre";
 import SchrittTraining from "./SchrittTraining";
 
 // Dynamisch: Kursfälle hängen von der Sitzung ab.
@@ -26,7 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function TrainingSeite({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const fall = oeffentlicheFaelle().find((f) => f.id === id) ?? (id === "eigen" ? null : await kursFall(id));
+  const alle = oeffentlicheFaelle();
+  const treffer = alle.find((f) => f.id === id);
+  if (treffer && !vorschau(alle).includes(treffer) && !(await hatKonto())) return <FallGesperrt fall={treffer} weiter={`/training/${id}`} />;
+  const fall = treffer ?? (id === "eigen" ? null : await kursFall(id));
   if (!fall && id !== "eigen") notFound();
   return (
     <Suspense>

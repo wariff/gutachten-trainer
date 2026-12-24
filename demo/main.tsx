@@ -12,6 +12,7 @@ import Einstellungen from "@/app/einstellungen/Einstellungen";
 import Leitfaden from "@/app/leitfaden/page";
 import Ueber from "@/app/ueber/page";
 import { oeffentlicheFaelle } from "@/lib/faelle";
+import { vorschau } from "@/lib/vorschau-faelle";
 import { usePathname } from "next/navigation";
 
 const faelle = oeffentlicheFaelle();
@@ -155,7 +156,7 @@ function Seite() {
     return <Training key={id} fall={faelle[i] ?? null} vorher={faelle[i - 1] ?? null} nachher={i >= 0 ? faelle[i + 1] ?? null : null} />;
   }
   switch (pfad) {
-    case "/faelle": return <Bibliothek faelle={faelle} />;
+    case "/faelle": return <Bibliothek faelle={vorschau(faelle)} gesamt={faelle.length} />;
     case "/profil": return <Profil faelle={faelle} />;
     case "/leitfaden": return <Leitfaden />;
     case "/ueber": return <Ueber />;
@@ -166,7 +167,7 @@ function Seite() {
 }
 
 createRoot(document.getElementById("root")!).render(
-  <Shell faelle={faelle}>
+  <Shell alleFaelle={faelle} vorschauIds={vorschau(faelle).map((f) => f.id)}>
     <Seite />
   </Shell>
 );
