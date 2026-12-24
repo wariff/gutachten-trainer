@@ -104,3 +104,17 @@ it("Tutor beantwortet drei Rückfragen je Korrektur; Ausfälle zählen nicht", a
   for (let i = 1; i <= TUTOR_FRAGEN_JE_KORREKTUR; i++) expect((await frag()).restfragen).toBe(TUTOR_FRAGEN_JE_KORREKTUR - i);
   await expect(frag()).rejects.toThrow(/aufgebraucht/);
 });
+
+it.each(["schritt", "hinweis"])("stoppt an der Kostengrenze auch im laufenden Training: %s", async (r) => {
+  const { fallKontextAsync } = await import("@/lib/llm/fall-kontext");
+  const { versiegleAnalyse } = await import("@/lib/llm/analyse-token");
+  const { POST } = r === "schritt" ? await import("@/app/api/schritt/route") : await import("@/app/api/hinweis/route");
+  const fallId = "bgb-kaufvertrag-fahrrad";
+  const ctx = await fallKontextAsync({ fallId }, uid);
+  if (typeof ctx === "string") throw new Error(ctx);
+  const analyseToken = versiegleAnalyse({ schritte: [{}] } as never, ctx);
+  await store().nutzungErhoehen(uid, monat(), KI_KOSTEN, PLAENE.plus.deckelCent * 1000);
+  const a = await POST(new Request("http://localhost/api", { method: "POST", body: JSON.stringify({ fallId, analyseToken, idx: 0, stufe: 2, text: "Das Angebot liegt in der Nachricht des A." }) }));
+  expect(a.status).toBe(402);
+  expect((await a.json()).fehler).toContain("Nutzungsgrenze");
+});

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { nutzerId } from "@/lib/nutzer";
 import { oeffneAnalyse } from "@/lib/llm/analyse-token";
 import { schrittFeedback } from "@/lib/llm/dienste";
-import { imKonto } from "@/lib/llm/konto";
+import { mitDeckel } from "@/lib/kontingent";
 import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehlerAntwort, fehler, MAX, vorbereiten } from "@/lib/llm/route-helfer";
 
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   if (text.length < 20) return fehler("Bitte schreib zuerst einen Versuch (mind. 20 Zeichen).");
   if (text.length > MAX.schritt) return fehler("Der Schritt ist zu lang.");
   try {
-    return NextResponse.json(await imKonto(await nutzerId(), () => schrittFeedback(ctx, analyse, idx, text, { schluessel: v.schluessel })));
+    return NextResponse.json(await mitDeckel(await nutzerId(), () => schrittFeedback(ctx, analyse, idx, text, { schluessel: v.schluessel })));
   } catch (e) {
     return fehlerAntwort(e);
   }
