@@ -724,20 +724,17 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 @keyframes upsell-ein { from { opacity: 0; } to { opacity: 1; } }
 
 /* Free-Plan: Vorschau auf die vollständige Korrektur */
-.vorschau-gesperrt { position: relative; display: grid; margin: 20px 0; border: 1px solid var(--hair-strong); border-radius: var(--r-md); overflow: hidden; background: var(--karte); }
-.vorschau-zeilen { grid-area: 1 / 1; padding: 16px 20px; filter: blur(5px); user-select: none; pointer-events: none; color: var(--ink-soft); font-size: 0.9375rem; }
-.vorschau-zeilen p { margin: 0 0 12px; }
-.vorschau-inhalt { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 20px 24px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 70%, rgba(255, 255, 255, 0.7) 100%); }
-.vorschau-inhalt strong { font-size: 1.0625rem; color: var(--ink); }
-.vorschau-inhalt p { margin: 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 60ch; }
-.vorschau-inhalt .primaer { margin-top: 4px; }
+.vorschau-gesperrt { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 20px 0; padding: 20px 24px; border: 1px solid var(--hair-strong); border-radius: var(--r-md); background: var(--karte); }
+.vorschau-gesperrt strong { font-size: 1.0625rem; color: var(--ink); }
+.vorschau-gesperrt p { margin: 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 60ch; }
+.vorschau-gesperrt .primaer { margin-top: 4px; }
 
 /* ---------- Training ---------- */
 /* Klausur schreiben: Sachverhalt links, Blatt rechts */
 .arbeitsbereich { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
 .sachverhalt { display: flex; flex-direction: column; gap: 16px; }
 .sv-text { font-size: 1.0625rem; line-height: 1.65; }
-.sv-text p + p { margin-top: 10px; }
+.sv-text p + p { margin-top: 12px; }
 .sv-text.klein { font-size: 1rem; }
 .frage { padding-top: 16px; border-top: 1px solid var(--hair); font-weight: 500; }
 .frage .label { margin-bottom: 4px; }
@@ -1033,7 +1030,6 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
   .upsell h2 { font-size: 1.625rem; }
   .upsell-vergleich { font-size: 0.8125rem; }
   .upsell-vergleich th, .upsell-vergleich td { padding: 8px 4px; }
-  .vorschau-inhalt { background: rgba(255, 255, 255, 0.94); }
 }
 
 /* ---------- Bewegung ----------

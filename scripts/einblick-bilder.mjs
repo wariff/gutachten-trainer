@@ -290,7 +290,7 @@ const ANSICHTEN = [
     id: "repetitor",
     pfad: `/rep/${FALL}`,
     speicher: { [`gutachten-trainer:rep:${FALL}`]: "vorschau" },
-    oben: { desktop: [".rep-layout", 28], mobil: [".rep-chat", 16] },
+    oben: { desktop: [".rep-chat .blase:nth-child(2)", 28], mobil: [".rep-chat", 16] }, // so passt die letzte Frage ganz ins Bild
     ohne: { mobil: ".rep-eingabe" }, // klebt auf dem Handy am unteren Rand und würde den Dialog verdecken
   },
   {

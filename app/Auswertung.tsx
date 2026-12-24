@@ -318,30 +318,19 @@ export function Punkteskala({ min, max }: { min: number; max: number }) {
   );
 }
 
-/** Free-Plan: zeigt, wie viel der vollständigen Korrektur ausgeblendet ist. Die Platzhalter sind kein echter Text. */
+/** Free-Plan: sagt, wie viele Anmerkungen der vollständigen Korrektur ausgeblendet sind. */
 export function VorschauGesperrt({ anzahl }: { anzahl: number }) {
   return (
     <div className="vorschau-gesperrt">
-      <div className="vorschau-zeilen" aria-hidden>
-        {[
-          "Zeile 4, Aufbau: Obersatz nennt die Anspruchsgrundlage nicht vollständig …",
-          "Zeile 9, Subsumtion: Hier fehlt die Auseinandersetzung mit dem Sachverhalt …",
-          "Zeile 15, Definition: Die verwendete Definition ist unpräzise, besser …",
-        ].map((t, i) => (
-          <p key={i}>{t}</p>
-        ))}
-      </div>
-      <div className="vorschau-inhalt">
-        <strong>{anzahl} weitere Anmerkungen zu deiner Lösung</strong>
-        <p>
-          Du siehst die drei wichtigsten Punkte. Mit einem Abo bekommst du die
-          vollständige Randkorrektur, alle Hinweise des Tutors, Rückfragen und
-          die Musterlösung zum Vergleich.
-        </p>
-        <a className="primaer" href="/preise">
-          Vollständige Korrektur freischalten
-        </a>
-      </div>
+      <strong>{anzahl === 1 ? "Eine weitere Anmerkung" : `${anzahl} weitere Anmerkungen`} zu deiner Lösung</strong>
+      <p>
+        Du siehst die drei wichtigsten Punkte. Mit einem Abo bekommst du die
+        vollständige Randkorrektur, alle Hinweise des Tutors, Rückfragen und
+        die Musterlösung zum Vergleich.
+      </p>
+      <a className="primaer" href="/preise">
+        Vollständige Korrektur freischalten
+      </a>
     </div>
   );
 }

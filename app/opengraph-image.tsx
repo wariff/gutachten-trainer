@@ -18,7 +18,7 @@ export function Karte({ zeile, titel, unten }: { zeile: string; titel: string; u
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        <svg width="60" height="60" viewBox="0 0 64 64">
+        <svg width="60" height="60" viewBox="0 0 64 64" aria-hidden>
           <rect width="64" height="64" rx="15" fill={TINTE} />
           <path d="M42.6 20.4A16 16 0 1 0 47 32" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
           <path d="M39 34V54" stroke={TINTE} strokeWidth="10" />
