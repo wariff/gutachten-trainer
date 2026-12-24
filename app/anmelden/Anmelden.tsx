@@ -19,7 +19,7 @@ export default function Anmelden() {
   const p = useSearchParams();
   const router = useRouter();
   const weiter = p.get("weiter") ?? "/einstellungen";
-  const [modus, setModus] = useState<Modus>("passwort");
+  const [modus, setModus] = useState<Modus>(p.get("modus") === "registrieren" ? "registrieren" : "passwort");
   const [email, setEmail] = useState("");
   const [passwort, setPasswort] = useState("");
   const [zeigen, setZeigen] = useState(false);

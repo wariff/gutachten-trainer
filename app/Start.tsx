@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
+import { useEffect, useState } from "react";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
 
 const TIPPS: Record<string, string> = {
@@ -42,6 +43,14 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
   // Vor dem Laden (Server, Suchmaschinen) als neu behandeln – die meisten Besucher sind neu.
   const neu = !geladen || (!profil.__versuche && !letzter);
   const besten = Math.max(0, ...faelle.map((f) => bestwert(f.id) ?? 0));
+  // Anmeldestatus: bis zur Antwort (und für Suchmaschinen) als nicht angemeldet behandeln.
+  const [angemeldet, setAngemeldet] = useState(false);
+  useEffect(() => {
+    fetch("/api/auth/ich")
+      .then((r) => r.json())
+      .then((d: { angemeldet?: boolean }) => setAngemeldet(!!d.angemeldet))
+      .catch(() => {});
+  }, []);
 
   return (
     <>
@@ -59,23 +68,42 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
           schreibst die schwachen Stellen neu, mit gestuften Hinweisen statt
           fertiger Lösung. Am Ende: zeilengenaue Auswertung mit Schweregrad.
         </p>
-        <div className="knopfreihe abstand-oben">
-          {neu ? (
-            <Link href={`/training/${faelle[0].id}`} className="primaer">
-              Kostenlos mit dem ersten Fall starten
+        {angemeldet ? (
+          <div className="knopfreihe abstand-oben">
+            {neu ? (
+              <Link href={`/training/${faelle[0].id}`} className="primaer">
+                Mit dem ersten Fall starten
+              </Link>
+            ) : (
+              <Link href="/neu" className="primaer">
+                Eigene Klausur hochladen
+              </Link>
+            )}
+            <Link href="/faelle" className="sekundaer">
+              Übungsfall wählen
             </Link>
-          ) : (
-            <Link href="/neu" className="primaer">
-              Eigene Klausur hochladen
+            <Link href={`/rep/${faelle[0].id}`} className="textlink">
+              Fall mit dem KI-Repetitor besprechen →
             </Link>
-          )}
-          <Link href="/faelle" className="sekundaer">
-            Übungsfall wählen
-          </Link>
-          <Link href={`/rep/${faelle[0].id}`} className="textlink">
-            Fall mit dem KI-Repetitor besprechen →
-          </Link>
-        </div>
+          </div>
+        ) : (
+          <div className="konto-cta abstand-oben">
+            <Link href="/anmelden?modus=registrieren" className="primaer gross">
+              Kostenlos Konto erstellen
+            </Link>
+            <p className="konto-cta-vorteile">
+              <span>✓ Ohne Zahlungsdaten</span>
+              <span>✓ 3 Kurzkorrekturen pro Monat</span>
+              <span>✓ Lernstand auf allen Geräten</span>
+            </p>
+            <p className="konto-cta-login">
+              Schon ein Konto?{" "}
+              <Link href="/anmelden" className="textlink">
+                Anmelden
+              </Link>
+            </p>
+          </div>
+        )}
       </header>
 
       <div className="start-grid">

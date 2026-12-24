@@ -1137,3 +1137,12 @@ kbd { font-size: 0.72rem; }
   .modus-pille, .chip { position: relative; overflow: visible; }
   .modus-pille::after, .chip::after { content: ""; position: absolute; inset: -8px -3px; }
 }
+
+/* Startseite: Konto-CTA für nicht angemeldete Besucher */
+.konto-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.primaer.gross { padding: 15px 30px; font-size: 1.02rem; }
+.konto-cta-vorteile { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+.konto-cta-vorteile span { white-space: nowrap; }
+.konto-cta-login { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.konto-cta-login .textlink { padding-block: 0; }
+@media (max-width: 640px) { .konto-cta .primaer.gross { width: 100%; text-align: center; } }
