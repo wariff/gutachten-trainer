@@ -818,7 +818,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .upsell-preis span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
 .upsell-klein { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
 .upsell-klein b { color: var(--gruen); }
-.upsell-plan button { width: 100%; margin-top: auto; }
+.upsell-plan button { width: 100%; margin-top: auto; justify-content: center; text-align: center; }
 .upsell-vertrauen { list-style: none; padding: 0; margin: 18px 0 8px; display: grid; gap: 6px; font-size: 0.82rem; color: var(--ink-soft); }
 .upsell-vertrauen li::before { content: "✓"; color: var(--gruen); font-weight: 700; margin-right: 8px; }
 .upsell-spaeter { display: block; margin: 8px auto 0; font-size: 0.88rem; color: var(--muted); }
