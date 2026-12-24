@@ -6,7 +6,7 @@ export const BETREIBER = {
   name: "[Vorname Nachname]",
   firma: "Gutachten-Trainer",
   anschrift: ["[Straße Hausnummer]", "[PLZ Ort]", "Deutschland"],
-  email: "[kontakt@deine-domain.de]",
+  email: "info@gutachten-trainer.de",
   telefon: "[optional: Telefonnummer]",
   /** Bei Kleinunternehmerregelung (§ 19 UStG) true lassen, sonst USt-IdNr. eintragen. */
   kleinunternehmer: true,
