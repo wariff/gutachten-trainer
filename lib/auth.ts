@@ -84,7 +84,11 @@ export async function anmeldungAbschliessen(authId: string | null, email: string
     userId = vorhanden.userId;
     if (authId && !vorhanden.authId) await s.kontoVerknuepfen(userId, authId, email);
   } else {
-    userId = (await aktuelleNutzerId()) ?? crypto.randomUUID();
+    // Nur eine anonyme Sitzung wird zum Konto. Gehört die Sitzung schon zu einem anderen Konto,
+    // bekommt die neue Adresse ein eigenes – sonst würde sie das fremde Konto (samt Abo) übernehmen.
+    const aktuell = await aktuelleNutzerId();
+    const frei = aktuell && !(await s.konto(aktuell)).email;
+    userId = frei ? aktuell : crypto.randomUUID();
     await s.nutzerSichern(userId);
     await s.kontoVerknuepfen(userId, authId, email);
   }
