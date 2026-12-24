@@ -6,7 +6,7 @@ import { SEITE_URL } from "./seite";
 export type Abschnitt = { titel: string; text: (string | string[])[] };
 
 const adresse = `${B.name}, ${B.firma}, ${B.anschrift.join(", ")}`;
-const telefon = B.telefon.startsWith("[") ? "" : `, Telefon: ${B.telefon}`;
+const telefon = B.telefon ? `, Telefon: ${B.telefon}` : "";
 
 /** Muster-Widerrufsbelehrung nach Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB, ausgefüllt für Dienstleistungen. */
 export const WIDERRUFSBELEHRUNG: Abschnitt[] = [
@@ -54,7 +54,7 @@ export function agb(mitPunkten: boolean): Abschnitt[] {
       "Vertragssprache ist Deutsch. Du erhältst nach dem Kauf eine Bestätigung per E-Mail mit dem Vertragsinhalt, diesen AGB und der Widerrufsbelehrung.",
     ] },
     { titel: "Abonnements, Preise und Kontingente", text: [[
-      `Plus kostet ${euro(p.plus.preisMonat!)} pro Monat oder ${euro(p.plus.preisJahr!)} pro Jahr, Examen ${euro(p.examen.preisMonat!)} pro Monat oder ${euro(p.examen.preisJahr!)} pro Jahr. Alle Preise sind Endpreise${B.kleinunternehmer ? " (keine Umsatzsteuer gemäß § 19 UStG)" : " inklusive gesetzlicher Umsatzsteuer"}. Die Zahlung erfolgt im Voraus über Stripe.`,
+      `Plus kostet ${euro(p.plus.preisMonat!)} pro Monat oder ${euro(p.plus.preisJahr!)} pro Jahr, Examen ${euro(p.examen.preisMonat!)} pro Monat oder ${euro(p.examen.preisJahr!)} pro Jahr. Alle Preise sind Endpreise${B.kleinunternehmer === null ? "" : B.kleinunternehmer ? " (keine Umsatzsteuer gemäß § 19 UStG)" : " inklusive gesetzlicher Umsatzsteuer"}. Die Zahlung erfolgt im Voraus über Stripe.`,
       "Monatsabos laufen auf unbestimmte Zeit und sind jederzeit zum Ende des laufenden Abrechnungsmonats kündbar.",
       "Jahresabos haben eine erste Laufzeit von zwölf Monaten und sind jederzeit zu deren Ende kündbar. Ohne Kündigung verlängern sie sich auf unbestimmte Zeit. Ab dann kannst du jederzeit mit einer Frist von einem Monat kündigen. Für die Zeit nach dem Vertragsende im Voraus gezahlte Beträge erstatten wir anteilig.",
       `Kündigen kannst du über den Link „Verträge hier kündigen“ (${SEITE_URL}/kuendigen), per E-Mail oder zum Ende des bezahlten Zeitraums auch über „Abo verwalten“ in den Einstellungen. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.`,

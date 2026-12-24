@@ -58,7 +58,7 @@ export default function Datenschutz() {
         <li>Stripe (Zahlungsabwicklung)</li>
         <li>Resend (Versand von E-Mails, Übermittlung in die USA möglich)</li>
       </ul>
-      <p>Mit allen Auftragsverarbeitern bestehen bzw. werden Verträge nach Art. 28 DSGVO geschlossen. [Bitte Stand prüfen.]</p>
+      <p>Mit allen Auftragsverarbeitern bestehen bzw. werden Verträge nach Art. 28 DSGVO geschlossen.</p>
       <h2>4. KI-gestützte Auswertung</h2>
       <p>Auswertungen, Hinweise und Gespräche werden von KI-Systemen erstellt (Art. 50 KI-VO). Sie sind Übungseinschätzungen ohne rechtliche Wirkung; eine automatisierte Entscheidung im Sinne von Art. 22 DSGVO findet nicht statt.</p>
       <h2>5. Speicherdauer</h2>

@@ -1,4 +1,4 @@
-import { istEntwurf } from "./betreiber";
+import { BETREIBER, istEntwurf } from "./betreiber";
 import { store } from "./db";
 import { PUNKT_DECKEL_CENT, PUNKTE_PAKETE, type PaketKey } from "./plaene";
 
@@ -9,7 +9,7 @@ export const KI_REST = "ki_rest";
 
 /** Verkauf nur mit PUNKTE_AKTIV=1. Mit echtem Stripe-Schlüssel erst, wenn die Betreiberangaben vollständig sind. */
 export const punkteAktiv = () =>
-  process.env.PUNKTE_AKTIV === "1" && !(istEntwurf() && /_live_/.test(process.env.STRIPE_SECRET_KEY ?? ""));
+  process.env.PUNKTE_AKTIV === "1" && !((istEntwurf() || BETREIBER.kleinunternehmer === null) && /_live_/.test(process.env.STRIPE_SECRET_KEY ?? ""));
 
 export const punkteStand = async (userId: string) => (await store().nutzung(userId, PUNKTE)).guthaben ?? 0;
 
