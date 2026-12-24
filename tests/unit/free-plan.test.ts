@@ -64,7 +64,7 @@ describe("Free-Schutz im Kontingent", () => {
     vi.stubEnv("LOGIN_PFLICHT", "0");
     const { verbrauche } = await import("@/lib/kontingent");
     for (let i = 0; i < 3; i++) await verbrauche("konto-x", "auswertung");
-    await expect(verbrauche("konto-x", "auswertung")).rejects.toThrow(/Monatskontingent/);
+    await expect(verbrauche("konto-x", "auswertung")).rejects.toThrow(/Kontingent für/);
     expect((await store().nutzung("konto-x", new Date().toISOString().slice(0, 7))).auswertung).toBe(3);
   });
 });

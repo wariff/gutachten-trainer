@@ -62,7 +62,7 @@ await schritt("Test-Abo (Karte 4242) + checkout.session.completed → Examen", a
   const w = await webhook({ id: `evt_test_${Date.now()}`, object: "event", type: "checkout.session.completed", data: { object: { id: "cs_test", object: "checkout.session", client_reference_id: uid, customer: kunde.id, subscription: sub.id, customer_details: { email: "test@example.com" }, metadata: {} } } });
   if (w.status !== 200) throw new Error(JSON.stringify(w));
   const a = await abo();
-  if (a.plan !== "examen" || a.limits.ocr_seiten !== 150 || !a.periodeEnde) throw new Error(JSON.stringify(a));
+  if (a.plan !== "examen" || a.limits.ocr_seiten !== 60 || !a.periodeEnde) throw new Error(JSON.stringify(a));
 });
 
 await schritt("Webhook ist idempotent", async () => {

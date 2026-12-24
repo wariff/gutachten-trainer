@@ -1,7 +1,7 @@
 import { abgabeVerarbeiten, lernstand, musterloesungAlsText, musterloesungFuerNutzer, tutorGespraech } from "../agenten/orchestrator";
 import { store } from "../db";
 import { findeKonzept } from "../konzepte";
-import { erstatte, verbrauche } from "../kontingent";
+import { erstatte, mitDeckel, verbrauche } from "../kontingent";
 
 /**
  * Minimaler MCP-Server (JSON-RPC 2.0, Streamable HTTP ohne Sessions).
@@ -44,7 +44,7 @@ async function werkzeugAufrufen(name: string, a: Json, k: Kontext) {
       const gl = s(a.gliederung).trim(), t = s(a.text).trim();
       if (gl.length < 20 || t.length < 100) return text("Gliederung (mind. 20 Zeichen) und Text (mind. 100 Zeichen) sind nötig.", true);
       await verbrauche(k.userId, "auswertung");
-      const r = await abgabeVerarbeiten({ userId: k.userId, schluessel: k.schluessel, caseId: s(a.fall_id), gliederung: gl.slice(0, 4000), text: t.slice(0, 20000), ocrQuelle: "mcp" }).catch(async (e) => {
+      const r = await mitDeckel(k.userId, () => abgabeVerarbeiten({ userId: k.userId, schluessel: k.schluessel, caseId: s(a.fall_id), gliederung: gl.slice(0, 4000), text: t.slice(0, 20000), ocrQuelle: "mcp" })).catch(async (e) => {
         await erstatte(k.userId, "auswertung");
         throw e;
       });
@@ -55,7 +55,7 @@ async function werkzeugAufrufen(name: string, a: Json, k: Kontext) {
       );
     }
     case "tutor_fragen": {
-      const t = await tutorGespraech({ userId: k.userId, schluessel: k.schluessel, abgabeId: s(a.abgabe_id), verlauf: [], nachricht: s(a.nachricht).slice(0, 1500) });
+      const t = await mitDeckel(k.userId, () => tutorGespraech({ userId: k.userId, schluessel: k.schluessel, abgabeId: s(a.abgabe_id), verlauf: [], nachricht: s(a.nachricht).slice(0, 1500) }));
       return text([t.feedback, ...t.rueckfragen, ...t.hinweise.map((h) => `Hinweis Stufe ${h.stufe}: ${h.text}`)].join("\n\n"));
     }
     case "lernstand_abrufen": {

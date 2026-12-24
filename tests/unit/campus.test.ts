@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { PLAENE } from "@/lib/plaene";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
 import {
@@ -57,8 +58,8 @@ describe("Campus", () => {
     await konto(id(2), "a@uni-test.de");
     await domainBeitritt(id(2), "a@uni-test.de");
     expect(await effektiverPlan(id(2))).toBe("campus");
-    for (let i = 0; i < 60; i++) await verbrauche(id(2), "auswertung");
-    await expect(verbrauche(id(2), "auswertung")).rejects.toThrow(/Monatskontingent/);
+    for (let i = 0; i < PLAENE.campus.limits.auswertung; i++) await verbrauche(id(2), "auswertung");
+    await expect(verbrauche(id(2), "auswertung")).rejects.toThrow(/Kontingent für/);
     await store().orgSetzen(org.id, { laufzeitEnde: gestern });
     expect(await effektiverPlan(id(2))).toBe("free");
     const e = await einladungErstellen(LEHR, org.id, "studierende", 10, 30);

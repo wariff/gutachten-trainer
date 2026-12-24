@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { erkenne, MAX_BYTES, OcrFehler } from "@/lib/ocr";
 import { fehler, fehlerAntwort, LIMITS } from "@/lib/llm/route-helfer";
 import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
-import { loginSicherstellen, planVon, verbrauche } from "@/lib/kontingent";
+import { loginSicherstellen, mitDeckel, planVon, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 import { PLAENE } from "@/lib/plaene";
 
@@ -41,10 +41,10 @@ export async function POST(req: Request) {
   try {
     const buffer = Buffer.from(await datei.arrayBuffer());
     return NextResponse.json(
-      await erkenne(buffer, datei.type, ip, async (seiten) => {
+      await mitDeckel(userId, () => erkenne(buffer, datei.type, ip, async (seiten) => {
         // Scans/Fotos/Handschrift: nur im Examen-Plan, zählt gegen das Seitenkontingent.
         await verbrauche(userId, "ocr_seiten", seiten);
-      })
+      }))
     );
   } catch (e) {
     if (e instanceof OcrFehler) return fehler(e.message);

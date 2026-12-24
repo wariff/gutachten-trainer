@@ -65,7 +65,7 @@ export async function strukturiert<S extends z.ZodType>(opts: {
     ],
     messages: [{ role: "user", content: opts.nutzer }],
   });
-  protokolliere(opts.schluessel, opts.route, res.model ?? modell, res.usage);
+  protokolliere(opts.route, res.model ?? modell, res.usage);
   await kostenBuchen(opts.route, res.model ?? modell, res.usage);
   if (res.stop_reason === "refusal") throw new LLMFehler("Die Anfrage wurde vom Modell abgelehnt.", 422);
   if (res.stop_reason === "max_tokens") throw new LLMFehler("Die Antwort wurde zu lang. Bitte reiche einen kürzeren Text ein.");
@@ -84,7 +84,7 @@ export async function freitext(opts: { route: string; schluessel: string; modell
     system: opts.system,
     messages: [{ role: "user", content: opts.nutzer }],
   });
-  protokolliere(opts.schluessel, opts.route, res.model ?? opts.modell, res.usage);
+  protokolliere(opts.route, res.model ?? opts.modell, res.usage);
   await kostenBuchen(opts.route, res.model ?? opts.modell, res.usage);
   if (res.stop_reason === "refusal") throw new LLMFehler("Die Anfrage wurde vom Modell abgelehnt.", 422);
   return res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n");

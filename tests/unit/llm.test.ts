@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { alsDaten, GuardFehler, kuerzeAufWoerter, laengsterFliesstext, pruefeKeinGutachten } from "@/lib/llm/guard";
-import { budgetStatus, kostenCent, protokolliere } from "@/lib/llm/kosten";
+import { kostenCent } from "@/lib/llm/kosten";
 import { oeffne, versiegle } from "@/lib/llm/token";
 import { AnalyseSchema, AuswertungSchema, HinweisSchema, SchrittSchema } from "@/lib/llm/schemas";
 import { systemStatisch } from "@/lib/llm/prompts";
@@ -37,12 +37,6 @@ describe("Kosten und Budget", () => {
     const c = kostenCent("claude-haiku-5-5", { input_tokens: 1_000_000, output_tokens: 0 });
     expect(c).toBeGreaterThan(0);
     expect(kostenCent("claude-opus-5-5", { input_tokens: 1000, output_tokens: 1000 })).toBeGreaterThan(c / 1000);
-  });
-  it("sperrt bei ausgeschöpftem Budget", () => {
-    const k = `test-${Math.random()}`;
-    expect(budgetStatus(k)).toBe("ok");
-    protokolliere(k, "test", "claude-opus-5-5", { input_tokens: 10_000_000, output_tokens: 1_000_000 });
-    expect(budgetStatus(k)).toBe("gesperrt");
   });
 });
 

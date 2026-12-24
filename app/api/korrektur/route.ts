@@ -3,7 +3,7 @@ import { oeffneAnalyse } from "@/lib/llm/analyse-token";
 import { werteAus } from "@/lib/llm/dienste";
 import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
-import { erstatte, verbrauche } from "@/lib/kontingent";
+import { erstatte, mitDeckel, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 import { istFree, kurzKorrektur } from "@/lib/vorschau";
 
@@ -39,12 +39,12 @@ export async function POST(req: Request) {
     return fehlerAntwort(e); // nichts verbraucht → nichts erstatten
   }
   try {
-    const k = await werteAus(ctx, loesung, {
+    const k = await mitDeckel(userId, () => werteAus(ctx, loesung, {
       schluessel: v.schluessel,
       modell: v.modellDeep,
       analyse: oeffneAnalyse(body.analyseToken, ctx),
       hausarbeit: !!body.hausarbeit,
-    });
+    }));
     return NextResponse.json(istFree(plan) ? kurzKorrektur(k) : k);
   } catch (e) {
     await erstatte(userId, "auswertung");

@@ -9,7 +9,7 @@ import { exportiereAlles, loescheAlles } from "@/lib/speicher";
 export default function Einstellungen() {
   const [geloescht, setGeloescht] = useState(false);
   const [schluessel, setSchluessel] = useState<string | null>(null);
-  const [abo, setAbo] = useState<{ plan: Plan; planName: string; limits: Record<string, number>; nutzung: Record<string, number>; periodeEnde: string | null; kunde: boolean } | null>(null);
+  const [abo, setAbo] = useState<{ plan: Plan; planName: string; limits: Record<string, number>; nutzung: Record<string, number>; deckel?: number; periodeEnde: string | null; kunde: boolean } | null>(null);
   const [aboFehler, setAboFehler] = useState<string | null>(null);
   const [geraetKey, setGeraetKey] = useState("");
   const [geraetStatus, setGeraetStatus] = useState<string | null>(null);
@@ -88,9 +88,9 @@ export default function Einstellungen() {
           <strong>Dein Plan: {abo?.planName ?? "…"}</strong>
           {abo && (
             <ul className="nutzung">
-              {(["auswertung", "training", "ocr_seiten"] as const).filter((k) => abo.limits[k] > 0).map((k) => (
+              {(["auswertung", "eigen", "rep", "training", "ocr_seiten"] as const).filter((k) => abo.limits[k] > 0).map((k) => (
                 <li key={k}>
-                  <span>{k === "auswertung" ? "Auswertungen" : k === "training" ? "Geführte Trainings" : "Handschrift-Seiten"}</span>
+                  <span>{{ auswertung: "Korrekturen", eigen: "Eigene Sachverhalte", rep: "Besprechungen", training: "Geführte Trainings", ocr_seiten: "Handschrift-Seiten" }[k]}</span>
                   <span className="balken">
                     <span style={{ width: `${Math.min(100, ((abo.nutzung[k] ?? 0) / abo.limits[k]) * 100)}%` }} />
                   </span>
@@ -99,8 +99,18 @@ export default function Einstellungen() {
                   </span>
                 </li>
               ))}
+              {abo.deckel !== undefined && (
+                <li>
+                  <span>Nutzungsgrenze</span>
+                  <span className="balken">
+                    <span style={{ width: `${abo.deckel}%` }} />
+                  </span>
+                  <span className="anz">{abo.deckel} %</span>
+                </li>
+              )}
             </ul>
           )}
+          {abo?.deckel !== undefined && <p className="hint">Alles startet am Ersten jedes Monats neu. <Link href="/preise#nutzungsgrenze" className="textlink">Was ist die Nutzungsgrenze?</Link></p>}
           {abo?.periodeEnde && <p className="hint">Nächste Abrechnung bzw. Laufzeitende: {new Date(abo.periodeEnde).toLocaleDateString("de-DE")}</p>}
           {aboFehler && <p className="fehler">{aboFehler}</p>}
         </div>

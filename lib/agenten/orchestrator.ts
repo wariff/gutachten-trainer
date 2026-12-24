@@ -6,6 +6,7 @@ import type { Fehlerkategorie, Korrektur, Randbemerkung } from "../korrektur";
 import { nummeriere } from "../korrektur";
 import { aktualisiere, empfehleFall } from "../lernermodell";
 import { LLMFehler } from "../llm/client";
+import { TUTOR_FRAGEN_JE_KORREKTUR } from "../plaene";
 import { alsDaten, kuerzeAufWoerter, pruefeKeinGutachten } from "../llm/guard";
 import { notenSpanne } from "../noten";
 import { rechtsgebietVon } from "../wissen/bausteine";
@@ -323,7 +324,19 @@ export async function tutorGespraech(o: {
   const [fall, d] = await Promise.all([s.fall(abgabe.caseId), s.diagnose(abgabe.id)]);
   if (!fall || !d) throw new LLMFehler("Diagnose fehlt.", 404);
   const fehler = d.fehler.map((f) => ({ ...f, label: URSACHE_LABEL[f.typ] }));
-  return tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall, fehler, staerken: [], verlauf: o.verlauf.slice(-10), nachricht: o.nachricht, bezug: abgabe.id });
+  const zaehler = `tutor:${abgabe.id}`;
+  const nr = await s.zaehlerErhoehen(zaehler, "gesamt", 1);
+  if (nr > TUTOR_FRAGEN_JE_KORREKTUR) {
+    await s.zaehlerErhoehen(zaehler, "gesamt", -1);
+    throw new LLMFehler(`Deine ${TUTOR_FRAGEN_JE_KORREKTUR} Rückfragen zu dieser Korrektur sind aufgebraucht. Überarbeite deine Lösung und gib sie erneut ab, dann kannst du wieder fragen.`, 429);
+  }
+  try {
+    const antwort = await tutorLauf({ userId: o.userId, schluessel: o.schluessel, fall, fehler, staerken: [], verlauf: o.verlauf.slice(-10), nachricht: o.nachricht, bezug: abgabe.id });
+    return { ...antwort, restfragen: TUTOR_FRAGEN_JE_KORREKTUR - nr };
+  } catch (e) {
+    await s.zaehlerErhoehen(zaehler, "gesamt", -1);
+    throw e;
+  }
 }
 
 /** Musterlösung erst nach eigenem Versuch. */

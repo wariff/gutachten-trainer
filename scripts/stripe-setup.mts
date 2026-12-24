@@ -16,6 +16,8 @@ for (const plan of ["plus", "examen"] as const) {
     metadata: { gt_plan: plan },
   }));
   produkte[plan] = p.id;
+  const beschreibung = PLAENE[plan].vorteile.join(" · ");
+  if (p.description !== beschreibung) await s.products.update(p.id, { description: beschreibung });
   console.log(`Produkt ${plan}: ${p.id}`);
 }
 

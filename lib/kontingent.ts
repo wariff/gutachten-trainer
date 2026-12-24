@@ -4,9 +4,15 @@ import { tagIn } from "./besucher";
 import { store } from "./db";
 import { env } from "./env";
 import { effektiverPlan } from "./campus";
+import { imKonto } from "./llm/konto";
 import { PLAENE, type Kontingentart, type Plan } from "./plaene";
 
 export const monat = (d = new Date()) => d.toISOString().slice(0, 7);
+
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const monatsname = (d = new Date()) => MONATE[d.getUTCMonth()];
+const weiterAb = (plan: Plan) =>
+  `Ab dem 1. ${MONATE[(new Date().getUTCMonth() + 1) % 12]} geht es weiter${plan === "free" || plan === "plus" ? ", mit einem größeren Plan sofort" : ""}. Deine Texte bleiben gespeichert.`;
 
 export class KontingentFehler extends Error {
   status = 402;
@@ -32,8 +38,9 @@ export async function loginSicherstellen(userId: string) {
 }
 
 const TEXT: Record<Kontingentart, string> = {
-  auswertung: "Auswertungen",
-  training: "geführte Trainings",
+  auswertung: "Korrekturen",
+  eigen: "eigenen Sachverhalten",
+  training: "geführten Trainings",
   ocr_seiten: "Seiten Handschrift-Erkennung",
   rep: "Rep-Fallbesprechungen",
 };
@@ -49,6 +56,7 @@ const FREE_TAG_GESAMT = (art: Kontingentart): number =>
     auswertung: Number(process.env.FREE_TAGESBUDGET_AUSWERTUNG || 200),
     training: Number(process.env.FREE_TAGESBUDGET_TRAINING || 200),
     rep: Number(process.env.FREE_TAGESBUDGET_REP || 60),
+    eigen: Infinity, // zählt schon als Auswertung
     ocr_seiten: 0,
   })[art];
 
@@ -103,19 +111,44 @@ export async function verbrauche(userId: string, art: Kontingentart, menge = 1):
     throw new KontingentFehler(
       limit === 0
         ? `${TEXT[art]} sind im Plan ${PLAENE[plan].name} nicht enthalten.`
-        : `Monatskontingent erreicht: ${limit} ${TEXT[art]} im Plan ${PLAENE[plan].name}.`,
+        : `Dein Kontingent für ${monatsname()} ist aufgebraucht: ${vorher} von ${limit} ${TEXT[art]}. ${weiterAb(plan)}`,
       plan
     );
   }
-  if (plan === "free") await freeSchutz(art, menge);
+  if (plan === "free" && art !== "eigen") await freeSchutz(art, menge); // eigene Sachverhalte zählen dort schon als Auswertung
   const verbraucht = await s.nutzungErhoehen(userId, monat(), art, menge);
+  if (verbraucht > limit) {
+    // Gleichzeitige Anfragen: nur so viele durchlassen, wie das Kontingent erlaubt.
+    await erstatte(userId, art, menge);
+    throw new KontingentFehler(`Dein Kontingent für ${monatsname()} ist aufgebraucht: ${limit} von ${limit} ${TEXT[art]}. ${weiterAb(plan)}`, plan);
+  }
   return { plan, verbraucht, limit };
 }
 
 /** Bei fehlgeschlagener Verarbeitung Kontingent zurückgeben. */
 export async function erstatte(userId: string, art: Kontingentart, menge = 1) {
   await store().nutzungErhoehen(userId, monat(), art, -menge);
-  if ((await effektiverPlan(userId)) === "free") await freeZurueck(art, menge).catch(() => {});
+  if (art !== "eigen" && (await effektiverPlan(userId)) === "free") await freeZurueck(art, menge).catch(() => {});
+}
+
+/** Zähler der tatsächlichen KI-Kosten je Konto und Monat, in Tausendstel Cent (gebucht in llm/budget.ts). */
+export const KI_KOSTEN = "ki_kosten";
+
+/** Verbrauchter Anteil der Kostengrenze in Prozent (0 bis 100). */
+export const deckelProzent = (nutzung: Record<string, number>, plan: Plan) =>
+  Math.min(100, Math.round((nutzung[KI_KOSTEN] ?? 0) / (PLAENE[plan].deckelCent * 10)));
+
+/**
+ * Führt einen KI-Vorgang auf Rechnung eines Kontos aus. Vorher wird die Kostengrenze des Plans geprüft: Sie zählt echte
+ * Tokenkosten und schützt damit auch dann, wenn einzelne Vorgänge teurer sind als geschätzt. Ein begonnener Vorgang läuft zu Ende.
+ */
+export async function mitDeckel<T>(userId: string, fn: () => Promise<T>): Promise<T> {
+  const plan = await effektiverPlan(userId);
+  const verbraucht = (await store().nutzung(userId, monat()))[KI_KOSTEN] ?? 0;
+  if (verbraucht >= PLAENE[plan].deckelCent * 1000) {
+    throw new KontingentFehler(`Du hast die Nutzungsgrenze für ${monatsname()} erreicht. ${weiterAb(plan)}`, plan);
+  }
+  return imKonto(userId, fn);
 }
 
 export async function planVon(userId: string): Promise<Plan> {

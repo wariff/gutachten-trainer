@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { nutzerId } from "@/lib/nutzer";
 import { oeffneAnalyse } from "@/lib/llm/analyse-token";
 import { hinweis } from "@/lib/llm/dienste";
+import { imKonto } from "@/lib/llm/konto";
 import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehlerAntwort, fehler, MAX, vorbereiten } from "@/lib/llm/route-helfer";
 
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
   if (!Number.isInteger(idx) || !analyse.schritte[idx]) return fehler("Unbekannter Schritt.");
   if (stufe !== 2 && stufe !== 3 && stufe !== 4) return fehler("Ungültige Hinweis-Stufe.");
   try {
-    const h = await hinweis(ctx, analyse, idx, stufe, (v.body.text ?? "").slice(0, MAX.schritt), { schluessel: v.schluessel });
+    const h = await imKonto(await nutzerId(), () => hinweis(ctx, analyse, idx, stufe, (v.body.text ?? "").slice(0, MAX.schritt), { schluessel: v.schluessel }));
     return NextResponse.json({ stufe, ...h });
   } catch (e) {
     return fehlerAntwort(e);
