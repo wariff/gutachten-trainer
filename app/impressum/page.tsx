@@ -28,15 +28,19 @@ export default function Impressum() {
       <h2>Kontakt</h2>
       <p>
         E-Mail: {B.email}
-        {!B.telefon.startsWith("[optional") && (
+        {B.telefon && (
           <>
             <br />
             Telefon: {B.telefon}
           </>
         )}
       </p>
-      <h2>Umsatzsteuer</h2>
-      <p>{B.kleinunternehmer ? "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung)." : `Umsatzsteuer-Identifikationsnummer: ${B.ustId}`}</p>
+      {(B.kleinunternehmer || B.ustId) && (
+        <>
+          <h2>Umsatzsteuer</h2>
+          <p>{B.kleinunternehmer ? "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung)." : `Umsatzsteuer-Identifikationsnummer: ${B.ustId}`}</p>
+        </>
+      )}
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
       <p>{B.verantwortlichInhalt}</p>
       <h2>Verbraucherstreitbeilegung</h2>

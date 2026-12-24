@@ -3,16 +3,17 @@
  * Solange Platzhalter in [eckigen Klammern] stehen, zeigen die Seiten einen Entwurfs-Hinweis.
  */
 export const BETREIBER = {
-  name: "[Vorname Nachname]",
+  name: "Sharif Ibrahim",
   firma: "Gutachten-Trainer",
-  anschrift: ["[Straße Hausnummer]", "[PLZ Ort]", "Deutschland"],
+  anschrift: ["Straße des 18. Oktober 11", "04103 Leipzig", "Deutschland"],
   email: "info@gutachten-trainer.de",
-  telefon: "[optional: Telefonnummer]",
-  /** Bei Kleinunternehmerregelung (§ 19 UStG) true lassen, sonst USt-IdNr. eintragen. */
-  kleinunternehmer: true,
-  ustId: "[USt-IdNr., falls vorhanden]",
-  verantwortlichInhalt: "[Vorname Nachname, Anschrift wie oben]",
+  /** Freiwillig; leer lassen, wenn keine Nummer erscheinen soll. */
+  telefon: "",
+  /** Nach der Gewerbeanmeldung eintragen: true bei Kleinunternehmerregelung (§ 19 UStG), sonst false und USt-IdNr. null = noch offen. */
+  kleinunternehmer: null as boolean | null,
+  ustId: "",
+  verantwortlichInhalt: "Sharif Ibrahim, Anschrift wie oben",
   stand: "Dezember 2026",
 };
 
-export const istEntwurf = () => JSON.stringify(BETREIBER).includes("[");
+export const istEntwurf = () => Object.values(BETREIBER).flat().some((w) => typeof w === "string" && w.startsWith("["));
