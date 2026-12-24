@@ -72,7 +72,13 @@ await schritt("Kaufknöpfe senden den gewählten Tarif und führen zum Checkout"
     await login("kauf@example.org");
     await fenster.waitFor();
     await fenster.getByRole("button", { name: intervall }).click();
-    await fenster.getByRole("button", { name: `${plan} freischalten` }).click();
+    const kauf = fenster.getByRole("button", { name: `${plan} freischalten` });
+    preis = null;
+    await kauf.click();
+    await fenster.getByText("Bitte setze zuerst diesen Haken.").waitFor();
+    pruefe(preis === null, "Kauf ohne Zustimmung gestartet");
+    await fenster.getByRole("checkbox").check();
+    await kauf.click();
     await seite.waitForURL("**/preise?checkout=test");
     pruefe(preis === erwartet, `${preis} statt ${erwartet}`);
   }

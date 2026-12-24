@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       return { caseId, r: await abgabeVerarbeiten({ userId, schluessel: v.schluessel, caseId, gliederung, text, ocrQuelle: b.ocrQuelle ?? null }) };
     });
     // Free: Kurzkorrektur (schwerste Anmerkungen); der Rest bleibt auf dem Server.
-    return NextResponse.json(istFree(buchungen[0].plan) ? { ...kurzErgebnis(r), caseId } : { ...r, caseId, vollversion: true });
+    return NextResponse.json(buchungen.every((x) => istFree(x.plan)) ? { ...kurzErgebnis(r), caseId } : { ...r, caseId, vollversion: true });
   } catch (e) {
     for (const b of buchungen) await erstatte(userId, b);
     return fehlerAntwort(e);

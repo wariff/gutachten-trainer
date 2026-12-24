@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
-import { erstatte, KI_KOSTEN, mitDeckel, verbrauche, zeitraumVon } from "@/lib/kontingent";
+import { aboSicherstellen, erstatte, KI_KOSTEN, mitDeckel, verbrauche, zeitraumVon } from "@/lib/kontingent";
 import { kostenBuchen } from "@/lib/llm/budget";
 import { PLAENE, PUNKT_DECKEL_CENT, PUNKTE_PAKETE, PUNKTE_PREIS, type Kontingentart } from "@/lib/plaene";
 import { KI_REST, PUNKTE, punkteAktiv, punkteStand } from "@/lib/punkte";
@@ -106,15 +106,18 @@ describe("Einsatz", () => {
     await verbrauche(uid, "training"); // Überzug von eben geht nicht zulasten neuer Punkte
     expect(await rest()).toBe(PUNKT_DECKEL_CENT * 1000);
   });
-  it("gilt nicht in Free und nicht im Claude-Plugin", async () => {
+  it("bleibt nach dem Abo-Ende nutzbar, dann im vollen Umfang; nicht im Claude-Plugin", async () => {
     await kauf();
     await leeren("rep");
     await leeren("training");
     await expect(verbrauche(uid, "training", 1, { ohnePunkte: true })).rejects.toThrow("aufgebraucht");
     await store().aboSetzen(uid, { plan: "free" });
     await store().nutzungErhoehen(uid, (await zeitraumVon(uid)).start, "training", 50);
-    await expect(verbrauche(uid, "training")).rejects.toThrow("aufgebraucht");
-    expect(await punkteStand(uid)).toBe(10);
+    await expect(aboSicherstellen(uid, "Die Musterlösung")).rejects.toThrow("ab dem Plan Plus");
+    expect(await verbrauche(uid, "training")).toMatchObject({ plan: "plus", punkte: 1 });
+    expect(await punkteStand(uid)).toBe(9);
+    expect(await mitDeckel(uid, async () => 1)).toBe(1);
+    await aboSicherstellen(uid, "Die Musterlösung"); // gehört zur bezahlten Korrektur
   });
 });
 

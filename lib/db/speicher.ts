@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { bibliothek, bibliotheksFall, bibliotheksSkizze } from "./bibliothek";
-import type { RepSitzung, Abgabe, Abo, DiagnoseDB, Einladung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, QualitaetEintrag, Skizze, Store } from "./typen";
+import type { RepSitzung, Abgabe, Abo, DiagnoseDB, Einladung, Erklaerung, FallDB, Konto, LernerKonzept, LernerMuster, Mitgliedschaft, Musterloesung, Norm, Organisation, QualitaetEintrag, Skizze, Store } from "./typen";
 
 /** In-Memory-Speicher für Entwicklung und Tests (ohne Supabase). Daten gehen beim Neustart verloren. */
 export function speicherStore(): Store {
@@ -17,6 +17,7 @@ export function speicherStore(): Store {
   const nutzer = new Set<string>();
   const keys = new Map<string, string>();
   let normCache: Norm[] | null = null;
+  const erklaerungListe: Erklaerung[] = [];
   const protokollListe: QualitaetEintrag[] = [];
   const daten = new Map<string, Map<string, { wert: unknown; t: string }>>();
   const allgemein = new Map<string, number>();
@@ -170,6 +171,8 @@ export function speicherStore(): Store {
       if (n) n.abgemeldet = true;
     },
     async newsletterListe() { return [...newsletter.values()].filter((n) => !n.abgemeldet).map(({ email, seit, token }) => ({ email, seit, token })); },
+    async erklaerungAnlegen(e) { erklaerungListe.unshift(e); },
+    async erklaerungen() { return erklaerungListe.slice(0, 100); },
     async besuche(tageAb, seitenAb) {
       const summe = new Map<string, number>();
       for (const [tag, t] of besuchTage) if (tag >= seitenAb) for (const [p, n] of t.seiten) summe.set(p, (summe.get(p) ?? 0) + n);

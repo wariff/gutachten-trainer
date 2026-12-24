@@ -126,7 +126,7 @@ async function kostenSperre({ plan, org }: { plan: Plan; org: Organisation | nul
 
 /**
  * Prüft Monatskontingent und Kostengrenze und zählt bei Erfolg hoch. Reicht eines davon nicht, werden Punkte eingesetzt
- * (nicht in Free, nicht mit `ohnePunkte`). Wirft sonst KontingentFehler (HTTP 402).
+ * (nicht mit `ohnePunkte`; auch in Free, damit gekaufte Punkte nach dem Abo-Ende nutzbar bleiben). Wirft sonst KontingentFehler (HTTP 402).
  */
 export async function verbrauche(userId: string, art: Kontingentart, menge = 1, { ohnePunkte = false } = {}): Promise<Buchung> {
   const s = store();
@@ -154,9 +154,9 @@ export async function verbrauche(userId: string, art: Kontingentart, menge = 1, 
       meldung = aufgebraucht(limit);
     } else meldung = sperre;
   }
-  const preis = plan === "free" || ohnePunkte ? 0 : (PUNKTE_PREIS[art] ?? 0) * menge;
+  const preis = ohnePunkte ? 0 : (PUNKTE_PREIS[art] ?? 0) * menge;
   if (preis) {
-    if (await punkteEinsetzen(userId, preis)) return { ...buchung, verbraucht: vorher, punkte: preis };
+    if (await punkteEinsetzen(userId, preis)) return { ...buchung, plan: plan === "free" ? "plus" : plan, verbraucht: vorher, punkte: preis }; // bezahlt, also voller Umfang
     const guthaben = await punkteStand(userId);
     if (guthaben > 0) meldung += ` Dein Guthaben von ${guthaben} ${guthaben === 1 ? "Punkt" : "Punkten"} reicht nicht, nötig sind ${preis}.`;
   }
@@ -186,7 +186,7 @@ export async function mitDeckel<T>(userId: string, fn: () => Promise<T>): Promis
   const { start, ende } = zeitraum(w.abo);
   const rechnung = { userId, zeitraum: start, campusTopf: w.org && topfSchluessel(w.org.id), punkte: false };
   // Aus Punkten bezahlte Vorgänge haben ihr eigenes KI-Budget, auch für spätere Antworten und Rückfragen.
-  if (w.plan !== "free" && ((await store().nutzung(userId, PUNKTE))[KI_REST] ?? 0) > 0) return imKonto({ ...rechnung, punkte: true }, fn);
+  if (((await store().nutzung(userId, PUNKTE))[KI_REST] ?? 0) > 0) return imKonto({ ...rechnung, punkte: true }, fn);
   const sperre = await kostenSperre(w, await store().nutzung(userId, start), ende);
   if (sperre) throw new KontingentFehler(sperre, w.plan);
   return imKonto(rechnung, fn);
@@ -196,10 +196,10 @@ export async function planVon(userId: string): Promise<Plan> {
   return effektiverPlan(userId);
 }
 
-/** Funktionen, die es nur im Abo gibt (Musterlösung, Tutor-Rückfragen). Wirft KontingentFehler (402). */
+/** Funktionen, die es nur im Abo oder zu einer mit Punkten bezahlten Korrektur gibt (Musterlösung, Tutor-Rückfragen). Wirft KontingentFehler (402). */
 export async function aboSicherstellen(userId: string, funktion: string) {
   await loginSicherstellen(userId);
   const plan = await effektiverPlan(userId);
-  if (plan === "free") throw new KontingentFehler(`${funktion} gibt es ab dem Plan Plus.`, plan);
+  if (plan === "free" && !(((await store().nutzung(userId, PUNKTE))[KI_REST] ?? 0) > 0)) throw new KontingentFehler(`${funktion} gibt es ab dem Plan Plus.`, plan);
   return plan;
 }

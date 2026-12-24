@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { kontoZaehlen } from "./besucher";
 import { store } from "./db";
+import { istEmail } from "./email";
 import { env } from "./env";
 import { domainBeitritt } from "./campus";
 import { oeffne, versiegle } from "./llm/token";
@@ -17,8 +18,7 @@ export function authModus(): "supabase" | "dev" | "aus" {
   return "aus";
 }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const istEmail = (e: string) => EMAIL.test(e) && e.length <= 254;
+export { istEmail };
 
 /** Nur relative Pfade als Rücksprungziel (keine offenen Weiterleitungen); nie zurück auf die Anmeldeseite selbst. */
 export const sichererPfad = (p: string | null | undefined) => (p && /^\/(?!\/)[\w\-/?=&%.]*$/.test(p) && !/^\/(?:anmelden|registrieren)(?:[/?]|$)/.test(p) ? p : "/einstellungen");

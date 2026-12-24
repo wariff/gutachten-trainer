@@ -31,6 +31,9 @@ export default function Datenschutz() {
           <b>Abo und Zahlung:</b> Über Stripe; wir erhalten Abo-Status und Kundennummer, keine vollständigen Zahlungsdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und c DSGVO.
         </li>
         <li>
+          <b>Widerruf und Kündigung:</b> Nutzt du unsere Online-Formulare, speichern wir Name, E-Mail-Adresse, Vertrag, deine Angaben und den Zeitpunkt des Eingangs, um deine Erklärung zu bearbeiten und den Eingang zu bestätigen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und c DSGVO.
+        </li>
+        <li>
           <b>Missbrauchsschutz:</b> IP-Adresse für Nutzungslimits, kurzzeitig im Arbeitsspeicher. Für die Begrenzung kostenloser KI-Auswertungen pro Gerät bilden wir aus IP-Adresse und Browserkennung eine verschlüsselte Tageskennung (die IP-Adresse selbst speichern wir nicht) und löschen sie nach spätestens drei Tagen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
         </li>
         <li>
@@ -50,12 +53,13 @@ export default function Datenschutz() {
         <li>Anthropic (KI-Verarbeitung von Lösungen und Gesprächen; Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework bzw. Standardvertragsklauseln; keine Nutzung zum Training)</li>
         <li>Mistral AI (Texterkennung von Scans, EU), sofern genutzt</li>
         <li>Stripe (Zahlungsabwicklung)</li>
+        <li>Resend (Versand von E-Mails, Übermittlung in die USA möglich)</li>
       </ul>
       <p>Mit allen Auftragsverarbeitern bestehen bzw. werden Verträge nach Art. 28 DSGVO geschlossen. [Bitte Stand prüfen.]</p>
       <h2>4. KI-gestützte Auswertung</h2>
       <p>Auswertungen, Hinweise und Gespräche werden von KI-Systemen erstellt (Art. 50 KI-VO). Sie sind Übungseinschätzungen ohne rechtliche Wirkung; eine automatisierte Entscheidung im Sinne von Art. 22 DSGVO findet nicht statt.</p>
       <h2>5. Speicherdauer</h2>
-      <p>Kontodaten und Lernstand speichern wir, bis du dein Konto oder einzelne Daten löschst. Zahlungsbezogene Daten bewahren wir nach den gesetzlichen Aufbewahrungsfristen auf.</p>
+      <p>Kontodaten und Lernstand speichern wir, bis du dein Konto oder einzelne Daten löschst. Zahlungsbezogene Daten sowie Widerrufe und Kündigungen bewahren wir nach den gesetzlichen Aufbewahrungsfristen auf.</p>
       <h2>6. Deine Rechte</h2>
       <p>
         Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Beschwerde bei einer Datenschutzaufsichtsbehörde. Export und Löschung findest du unter

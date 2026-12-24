@@ -19,7 +19,7 @@ export default function Restanzeige({ art, stand, eigen = false }: { art: keyof 
   const rest = uebrig(art);
   const kosten = (rest ? 0 : PUNKTE_PREIS[art]!) + (eigen && !uebrig("eigen") ? PUNKTE_PREIS.eigen! : 0);
   const bis = abo.neustart ? `bis ${tagText(abo.neustart)}` : "in diesem Monat";
-  const mitPunkten = kosten > 0 && abo.plan !== "free" && (abo.punkte ?? 0) >= kosten;
+  const mitPunkten = kosten > 0 && (abo.punkte ?? 0) >= kosten;
   return (
     <p className="hint restanzeige">
       {mitPunkten

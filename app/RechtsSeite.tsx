@@ -7,7 +7,7 @@ export default function RechtsSeite({ titel, children }: { titel: string; childr
         <h1>{titel}</h1>
       </header>
       {istEntwurf() && (
-        <p className="hinweis">Entwurf: Platzhalter in [eckigen Klammern] sind noch auszufüllen; der Text sollte vor dem Verkaufsstart anwaltlich geprüft werden.</p>
+        <p className="hinweis">Entwurf: Platzhalter in [eckigen Klammern] werden noch ausgefüllt.</p>
       )}
       {children}
     </article>

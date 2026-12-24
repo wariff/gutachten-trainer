@@ -14,15 +14,26 @@ Kontingente und Kostengrenze starten jeden Monat am Tag des Abo-Beginns neu, ohn
 
 ## Punkte nachkaufen (gebaut, noch ausgeschaltet)
 
-10 Punkte 4,99 €, 25 Punkte 9,99 €. Training 1, Korrektur 3, eigener Sachverhalt mit Korrektur 10, Rep-Fallbesprechung 12. Nur für Plus, Examen und Campus, erst nach Kontingent oder Kostengrenze, ohne Ablauf zum Monatswechsel. Jeder Punkt gibt höchstens 25 ct KI-Kosten frei (`lib/punkte.ts`).
+10 Punkte 4,99 €, 25 Punkte 9,99 €. Training 1, Korrektur 3, eigener Sachverhalt mit Korrektur 10, Rep-Fallbesprechung 12. Kaufen können Plus, Examen und Campus, einsetzbar bleiben sie auch nach dem Abo-Ende. Abgebucht wird erst nach Kontingent oder Kostengrenze, ohne Ablauf zum Monatswechsel. Jeder Punkt gibt höchstens 25 ct KI-Kosten frei (`lib/punkte.ts`).
 
 Einschalten:
 
 1. Betreiberangaben in `lib/betreiber.ts` eintragen. Vorher bleibt der Verkauf mit Live-Schlüssel gesperrt.
-2. AGB § 4 und § 5 zu Punkten und Widerruf anwaltlich prüfen lassen (sichtbar, sobald der Verkauf an ist).
+2. `RESEND_API_KEY` bei Vercel eintragen. Ohne ihn geht keine Vertragsbestätigung raus (Pflicht nach § 312f BGB, auch bei Abos).
 3. `KI_TAGESBUDGET_CENT` und `KI_MONATSBUDGET_CENT` erhöhen, sonst pausiert die Seite trotz gekaufter Punkte.
 4. `npm run stripe:setup` mit dem Live-Schlüssel (legt `gt_punkte_10` und `gt_punkte_25` an) und beim Webhook das Ereignis `checkout.session.async_payment_succeeded` ergänzen.
 5. Bei Vercel `PUNKTE_AKTIV=1` setzen und neu veröffentlichen.
+
+## Widerruf und Kündigung
+
+Formulare: `/widerruf` (§ 356a BGB) und `/kuendigen` (§ 312k BGB), ohne Login. Eingänge stehen in `/admin` und in der Tabelle `erklaerungen`, dazu kommt eine Mail an die Adresse in `lib/betreiber.ts`. Ausgeführt wird von Hand in Stripe:
+
+- Widerruf Abo: Abo sofort beenden, Zahlung abzüglich des Anteils der bereits erbrachten Leistung binnen 14 Tagen erstatten.
+- Widerruf Punkte: Preis geteilt durch Punkte mal nicht eingesetzte Punkte erstatten, Guthaben auf 0 setzen.
+- Kündigung Monatsabo: zum Ende des Abrechnungsmonats beenden.
+- Kündigung Jahresabo: im ersten Jahr zum Jahresende. Danach mit einem Monat Frist, den Rest des bezahlten Jahres anteilig erstatten (§ 309 Nr. 9 BGB). Das Kundenportal kann nur zum Ende des bezahlten Jahres beenden.
+
+Texte: `lib/rechtstexte.ts`, Wortlaut der Zustimmung `lib/zustimmung.ts`. Rechtsstand Dezember 2026.
 
 Erstattungen in Stripe ziehen Punkte nicht automatisch ab: Guthaben in `usage_counters` (`monat = 'punkte'`, `art = 'guthaben'`) von Hand anpassen.
 

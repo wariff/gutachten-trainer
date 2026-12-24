@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import type { AdminKonto, BesuchQuelle, KiKosten } from "@/lib/db/typen";
+import { zeitText } from "@/lib/erklaerung";
+import type { AdminKonto, BesuchQuelle, Erklaerung, KiKosten } from "@/lib/db/typen";
 
 type Limits = Record<string, Record<string, number>>;
 const ARTEN: [string, string][] = [["auswertung", "Korrekturen"], ["training", "Trainings"], ["rep", "Rep"], ["ocr_seiten", "OCR-Seiten"]];
@@ -29,7 +30,7 @@ const kosten = (k: AdminKonto) => (k.nutzung.ki_kosten ?? 0) / 1000;
 /** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
 const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
 
-export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, ki, deckel }: { deckel: Record<string, number>; ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
+export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, erklaerungen, ki, deckel }: { erklaerungen: Erklaerung[] | null; deckel: Record<string, number>; ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
   const [suche, setSuche] = useState("");
   const [plan, setPlan] = useState("alle");
   const [sortierung, setSortierung] = useState<"neu" | "nutzung" | "kosten">("neu");
@@ -101,6 +102,22 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
           </div>
         ) : <p className="hint">{quellen ? "Noch keine Daten." : "Herkunft gerade nicht verfügbar."}</p>}
         <p className="artikel-hinweis">Letzte 30 Tage, Besucher je Tag einmal gezählt. Neue Konten werden der Quelle vom selben Tag zugerechnet. Eigene Links für genaue Zahlen: <code>gutachten-trainer.de/?utm_source=tiktok</code>, ebenso mit <code>instagram</code>, <code>youtube</code>, <code>reddit</code>, <code>whatsapp</code>, <code>fachschaft</code> oder <code>newsletter</code>.</p>
+      </section>
+
+      <section className="admin-block">
+        <h2>Widerrufe und Kündigungen</h2>
+        <p className="hint">{erklaerungen === null ? "Gerade nicht verfügbar." : erklaerungen.length ? "Bitte in Stripe ausführen. Bei einem Widerruf ist die Erstattung binnen 14 Tagen fällig." : "Bisher keine eingegangen."}</p>
+        {!!erklaerungen?.length && (
+          <ul className="erklaerungen">
+            {erklaerungen.map((e) => (
+              <li key={e.eingang + e.email}>
+                <strong>{e.art === "widerruf" ? "Widerruf" : "Kündigung"}: {e.vertrag}</strong>
+                <span>{e.name}, {e.email}</span>
+                <span className="hint">Eingang {zeitText(e.eingang)}{e.angaben && `. ${e.angaben}`}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="admin-block admin-newsletter">
