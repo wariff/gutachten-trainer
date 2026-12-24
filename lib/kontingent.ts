@@ -71,7 +71,7 @@ async function freeSchutz(art: Kontingentart, menge: number) {
   const gesamt = await s.zaehlerErhoehen(`free-gesamt:${art}`, tag, menge);
   if (gesamt > FREE_TAG_GESAMT(art)) {
     await s.zaehlerErhoehen(`free-gesamt:${art}`, tag, -menge);
-    throw new KontingentFehler(`Die kostenlosen ${TEXT[art]} sind für heute ausgeschöpft. Morgen geht es weiter – mit einem Abo sofort.`, "free");
+    throw new KontingentFehler(`Die kostenlosen ${TEXT[art]} sind für heute ausgeschöpft. Morgen geht es weiter, mit einem Abo sofort.`, "free");
   }
   if (geraet) {
     const n = await s.zaehlerErhoehen(`free-geraet:${art}:${geraet}`, tag, menge);

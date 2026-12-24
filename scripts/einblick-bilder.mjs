@@ -256,7 +256,7 @@ const LERNSTAND = {
     { conceptId: "angebot_annahme", beherrschung: 0.9, fehleranzahl: 0, notiz: null },
   ],
   muster: [],
-  empfehlung: { id: "stgb-koerperverletzung-notwehr", titel: "Die Ohrfeige im Club" },
+  empfehlung: { id: "stgb-koerperverletzung-notwehr", titel: "Gerangel im Club" },
 };
 
 // ---------- Ansichten ----------

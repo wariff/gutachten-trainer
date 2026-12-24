@@ -71,6 +71,8 @@ describe("Wissensbasis und Prompts", () => {
   it("Eselsbrücken mit Rückfall", () => {
     expect(eselsbrueckenFuer("§242")[0]).toContain("Fremd");
     expect(eselsbrueckenFuer("unbekannt").length).toBeGreaterThan(0);
+    expect(eselsbrueckenFuer("§263")).toEqual([expect.stringContaining("Täuschung, Irrtum, Verfügung, Schaden")]);
+    expect(eselsbrueckenFuer("Anfechtung")).toEqual([expect.stringContaining("Erst auslegen, dann anfechten")]);
   });
   it("System-Prompt ist deterministisch (Caching) und verbietet Gutachten", () => {
     expect(systemStatisch("auswertung", "zivil")).toBe(systemStatisch("auswertung", "zivil"));

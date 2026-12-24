@@ -207,7 +207,7 @@ export default function SchrittTraining({
       const eb = eselsbrueckenFuer(meta.schema);
       aendere((s) => ({
         ...s,
-        hints: [...s.hints, { stufe: 1, text: eb.join(" · ") }],
+        hints: [...s.hints, { stufe: 1, text: eb.join(" ") }],
       }));
       return;
     }

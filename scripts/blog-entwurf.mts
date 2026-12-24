@@ -16,7 +16,7 @@ const bestand = vorhanden.map((f) => fs.readFileSync(path.join(ordner, f), "utf8
 const gebiet = (FACHGEBIETE as readonly string[]).includes(gebietArg) ? (gebietArg as (typeof FACHGEBIETE)[number]) : FACHGEBIETE[new Date().getDate() % FACHGEBIETE.length];
 const experte = EXPERTEN[gebiet];
 const thema = themaArg || experte.klassiker.find((k) => !bestand.toLowerCase().includes(k.toLowerCase().slice(0, 18))) || experte.schemata[0];
-const faelle = oeffentlicheFaelle().map((f) => `${f.id}: ${f.titel} (${f.rechtsgebietDetail})`).join("\n");
+const faelle = oeffentlicheFaelle().map((f) => `${f.id}: ${f.titel} (${f.rechtsgebiet})`).join("\n");
 
 const SYSTEM = `${experte.persona}
 

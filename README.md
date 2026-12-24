@@ -94,7 +94,8 @@ GT-Monogramm: Der Kopf des T bildet den Querbalken im Bauch des G. Dateien: `pub
 
 | Datei | Zweck |
 |---|---|
-| `lib/faelle.ts` | Beispielfälle inkl. Lösungsskizzen – hier neue Fälle ergänzen |
+| `lib/fallbibliothek/*.ts` | Übungsfälle mit Lösungsskizzen, Niveau und Konzepten. Hier neue Fälle ergänzen, danach `npm run seed:sql` und `supabase/seed.sql` in Supabase ausführen |
+| `lib/konzepte.ts` | Konzepte für Lernermodell und Merksätze |
 | `lib/korrektur.ts` | System-Prompt, Bewertungsschema, Fehlerkategorien |
 | `lib/ratelimit.ts` | Rate-Limit pro IP (`RATE_LIMIT_PRO_STUNDE`, optional Upstash) |
 | `app/api/korrektur/route.ts` | API-Route: ruft Claude mit erzwungenem Tool-Output auf |
