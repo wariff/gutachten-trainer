@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { OeffentlicherFall } from "@/lib/faelle";
 import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
 import { useEffect, useState } from "react";
+import { beimScrollenEinblenden } from "@/lib/bewegung";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
 
 const TIPPS: Record<string, string> = {
@@ -43,6 +44,14 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
   // Vor dem Laden (Server, Suchmaschinen) als neu behandeln – die meisten Besucher sind neu.
   const neu = !geladen || (!profil.__versuche && !letzter);
   const besten = Math.max(0, ...faelle.map((f) => bestwert(f.id) ?? 0));
+  // „So funktioniert’s“ erscheint beim Hinscrollen
+  useEffect(
+    () =>
+      beimScrollenEinblenden([
+        ...document.querySelectorAll<HTMLElement>(".ablauf li"),
+      ]),
+    [],
+  );
   // Anmeldestatus: bis zur Antwort (und für Suchmaschinen) als nicht angemeldet behandeln.
   const [angemeldet, setAngemeldet] = useState(false);
   useEffect(() => {

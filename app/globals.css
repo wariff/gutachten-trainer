@@ -1146,3 +1146,54 @@ kbd { font-size: 0.72rem; }
 .konto-cta-login { margin: 0; font-size: 0.88rem; color: var(--muted); }
 .konto-cta-login .textlink { padding-block: 0; }
 @media (max-width: 640px) { .konto-cta .primaer.gross { width: 100%; text-align: center; } }
+
+/* ===== Insel neu: Marke + Logo zentriert, kompakt: Logo federt nach rechts, Marke → Spruch ===== */
+.topbar.insel { --feder: cubic-bezier(0.34, 1.45, 0.64, 1); --marke-b: 160px; }
+.topbar.insel .burger { position: relative; z-index: 2; flex: none; }
+.topbar.insel .insel-mitte { position: absolute; inset: 0; z-index: 1; display: block; color: var(--ink); border-radius: inherit; }
+.topbar.insel .insel-marke, .topbar.insel .insel-satz, .topbar.insel .insel-logo { position: absolute; top: 50%; }
+/* Gruppe (Marke + 8px + Logo 26px) zentriert: Marke 17px links der Mitte */
+.topbar.insel .insel-marke {
+  left: 50%; transform: translate(calc(-50% - 17px), -50%);
+  font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.5s var(--feder);
+}
+.topbar.insel .insel-marke em { font-style: normal; font-weight: 400; color: var(--navy); }
+.topbar.insel .insel-logo {
+  display: flex; left: 50%; transform: translate(calc(var(--marke-b) / 2 - 9px), -50%);
+  transition: left 0.55s var(--feder), transform 0.55s var(--feder);
+}
+.topbar.insel .insel-satz {
+  left: 56px; right: 52px; transform: translateY(-50%) scale(0.96); opacity: 0;
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 0.84rem; font-weight: 500; color: var(--ink-soft);
+  transition: opacity 0.25s ease, transform 0.45s var(--feder);
+}
+.topbar.insel.kompakt .insel-marke { opacity: 0; transform: translate(calc(-50% - 17px), -50%) scale(0.92); }
+.topbar.insel.kompakt .insel-logo { left: calc(100% - 13px - 26px); transform: translate(0, -50%); }
+.topbar.insel.kompakt .insel-satz { opacity: 1; transform: translateY(-50%) scale(1); transition-delay: 0.15s, 0.1s; }
+.topbar.insel { transition: width 0.55s var(--feder), height 0.5s var(--feder), top 0.5s var(--feder), left 0.28s cubic-bezier(.4,0,.2,1), box-shadow 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .topbar.insel, .topbar.insel .insel-marke, .topbar.insel .insel-logo, .topbar.insel .insel-satz { transition-duration: 0.01s !important; }
+}
+
+/* ===== Animationen (dezent; aus bei „Bewegung reduzieren“) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Startseite: Kacheln blenden versetzt von unten ein */
+  .start-grid > * { animation: einblenden 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .start-grid > *:nth-child(2) { animation-delay: 0.08s; }
+  .start-grid > *:nth-child(3) { animation-delay: 0.16s; }
+  .seitenkopf .konto-cta, .seitenkopf .knopfreihe { animation: einblenden 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  /* Fehlermeldungen: kurzes Kopfschütteln */
+  .fehler { animation: kopfschuetteln 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+  /* Punkte-Ring füllt sich */
+  .ring { transition: --p 1.1s cubic-bezier(0.16, 1, 0.3, 1); animation: ringFuellen 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes kopfschuetteln {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); } 40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); } 80% { transform: translateX(2px); }
+}
+@keyframes ringFuellen { from { --p: 0; } }
