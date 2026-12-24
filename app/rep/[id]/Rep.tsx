@@ -177,7 +177,7 @@ export default function Rep({
   async function neu() {
     if (
       !confirm(
-        "Neue Besprechung starten? Die bisherige bleibt gespeichert, wird aber hier nicht mehr angezeigt.",
+        "Neue Besprechung starten? Sie zählt als weitere Besprechung in deinem Kontingent. Die bisherige wird hier nicht mehr angezeigt.",
       )
     )
       return;
