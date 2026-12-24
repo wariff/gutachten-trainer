@@ -1,0 +1,98 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Hand;src:url(../serie/caveat-latin-500-normal.woff2)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><img id=pa src="../serie/papier.png" hidden><script>
+const c=document.getElementById('c').getContext('2d'),W=1080,H=1920,name=location.hash.slice(1);let P,t=0,D=0,boil=0;
+// Zeit in der Aufnahme -> Zeit im Film
+const T=x=>x+P.pausen.reduce((s,[a,b])=>s+(x>a?b:0),0);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),aus=x=>1-(1-cl(x))**3;
+const zu=(i,j)=>{let x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)-.5};
+let nr=0;
+function dicht(p){let o=[];for(let i=0;i<p.length-1;i++){let a=p[Math.max(0,i-1)],b=p[i],d=p[i+1],e=p[Math.min(p.length-1,i+2)],n=Math.max(2,Math.ceil(Math.hypot(d[0]-b[0],d[1]-b[1])/14));
+ for(let k=0;k<n;k++){let u=k/n,f=q=>.5*(2*b[q]+(d[q]-a[q])*u+(2*a[q]-5*b[q]+4*d[q]-e[q])*u*u+(3*b[q]-a[q]-3*d[q]+e[q])*u*u*u);o.push([f(0),f(1)])}}o.push(p[p.length-1]);return o}
+// Strich, der sich ab t0 in d Sekunden selbst zeichnet und leicht zittert
+function strich(p,t0,d,f='#fff',w=7,z=3.2,eck=false){nr++;if(t<t0)return;let q=eck?p.flatMap((a,i)=>i<p.length-1?dicht([a,p[i+1]]).slice(0,-1):[a]):dicht(p),n=Math.max(2,Math.ceil(q.length*(d?cl((t-t0)/d):1)));
+ c.strokeStyle=f;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();for(let i=0;i<Math.min(n,q.length);i++){let s=nr*17+boil*5,k=i/6,l=Math.floor(k),u=k-l,x=q[i][0]+z*2*(zu(l,s)*(1-u)+zu(l+1,s)*u),y=q[i][1]+z*2*(zu(l,s+3)*(1-u)+zu(l+1,s+3)*u);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+const kreis=(x,y,r,ry=r,a=-1.4,um=1.06)=>Array.from({length:15},(_,i)=>{let w=a+i/14*Math.PI*2*um;return[x+Math.cos(w)*r*(1+i*.004),y+Math.sin(w)*ry*(1+i*.004)]});
+// Handschrift, von links nach rechts geschrieben
+function hand(s,x,y,g,t0,d=.35,f='#fff',dr=0,al='center'){nr++;if(t<t0)return;c.save();c.translate(x+zu(nr,boil)*2,y+zu(nr,boil+9)*2);c.rotate(dr);c.font=`${g}px Hand`;c.textBaseline='middle';let b=c.measureText(s).width,x0=al=='center'?-b/2:0;c.beginPath();c.rect(x0-20,-g,(b+40)*(d?cl((t-t0)/d):1),g*2);c.clip();c.fillStyle=f;c.strokeStyle=f;c.lineWidth=g/45;c.fillText(s,x0,0);c.strokeText(s,x0,0);c.restore()}
+const haken=(x,y,g,t0,f)=>strich([[x-g*.5,y],[x-g*.1,y+g*.4],[x+g*.7,y-g*.6]],t0,.16,f,g/6,2,true);
+function mensch(x,y,g,t0,d,f,a={}){let k=d/6;strich(kreis(x,y-g*3.1,g*.62),t0,k*2,f);strich([[x,y-g*2.45],[x+3,y-g]],t0+k*2,k,f);strich([[x-g*.7,y],[x,y-g],[x+g*.7,y]],t0+k*3,k*2,f,7,3,true);
+ strich([[x+(a.l?a.l[0]:-g*.9),y+(a.l?a.l[1]:-g*1.3)],[x,y-g*2.15],[x+(a.r?a.r[0]:g*.9),y+(a.r?a.r[1]:-g*1.3)]],t0+k*5,k,f,7,3,true)}
+
+// ---- Rakete: weisser Stift auf dunklem Papier -----------------------------------
+const WE='#f4f1e8',GE='#ffd84a',RO='#ff6b57';
+function flasche(x,y,w,t0,d){c.save();c.translate(x,y);c.rotate(w);strich([[-34,0],[-34,-95],[-13,-135],[-13,-175]],t0,d,'#8fd3a8');strich([[13,-175],[13,-135],[34,-95],[34,0],[-34,0]],t0+d*.5,d*.6,'#8fd3a8');c.restore()}
+function rakete(x,y,w,t0,d,feuer){c.save();c.translate(x,y);c.rotate(w);strich([[0,150],[0,10]],t0,d*.4,WE,5,1.5);strich([[-19,30],[-19,-50],[0,-92],[19,-50],[19,30],[-19,30]],t0+d*.3,d*.7,RO,8,2,true);if(feuer)for(let i=0;i<5;i++)strich([[zu(i,boil)*20,45],[zu(i,boil+4)*90,80+i*16]],0,0,GE,6,2);c.restore()}
+function bahn(){return[[430,1120],[440,900],[400,700],[270,640],[250,800],[420,880],[620,760],[640,560],[520,520],[500,660],[640,800],[760,900],[812,1040]]}
+function filmRakete(){c.fillStyle='#151a2c';c.fillRect(0,0,W,H);c.globalAlpha=.05;for(let i=0;i<900;i++){c.fillStyle=i%2?'#fff':'#000';c.fillRect((zu(i,1)+.5)*W,(zu(i,2)+.5)*H,3,3)}c.globalAlpha=1;
+ let a=T(9.5),b=T(10.95),e=T(15.75);
+ for(let i=0;i<9;i++){let x=(zu(i,5)+.5)*900+60,y=480+(zu(i,6)+.5)*330;strich([[x-9,y],[x+9,y]],0,0,'#5d6690',4,1);strich([[x,y-9],[x,y+9]],0,0,'#5d6690',4,1)}
+ if(t<b||t>=e){let zwei=t>=e,z=zwei?e:-9; // z: beim zweiten Mal steht alles schon
+  strich([[40,1330],[300,1336],[600,1326],[1040,1333]],zwei?0:-1,0,WE,7);
+  mensch(235,1325,82,0,0,WE,{r:[150,-150],l:[-60,-95]});
+  let los=T(6.55),tr=T(7.35)+0,fl=(t-los)/(tr-los),w=zwei?1.05*aus((t-T(16.9))/.5):0;
+  flasche(430,1325-32*w,w,zwei?0:-1,0);
+  let mu=!zwei&&t>=los;
+  if(!mu){c.save();c.translate(430,1325-32*w);c.rotate(w);let zi=!zwei&&t>T(5)?zu(boil,1)*8:0;rakete(zi,-215,0,zwei?0:-1,0,!zwei&&t>T(5));c.restore()}
+  else{let q=dicht(bahn()),k=Math.min(q.length-1,Math.floor(q.length*cl(fl)**.9));c.save();c.setLineDash([16,20]);strich(q.slice(0,Math.max(2,k)).filter((_,i)=>i%3==0),0,0,GE,6,1);c.restore();if(fl<1){let u=q[Math.max(0,k-1)],v=q[Math.min(q.length-1,k+1)];rakete(q[k][0],q[k][1],Math.atan2(v[1]-u[1],v[0]-u[0])+Math.PI/2,0,0,true)}}
+  let ge=!zwei&&t>tr; mensch(840,1325,82,0,0,zwei||t<tr?WE:WE,ge?{l:[-90,-250],r:[90,-250]}:{});
+  // Haare und Gesicht
+  strich([[796,1105],[780,1040],[840,1005],[900,1040],[886,1105]],0,0,'#ffb27a',9,3);
+  let gr=ge||(zwei&&t>T(17.3));strich(kreis(822,1070,gr?11:4),0,0,WE,5,1);strich(kreis(858,1070,gr?11:4),0,0,WE,5,1);
+  gr?strich(kreis(840,1100,9,12),0,0,WE,5,1):strich([[824,1094],[840,1102],[858,1093]],0,0,WE,5,1);
+  if(ge&&t<a+9){for(let i=0;i<9;i++){let w=i/9*6.28+.2;if(Math.sin(w)>.75||i==6)continue;strich([[840+Math.cos(w)*115,1072+Math.sin(w)*115],[840+Math.cos(w)*165,1072+Math.sin(w)*165]],tr,.12,i%2?GE:RO,9)}if(t<a)hand('Aua.',620,1190,130,tr+.1,.2,GE,-.08)}
+  if(zwei&&w>.9){c.save();c.setLineDash([16,20]);strich([[640,1205],[745,1145]],T(17.4),.4,RO,6,1);c.restore()}
+  if(!zwei){ if(t<T(1.6))hand('Du zündest eine Rakete.',500,370,108,-1,0);
+   else if(t<T(4.9)){hand('ganz normal',300,330,92,T(1.76),.3,WE,0,'left');haken(850,325,60,T(2.2),GE);hand('Flasche gerade',300,440,92,T(2.7),.4,WE,0,'left');haken(850,435,60,T(3.4),GE);hand('Abstand passt',300,550,92,T(3.92),.3,WE,0,'left');haken(850,545,60,T(4.45),GE);
+     strich([[480,1410],[790,1410]],T(3.92),.3,GE,6);strich([[512,1385],[480,1410],[512,1435]],T(4.1),.1,GE,6,2,true);strich([[758,1385],[790,1410],[758,1435]],T(4.2),.1,GE,6,2,true)}
+   else if(t<los)hand('Und dann macht die …',500,370,108,T(5.08),.6);
+   else if(t<T(7.48))hand('das.',500,370,150,los+.05,.15,GE);
+   else if(t<a){hand('Und trifft eine Frau,',500,300,104,T(7.48),.5);hand('die nur zuguckt',500,410,104,T(8.3),.5)}
+   else{hand('Musst du zahlen?',500,370,150,T(9.81),.4,GE,-.03);hand('ja',300,1470,140,T(10.55),.15);hand('oder',500,1480,80,T(10.6),.15,'#8d97c4');hand('nein',720,1470,140,T(10.65),.15)}}
+  else{hand('Okay, und wenn die',500,340,112,T(15.94),.6);hand('Flasche schief stand?',500,460,112,T(16.7),.5,GE);if(t>D-1.6)hand('gutachten-trainer.de',500,1500,52,D-1.6,.4,'#8d97c4')}
+ }else{hand('OLG Brandenburg sagt:',500,430,96,T(11),.7);hand('Nö.',500,720,380,T(12.6),.18,GE,-.05);
+  haken(230,1010,60,T(13.3),GE);hand('alles richtig gemacht',310,1010,96,T(13.35),.5,WE,0,'left');haken(230,1140,60,T(14.5),GE);hand('konnte keiner ahnen',310,1140,96,T(14.55),.5,WE,0,'left');hand('Urteil vom 12.4.2005, 6 U 121/04',500,1330,52,T(11.6),.5,'#8d97c4')}
+}
+
+// ---- KI-Klausur: Papier, blauer Kuli, Rotstift ----------------------------------
+const BL='#27408f',RT='#d3281c',GRA='#8b8674';
+function papier(){c.drawImage(document.getElementById('pa'),0,0,W,H);c.strokeStyle='rgba(70,100,170,.20)';c.lineWidth=2;for(let y=300;y<1850;y+=82){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.strokeStyle='rgba(200,60,60,.35)';c.beginPath();c.moveTo(790,0);c.lineTo(790,H);c.stroke()}
+function gekritzel(t0,d,n=11,m=99){for(let i=0;i<n;i++){if(i>=m){nr++;continue}let y=562+i*82,l=i%4==3?430:690-(zu(i,3)+.5)*60,p=[];for(let x=80;x<l+60;x+=15)p.push([x,y+zu(x,i)*36-(zu(x,i+40)>.36?26:0)]);strich(p,t0+d*i/n,d/n,BL,4.5,1)}}
+function filmKi(){papier();let bu=T(6.62),zr=T(9.6),fr=T(16.95);
+ if(t<bu||(t>=zr&&t<fr)){let sp=t>=zr,zo=sp?1+.12*aus((t-zr)/.5):1;c.save();if(sp){let e=aus((t-T(12.9))/.5);c.translate(500,900);c.scale(zo,zo);c.translate(-500,-900)}
+  hand('Examensklausur Zivilrecht',80,345,84,-1,0,BL,0,'left');hand('Name:',80,440,84,-1,0,BL,0,'left');hand('KI',270,436,130,.15,.25,BL,-.04,'left');
+  if(!sp)hand('Klausur 1 bis 11',480,440,66,1.25,.4,GRA,0,'left');
+  gekritzel(.5,2.9,11,sp?7:99);
+  if(t>T(3.8)){hand('Ø',835,560,100,T(3.87),.2,RT);let g=t>T(4.65);if(g){c.save();c.translate(500,900);c.rotate(-.06);c.fillStyle='rgba(247,243,230,.86)';c.fillRect(-370,-150,740,300);c.restore();hand('13,79 Punkte',500,890,170,T(4.68),.7,RT,-.06);strich(kreis(500,895,430,165,-2.2,1.9),T(5.5),.6,RT,9,4)}}
+  if(sp){hand('Korrektor:',90,1235,90,T(9.73),.35,RT,0,'left');strich([[400,1262],[740,1255]],T(10.1),.2,RT,5);if(t>T(10.8))hand('auch KI',430,1225,130,T(11.4),.35,RT,-.05,'left');
+   if(t>T(12.9)){hand('§ 812 BGB fehlt!!',480,1395,140,T(14.0),.7,RT,-.03);strich([[150,1478],[500,1462],[830,1470]],T(14.8),.25,RT,9)}}
+  c.restore()}
+ else if(t<zr){hand('Und im echten Examen?',500,350,104,bu,.35,BL);let i=0;for(let r=0;r<4;r++)for(let s=0;s<6;s++,i++){let x=145+s*142,y=690+r*205,one=i==8;c.save();c.translate(x,y);c.scale(.78,.78);strich(kreis(0,-60,38),bu+.1+i*.035,.1,BL,7,2);strich([[-52,50],[-40,-5],[0,-16],[40,-5],[52,50]],bu+.12+i*.035,.1,BL,7,2);c.restore();if(one)strich(kreis(x,y-15,78,95,-2,1.7),T(8.1),.45,RT,9,3)}
+  hand('4,2 % mit „gut“ oder besser',500,1455,96,T(8.0),.7,RT);hand('Bayern, 2022',500,1545,58,T(8.5),.3,GRA)}
+ else{hand('Würdest du dich von',500,420,120,T(17.01)-.05,.4,BL);hand('einer KI korrigieren lassen?',500,540,104,T(17.6),.5,BL);
+  [['ja, sofort',780],['niemals',950],['nur wenn ich mehr Punkte kriege',1120]].forEach(([s,y],i)=>{let t0=T(18.2)+i*.3;strich([[95,y-38],[165,y-40],[168,y+32],[96,y+34],[95,y-38]],t0,.15,BL,7,3,true);hand(s,205,y,i==2?66:100,t0+.1,.3,BL,0,'left')});
+  hand('Test: beck-aktuell, 26.11.2026, 11 Klausuren, nur Zivilrecht',500,1330,42,fr+.3,.3,GRA);hand('gutachten-trainer.de',500,1430,54,D-1.5,.4,GRA)}
+}
+
+// ---- Vorsatz: Chatverlauf --------------------------------------------------------
+const CH=[[0,-1,'und? hast du vorsätze fürs neue jahr?'],[1,2.82,'ja. mehr lernen'],[0,4.73,'also so richtig mit absicht?'],[1,7.22,'nee'],[1,8.09,'eventualvorsatz'],[0,9.66,'was heißt das jetzt'],[1,11.15,'ich halte es für möglich, dass ich lerne'],[1,13.47,'und nehm’s billigend in kauf'],[0,16.36,'und wenn du durchfällst??'],[1,18.3,'dann hab ich ernsthaft darauf vertraut, dass es gut geht']];
+function rr(x,y,w,h,r,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function zeilen(s,b){let o=[],z='';for(let w of s.split(' ')){if(z&&c.measureText(z+' '+w).width>b){o.push(z);z=w}else z=z?z+' '+w:w}o.push(z);return o}
+function filmVorsatz(){c.fillStyle='#0e1013';c.fillRect(0,0,W,H);let F='Inter, sans-serif',ende=T(21.0);
+ // Nachrichten von unten nach oben stapeln
+ let m=CH.map(([s,a,x])=>[s,a<0?-1:T(a),x]).filter(q=>q[1]<=t);c.font='46px '+F;let h=m.map(q=>zeilen(q[2],560).length*60+52+(q[0]?0:0)),y=1440,tippt=(t>T(3.95)&&t<T(4.73))||(t>T(8.9)&&t<T(9.66))||(t>T(15.2)&&t<T(16.36))||(t>ende+.6&&t<ende+1.7);
+ let nu=CH.findIndex(q=>T(q[1])>t),an=tippt?116:0;y-=an;
+ let neu=m.length-1,sch=m.length>1?(1-aus((t-m[neu][1])/.18))*(h[neu]+16):0;
+ if(tippt){rr(50,1440-100,170,92,40,'#262a31');for(let i=0;i<3;i++){c.fillStyle=`rgba(200,205,215,${.35+.6*Math.max(0,Math.sin(t*9-i*.9))})`;c.beginPath();c.arc(98+i*38,1440-54,10,0,7);c.fill()}}
+ c.save();c.beginPath();c.rect(0,620,W,840);c.clip();y+=sch;
+ for(let i=neu;i>=0;i--){let [s,a,x]=m[i];c.font='46px '+F;let z=zeilen(x,560),b=Math.max(...z.map(q=>c.measureText(q).width))+68+(s?66:0)*(z.length==1?1:0),x0=s?950-b:50;y-=h[i];rr(x0,y,b,h[i],38,s?'#3a55d9':'#262a31');c.fillStyle='#fff';c.textBaseline='middle';c.textAlign='left';z.forEach((q,k)=>c.fillText(q,x0+34,y+26+30+k*60));
+  if(s){let le=t>a+(i==9?1.9:.7);c.strokeStyle=le?'#8fe3ff':'rgba(255,255,255,.55)';c.lineWidth=4;for(let k of[0,14]){c.beginPath();c.moveTo(950-66+k,y+h[i]-34);c.lineTo(950-57+k,y+h[i]-25);c.lineTo(950-41+k,y+h[i]-45);c.stroke()}}
+  y-=(i&&m[i-1][0]==s)?10:26}
+ c.font='34px '+F;c.fillStyle='#8a919e';c.textAlign='center';c.fillText('Heute, 00:14',500,y-34);c.restore();
+ // Kopfzeile
+ c.textBaseline='middle';c.fillStyle='#171a1f';c.fillRect(0,0,W,620);c.fillStyle='#e9ecf2';c.font='600 38px '+F;c.textAlign='left';c.fillText('00:14',70,70);c.textAlign='right';c.fillText('9 %',930,70);c.strokeStyle='#e9ecf2';c.lineWidth=4;c.strokeRect(945,52,58,32);c.fillStyle='#ff5a4d';c.fillRect(950,57,9,22);
+ rr(60,235,880,176,26,'#fff');c.fillStyle='#111';c.textAlign='center';c.font='700 47px '+F;c.fillText('POV: du fragst einen Jurastudenten',500,292);c.fillText('nach Neujahrsvorsätzen',500,354);
+ c.strokeStyle='#8a919e';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(82,500);c.lineTo(58,524);c.lineTo(82,548);c.stroke();c.fillStyle='#c96f4a';c.beginPath();c.arc(170,524,50,0,7);c.fill();c.fillStyle='#fff';c.font='600 48px '+F;c.fillText('L',170,526);
+ c.textAlign='left';c.font='600 46px '+F;c.fillText('Lena',250,502);c.font='34px '+F;c.fillStyle=t>ende+2.0?'#8a919e':'#6fd08c';c.fillText(t>ende+2.0?'zuletzt online um 00:14':tippt?'schreibt …':'online',250,552);
+ rr(50,1480,780,96,48,'#1d2127');c.fillStyle='#6d7480';c.font='42px '+F;c.fillText('Nachricht',98,1530);c.fillStyle='#3a55d9';c.beginPath();c.arc(898,1528,48,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(882,1506);c.lineTo(922,1528);c.lineTo(882,1550);c.fill()}
+window.start=async(p,d)=>{P=p;D=d;await document.fonts.load('80px Hand');await document.fonts.load('46px Inter');await document.getElementById('pa').decode()};
+window.bild=x=>{t=x;boil=Math.floor(t*7);nr=0;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.textAlign='left';({rakete:filmRakete,ki:filmKi,vorsatz:filmVorsatz})[name]();return document.getElementById('c').toDataURL('image/jpeg',.93)};
+</script>
