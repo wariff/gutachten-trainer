@@ -1,0 +1,211 @@
+@@ bgb-deliktsrecht-fussball
+G: Ja. E hat gegen S einen Anspruch auf Zahlung von 450 € aus § 823 Abs. 1 BGB in Verbindung mit § 249 Abs. 2 S. 1 BGB. Umsatzsteuer ist darin nur enthalten, soweit sie tatsächlich angefallen ist.
+# I. | Rechtsgutsverletzung | g | rechtsgutsverletzung
+O: E könnte gegen S einen Anspruch auf Zahlung von 450 € aus § 823 Abs. 1 BGB haben. Dafür müsste zunächst ein geschütztes Rechtsgut der E verletzt sein.
+D: Das Eigentum ist insbesondere verletzt, wenn die Substanz der Sache beeinträchtigt wird.
+S: Die Fensterscheibe gehört E. Sie ist zertrümmert.
+E: Das Eigentum der E ist verletzt.
+# II. | Verletzungshandlung | g | rechtsgutsverletzung
+O: S müsste gehandelt haben.
+D: Handlung ist jedes menschliche Verhalten, das vom Willen gesteuert oder zumindest steuerbar ist.
+S: S hat den Ball bewusst mit voller Wucht geschossen.
+E: Eine Verletzungshandlung liegt vor.
+# III. | Haftungsbegründende Kausalität und Zurechnung | m | haftungsbegruendende_kausalitaet
+O: Der Schuss müsste die Eigentumsverletzung zurechenbar verursacht haben.
+D: Kausal ist jede Handlung, die nicht hinweggedacht werden kann, ohne dass der Erfolg entfiele (Äquivalenz). Der Erfolg darf außerdem nicht außerhalb aller Wahrscheinlichkeit liegen (Adäquanz) und muss vom Schutzzweck der Norm erfasst sein.
+S: Ohne den Schuss wäre die Scheibe heil geblieben. Dass ein scharf geschossener Ball neben einem Wohnhaus eine Scheibe trifft, ist nicht ungewöhnlich, sondern naheliegend. § 823 Abs. 1 BGB soll Eigentümer gerade vor solchen Verletzungen schützen.
+E: Die haftungsbegründende Kausalität und die Zurechnung sind gegeben.
+# IV. | Rechtswidrigkeit | g | rechtsgutsverletzung
+O: S müsste rechtswidrig gehandelt haben.
+S: Die Verletzung des Eigentums zeigt die Rechtswidrigkeit an. Rechtfertigungsgründe sind nicht ersichtlich.
+E: S handelte rechtswidrig.
+# V. | Verschulden | h | fahrlaessigkeit
+O: S müsste vorsätzlich oder fahrlässig gehandelt haben. Da er das Tor treffen wollte, kommt nur Fahrlässigkeit in Betracht.
+D: Fahrlässig handelt, wer die im Verkehr erforderliche Sorgfalt außer Acht lässt, § 276 Abs. 2 BGB. Das setzt voraus, dass der Schaden vorhersehbar und vermeidbar war. Maßstab ist, wie sich ein besonnener Angehöriger des jeweiligen Verkehrskreises verhalten hätte.
+S: S spielte direkt neben dem Wohnhaus der E. Wer dort mit voller Wucht schießt, muss damit rechnen, dass der Ball sein Ziel verfehlt und eine Scheibe trifft. Das gilt erst recht bei einem improvisierten Tor ohne Netz oder Fangzaun, denn auch geübte Spieler treffen nicht immer. Der Schaden war also vorhersehbar. Er war auch leicht zu vermeiden: S hätte weiter entfernt vom Haus spielen, in eine andere Richtung schießen oder den Ball sachter treten können. Nichts davon hätte ihn nennenswert eingeschränkt. Ein besonnener Spieler hätte sich so verhalten. S ist mit 25 Jahren auch deliktsfähig, die §§ 827, 828 BGB sind nicht einschlägig.
+E: S handelte fahrlässig.
+# VI. | Schaden | m | rechtsgutsverletzung
+O: E müsste durch die Verletzung ein ersatzfähiger Schaden von 450 € entstanden sein.
+D: Der Schädiger muss den Zustand herstellen, der ohne das schädigende Ereignis bestünde, § 249 Abs. 1 BGB. Bei Beschädigung einer Sache kann der Gläubiger stattdessen den dazu erforderlichen Geldbetrag verlangen, § 249 Abs. 2 S. 1 BGB.
+S: Die Reparatur der Scheibe kostet 450 €. Diese Kosten beruhen auf der Zerstörung der Scheibe, sodass auch die haftungsausfüllende Kausalität gegeben ist. E muss S nicht selbst reparieren lassen, sondern kann das Geld verlangen. Die Umsatzsteuer ist nach § 249 Abs. 2 S. 2 BGB nur zu ersetzen, wenn und soweit sie tatsächlich angefallen ist.
+E: E kann 450 € verlangen.
+
+@@ bgb-tierhalter-hund
+G: Ja. J kann von H aus § 833 S. 1 BGB 200 € für die Uhr und ein angemessenes Schmerzensgeld verlangen. Dass H sorgfältig war, entlastet sie nicht, weil Bruno kein Nutztier ist.
+# A. | Anspruch aus § 833 S. 1 BGB | g | gefaehrdungshaftung
+O: J könnte gegen H einen Anspruch auf Ersatz der Uhr und auf Schmerzensgeld aus § 833 S. 1 BGB haben.
+D: § 833 S. 1 BGB begründet eine Gefährdungshaftung. Wer zum eigenen Nutzen oder Vergnügen ein Tier hält, trägt das Risiko, das von ihm ausgeht. Auf ein Verschulden kommt es nicht an.
+S: Zu prüfen sind die Rechtsgutsverletzung (I.), die Verwirklichung der Tiergefahr (II.), die Haltereigenschaft (III.), ein möglicher Entlastungsbeweis (IV.) und der Schaden (V.).
+E: Der Anspruch besteht.
+# I. | Rechtsgutsverletzung | g | rechtsgutsverletzung
+O: Ein Mensch müsste an Körper oder Gesundheit verletzt oder eine Sache beschädigt worden sein.
+S: J hat sich den Knöchel verstaucht und ist damit an Körper und Gesundheit verletzt. Ihre Sportuhr wurde zerstört.
+E: Körper, Gesundheit und eine Sache der J sind verletzt.
+# II. | Durch ein Tier: spezifische Tiergefahr | h | gefaehrdungshaftung
+O: Die Verletzungen müssten durch ein Tier verursacht worden sein.
+D: Es genügt nicht, dass ein Tier irgendwie beteiligt war. Verwirklicht haben muss sich die spezifische Tiergefahr, also die Unberechenbarkeit tierischen Verhaltens und die dadurch hervorgerufene Gefährdung von Rechtsgütern Dritter.
+S: Bruno hat auf ein Eichhörnchen reagiert, sich mit einem plötzlichen Satz losgerissen und J angesprungen. Kein Mensch hat dieses Verhalten gesteuert, H wollte ihn an der Leine halten. Bruno ist seinem Jagdtrieb gefolgt, und genau darin zeigt sich die Unberechenbarkeit eines Tieres. Anders läge es, wenn der Hund nur als willenloses Werkzeug gedient oder reglos im Weg gelegen hätte. Ohne den Sprung wäre J nicht gestürzt, hätte sich nicht verletzt, und die Uhr wäre heil geblieben.
+E: Die spezifische Tiergefahr hat sich in den Verletzungen verwirklicht.
+# III. | H als Tierhalterin | g | gefaehrdungshaftung
+O: H müsste Halterin des Hundes sein.
+D: Tierhalter ist, wer die Bestimmungsmacht über das Tier hat, aus eigenem Interesse für seine Kosten aufkommt und das wirtschaftliche Risiko seines Verlusts trägt.
+S: H hält Bruno aus Freude an Hunden, also im eigenen Interesse, und bestimmt über ihn, etwa beim Spaziergang.
+E: H ist Tierhalterin.
+# IV. | Kein Entlastungsbeweis nach § 833 S. 2 BGB | h | gefaehrdungshaftung,fahrlaessigkeit
+O: H könnte sich darauf berufen, dass sie alles richtig gemacht habe, § 833 S. 2 BGB.
+D: Die Ersatzpflicht entfällt, wenn der Schaden durch ein Haustier verursacht wird, das dem Beruf, der Erwerbstätigkeit oder dem Unterhalt des Halters zu dienen bestimmt ist, und der Halter die im Verkehr erforderliche Sorgfalt beobachtet hat oder der Schaden auch bei Anwendung dieser Sorgfalt entstanden wäre.
+S: H hat Bruno an einer stabilen Leine geführt, ein Sorgfaltsverstoß ist nicht zu erkennen. Darauf kommt es aber nur an, wenn Bruno ein Nutztier im Sinne des § 833 S. 2 BGB ist. Das wäre etwa bei einem Hütehund oder dem Wachhund eines Betriebs der Fall. H hält Bruno allein aus Freude an Hunden. Er dient weder ihrem Beruf noch ihrem Erwerb oder Unterhalt und ist damit ein sogenanntes Luxustier. Für Luxustiere bleibt es bei der strengen Haftung nach § 833 S. 1 BGB. Das ist folgerichtig: Wer ein Tier nur zum Vergnügen hält, soll dessen Risiken nicht auf andere abwälzen.
+E: Der Entlastungsbeweis steht H nicht offen.
+# V. | Schaden | m | gefaehrdungshaftung
+O: J müsste ein ersatzfähiger Schaden entstanden sein.
+D: Ist die Herstellung nicht möglich, ist der Gläubiger in Geld zu entschädigen, § 251 Abs. 1 BGB. Bei einer Verletzung des Körpers oder der Gesundheit kann außerdem eine billige Entschädigung in Geld verlangt werden, § 253 Abs. 2 BGB. Das gilt auch bei der Gefährdungshaftung.
+S: Die Uhr ist zerstört und kann nicht repariert werden. H muss ihren Wert von 200 € ersetzen. Für die Verstauchung des Knöchels steht J ein angemessenes Schmerzensgeld zu. Ein Mitverschulden nach § 254 Abs. 1 BGB ist nicht ersichtlich, denn J ist nur durch den Park gejoggt.
+E: J kann 200 € und ein angemessenes Schmerzensgeld verlangen.
+# B. | Anspruch aus § 823 Abs. 1 BGB | g | fahrlaessigkeit
+O: J könnte daneben einen Anspruch aus § 823 Abs. 1 BGB haben.
+S: Dafür müsste H schuldhaft gehandelt haben. Sie hat den Hund an einer stabilen Leine geführt, und Bruno riss sich mit einem plötzlichen Satz los. Dass H die Gefahr hätte erkennen oder verhindern können, ergibt sich aus dem Sachverhalt nicht.
+E: Mangels Verschuldens besteht kein Anspruch aus § 823 Abs. 1 BGB.
+
+@@ bgb-bereicherung-doppelzahlung
+G: M kann von H aus §§ 812 Abs. 1 S. 1 Alt. 1, 818 Abs. 2 BGB 300 € zurückverlangen. In Höhe der übrigen 500 € ist H durch die Reise entreichert, § 818 Abs. 3 BGB.
+# A. | Anspruch aus § 812 Abs. 1 S. 1 Alt. 1 BGB | g | leistungskondiktion
+O: M könnte gegen H einen Anspruch auf Rückzahlung der zweiten 800 € aus § 812 Abs. 1 S. 1 Alt. 1 BGB haben (Leistungskondiktion).
+S: Dafür müsste H etwas durch Leistung des M ohne rechtlichen Grund erlangt haben (I. bis III.). Die Rückforderung darf nicht ausgeschlossen sein (IV.), und H darf nicht entreichert sein (V., VI.).
+E: Der Anspruch besteht dem Grunde nach, der Höhe nach aber nur über 300 €.
+# I. | Etwas erlangt | g | leistungskondiktion
+O: H müsste etwas erlangt haben.
+D: Erlangtes Etwas ist jeder vermögenswerte Vorteil.
+S: Durch die zweite Überweisung wurden dem Konto des H 800 € gutgeschrieben.
+E: H hat die Gutschrift über 800 € erlangt.
+# II. | Durch Leistung des M | m | leistungskondiktion
+O: Das müsste durch eine Leistung des M geschehen sein.
+D: Leistung ist die bewusste und zweckgerichtete Mehrung fremden Vermögens.
+S: M hat das Geld bewusst an H überwiesen. Er wollte damit seine Schuld aus dem Malerauftrag begleichen. Dass diese Schuld nicht mehr bestand, ändert am verfolgten Zweck nichts.
+E: H hat die Gutschrift durch Leistung des M erlangt.
+# III. | Ohne rechtlichen Grund | m | leistungskondiktion
+O: Für die Leistung dürfte kein rechtlicher Grund bestanden haben.
+D: Der rechtliche Grund fehlt, wenn der mit der Leistung verfolgte Zweck nicht erreicht wird, insbesondere weil die zu erfüllende Forderung nicht besteht.
+S: M schuldete H nur einmal 800 €. Diese Forderung war durch die erste Überweisung bereits erfüllt und damit erloschen, § 362 Abs. 1 BGB. Bei der zweiten Zahlung gab es nichts mehr zu erfüllen.
+E: M hat ohne rechtlichen Grund geleistet.
+# IV. | Kein Ausschluss nach § 814 Alt. 1 BGB | m | leistungskondiktion
+O: Die Rückforderung könnte ausgeschlossen sein, weil M von der ersten Zahlung wusste.
+D: Nach § 814 Alt. 1 BGB kann das Geleistete nicht zurückgefordert werden, wenn der Leistende gewusst hat, dass er zur Leistung nicht verpflichtet war. Erforderlich ist positive Kenntnis im Zeitpunkt der Leistung.
+S: M hatte die erste Überweisung selbst veranlasst, sie zwei Wochen später aber vergessen. Bei der zweiten Zahlung ging er davon aus, noch etwas zu schulden. Dass er es bei einem Blick in seine Kontoauszüge hätte wissen können, genügt für § 814 BGB nicht.
+E: Die Rückforderung ist nicht ausgeschlossen.
+# V. | Umfang: Wertersatz und Entreicherung | h | entreicherung
+O: H muss das Erlangte herausgeben. Fraglich ist, in welcher Höhe er noch bereichert ist.
+D: Ist die Herausgabe wegen der Beschaffenheit des Erlangten nicht möglich, ist der Wert zu ersetzen, § 818 Abs. 2 BGB. Die Verpflichtung ist aber ausgeschlossen, soweit der Empfänger nicht mehr bereichert ist, § 818 Abs. 3 BGB. Wer das Erlangte ausgegeben hat, ist nur dann entreichert, wenn er dadurch weder einen bleibenden Gegenwert erhalten noch eigene Aufwendungen erspart hat, die er ohnehin gehabt hätte.
+S: Eine Gutschrift lässt sich nicht als solche zurückgeben, H schuldet also grundsätzlich Wertersatz von 800 €. Bei der Entreicherung ist zwischen den beiden Ausgaben zu unterscheiden. Die Wochenendreise für 500 € hätte H sonst nicht gemacht. Er hat sie sich nur gegönnt, weil sein Konto besser gefüllt war als erwartet. Es handelt sich um eine Luxusausgabe, durch die er kein eigenes Geld gespart hat. Einen Vermögenswert hat er davon nicht mehr. Insoweit ist er entreichert. Anders liegt es bei der Stromrechnung über 300 €. Sie war fällig, und H hätte sie in jedem Fall bezahlen müssen. Er hat dafür das Geld des M statt seines eigenen verwendet und ist dadurch von einer Verbindlichkeit frei geworden, die er sonst aus eigenen Mitteln getilgt hätte. Dieser Vorteil ist noch in seinem Vermögen vorhanden.
+E: H ist in Höhe von 500 € entreichert, in Höhe von 300 € aber weiterhin bereichert.
+# VI. | Keine verschärfte Haftung | h | entreicherung
+O: Auf die Entreicherung könnte H sich nicht berufen, wenn er verschärft haftet, §§ 818 Abs. 4, 819 Abs. 1 BGB.
+D: Verschärft haftet, wer den Mangel des rechtlichen Grundes beim Empfang kennt oder später erfährt. Nötig ist positive Kenntnis, fahrlässige Unkenntnis genügt nicht.
+S: H hat sich über den guten Kontostand gefreut, die doppelte Zahlung aber nicht bemerkt. Vielleicht hätte er sie bei sorgfältiger Durchsicht seiner Kontoauszüge erkennen können. Das wäre allenfalls Fahrlässigkeit. Dass er sich der Einsicht bewusst verschlossen hätte, ergibt sich aus dem Sachverhalt nicht. Von dem Fehler erfuhr er frühestens einen Monat später, als das Geld schon ausgegeben war.
+E: H haftet nicht verschärft und kann sich auf die Entreicherung berufen.
+
+@@ bgb-goa-wasserschaden
+G: Ja. G kann von N aus §§ 677, 683 S. 1, 670 BGB Ersatz der vollen 550 € verlangen.
+# I. | Geschäftsbesorgung | g | goa
+O: G könnte gegen N einen Anspruch auf Ersatz von 550 € aus §§ 677, 683 S. 1, 670 BGB haben (berechtigte Geschäftsführung ohne Auftrag). Dafür müsste er zunächst ein Geschäft besorgt haben.
+D: Geschäftsbesorgung ist jede Tätigkeit rechtlicher oder tatsächlicher Art.
+S: G hat die Tür öffnen lassen, den Haupthahn zugedreht und eine Firma mit dem Absaugen beauftragt.
+E: G hat ein Geschäft besorgt.
+# II. | Fremdes Geschäft und Fremdgeschäftsführungswille | m | goa
+O: Es müsste sich um ein Geschäft des N handeln, das G auch für ihn führen wollte.
+D: Objektiv fremd ist ein Geschäft, das schon nach seinem äußeren Erscheinungsbild zum Rechts- und Interessenkreis eines anderen gehört. Mit Fremdgeschäftsführungswillen handelt, wer das Geschäft bewusst und gewollt für den anderen führt. Bei einem objektiv fremden Geschäft wird dieser Wille vermutet.
+S: Ein Haus vor Wasser zu schützen, ist Sache seines Eigentümers. Das Geschäft gehört also zum Interessenkreis des N und ist objektiv fremd. Der Wille des G, für N zu handeln, wird deshalb vermutet. Hinweise auf ein eigenes Interesse, das diese Vermutung erschüttern könnte, gibt es nicht.
+E: G hat ein fremdes Geschäft mit Fremdgeschäftsführungswillen geführt.
+# III. | Ohne Auftrag oder sonstige Berechtigung | g | goa
+O: G dürfte weder beauftragt noch sonst dazu berechtigt gewesen sein, § 677 BGB.
+S: N hat G um nichts gebeten. Auch eine andere Berechtigung gegenüber N ist nicht ersichtlich.
+E: G handelte ohne Auftrag.
+# IV. | Berechtigung, § 683 S. 1 BGB | h | goa
+O: Die Übernahme der Geschäftsführung müsste dem Interesse und dem wirklichen oder mutmaßlichen Willen des N entsprochen haben, § 683 S. 1 BGB.
+S: Interesse (1.) und Wille (2.) sind getrennt zu prüfen.
+E: Die Geschäftsführung war berechtigt.
+# 1. | Interesse des N | h | goa
+O: Die Übernahme müsste im Interesse des N gelegen haben.
+D: Das ist der Fall, wenn sie ihm objektiv nützlich ist.
+S: Unter der Haustür lief bereits Wasser hervor. Ohne das Eingreifen wäre der Holzboden im ganzen Erdgeschoss zerstört worden. Der Schaden hätte die 550 € bei Weitem überstiegen. N war für drei Wochen verreist und konnte selbst nichts tun.
+E: Die Übernahme lag im Interesse des N.
+# 2. | Wirklicher oder mutmaßlicher Wille des N | h | goa
+O: Die Übernahme müsste auch dem Willen des N entsprochen haben.
+D: Vorrangig ist der wirkliche, irgendwie geäußerte Wille. Ist er nicht festzustellen, kommt es auf den mutmaßlichen Willen an, also darauf, was der Geschäftsherr bei objektiver Beurteilung aller Umstände im Zeitpunkt der Übernahme gewollt hätte. Fehlen andere Anhaltspunkte, folgt dieser aus dem Interesse.
+S: N hat sich vor dem Eingreifen nicht geäußert und war nicht zu erreichen. Sein wirklicher Wille ist also unbekannt. Ein vernünftiger Hauseigentümer hätte gewollt, dass jemand das Wasser abstellt und den Boden rettet. Nun lehnt N eine Erstattung mit der Begründung ab, er habe G um nichts gebeten. Diese Äußerung fällt aber erst nach seiner Rückkehr. Maßgeblich ist der Zeitpunkt der Übernahme. Außerdem richtet sie sich nur gegen die Zahlung und besagt nicht, dass N die Rettung seines Hauses abgelehnt hätte.
+E: Die Übernahme entsprach dem mutmaßlichen Willen des N.
+# V. | Rechtsfolge: Aufwendungsersatz, § 670 BGB | m | goa
+O: G kann wie ein Beauftragter Ersatz seiner Aufwendungen verlangen, soweit er sie für erforderlich halten durfte.
+D: Aufwendungen sind freiwillige Vermögensopfer. Ob sie erforderlich waren, beurteilt sich danach, was ein sorgfältiger Geschäftsführer nach den Umständen für nötig halten durfte.
+S: G hat beide Rechnungen freiwillig bezahlt. Ohne Schlüsseldienst für 150 € wäre er nicht an den Haupthahn gekommen. Das Absaugen für 400 € war nötig, weil stehendes Wasser den Holzboden weiter geschädigt hätte, und zwar noch am selben Tag. Seine Pflicht, die Übernahme anzuzeigen und eine Entschließung des N abzuwarten, steht nicht entgegen: Sie gilt nach § 681 S. 1 BGB nur, soweit eine Anzeige tunlich ist und mit dem Aufschub keine Gefahr verbunden ist. N war nicht erreichbar, und Eile war geboten.
+E: G kann Ersatz von 150 € und 400 €, zusammen 550 €, verlangen.
+
+@@ bgb-gutglaeubiger-erwerb-kamera
+G: Im Ausgangsfall kann E die Kamera nicht nach § 985 BGB herausverlangen, weil D gutgläubig Eigentum erworben hat. Hätte L die Kamera gestohlen, wäre E Eigentümer geblieben und könnte sie von D herausverlangen.
+# A. | Ausgangsfall: Anspruch aus § 985 BGB | g | herausgabeanspruch
+O: E könnte gegen D einen Anspruch auf Herausgabe der Kamera aus § 985 BGB haben.
+S: Dafür müsste E Eigentümer und D Besitzer der Kamera ohne Recht zum Besitz sein. D hat die Kamera mitgenommen und übt die tatsächliche Gewalt über sie aus, § 854 Abs. 1 BGB. Er ist Besitzer. Fraglich ist, ob E noch Eigentümer ist (I., II.).
+E: E ist nicht mehr Eigentümer. Ein Anspruch aus § 985 BGB besteht nicht.
+# I. | Ursprüngliches Eigentum des E | g | herausgabeanspruch
+O: E war ursprünglich Eigentümer. Er könnte das Eigentum durch die Leihe oder den Verkauf verloren haben.
+S: Die Leihe nach § 598 BGB verpflichtet nur dazu, den Gebrauch zu gestatten. Am Eigentum ändert sie nichts. Auch der Kaufvertrag zwischen L und D lässt das Eigentum unberührt, denn er begründet nur Pflichten. Die Übereignung ist davon zu trennen (Trennungsprinzip).
+E: Weder Leihe noch Kaufvertrag haben E das Eigentum genommen.
+# II. | Verlust durch Übereignung an D, §§ 929 S. 1, 932 Abs. 1 S. 1 BGB | m | gutglaeubiger_erwerb
+O: E könnte sein Eigentum aber dadurch verloren haben, dass L die Kamera an D übereignet hat.
+S: L und D waren sich einig, dass das Eigentum übergehen soll, und L hat D die Kamera übergeben. L war allerdings nicht Eigentümer, und E hatte ihn auch nicht zur Verfügung ermächtigt, § 185 Abs. 1 BGB. D konnte das Eigentum deshalb nur gutgläubig erwerben. Voraussetzung sind ein Rechtsgeschäft im Sinne eines Verkehrsgeschäfts, ein Rechtsschein, guter Glaube (1.) und kein Abhandenkommen (2.). Das Rechtsgeschäft liegt vor, denn L und D stehen auf verschiedenen Seiten. Der Rechtsschein ergibt sich daraus, dass L dem D den Besitz verschaffen konnte.
+E: D hat das Eigentum an der Kamera gutgläubig erworben.
+# 1. | Guter Glaube des D | h | gutglaeubiger_erwerb
+O: D müsste in gutem Glauben gewesen sein, § 932 Abs. 2 BGB.
+D: Der Erwerber ist nicht in gutem Glauben, wenn ihm bekannt oder infolge grober Fahrlässigkeit unbekannt ist, dass die Sache nicht dem Veräußerer gehört. Grob fahrlässig handelt, wer die im Verkehr erforderliche Sorgfalt in besonders schwerem Maße verletzt und nicht beachtet, was jedem hätte einleuchten müssen. Aus dem Wortlaut „es sei denn“ in § 932 Abs. 1 S. 1 BGB folgt, dass der gute Glaube vermutet wird.
+S: L hat sich als Eigentümer ausgegeben, und D wusste nichts von der Leihe. Grobe Fahrlässigkeit ließe sich annehmen, wenn sich Zweifel aufgedrängt hätten, etwa bei einem auffällig niedrigen Preis. D hat mit 700 € aber den üblichen Gebrauchtpreis gezahlt. Dass jemand eine gebrauchte Kamera über eine Kleinanzeige verkauft, ist alltäglich, und einen Eigentumsnachweis verlangt man dabei üblicherweise nicht. E kann die Vermutung daher nicht widerlegen.
+E: D war gutgläubig.
+# 2. | Kein Abhandenkommen, § 935 Abs. 1 S. 1 BGB | h | gutglaeubiger_erwerb
+O: Der gutgläubige Erwerb wäre ausgeschlossen, wenn die Kamera E abhandengekommen wäre.
+D: Abhandengekommen ist eine Sache, wenn der unmittelbare Besitzer seinen Besitz ohne seinen Willen verloren hat.
+S: E hat die Kamera freiwillig an L verliehen und ihm damit den unmittelbaren Besitz überlassen. Dass L sie später gegen den Willen des E verkauft hat, macht die Übergabe nicht nachträglich unfreiwillig. Wer seine Sache einem anderen anvertraut, trägt das Risiko, dass dieser das Vertrauen missbraucht.
+E: Die Kamera ist nicht abhandengekommen.
+# B. | Abwandlung: Diebstahl durch L | h | gutglaeubiger_erwerb,herausgabeanspruch
+O: Hätte L die Kamera gestohlen, könnte E nach § 985 BGB Herausgabe verlangen.
+D: An gestohlenen, verloren gegangenen oder sonst abhandengekommenen Sachen ist gutgläubiger Erwerb nach § 935 Abs. 1 S. 1 BGB nicht möglich. Ausnahmen gelten nach § 935 Abs. 2 BGB für Geld, Inhaberpapiere und öffentlich versteigerte Sachen.
+S: Durch den Diebstahl hätte E den unmittelbaren Besitz ohne seinen Willen verloren. Der gute Glaube des D würde ihm nicht helfen, denn § 935 BGB schützt den Eigentümer gerade auch gegenüber Gutgläubigen. Eine Ausnahme nach § 935 Abs. 2 BGB liegt nicht vor. E wäre also Eigentümer geblieben. D wäre Besitzer und könnte E auch kein Recht zum Besitz nach § 986 Abs. 1 S. 1 BGB entgegenhalten: Der Kaufvertrag wirkt nur zwischen ihm und L.
+E: In der Abwandlung kann E die Kamera von D herausverlangen.
+
+@@ bgb-ebv-ebike
+G: E kann von D nach § 985 BGB Herausgabe des E-Bikes verlangen, aber nur Zug um Zug gegen Zahlung von 400 € für den neuen Motor, §§ 994 Abs. 1 S. 1, 1000 S. 1 BGB. Die 120 € für die Lackierung muss sie nicht ersetzen.
+# A. | Herausgabeanspruch aus § 985 BGB | g | herausgabeanspruch
+O: E könnte gegen D einen Anspruch auf Herausgabe des E-Bikes aus § 985 BGB haben.
+S: D hat die tatsächliche Gewalt über das Rad und ist Besitzer, § 854 Abs. 1 BGB. Zu prüfen sind das Eigentum der E (I.) und ein Recht des D zum Besitz (II.).
+E: Der Herausgabeanspruch besteht.
+# I. | Eigentum der E | m | herausgabeanspruch,gutglaeubiger_erwerb
+O: E war ursprünglich Eigentümerin. Sie könnte ihr Eigentum durch die Veräußerung an D verloren haben, §§ 929 S. 1, 932 Abs. 1 S. 1 BGB.
+D: Ein gutgläubiger Erwerb ist ausgeschlossen, wenn die Sache dem Eigentümer gestohlen worden, verloren gegangen oder sonst abhandengekommen ist, § 935 Abs. 1 S. 1 BGB.
+S: D hielt den Dieb wegen des gut gefälschten Kaufbelegs für den Eigentümer. Das hilft ihm aber nicht. Das Rad wurde aus dem Fahrradkeller gestohlen, E hat den Besitz also ohne ihren Willen verloren.
+E: D hat kein Eigentum erworben. E ist Eigentümerin geblieben.
+# II. | Kein Recht zum Besitz | m | herausgabeanspruch,verwendungsersatz
+O: D könnte ein Recht zum Besitz haben, § 986 Abs. 1 S. 1 BGB.
+D: Ein Recht zum Besitz muss gegenüber dem Eigentümer bestehen. Schuldrechtliche Verträge wirken grundsätzlich nur zwischen den Vertragsparteien.
+S: Der Kaufvertrag verbindet nur D und den Dieb, E muss ihn nicht gegen sich gelten lassen. Wegen seiner Ausgaben könnte D aber ein Zurückbehaltungsrecht aus § 1000 S. 1 BGB haben. Ob ein solches Recht zum Besitz berechtigt, ist umstritten. Nach herrschender Lehre begründet es kein Besitzrecht, sondern nur eine Einrede. Nach anderer Ansicht, die sich zum Teil in der Rechtsprechung findet, ist es ein Recht zum Besitz. Praktisch wirkt sich der Streit nicht aus, denn auch nach dieser Ansicht wird die Klage nicht abgewiesen, sondern D zur Herausgabe Zug um Zug verurteilt. Er muss deshalb nicht entschieden werden.
+E: Der Herausgabeanspruch scheitert nicht an einem Recht zum Besitz.
+# B. | Zurückbehaltungsrecht des D, § 1000 S. 1 BGB | m | verwendungsersatz
+O: D könnte die Herausgabe verweigern, bis ihm Verwendungen ersetzt werden, § 1000 S. 1 BGB.
+D: Das setzt voraus, dass ihm nach den §§ 994 ff. BGB ein Ersatzanspruch zusteht. Verwendungen sind Vermögensaufwendungen, die der Sache zugutekommen sollen, indem sie sie wiederherstellen, erhalten oder verbessern.
+S: Als D den Motor einbauen und den Rahmen lackieren ließ, war E Eigentümerin und D Besitzer ohne Besitzrecht. Ein Eigentümer-Besitzer-Verhältnis bestand also. D war gutgläubig und noch nicht verklagt, sodass die Einschränkung des § 994 Abs. 2 BGB nicht gilt. Beide Ausgaben kamen dem Rad zugute und sind Verwendungen. Ob sie zu ersetzen sind, hängt von ihrer Einordnung ab (I., II.).
+E: D hat ein Zurückbehaltungsrecht, aber nur wegen 400 €.
+# I. | Neuer Motor: notwendige Verwendung | h | verwendungsersatz
+O: Die 400 € für den Motor könnten nach § 994 Abs. 1 S. 1 BGB zu ersetzen sein.
+D: Notwendig ist eine Verwendung, wenn sie objektiv erforderlich ist, um die Sache in ihrem Bestand oder in ihrer ordnungsgemäßen Nutzbarkeit zu erhalten. Gewöhnliche Erhaltungskosten bleiben dem Besitzer für die Zeit, für die ihm die Nutzungen verbleiben, § 994 Abs. 1 S. 2 BGB.
+S: Ohne funktionierenden Motor war das E-Bike nicht zu gebrauchen. Die Ausgabe hat seine Nutzbarkeit wiederhergestellt und hätte E genauso getroffen, wenn sie das Rad selbst gehabt hätte. Gewöhnliche Erhaltungskosten sind laufende, regelmäßig wiederkehrende Ausgaben, etwa für Kettenöl oder neue Bremsbeläge. Der Ausfall beruhte dagegen auf einem Materialfehler, mit dem nicht regelmäßig zu rechnen ist.
+E: Die 400 € sind als notwendige Verwendung zu ersetzen.
+# II. | Lackierung: keine ersatzfähige Verwendung | h | verwendungsersatz
+O: Die 120 € für die Lackierung könnten nach § 996 BGB zu ersetzen sein.
+D: Für andere als notwendige Verwendungen erhält der gutgläubige, unverklagte Besitzer nur Ersatz, soweit sie den Wert der Sache noch zu der Zeit erhöhen, zu der der Eigentümer sie wiedererlangt.
+S: Das Rad fährt auch ohne neongelben Rahmen, die Lackierung war also nicht notwendig. Den Marktwert hat sie nicht erhöht. Sie entsprach nur dem Geschmack des D und ist eine Luxusverwendung. Müsste E dafür zahlen, würde ihr eine Gestaltung aufgedrängt, die sie nie gewollt hat. Das Recht zur Wegnahme nach § 997 Abs. 1 BGB nützt D praktisch nichts, weil sich Lack nicht abtrennen und weiterverwenden lässt.
+E: Für die Lackierung kann D keinen Ersatz verlangen.
+# III. | Wirkung des Zurückbehaltungsrechts | m | verwendungsersatz
+O: Fraglich ist, wie sich das Zurückbehaltungsrecht auf den Herausgabeanspruch auswirkt.
+D: Es ist ausgeschlossen, wenn der Besitzer die Sache durch eine vorsätzlich begangene unerlaubte Handlung erlangt hat, § 1000 S. 2 BGB.
+S: D hat das Rad gutgläubig gekauft und nicht selbst gestohlen, der Ausschluss greift nicht. E kann also Herausgabe verlangen, D sie aber zurückhalten, bis er die 400 € bekommt. Entsprechend § 274 Abs. 1 BGB führt das zur Verurteilung Zug um Zug. Die von D geforderten 520 € kann er nicht durchsetzen.
+E: D muss das E-Bike Zug um Zug gegen Zahlung von 400 € herausgeben.
+# C. | Keine Gegenforderung wegen Nutzungen | g | verwendungsersatz
+O: E könnte ihrerseits Ersatz für die zweimonatige Nutzung verlangen.
+S: D war gutgläubig und unverklagt und hat das Rad entgeltlich erworben. Ein solcher Besitzer muss Nutzungen nicht herausgeben und haftet auch nicht auf Schadensersatz, § 993 Abs. 1 Hs. 2 BGB.
+E: Ein Anspruch auf Nutzungsersatz besteht nicht.

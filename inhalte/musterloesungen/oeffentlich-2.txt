@@ -1,0 +1,184 @@
+@@ oer-gesetzgebung-ladenschluss
+G: Nein. Das Gesetz ist formell verfassungswidrig, weil dem Bund die Gesetzgebungskompetenz für den Ladenschluss fehlt. Verfahren und Form sind dagegen eingehalten.
+# I. | Gesetzgebungskompetenz des Bundes | m | gesetzgebungskompetenz
+O: Das Gesetz ist formell verfassungsgemäß, wenn der Bund zuständig war und Verfahren und Form eingehalten sind. Zunächst müsste der Bund die Gesetzgebungskompetenz haben.
+D: Nach Art. 30, 70 Abs. 1 GG haben die Länder das Recht der Gesetzgebung, soweit das Grundgesetz es nicht dem Bund verleiht. Der Bund braucht also einen Kompetenztitel.
+S: Zu prüfen sind die ausschließliche (1.) und die konkurrierende Gesetzgebung (2.) sowie ungeschriebene Kompetenzen (3.) und die Übergangsregelung des Art. 125a Abs. 1 GG (4.).
+E: Dem Bund fehlt die Gesetzgebungskompetenz.
+# 1. | Ausschließliche Gesetzgebung | g | gesetzgebungskompetenz
+O: Der Bund könnte ausschließlich zuständig sein, Art. 71, 73 Abs. 1 GG.
+S: Öffnungszeiten von Geschäften kommen im Katalog des Art. 73 Abs. 1 GG nicht vor.
+E: Eine ausschließliche Kompetenz besteht nicht.
+# 2. | Konkurrierende Gesetzgebung: Recht der Wirtschaft | h | gesetzgebungskompetenz
+O: Der Bund könnte nach Art. 72, 74 Abs. 1 Nr. 11 GG zuständig sein.
+D: Die konkurrierende Gesetzgebung umfasst nach Art. 74 Abs. 1 Nr. 11 GG das Recht der Wirtschaft, darunter den Handel. Ausdrücklich ausgenommen ist unter anderem das Recht des Ladenschlusses.
+S: Die Gesetzesbegründung beruft sich darauf, dass der Handel zum Recht der Wirtschaft gehört. Das trifft für sich genommen zu, denn das Gesetz richtet sich an Geschäfte und regelt, wann sie verkaufen dürfen. Die Vorschrift ist aber zu Ende zu lesen. Sie erfasst das Recht der Wirtschaft „ohne das Recht des Ladenschlusses“. Zum Ladenschluss gehören gerade die Regeln darüber, zu welchen Zeiten Geschäfte öffnen dürfen. Genau das und nichts anderes bestimmt das Gesetz, wenn es die Öffnung von Montag bis Samstag bis 24 Uhr erlaubt. Dass es die Zeiten nicht einschränkt, sondern erweitert, ändert am Gegenstand nichts. Der verfassungsändernde Gesetzgeber hat diese Materie bewusst den Ländern überlassen und damit unterschiedliche Regelungen in Kauf genommen. Ob eine bundeseinheitliche Regelung nach Art. 72 Abs. 2 GG erforderlich wäre, ist deshalb nicht mehr zu prüfen. Diese Frage stellt sich nur, wenn ein Kompetenztitel besteht.
+E: Art. 74 Abs. 1 Nr. 11 GG begründet keine Kompetenz des Bundes für den Ladenschluss.
+# 3. | Ungeschriebene Kompetenzen | m | gesetzgebungskompetenz
+O: Der Bund könnte kraft Natur der Sache, kraft Sachzusammenhangs oder als Annex zuständig sein.
+D: Eine Kompetenz kraft Natur der Sache setzt voraus, dass eine Materie begriffsnotwendig nur vom Bund geregelt werden kann. Eine Kompetenz kraft Sachzusammenhangs oder als Annex besteht, wenn eine zugewiesene Materie sinnvoll nicht geregelt werden kann, ohne die andere mitzuregeln.
+S: In der Begründung heißt es, unterschiedliche Öffnungszeiten verwirrten die Kundschaft. Das ist ein Argument der Zweckmäßigkeit und nicht der Zuständigkeit. Die Länder können den Ladenschluss ohne Weiteres selbst regeln. Eine Bundesmaterie, die ohne Regeln zum Ladenschluss unvollständig bliebe, ist nicht ersichtlich. Außerdem würde eine ungeschriebene Kompetenz die ausdrückliche Ausnahme in Art. 74 Abs. 1 Nr. 11 GG unterlaufen.
+E: Eine ungeschriebene Kompetenz besteht nicht.
+# 4. | Übergangsrecht, Art. 125a Abs. 1 GG | g | gesetzgebungskompetenz
+O: Der Bund könnte sich auf Art. 125a Abs. 1 GG stützen.
+D: Danach gilt Recht, das als Bundesrecht erlassen wurde, aber wegen einer Änderung der Kompetenzen nicht mehr als Bundesrecht erlassen werden könnte, als Bundesrecht fort. Es kann durch Landesrecht ersetzt werden.
+S: Die Vorschrift lässt altes Bundesrecht zum Ladenschluss weitergelten. Zu einer inhaltlich neuen Regelung wie der allgemeinen Öffnung bis 24 Uhr ermächtigt sie den Bund nicht.
+E: Auch Art. 125a Abs. 1 GG begründet keine Kompetenz.
+# II. | Gesetzgebungsverfahren | m | gesetzgebungsverfahren
+O: Unabhängig davon müsste das Gesetzgebungsverfahren eingehalten sein.
+S: Zu prüfen sind die Einleitung und der Beschluss des Bundestages (1.) sowie die Beteiligung des Bundesrates (2.).
+E: Das Verfahren ist ordnungsgemäß abgelaufen.
+# 1. | Einleitung und Beschluss | g | gesetzgebungsverfahren
+O: Das Gesetz müsste ordnungsgemäß eingebracht und beschlossen worden sein.
+S: Die Bundesregierung ist nach Art. 76 Abs. 1 GG zur Einbringung berechtigt. Sie hat den Entwurf zuvor dem Bundesrat zugeleitet, der Stellung nehmen konnte, Art. 76 Abs. 2 GG. Der Bundestag hat das Gesetz mit großer Mehrheit beschlossen, Art. 77 Abs. 1 S. 1 GG.
+E: Einleitung und Beschluss sind ordnungsgemäß.
+# 2. | Beteiligung des Bundesrates | m | gesetzgebungsverfahren
+O: Der Bundesrat müsste ordnungsgemäß beteiligt worden sein.
+D: Der Zustimmung des Bundesrates bedarf ein Gesetz nur, wenn das Grundgesetz das ausdrücklich anordnet. Andernfalls handelt es sich um ein Einspruchsgesetz. Es kommt nach Art. 78 GG unter anderem zustande, wenn der Bundesrat den Antrag nach Art. 77 Abs. 2 GG nicht stellt, also den Vermittlungsausschuss nicht anruft.
+S: Eine Vorschrift, die für ein Gesetz über Öffnungszeiten die Zustimmung verlangt, gibt es nicht. Es handelt sich um ein Einspruchsgesetz. Der Bundesrat hat den Vermittlungsausschuss nicht angerufen.
+E: Das Gesetz ist nach Art. 78 GG zustande gekommen.
+# III. | Form | g | gesetzgebungsverfahren
+O: Schließlich müssten die Formvorschriften beachtet sein, Art. 82 Abs. 1 S. 1 GG.
+S: Das Gesetz wurde gegengezeichnet, vom Bundespräsidenten ausgefertigt und im Bundesgesetzblatt verkündet. Den Kompetenzmangel heilt das nicht.
+E: Die Form ist gewahrt.
+
+@@ oer-ermessen-infostand
+G: Die Ablehnung ist rechtswidrig, weil die Stadt sich von sachfremden Erwägungen leiten ließ. V kann die Sondernutzungserlaubnis auch verlangen, denn das Ermessen der Stadt ist wegen ihrer ständigen Praxis auf null reduziert.
+# A. | Rechtmäßigkeit der Ablehnung | g | verwaltungsakt
+O: Die Ablehnung ist rechtmäßig, wenn sie auf einer Rechtsgrundlage beruht und formell und materiell rechtmäßig ist.
+S: Rechtsgrundlage ist die Vorschrift des Landesstraßengesetzes über die Sondernutzungserlaubnis. Danach entscheidet die Stadt nach Ermessen.
+E: Die Ablehnung ist formell rechtmäßig (I.), materiell aber rechtswidrig (II.).
+# I. | Formelle Rechtmäßigkeit | m | verwaltungsakt
+O: Die Ablehnung müsste formell rechtmäßig sein.
+D: Vor Erlass eines Verwaltungsakts, der in Rechte eines Beteiligten eingreift, ist diesem Gelegenheit zur Äußerung zu geben, § 28 Abs. 1 VwVfG. Es gelten jeweils die inhaltsgleichen Vorschriften des Landes.
+S: Die Stadt war zuständig und hat ihre Entscheidung begründet, § 39 Abs. 1 VwVfG. Ob die Begründung inhaltlich trägt, ist eine Frage der materiellen Rechtmäßigkeit. Eine Anhörung gab es nicht. Nach der Rechtsprechung ist sie bei der Ablehnung eines Antrags nicht nötig, weil nur eine Begünstigung versagt und nicht in eine bestehende Rechtsposition eingegriffen wird. V konnte seine Gründe außerdem schon im Antrag vortragen.
+E: Die Ablehnung ist formell rechtmäßig.
+# II. | Materielle Rechtmäßigkeit | g | ermessen
+O: Die Ablehnung müsste auch materiell rechtmäßig sein.
+S: V müsste eine Erlaubnis brauchen (1.), und die Stadt müsste ihr Ermessen fehlerfrei ausgeübt haben (2.).
+E: Die Ablehnung ist wegen eines Ermessensfehlers materiell rechtswidrig.
+# 1. | Erlaubnispflichtige Sondernutzung | g | verwaltungsakt
+O: Der Infostand müsste eine Sondernutzung sein.
+D: Sondernutzung ist die Benutzung einer öffentlichen Straße, die über den Gemeingebrauch hinausgeht. Gemeingebrauch ist die Nutzung im Rahmen der Widmung vor allem zum Verkehr.
+S: Ein fest aufgebauter Stand nimmt einen Teil des Marktplatzes für sich in Anspruch und dient nicht der Fortbewegung.
+E: V braucht eine Sondernutzungserlaubnis.
+# 2. | Ermessensfehler | h | ermessen
+O: Die Stadt könnte ihr Ermessen fehlerhaft ausgeübt haben.
+D: Die Behörde muss ihr Ermessen entsprechend dem Zweck der Ermächtigung ausüben und die gesetzlichen Grenzen einhalten, § 40 VwVfG. Das Gericht prüft nur, ob Ermessensfehler vorliegen, § 114 S. 1 VwGO. In Betracht kommen Ermessensnichtgebrauch, Ermessensfehlgebrauch und Ermessensüberschreitung. Ein Fehlgebrauch liegt vor, wenn die Behörde sachfremde Erwägungen anstellt.
+S: Die Stadt hat eine eigene Entscheidung getroffen und sich nicht für gebunden gehalten, ein Nichtgebrauch scheidet aus. Fraglich ist, ob ihre Gründe dem Zweck der Ermächtigung entsprechen. Die Sondernutzungserlaubnis soll einen Ausgleich zwischen den verschiedenen Nutzungen der Straße schaffen. Zulässig sind deshalb Gründe mit Bezug zur Straße, etwa Sicherheit und Leichtigkeit des Verkehrs, freie Rettungswege oder die Verteilung knapper Plätze. Die Stadt hat dagegen allein auf die verkehrspolitischen Ziele des Vereins abgestellt. Sie seien überzogen und passten nicht zur Linie der Stadt. Das hat mit der Nutzung des Marktplatzes nichts zu tun. Die Stadt bewertet damit Meinungen und lässt nur zu, was ihr gefällt. Zugleich verstößt sie gegen Grundrechte, an die sie nach Art. 1 Abs. 3 GG gebunden ist: Sie knüpft an den Inhalt einer Meinung an, Art. 5 Abs. 1 S. 1 GG, und behandelt V ohne sachlichen Grund schlechter als andere Vereine, Art. 3 Abs. 1 GG.
+E: Es liegt ein Ermessensfehlgebrauch vor.
+# B. | Anspruch des V auf die Erlaubnis | m | ermessen
+O: Fraglich ist, ob V die Erlaubnis verlangen kann.
+D: Steht eine Entscheidung im Ermessen der Behörde, besteht grundsätzlich nur ein Anspruch auf ermessensfehlerfreie Entscheidung. Ein Anspruch auf die begehrte Entscheidung selbst besteht nur, wenn das Ermessen auf null reduziert ist, also jede andere Entscheidung fehlerhaft wäre.
+S: Dass die Ablehnung rechtswidrig ist, führt für sich genommen nur dazu, dass die Stadt neu entscheiden muss. V bekäme den Stand nur sicher, wenn eine Ermessensreduzierung auf null vorliegt (I.).
+E: V hat einen Anspruch auf Erteilung der Erlaubnis.
+# I. | Ermessensreduzierung durch Selbstbindung | h | ermessen
+O: Das Ermessen der Stadt könnte durch ihre bisherige Praxis auf null reduziert sein.
+D: Eine ständige Verwaltungspraxis bindet die Behörde in Verbindung mit dem Gleichheitssatz des Art. 3 Abs. 1 GG. Von ihr darf sie im Einzelfall nur aus sachlichem Grund abweichen.
+S: Die Stadt lässt Infostände seit Jahren zu, solange die Rettungswege frei bleiben. Darin liegt eine ständige, rechtmäßige Praxis. Dass der Stand des V Rettungswege versperren würde, macht die Stadt nicht geltend. Am gewünschten Samstag sind auch noch Plätze frei, sodass sie nicht zwischen mehreren Bewerbern auswählen muss. Der einzige genannte Grund, die Ziele des Vereins, ist sachfremd und kann eine Abweichung nicht rechtfertigen. Andere sachliche Gründe sind nicht erkennbar. Würde die Stadt den Antrag erneut ablehnen, verstieße sie wieder gegen Art. 3 Abs. 1 GG.
+E: Das Ermessen ist auf null reduziert.
+# II. | Gerichtliche Durchsetzung | g | ermessen
+O: V könnte seinen Anspruch vor dem Verwaltungsgericht durchsetzen.
+S: V begehrt einen Verwaltungsakt, nämlich die Erlaubnis. Statthaft ist deshalb die Verpflichtungsklage, § 42 Abs. 1 Alt. 2 VwGO. Weil die Sache spruchreif ist, würde das Gericht die Stadt zur Erteilung verpflichten, § 113 Abs. 5 S. 1 VwGO. Ohne Ermessensreduzierung könnte V nur eine neue Entscheidung unter Beachtung der Rechtsauffassung des Gerichts erreichen, § 113 Abs. 5 S. 2 VwGO.
+E: V kann den Anspruch mit der Verpflichtungsklage durchsetzen.
+
+@@ oer-ruecknahme-zuschuss
+G: Nein. Die Rücknahme ist rechtswidrig, weil B schutzwürdig auf den Bestand des Bescheids vertraut hat, § 48 Abs. 2 VwVfG. Sie muss den Zuschuss deshalb nicht erstatten.
+# I. | Rechtsgrundlage | m | ruecknahme_va
+O: Die Rücknahme ist rechtmäßig, wenn sie auf einer Rechtsgrundlage beruht und formell und materiell rechtmäßig ist. Als Rechtsgrundlage kommt § 48 Abs. 1 VwVfG in Betracht.
+D: § 48 VwVfG regelt die Rücknahme rechtswidriger, § 49 VwVfG den Widerruf rechtmäßiger Verwaltungsakte.
+S: Die Bewilligung könnte gegen das Bundesgesetz verstoßen haben und damit rechtswidrig sein, sodass § 48 VwVfG einschlägig ist. Weil eine Bundesbehörde gehandelt hat, gilt das Verwaltungsverfahrensgesetz des Bundes, § 1 Abs. 1 VwVfG. Eine speziellere Regelung ist nicht ersichtlich.
+E: Rechtsgrundlage ist § 48 Abs. 1 VwVfG.
+# II. | Formelle Rechtmäßigkeit | g | verwaltungsakt
+O: Die Rücknahme müsste formell rechtmäßig sein.
+S: Das zuständige Bundesamt hat gehandelt. Es hat B vorher angehört, § 28 Abs. 1 VwVfG.
+E: Die Rücknahme ist formell rechtmäßig.
+# III. | Materielle Rechtmäßigkeit | g | ruecknahme_va
+O: Die Rücknahme müsste auch materiell rechtmäßig sein.
+S: Der Bescheid müsste ein rechtswidriger begünstigender Verwaltungsakt sein (1.), und der Vertrauensschutz der B dürfte der Rücknahme nicht entgegenstehen (2.).
+E: Der Vertrauensschutz steht entgegen. Die Rücknahme ist materiell rechtswidrig.
+# 1. | Rechtswidriger begünstigender Verwaltungsakt | m | verwaltungsakt,ruecknahme_va
+O: Der Bewilligungsbescheid müsste ein rechtswidriger begünstigender Verwaltungsakt sein.
+D: Begünstigend ist ein Verwaltungsakt, der ein Recht oder einen rechtlich erheblichen Vorteil begründet oder bestätigt, § 48 Abs. 1 S. 2 VwVfG. Er darf nur unter den Einschränkungen der Absätze 2 bis 4 zurückgenommen werden.
+S: Mit dem Bescheid hat das Bundesamt B im Einzelfall 8.000 € bewilligt, § 35 S. 1 VwVfG. Den Zuschuss bekommen nach dem Gesetz nur Betriebe mit höchstens zehn Beschäftigten. B beschäftigt zwölf Personen. Die Bewilligung war deshalb von Anfang an rechtswidrig. Sie gewährt eine einmalige Geldleistung, sodass sich der Vertrauensschutz nach § 48 Abs. 2 VwVfG richtet.
+E: Der Bescheid ist ein rechtswidriger begünstigender Verwaltungsakt, für den § 48 Abs. 2 VwVfG gilt.
+# 2. | Vertrauensschutz, § 48 Abs. 2 S. 1 VwVfG | m | ruecknahme_va
+O: Die Rücknahme könnte wegen schutzwürdigen Vertrauens der B ausgeschlossen sein.
+D: Der Verwaltungsakt darf nicht zurückgenommen werden, soweit der Begünstigte auf seinen Bestand vertraut hat und sein Vertrauen unter Abwägung mit dem öffentlichen Interesse an einer Rücknahme schutzwürdig ist.
+S: B hat sich auf den Bescheid verlassen, denn sie hat den Ofen gekauft und das gesamte Geld dafür ausgegeben. Zu prüfen ist, ob das Vertrauen von vornherein nicht geschützt ist (a), ob der gesetzliche Regelfall eingreift (b) und wie die Abwägung ausfällt (c).
+E: Das Vertrauen der B ist schutzwürdig. Der Bescheid darf nicht zurückgenommen werden.
+# a) | Kein Ausschluss nach § 48 Abs. 2 S. 3 VwVfG | h | ruecknahme_va
+O: Auf Vertrauen könnte sich B nicht berufen, wenn ein Ausschlussgrund vorläge.
+D: Ausgeschlossen ist der Vertrauensschutz, wenn der Begünstigte den Verwaltungsakt durch arglistige Täuschung, Drohung oder Bestechung erwirkt hat (Nr. 1), wenn er ihn durch Angaben erwirkt hat, die in wesentlicher Beziehung unrichtig oder unvollständig waren (Nr. 2), oder wenn er die Rechtswidrigkeit kannte oder infolge grober Fahrlässigkeit nicht kannte (Nr. 3).
+S: B hat niemanden getäuscht. Im Antrag hat sie zutreffend zwölf Beschäftigte angegeben, ihre Angaben waren also richtig und vollständig. Der Fehler geht allein auf den Sachbearbeiter zurück, der das übersehen hat. Auch kannte B die Grenze von zehn Beschäftigten nicht. Grob fahrlässig wäre ihre Unkenntnis, wenn sie die erforderliche Sorgfalt in besonders schwerem Maße verletzt hätte. Das ist nicht der Fall, denn weder das Formular noch der Bescheid erwähnten die Grenze. Von einer Bäckerin ist nicht zu erwarten, dass sie das zugrunde liegende Bundesgesetz selbst durcharbeitet. Sie durfte annehmen, dass die Behörde ihre offen mitgeteilten Angaben geprüft hat.
+E: Ein Ausschlussgrund liegt nicht vor.
+# b) | Regelfall des § 48 Abs. 2 S. 2 VwVfG | h | ruecknahme_va
+O: Das Vertrauen der B könnte in der Regel schutzwürdig sein.
+D: Das ist nach § 48 Abs. 2 S. 2 VwVfG der Fall, wenn der Begünstigte gewährte Leistungen verbraucht oder eine Vermögensdisposition getroffen hat, die er nicht mehr oder nur unter unzumutbaren Nachteilen rückgängig machen kann.
+S: B hat die 8.000 € vollständig für den Backofen ausgegeben. Das entsprach genau dem Zweck des Zuschusses. Einen ein halbes Jahr benutzten Ofen könnte sie nur mit deutlichem Verlust verkaufen, und sie braucht ihn für ihren Betrieb. Die Anschaffung lässt sich also nicht ohne unzumutbare Nachteile rückgängig machen.
+E: Der Regelfall des § 48 Abs. 2 S. 2 VwVfG liegt vor.
+# c) | Abwägung mit dem öffentlichen Interesse | h | ruecknahme_va
+O: Das öffentliche Interesse an der Rücknahme könnte ausnahmsweise überwiegen.
+S: Für die Rücknahme sprechen die Gesetzmäßigkeit der Verwaltung, Art. 20 Abs. 3 GG, und der sparsame Umgang mit öffentlichen Mitteln. Beides ist aber bei jeder rechtswidrigen Bewilligung berührt. Dass ein Gesetzesverstoß vorliegt, kann deshalb für sich allein den Regelfall nicht erschüttern. Besondere Umstände, die den Fall untypisch machen, fehlen. Der Fehler lag allein im Bereich der Behörde, und B hat sich offen verhalten. Das Geld ist auch zweckentsprechend verwendet worden, denn der sparsame Ofen wurde angeschafft. Hinzu kommt, dass das Bundesamt sogar rückwirkend zurücknehmen will und B damit besonders hart träfe.
+E: Das Vertrauen der B überwiegt.
+# 3. | Jahresfrist, Ermessen und Erstattung | g | ruecknahme_va,ermessen
+O: Auf die übrigen Voraussetzungen kommt es nicht mehr an. Hilfsweise ist auf Frist, Ermessen und Folgen einzugehen.
+S: Die Jahresfrist des § 48 Abs. 4 S. 1 VwVfG hätte das Bundesamt eingehalten, weil es kurz nach Entdeckung des Fehlers und der Anhörung gehandelt hat. Das hilft aber nicht über den Vertrauensschutz hinweg. Auch das Rücknahmeermessen aus § 48 Abs. 1 S. 1 VwVfG ist nicht mehr eröffnet, wenn der Bescheid gar nicht zurückgenommen werden darf. Eine Erstattung nach § 49a Abs. 1 S. 1 VwVfG setzt voraus, dass der Bescheid mit Wirkung für die Vergangenheit wirksam zurückgenommen ist. Greift B die Rücknahme erfolgreich an, bleibt die Bewilligung Rechtsgrund für den Zuschuss.
+E: Das Bundesamt kann die 8.000 € nicht zurückverlangen, wenn B die rechtswidrige Rücknahme erfolgreich anficht.
+
+@@ oer-anfechtungsklage-gewerbe
+G: Nein. Die Klage ist zulässig, aber unbegründet. Die spätere Zahlung der Schulden macht die Untersagung nicht rechtswidrig. U muss die Wiedergestattung nach § 35 Abs. 6 GewO beantragen.
+# A. | Zulässigkeit | g | anfechtungsklage
+O: Die Klage hat Erfolg, soweit sie zulässig und begründet ist. Sie müsste zunächst zulässig sein.
+S: Näher zu prüfen sind der Rechtsweg (I.), die Klageart (II.), die Klagebefugnis (III.) sowie Vorverfahren und Frist (IV.). U ist als natürliche Person beteiligtenfähig, § 61 Nr. 1 VwGO, und geschäftsfähig, § 62 Abs. 1 Nr. 1 VwGO. Die Klage richtet sich gegen die nach § 78 Abs. 1 VwGO richtige Partei.
+E: Die Klage ist zulässig.
+# I. | Verwaltungsrechtsweg | g | anfechtungsklage
+O: Der Verwaltungsrechtsweg müsste eröffnet sein, § 40 Abs. 1 S. 1 VwGO.
+D: Öffentlich-rechtlich ist eine Streitigkeit, wenn die streitentscheidende Norm einen Träger öffentlicher Gewalt als solchen berechtigt oder verpflichtet.
+S: Entscheidend ist § 35 GewO, der die Behörde zur Untersagung eines Gewerbes ermächtigt. Verfassungsorgane streiten hier nicht, und eine Zuweisung an andere Gerichte gibt es nicht.
+E: Der Verwaltungsrechtsweg ist eröffnet.
+# II. | Statthafte Klageart | m | anfechtungsklage,verwaltungsakt
+O: Die Klageart richtet sich nach dem Begehren des Klägers, § 88 VwGO. Statthaft könnte die Anfechtungsklage sein, § 42 Abs. 1 Alt. 1 VwGO.
+D: Sie ist auf die Aufhebung eines Verwaltungsakts gerichtet. Verwaltungsakt ist jede hoheitliche Maßnahme, die eine Behörde zur Regelung eines Einzelfalls auf dem Gebiet des öffentlichen Rechts trifft und die auf unmittelbare Rechtswirkung nach außen gerichtet ist, § 35 S. 1 VwVfG.
+S: U will die Untersagung beseitigen. Die Behörde hat ihm darin verbindlich verboten, sein Gewerbe auszuüben. Das ist ein belastender Verwaltungsakt.
+E: Die Anfechtungsklage ist statthaft.
+# III. | Klagebefugnis | g | anfechtungsklage
+O: U müsste klagebefugt sein, § 42 Abs. 2 VwGO.
+D: Der Kläger muss geltend machen, durch den Verwaltungsakt möglicherweise in eigenen Rechten verletzt zu sein.
+S: U ist Adressat eines belastenden Verwaltungsakts. Möglicherweise ist er in seiner Berufsfreiheit aus Art. 12 Abs. 1 GG verletzt, jedenfalls in der allgemeinen Handlungsfreiheit aus Art. 2 Abs. 1 GG.
+E: U ist klagebefugt.
+# IV. | Vorverfahren und Klagefrist | g | anfechtungsklage
+O: Das Vorverfahren müsste durchgeführt und die Klagefrist eingehalten sein.
+S: Der Widerspruch des U blieb erfolglos, das Vorverfahren nach §§ 68 ff. VwGO ist abgeschlossen. Die Klage muss innerhalb eines Monats nach Zustellung des Widerspruchsbescheids erhoben werden, § 74 Abs. 1 S. 1 VwGO. U hat schon nach zwei Wochen geklagt.
+E: Vorverfahren und Klagefrist sind gewahrt.
+# B. | Begründetheit | g | anfechtungsklage
+O: Die Klage ist begründet, soweit der Verwaltungsakt rechtswidrig und U dadurch in seinen Rechten verletzt ist, § 113 Abs. 1 S. 1 VwGO.
+S: Rechtsgrundlage der Untersagung ist § 35 Abs. 1 S. 1 GewO. Danach „ist“ die Ausübung eines Gewerbes zu untersagen, wenn die Voraussetzungen vorliegen. Die Entscheidung ist gebunden, die Behörde hat also kein Ermessen.
+E: Die Untersagung ist formell (I.) und materiell (II.) rechtmäßig. Die Klage ist unbegründet.
+# I. | Formelle Rechtmäßigkeit | g | verwaltungsakt
+O: Die Untersagung müsste formell rechtmäßig sein.
+S: Die zuständige Behörde hat gehandelt und U vorher angehört, § 28 Abs. 1 VwVfG.
+E: Die Untersagung ist formell rechtmäßig.
+# II. | Materielle Rechtmäßigkeit | g | verhaeltnismaessigkeit
+O: Die Voraussetzungen des § 35 Abs. 1 S. 1 GewO müssten vorliegen.
+S: Zu prüfen sind der Betrieb eines Gewerbes (1.), die Unzuverlässigkeit (2.) und die Erforderlichkeit (3.). Danach ist zu klären, ob die spätere Zahlung etwas ändert (4.).
+E: Die Untersagung ist materiell rechtmäßig.
+# 1. | Gewerbe | g | verwaltungsakt
+O: U müsste ein Gewerbe betreiben.
+D: Gewerbe ist jede erlaubte, selbständige, auf Dauer angelegte und auf Gewinnerzielung gerichtete Tätigkeit, die weder Urproduktion noch freier Beruf noch bloße Verwaltung eigenen Vermögens ist.
+S: Der Montagebetrieb des U erfüllt alle diese Merkmale.
+E: U betreibt ein Gewerbe.
+# 2. | Unzuverlässigkeit | h | anfechtungsklage
+O: U müsste in Bezug auf sein Gewerbe unzuverlässig sein.
+D: Unzuverlässig ist, wer nach dem Gesamteindruck seines Verhaltens nicht die Gewähr dafür bietet, dass er sein Gewerbe künftig ordnungsgemäß betreibt. Es handelt sich um eine Prognose, die an Tatsachen anknüpft. Ein Verschulden ist nicht nötig. Der Begriff ist gerichtlich voll überprüfbar.
+S: U hat seit über zwei Jahren keine Steuererklärungen abgegeben und schuldet dem Finanzamt 60.000 €. Für sich genommen kann eine Steuerschuld auch einen zuverlässigen Betrieb in einer Krise treffen. Dann kommt es darauf an, ob der Betroffene ein sinnvolles Konzept verfolgt, um sie abzubauen. Daran fehlt es hier. Vereinbarte Raten hat U nicht gezahlt, und ein Konzept für die Sanierung hat er nicht. Dass er selbst Erklärungen unterlässt, die kein Geld kosten, zeigt, dass es nicht nur an Zahlungsschwierigkeiten liegt. Steuern zu erklären und zu zahlen gehört zu den grundlegenden Pflichten jedes Gewerbetreibenden. Nach diesem Verhalten über einen langen Zeitraum war nicht zu erwarten, dass U sie künftig erfüllt.
+E: U war unzuverlässig.
+# 3. | Erforderlichkeit und Verhältnismäßigkeit | m | verhaeltnismaessigkeit
+O: Die Untersagung müsste zum Schutz der Allgemeinheit oder der im Betrieb Beschäftigten erforderlich sein.
+S: Wer dauerhaft keine Abgaben zahlt, schädigt die Allgemeinheit. Zugleich verschafft er sich einen Vorteil gegenüber Betrieben, die ihre Steuern bezahlen. Eine Ratenzahlung wäre milder gewesen, sie wurde aber vereinbart und ist gescheitert. Andere ebenso wirksame Mittel sind nicht ersichtlich. Die Untersagung trifft U in seiner Berufsfreiheit hart. Sie ist jedoch nicht endgültig, denn er kann die Wiedergestattung beantragen, wenn er wieder zuverlässig ist.
+E: Die Untersagung war erforderlich und verhältnismäßig.
+# 4. | Maßgeblicher Zeitpunkt: spätere Zahlung der Schulden | h | anfechtungsklage,verwaltungsakt
+O: Die Untersagung könnte rechtswidrig geworden sein, weil U vor der mündlichen Verhandlung alle Schulden bezahlt hat. Das hängt davon ab, welcher Zeitpunkt für die Beurteilung maßgeblich ist.
+D: Bei der Anfechtungsklage kommt es in der Regel auf die letzte Behördenentscheidung an. Bei Verwaltungsakten mit Dauerwirkung ist dagegen grundsätzlich die Sach- und Rechtslage bei der letzten mündlichen Verhandlung maßgeblich. Entscheidend ist letztlich das jeweilige materielle Recht.
+S: Die Untersagung wirkt fort, solange sie besteht, und ist ein Verwaltungsakt mit Dauerwirkung. Danach müsste die Zahlung eigentlich berücksichtigt werden. Das materielle Recht regelt es aber anders. § 35 Abs. 6 GewO sieht für den Fall, dass die Unzuverlässigkeit später wegfällt, ein eigenes Verfahren vor: Der Gewerbetreibende muss die Wiedergestattung bei der Behörde beantragen, und vor Ablauf eines Jahres ist sie nur aus besonderen Gründen möglich. Diese Regelung würde umgangen, wenn schon das Gericht im Anfechtungsprozess neue Umstände berücksichtigte. Das Gesetz trennt damit die Untersagung von der Wiedergestattung. Maßgeblich ist die letzte Behördenentscheidung, hier also der Widerspruchsbescheid. Zu diesem Zeitpunkt waren die Schulden noch offen. Ob U durch die Zahlung wieder zuverlässig geworden ist, muss die Behörde im Verfahren der Wiedergestattung prüfen.
+E: Die spätere Zahlung bleibt außer Betracht. Die Untersagung ist rechtmäßig.
