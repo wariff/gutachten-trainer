@@ -11,9 +11,8 @@ const ORDNER = "inhalte/musterloesungen";
 const alle = musterloesungenLesen(readdirSync(ORDNER).filter((d) => d.endsWith(".txt")).map((d) => readFileSync(`${ORDNER}/${d}`, "utf8")).join("\n"));
 
 describe("Redaktionelle Musterlösungen", () => {
-  it("decken alle Fälle ab, deren Lösung nicht schon in der Datenbank liegt", () => {
-    const vorhanden = ["bgb-kaufvertrag-fahrrad", "stgb-raub-handtasche", "oer-verwaltungsakt-gaststaette"];
-    expect([...alle.keys()].sort()).toEqual(FAELLE.map((f) => f.id).filter((id) => !vorhanden.includes(id)).sort());
+  it("decken alle Fälle der Bibliothek ab", () => {
+    expect([...alle.keys()].sort()).toEqual(FAELLE.map((f) => f.id).sort());
   });
 
   it.each([...alle])("%s ist vollständig, zitiert richtig und passt zur Lösungsskizze", async (id, m) => {
