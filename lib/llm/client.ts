@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type * as z from "zod/v4";
+import { budgetSicherstellen, kostenBuchen } from "./budget";
 import { protokolliere } from "./kosten";
 
 export const MODELLE = {
@@ -52,6 +53,7 @@ export async function strukturiert<S extends z.ZodType>(opts: {
   effort?: "low" | "medium" | "high";
 }): Promise<z.infer<S>> {
   const { modell } = opts;
+  await budgetSicherstellen();
   const res = await client().beta.messages.parse({
     model: modell,
     max_tokens: opts.maxTokens ?? 16000,
@@ -64,6 +66,7 @@ export async function strukturiert<S extends z.ZodType>(opts: {
     messages: [{ role: "user", content: opts.nutzer }],
   });
   protokolliere(opts.schluessel, opts.route, res.model ?? modell, res.usage);
+  await kostenBuchen(opts.route, res.model ?? modell, res.usage);
   if (res.stop_reason === "refusal") throw new LLMFehler("Die Anfrage wurde vom Modell abgelehnt.", 422);
   if (res.stop_reason === "max_tokens") throw new LLMFehler("Die Antwort wurde zu lang. Bitte reiche einen kürzeren Text ein.");
   if (!res.parsed_output) throw new LLMFehler("Antwort konnte nicht gelesen werden.");
@@ -72,6 +75,7 @@ export async function strukturiert<S extends z.ZodType>(opts: {
 
 /** Freitext (für OCR-Transkription per Vision). */
 export async function freitext(opts: { route: string; schluessel: string; modell: string; system: string; nutzer: Inhalt; maxTokens?: number }) {
+  await budgetSicherstellen();
   const res = await client().beta.messages.create({
     model: opts.modell,
     max_tokens: opts.maxTokens ?? 16000,
@@ -81,6 +85,7 @@ export async function freitext(opts: { route: string; schluessel: string; modell
     messages: [{ role: "user", content: opts.nutzer }],
   });
   protokolliere(opts.schluessel, opts.route, res.model ?? opts.modell, res.usage);
+  await kostenBuchen(opts.route, res.model ?? opts.modell, res.usage);
   if (res.stop_reason === "refusal") throw new LLMFehler("Die Anfrage wurde vom Modell abgelehnt.", 422);
   return res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n");
 }

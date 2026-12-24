@@ -1,10 +1,24 @@
 "use client";
 import { useMemo, useState } from "react";
-import type { AdminKonto, BesuchQuelle } from "@/lib/db/typen";
+import type { AdminKonto, BesuchQuelle, KiKosten } from "@/lib/db/typen";
 
 type Limits = Record<string, Record<string, number>>;
 const ARTEN: [string, string][] = [["auswertung", "Korrekturen"], ["training", "Trainings"], ["rep", "Rep"], ["ocr_seiten", "OCR-Seiten"]];
 const PLAN_NAME: Record<string, string> = { free: "Free", plus: "Plus", examen: "Examen", campus: "Campus" };
+const euro = (cent: number) => (cent / 100).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+/** Aufgabe hinter einem KI-Aufruf in Alltagssprache. */
+const AUFGABE: [RegExp, string][] = [
+  [/^agent:(experte:|kritik$)/, "Musterlösungen"], [/^agent:(diagnose|kritik-diagnose)/, "Korrekturen"], [/^agent:tutor/, "Tutor"],
+  [/^agent:(repetitor|kritik-rep|experte-frage)/, "Repetitor"], [/^(analyse|schritt|hinweis)$/, "Geführtes Training"], [/^auswertung$/, "Korrekturen im Training"], [/ocr/, "Texterkennung"],
+];
+function jeAufgabe(l: KiKosten[]) {
+  const m = new Map<string, number>();
+  for (const k of l) {
+    const name = AUFGABE.find(([r]) => r.test(k.route))?.[1] ?? k.route;
+    m.set(name, (m.get(name) ?? 0) + k.kostenCent);
+  }
+  return [...m].sort((a, b) => b[1] - a[1]);
+}
 const datum = (d: string | null) => (d ? new Date(d).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "–");
 
 const monatsname = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
@@ -12,7 +26,7 @@ const monatsname = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStri
 /** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
 const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
 
-export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter }: { quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
+export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, ki }: { ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
   const [suche, setSuche] = useState("");
   const [plan, setPlan] = useState("alle");
   const [sortierung, setSortierung] = useState<"neu" | "nutzung">("neu");
@@ -51,6 +65,24 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
         <div><strong>{besucheHeute ? besucheHeute.besucher : "–"}</strong><span>Besucher heute{besucheHeute ? ` (${besucheHeute.aufrufe} Aufrufe)` : ""}</span></div>
         <div><strong>{anonym}</strong><span>anonyme Sitzungen</span></div>
       </div>
+
+      <section className="admin-block">
+        <h2>KI-Kosten</h2>
+        {ki ? (
+          <>
+            <p>Heute <strong>{euro(ki.tag)}</strong> von {euro(ki.tagMax)}, im Monat <strong>{euro(ki.monat)}</strong> von {euro(ki.monatMax)}.</p>
+            {ki.aufgaben.length > 0 && (
+              <div className="admin-tabelle-rahmen">
+                <table className="admin-tabelle">
+                  <thead><tr><th>Aufgabe</th><th className="zahl">Kosten im Monat</th></tr></thead>
+                  <tbody>{jeAufgabe(ki.aufgaben).map(([n, c]) => <tr key={n}><td>{n}</td><td className="zahl">{euro(c)}</td></tr>)}</tbody>
+                </table>
+              </div>
+            )}
+          </>
+        ) : <p className="hint">Gerade nicht verfügbar.</p>}
+        <p className="artikel-hinweis">Berechnet aus den verbrauchten Token, die Rechnung von Anthropic kann leicht abweichen. Ist ein Budget erreicht, pausieren alle KI-Funktionen.</p>
+      </section>
 
       <section className="admin-block">
         <h2>Woher Besucher kommen</h2>

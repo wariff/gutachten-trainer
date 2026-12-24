@@ -2,6 +2,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type * as z from "zod/v4";
 import { client, LLMFehler } from "../llm/client";
+import { budgetSicherstellen, kostenBuchen } from "../llm/budget";
 import { protokolliere } from "../llm/kosten";
 
 export type Werkzeug = {
@@ -54,6 +55,7 @@ export async function agentLauf<S extends z.ZodType>(o: {
     // Werkzeugrunden senden das bisherige Gespräch erneut: mit wanderndem Cache-Punkt
     // lesen Folgerunden es zu ~10 % des Preises (und schneller) statt es neu zu verarbeiten.
     const gesendet = tools.length ? mitCachePunkt(messages) : messages;
+    await budgetSicherstellen();
     const res = await client().beta.messages.parse({
       model: o.modell,
       max_tokens: o.maxTokens ?? 16000,
@@ -84,6 +86,7 @@ export async function agentLauf<S extends z.ZodType>(o: {
       res.model ?? o.modell,
       res.usage,
     );
+    await kostenBuchen(`agent:${o.agent}`, res.model ?? o.modell, res.usage);
 
     if (res.stop_reason === "refusal")
       throw new LLMFehler(`${o.agent}: Anfrage abgelehnt.`, 422);

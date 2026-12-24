@@ -1,4 +1,4 @@
-import { quellenSumme } from "./quellen";
+import { kostenSumme, quellenSumme } from "./quellen";
 import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -26,6 +26,7 @@ export function speicherStore(): Store {
     q[feld]++;
     quellen.set(`${tag}|${quelle}`, q);
   };
+  const kiNutzung: { route: string; kostenCent: number; am: string }[] = [];
   const newsletter = new Map<string, { email: string; einwilligung: string; seit: string; abgemeldet: boolean; token: string }>();
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
@@ -155,6 +156,8 @@ export function speicherStore(): Store {
     },
     async besuchKonto(tag, kennung) { quelleErhoehen(tag, besuchTage.get(tag)?.kennungen.get(kennung) ?? "unbekannt", "konten"); },
     async besuchQuellen(ab) { return quellenSumme([...quellen.values()].filter((q) => q.tag >= ab)); },
+    async kiNutzungSpeichern(n) { kiNutzung.push({ route: n.route, kostenCent: n.kostenCent, am: new Date().toISOString() }); },
+    async kiKosten(ab) { return kostenSumme(kiNutzung.filter((n) => n.am >= ab)); },
     async newsletterAktiv(u) { const n = newsletter.get(u); return !!n && !n.abgemeldet; },
     async newsletterAnmelden(u, email, einwilligung) {
       const alt = newsletter.get(u);

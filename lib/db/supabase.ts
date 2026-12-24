@@ -1,4 +1,4 @@
-import { quellenSumme } from "./quellen";
+import { kostenSumme, quellenSumme } from "./quellen";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { bibliotheksFall, bibliotheksSkizze, bibliothek } from "./bibliothek";
 import type { Abgabe, DiagnoseDB, Einladung, FallDB, Mitgliedschaft, Organisation, Store } from "./typen";
@@ -255,6 +255,18 @@ export function supabaseStore(url: string, serviceKey: string): Store {
     },
     async besuchKonto(tag, kennung) { ok(await db.rpc("besuch_konto", { p_tag: tag, p_kennung: kennung })); },
     async besuchQuellen(ab) { return quellenSumme(ok(await db.from("besuch_quellen").select("quelle, besucher, konten").gte("tag", ab)) ?? []); },
+    async kiNutzungSpeichern(n) {
+      ok(await db.from("llm_nutzung").insert({ route: n.route, modell: n.modell, input_tokens: n.eingabe, output_tokens: n.ausgabe, kosten_cent: n.kostenCent }));
+    },
+    async kiKosten(ab) {
+      const alle: { route: string; kostenCent: number }[] = [];
+      for (let von = 0; ; von += 1000) { // Supabase liefert höchstens 1000 Zeilen je Abfrage
+        const teil = ok(await db.from("llm_nutzung").select("route, kosten_cent").gte("erstellt_am", ab).order("id").range(von, von + 999)) ?? [];
+        alle.push(...teil.map((r) => ({ route: r.route as string, kostenCent: Number(r.kosten_cent) })));
+        if (teil.length < 1000) break;
+      }
+      return kostenSumme(alle);
+    },
     async newsletterAktiv(u) {
       return !!ok(await db.from("newsletter").select("user_id").eq("user_id", u).is("abgemeldet_am", null).maybeSingle());
     },

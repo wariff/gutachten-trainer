@@ -78,6 +78,8 @@ export type NutzerDatum = { schluessel: string; wert: unknown; aktualisiertAm: s
 export type BesuchTag = { tag: string; besucher: number; aufrufe: number };
 export type BesuchSeite = { pfad: string; aufrufe: number };
 export type BesuchQuelle = { quelle: string; besucher: number; konten: number };
+export type KiNutzung = { route: string; modell: string; eingabe: number; ausgabe: number; kostenCent: number };
+export type KiKosten = { route: string; aufrufe: number; kostenCent: number };
 export type NewsletterEintrag = { email: string; seit: string; token: string };
 
 export type QualitaetEintrag = {
@@ -161,6 +163,9 @@ export interface Store {
   /** Rechnet ein neues Konto der Quelle dieser Tageskennung zu (nur Summe, kein Bezug zum Konto). */
   besuchKonto(tag: string, kennung: string): Promise<void>;
   besuchQuellen(ab: string): Promise<BesuchQuelle[]>;
+  kiNutzungSpeichern(n: KiNutzung): Promise<void>;
+  /** Kosten je Aufgabe seit einem Zeitpunkt (ISO). */
+  kiKosten(ab: string): Promise<KiKosten[]>;
   newsletterAktiv(userId: string): Promise<boolean>;
   newsletterAnmelden(userId: string, email: string, einwilligung: string): Promise<void>;
   newsletterAbmelden(wer: { userId: string } | { token: string }): Promise<void>;
