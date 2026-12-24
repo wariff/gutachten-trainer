@@ -50,6 +50,20 @@ export default function Shell({
   const [puls, setPuls] = useState(false);
   // Easter Egg: bei jedem Einklappen der Insel ein neuer Spruch (nie zweimal hintereinander derselbe)
   const [spruch, setSpruch] = useState("");
+  // Breite des Markennamens → Logo sitzt in der großen Insel direkt rechts daneben
+  const markeRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = markeRef.current;
+    if (!el) return;
+    const setzen = () =>
+      el
+        .closest<HTMLElement>(".topbar")
+        ?.style.setProperty("--marke-b", `${el.offsetWidth}px`);
+    setzen();
+    const ro = new ResizeObserver(setzen);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     if (!kompakt) return;
     setSpruch((alt) => {
@@ -218,22 +232,6 @@ export default function Shell({
     );
   }
 
-  const seitenTitel =
-    aktiverFall === "eigen"
-      ? "Eigener Fall"
-      : aktiverFall
-        ? faelle.find((f) => f.id === aktiverFall)?.titel
-        : (SEITEN.find(
-            (s) =>
-              s.href === pfad ||
-              (s.href === "/blog" && pfad.startsWith("/blog/")),
-          )?.label ??
-          (pfad === "/ueber"
-            ? "Über"
-            : pfad === "/einstellungen"
-              ? "Einstellungen"
-              : ""));
-
   return (
     <div
       className={`app ${menuOffen ? "menu-offen" : ""} ${eingeklappt ? "eingeklappt" : ""}`}
@@ -257,16 +255,22 @@ export default function Shell({
           <span />
           <span />
         </button>
-        <Link href="/" className="wortmarke klein">
-          <Logo size={26} kachel />
-          <span>
+        {/* Mitte: Marke + Logo zentriert; kompakt wandert das Logo nach rechts und die Marke wird zum Spruch */}
+        <Link
+          href="/"
+          className="insel-mitte"
+          aria-label="Gutachten-Trainer – Startseite"
+        >
+          <span className="insel-marke" ref={markeRef}>
             Gutachten<em>trainer</em>
           </span>
+          <span className="insel-satz" aria-hidden>
+            {spruch}
+          </span>
+          <span className="insel-logo" aria-hidden>
+            <Logo size={26} kachel />
+          </span>
         </Link>
-        <span className="topbar-fall">{seitenTitel}</span>
-        <span className="insel-spruch" aria-hidden>
-          {spruch}
-        </span>
       </div>
       <div
         className="schleier"
