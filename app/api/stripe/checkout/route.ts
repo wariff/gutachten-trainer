@@ -20,10 +20,8 @@ export async function POST(req: Request) {
   const userId = await nutzerId();
   const konto = await store().konto(userId);
   if (!konto.email) return NextResponse.json({ fehler: "Bitte melde dich an, damit dein Abo an dein Konto gebunden ist.", login: true }, { status: 401 });
-  if (paket) {
-    if ((await effektiverPlan(userId)) === "free") return fehler("Punkte gibt es zusätzlich zu Plus, Examen oder Campus.", 402);
-    if (zustimmung !== true) return fehler("Bitte bestätige den Hinweis zum Widerrufsrecht.");
-  }
+  if (paket && (await effektiverPlan(userId)) === "free") return fehler("Punkte gibt es zusätzlich zu Plus, Examen oder Campus.", 402);
+  if (zustimmung !== true) return fehler("Bitte bestätige den Hinweis zum Widerrufsrecht.");
   try {
     if (paket) return NextResponse.json({ url: await punkteCheckout({ userId, paket: preis as PaketKey, basisUrl: appUrl(req), email: konto.email }) });
     return NextResponse.json({ url: await checkoutStarten({ userId, preis: preis as PreisKey, basisUrl: appUrl(req), email: konto.email }) });

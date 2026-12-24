@@ -1,5 +1,6 @@
 import { konfigurierteUrl } from "./seite";
 import Stripe from "stripe";
+import { vertragBestaetigen } from "./bestaetigung";
 import { store } from "./db";
 import { lookupKey, planAusLookupKey, PUNKTE_PAKETE, type PaketKey, type Plan, type PreisKey } from "./plaene";
 import { paketGutschreiben } from "./punkte";
@@ -25,8 +26,11 @@ export async function checkoutStarten(o: { userId: string; preis: PreisKey; basi
     client_reference_id: o.userId,
     ...(abo.stripeCustomerId ? { customer: abo.stripeCustomerId } : o.email ? { customer_email: o.email } : {}),
     subscription_data: { metadata: { user_id: o.userId } },
-    metadata: { user_id: o.userId },
+    metadata: { user_id: o.userId, preis: o.preis, zustimmung: "sofortiger Beginn verlangt" },
     allow_promotion_codes: true,
+    custom_text: { submit: { message: o.preis.endsWith("_jahr")
+      ? "Mit dem Klick bestellst du zahlungspflichtig. Laufzeit zwölf Monate, danach unbefristet und jederzeit mit einem Monat Frist kündbar."
+      : "Mit dem Klick bestellst du zahlungspflichtig. Das Abo läuft unbefristet und ist jederzeit zum Ende des Abrechnungsmonats kündbar." } },
     locale: "de",
     success_url: `${o.basisUrl}/einstellungen?abo=erfolg&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${o.basisUrl}/preise?abo=abgebrochen`,
@@ -40,7 +44,7 @@ export async function punkteCheckout(o: { userId: string; paket: PaketKey; basis
   const preise = await s.prices.list({ lookup_keys: [lookupKey(o.paket)], active: true, limit: 1 });
   if (!preise.data.length) throw new Error(`Preis ${lookupKey(o.paket)} fehlt – npm run stripe:setup ausführen.`);
   const { stripeCustomerId } = await store().abo(o.userId);
-  const metadata = { user_id: o.userId, paket: o.paket };
+  const metadata = { user_id: o.userId, paket: o.paket, zustimmung: "sofortiger Beginn verlangt" };
   const session = await s.checkout.sessions.create({
     mode: "payment",
     line_items: [{ price: preise.data[0].id, quantity: 1 }],
@@ -48,6 +52,7 @@ export async function punkteCheckout(o: { userId: string; paket: PaketKey; basis
     ...(stripeCustomerId ? { customer: stripeCustomerId } : { customer_email: o.email }),
     metadata,
     payment_intent_data: { metadata },
+    custom_text: { submit: { message: "Mit dem Klick bestellst du zahlungspflichtig. Einmaliger Kauf, kein Abo." } },
     locale: "de",
     success_url: `${o.basisUrl}/einstellungen?punkte=erfolg&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${o.basisUrl}/einstellungen#punkte`,
@@ -60,7 +65,9 @@ async function punkteKaufVerarbeiten(cs: Stripe.Checkout.Session): Promise<strin
   const paket = cs.metadata?.paket;
   if (!cs.client_reference_id || !paket || !Object.hasOwn(PUNKTE_PAKETE, paket)) return "kein Punktepaket";
   if (cs.payment_status !== "paid") return "Zahlung offen";
-  return (await paketGutschreiben(cs.client_reference_id, paket as PaketKey, cs.id)) ? "punkte" : "bereits verarbeitet";
+  const neu = await paketGutschreiben(cs.client_reference_id, paket as PaketKey, cs.id);
+  await vertragBestaetigen(cs);
+  return neu ? "punkte" : "bereits verarbeitet";
 }
 
 export async function portalStarten(userId: string, basisUrl: string) {
@@ -116,6 +123,7 @@ export async function ereignisVerarbeiten(e: Stripe.Event): Promise<string> {
         const sub = await stripe().subscriptions.retrieve(String(cs.subscription));
         await s.aboSetzen(userId, { plan: planAusAbo(sub), periodeEnde: periodeEnde(sub), anker: await ankerFuer(userId, sub) });
       }
+      await vertragBestaetigen(cs);
       return "checkout";
     }
     case "customer.subscription.created":

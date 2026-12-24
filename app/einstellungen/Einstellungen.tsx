@@ -117,6 +117,7 @@ export default function Einstellungen() {
           )}
           {abo?.deckel !== undefined && <p className="hint">{abo.neustart && `Am ${tagText(abo.neustart)} startet alles neu.`} <Link href="/preise#nutzungsgrenze" className="textlink">Was ist die Nutzungsgrenze?</Link></p>}
           {abo?.periodeEnde && <p className="hint">Nächste Abrechnung bzw. Laufzeitende: {new Date(abo.periodeEnde).toLocaleDateString("de-DE")}</p>}
+          {abo?.kunde && <p className="hint"><Link href="/kuendigen" className="textlink">Verträge hier kündigen</Link> oder <Link href="/widerruf" className="textlink">Vertrag widerrufen</Link></p>}
           {aboFehler && <p className="fehler">{aboFehler}</p>}
         </div>
         {abo?.kunde ? (

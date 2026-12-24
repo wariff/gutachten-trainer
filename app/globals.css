@@ -185,7 +185,8 @@ select {
 .konto-zeile { display: flex; align-items: center; gap: 12px; padding: 8px 12px; font-size: 0.875rem; color: var(--ink-soft); position: relative; }
 .konto-zeile .nav-text { flex: 1; }
 .konto-zeile .textlink { font-size: 0.8125rem; }
-.rechtslinks { display: flex; gap: 4px 12px; flex-wrap: wrap; padding: 0 12px; font-size: 0.75rem; color: var(--muted); }
+.rechtslinks { display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--hair); font-size: 0.8125rem; color: var(--muted); }
+.rechtslinks .betont { color: var(--ink); font-weight: 600; }
 @media (hover: hover) { .rechtslinks a:hover { color: var(--ink); text-decoration: underline; } }
 .tasten { padding: 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.75rem; }
 .tasten span { display: inline-flex; align-items: center; gap: 4px; }
@@ -200,7 +201,7 @@ select {
 .eingeklappt .seitenleiste .suche { width: 44px; padding: 0; justify-content: center; cursor: pointer; }
 .eingeklappt .suche input, .eingeklappt .suche kbd,
 .eingeklappt .nav-titel, .eingeklappt .nav-sub, .eingeklappt .nav-text, .eingeklappt .zahl,
-.eingeklappt .nav-leer, .eingeklappt .rechtslinks, .eingeklappt .tasten, .eingeklappt .konto-zeile .textlink { display: none; }
+.eingeklappt .nav-leer, .eingeklappt .tasten, .eingeklappt .konto-zeile .textlink { display: none; }
 .eingeklappt .gesamt { margin: 0 4px 8px; }
 .eingeklappt .nav-item { justify-content: center; padding: 8px 0; }
 .eingeklappt .konto-zeile { justify-content: center; padding: 8px 0; }
@@ -658,6 +659,7 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 /* Rechtstexte und Blog */
 .rechtstext { max-width: 760px; }
 .rechtstext h2 { font-size: 1rem; font-weight: 600; margin: 28px 0 8px; }
+.rechtstext h2.gross { margin-top: 56px; font-size: 1.375rem; }
 .rechtstext p, .rechtstext li { color: var(--ink-soft); line-height: 1.65; }
 .rechtstext ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .blog-liste { list-style: none; padding: 0; margin: 0; max-width: 760px; border-top: 1px solid var(--hair); }
@@ -1144,6 +1146,15 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
   .nav-pille { background: var(--akzent-soft); }
 }
 /* Punkte nachkaufen */
-.punkte-box .check { margin: 16px 0 12px; max-width: 60ch; }
-.punkte-box .check input { flex: none; }
+.kaufhinweis { margin: 20px 0 12px; max-width: 64ch; text-align: left; }
+.kaufhinweis .check input { flex: none; width: 20px; height: 20px; margin: 0; }
+.kaufhinweis .hint, .kaufhinweis .fehler { margin: 6px 0 0 28px; }
+.recht-form { margin: 24px 0; }
+.recht-form select, .recht-form textarea { display: block; width: 100%; }
+.recht-fertig { margin-top: 24px; }
+.rechtstext p + p { margin-top: 12px; }
+.formular p + p { margin-top: 6px; }
+.recht-fertig pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 12px 0 16px; }
+.erklaerungen { list-style: none; margin: 12px 0 0; padding: 0; }
+.erklaerungen li { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--hair); overflow-wrap: anywhere; white-space: pre-line; }
 .punkte-pakete { display: flex; flex-wrap: wrap; gap: 12px; }

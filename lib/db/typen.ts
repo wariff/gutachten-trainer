@@ -1,3 +1,4 @@
+import type { ErklaerungEingabe } from "../erklaerung";
 import type { LoeserAusgabe, KritikerMangel } from "../agenten/schemas";
 import type { DiagnoseFehler } from "../agenten/schemas";
 import type { RasterId } from "../wissen/raster";
@@ -83,6 +84,8 @@ export type BesuchSeite = { pfad: string; aufrufe: number };
 export type BesuchQuelle = { quelle: string; besucher: number; konten: number };
 export type KiNutzung = { route: string; modell: string; eingabe: number; ausgabe: number; kostenCent: number };
 export type KiKosten = { route: string; aufrufe: number; kostenCent: number };
+/** Widerruf oder Kündigung aus dem Online-Formular. */
+export type Erklaerung = ErklaerungEingabe & { eingang: string };
 export type NewsletterEintrag = { email: string; seit: string; token: string };
 
 export type QualitaetEintrag = {
@@ -174,5 +177,8 @@ export interface Store {
   newsletterAnmelden(userId: string, email: string, einwilligung: string): Promise<void>;
   newsletterAbmelden(wer: { userId: string } | { token: string }): Promise<void>;
   newsletterListe(): Promise<NewsletterEintrag[]>;
+  erklaerungAnlegen(e: Erklaerung): Promise<void>;
+  /** Neueste zuerst, höchstens 100. */
+  erklaerungen(): Promise<Erklaerung[]>;
   besuche(tageAb: string, seitenAb: string): Promise<{ tage: BesuchTag[]; seiten: BesuchSeite[] }>;
 }

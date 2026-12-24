@@ -529,11 +529,6 @@ export default function Shell({
             <Icon name="info" />{" "}
             <span className="nav-text">Über & Datenschutz</span>
           </Link>
-          <p className="rechtslinks">
-            <Link href="/impressum">Impressum</Link>
-            <Link href="/datenschutz">Datenschutz</Link>
-            <Link href="/agb">AGB</Link>
-          </p>
           <p className="tasten">
             <span>
               <kbd>Strg</kbd>
@@ -546,7 +541,16 @@ export default function Shell({
         </div>
       </nav>
 
-      <main className="inhalt">{children}</main>
+      <main className="inhalt">
+        {children}
+        <footer className="rechtslinks">
+          <Link href="/impressum">Impressum</Link>
+          <Link href="/datenschutz">Datenschutz</Link>
+          <Link href="/agb">AGB</Link>
+          <Link href="/widerruf" className="betont">Vertrag widerrufen</Link>
+          <Link href="/kuendigen" className="betont">Verträge hier kündigen</Link>
+        </footer>
+      </main>
     </div>
   );
 }

@@ -298,6 +298,12 @@ export function supabaseStore(url: string, serviceKey: string): Store {
       }
       return alle.map((r) => ({ email: r.email, seit: r.eingewilligt_am, token: r.token }));
     },
+    async erklaerungAnlegen(e) {
+      ok(await db.from("erklaerungen").insert(e));
+    },
+    async erklaerungen() {
+      return ok(await db.from("erklaerungen").select("art, name, email, vertrag, angaben, eingang").order("eingang", { ascending: false }).limit(100)) ?? [];
+    },
     async besuche(tageAb, seitenAb) {
       const [tage, seiten] = await Promise.all([
         db.from("besuch_tage").select("tag, besucher, aufrufe").gte("tag", tageAb),

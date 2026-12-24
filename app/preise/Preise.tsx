@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ABO_ZUSTIMMUNG } from "@/lib/zustimmung";
+import Kaufhinweis from "../Kaufhinweis";
 import { euro, PLAENE, PUNKTE_PAKETE, PUNKTE_PREIS, REP_ANTWORTEN, TUTOR_FRAGEN_JE_KORREKTUR, type Plan, type PreisKey } from "@/lib/plaene";
 
 const ZWECK: Partial<Record<Plan, string>> = { free: "Zum Ausprobieren", plus: "Für Übungen und Semesterklausuren", examen: "Für die Examensvorbereitung" };
@@ -8,6 +11,9 @@ const ZWECK: Partial<Record<Plan, string>> = { free: "Zum Ausprobieren", plus: "
 export default function Preise({ punkte }: { punkte: boolean }) {
   const [jaehrlich, setJaehrlich] = useState(false);
   const [aktuell, setAktuell] = useState<Plan | null>(null);
+  const [zustimmung, setZustimmung] = useState(false);
+  const [fehlt, setFehlt] = useState(false);
+  const feld = useRef<HTMLInputElement>(null);
   const [laedt, setLaedt] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const abgebrochen = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("abo") === "abgebrochen";
@@ -17,10 +23,14 @@ export default function Preise({ punkte }: { punkte: boolean }) {
   }, []);
 
   async function buchen(preis: PreisKey) {
+    if (!zustimmung) {
+      setFehlt(true);
+      return feld.current?.focus();
+    }
     setLaedt(preis);
     setFehler(null);
     try {
-      const r = await fetch("/api/stripe/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preis }) });
+      const r = await fetch("/api/stripe/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preis, zustimmung }) });
       const d = await r.json();
       if (r.status === 401 && d.login) {
         window.location.href = `/anmelden?weiter=${encodeURIComponent("/preise")}`;
@@ -49,7 +59,7 @@ export default function Preise({ punkte }: { punkte: boolean }) {
     <>
       <header className="seitenkopf">
         <h1>Feedback auf deine Gutachten, wann immer du übst</h1>
-        <p className="lead">Feedback in Minuten, statt wochenlang auf eine Korrektur zu warten. Der Einstieg ist kostenlos, Monatsabos sind jederzeit zum Monatsende kündbar.</p>
+        <p className="lead">Feedback in Minuten, statt wochenlang auf eine Korrektur zu warten. Der Einstieg ist kostenlos, Monatsabos sind jederzeit zum Ende des Abrechnungsmonats kündbar.</p>
         {abgebrochen && <p className="hinweis abstand-oben">Bezahlung abgebrochen, es wurde nichts berechnet.</p>}
       </header>
 
@@ -99,6 +109,7 @@ export default function Preise({ punkte }: { punkte: boolean }) {
           );
         })}
       </div>
+      {(!aktuell || aktuell === "free" || aktuell === "campus") && <Kaufhinweis text={ABO_ZUSTIMMUNG} an={zustimmung} setAn={setZustimmung} feld={feld} fehlt={fehlt && !zustimmung} />}
       {fehler && <p className="fehler">{fehler}</p>}
       <section className="block" id="nutzungsgrenze">
         <h2 className="label">Was im Umfang steckt</h2>
@@ -121,14 +132,14 @@ export default function Preise({ punkte }: { punkte: boolean }) {
             <div>
               <dt>Punkte</dt>
               <dd>
-                Kontingent aufgebraucht? In Plus, Examen und Campus kannst du Punkte nachkaufen: {Object.values(PUNKTE_PAKETE).map((x) => `${x.punkte} für ${euro(x.betrag / 100)}`).join(" oder ")}. Ein Training kostet {PUNKTE_PREIS.training} Punkt, eine Korrektur {PUNKTE_PREIS.auswertung}, eine Korrektur zu einem eigenen Sachverhalt {PUNKTE_PREIS.auswertung! + PUNKTE_PREIS.eigen!} und eine Rep-Fallbesprechung {PUNKTE_PREIS.rep}. Punkte verfallen nicht zum Monatswechsel.
+                Kontingent aufgebraucht? In Plus, Examen und Campus kannst du Punkte nachkaufen: {Object.values(PUNKTE_PAKETE).map((x) => `${x.punkte} für ${euro(x.betrag / 100)}`).join(" oder ")}. Ein Training kostet {PUNKTE_PREIS.training} Punkt, eine Korrektur {PUNKTE_PREIS.auswertung}, eine Korrektur zu einem eigenen Sachverhalt {PUNKTE_PREIS.auswertung! + PUNKTE_PREIS.eigen!} und eine Rep-Fallbesprechung {PUNKTE_PREIS.rep}. Punkte laufen nicht ab.
               </dd>
             </div>
           )}
         </dl>
       </section>
       <p className="hint abstand-oben">
-        Sichere Bezahlung über Stripe (Karte, SEPA, Apple Pay, Google Pay je nach Freischaltung). Kündigung jederzeit zum Ende des Abrechnungszeitraums. Alle Preise sind Endpreise.
+        Sichere Bezahlung über Stripe (Karte, SEPA, Apple Pay, Google Pay je nach Freischaltung). Alle Preise sind Endpreise. Monatsabos kannst du jederzeit zum Ende des Abrechnungsmonats kündigen, Jahresabos zum Ende des ersten Jahres und danach jederzeit mit einem Monat Frist: <Link href="/kuendigen" className="textlink">Verträge hier kündigen</Link>.
       </p>
     </>
   );

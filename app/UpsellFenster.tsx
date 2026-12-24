@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ABO_ZUSTIMMUNG } from "@/lib/zustimmung";
+import Kaufhinweis from "./Kaufhinweis";
 import { euro, PLAENE, type PreisKey } from "@/lib/plaene";
 
 type Abo = { plan: string; limits: Record<string, number>; nutzung: Record<string, number> };
@@ -17,6 +19,9 @@ const ersparnis = (monat: number, jahr: number) => Math.round((1 - jahr / (monat
 export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => void }) {
   const [jaehrlich, setJaehrlich] = useState(true);
   const [abo, setAbo] = useState<Abo | null>(null);
+  const [zustimmung, setZustimmung] = useState(false);
+  const [fehlt, setFehlt] = useState(false);
+  const feld = useRef<HTMLInputElement>(null);
   const [laedt, setLaedt] = useState<PreisKey | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const kaufRef = useRef<HTMLButtonElement>(null);
@@ -30,7 +35,7 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
       if (e.key === "Escape") return onSchliessen();
       if (e.key !== "Tab") return;
       // Tastaturfokus im Fenster halten.
-      const knoepfe = [...(dialogRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [])];
+      const knoepfe = [...(dialogRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), input, a[href]") ?? [])];
       if (!knoepfe.length) return;
       const erster = knoepfe[0], letzter = knoepfe[knoepfe.length - 1];
       const aktiv = document.activeElement;
@@ -53,10 +58,14 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
   }, [onSchliessen]);
 
   async function buchen(preis: PreisKey) {
+    if (!zustimmung) {
+      setFehlt(true);
+      return feld.current?.focus();
+    }
     setLaedt(preis);
     setFehler(null);
     try {
-      const r = await fetch("/api/stripe/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preis }) });
+      const r = await fetch("/api/stripe/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preis, zustimmung }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.fehler);
       window.location.href = d.url;
@@ -164,11 +173,12 @@ export default function UpsellFenster({ onSchliessen }: { onSchliessen: () => vo
           {karte("plus")}
           {karte("examen")}
         </div>
+        <Kaufhinweis text={ABO_ZUSTIMMUNG} an={zustimmung} setAn={setZustimmung} feld={feld} fehlt={fehlt && !zustimmung} />
         {fehler && <p className="fehler">{fehler}</p>}
 
         <ul className="upsell-vertrauen">
           <li>Sichere Zahlung über Stripe; die verfügbaren Zahlungsarten siehst du dort vor dem Kauf</li>
-          <li>Endpreise. Verlängert sich automatisch, jederzeit zum Ende der Laufzeit in deinen Einstellungen kündbar</li>
+          <li>Endpreise. Monatsabos jederzeit zum Ende des Abrechnungsmonats kündbar, Jahresabos zum Ende des ersten Jahres, danach mit einem Monat Frist</li>
           <li>Dein Lernstand bleibt in jedem Plan erhalten</li>
         </ul>
 
