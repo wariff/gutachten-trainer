@@ -9,6 +9,7 @@ import { lese, schreibe, useLernstand } from "@/lib/speicher";
 import { SYNC_EVENT } from "@/lib/sync";
 import ModusWahl from "../../ModusWahl";
 import Sachverhalt from "../../Sachverhalt";
+import Restanzeige from "../../Restanzeige";
 import UpgradeHinweis from "../../UpgradeHinweis";
 import Vorlesen from "../../Vorlesen";
 
@@ -77,6 +78,7 @@ export default function Rep({
   const [laedt, setLaedt] = useState<"start" | "antwort" | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const [muster, setMuster] = useState<LoeserAusgabe | null>(null);
+  const [redaktionell, setRedaktionell] = useState(false);
   const [tab, setTab] = useState<"sv" | "chat" | "plan">("chat"); // nur auf schmalen Bildschirmen
   const endeRef = useRef<HTMLDivElement>(null);
 
@@ -270,6 +272,7 @@ export default function Rep({
                 "Besprechung starten"
               )}
             </button>
+            <Restanzeige art="rep" />
             {laedt && (
               <p className="hint">
                 Beim ersten Mal pro Fall entsteht die geprüfte Musterlösung. Das
@@ -353,10 +356,13 @@ export default function Rep({
 
           {sitzung.abgeschlossen ? (
             <div className="rep-ende">
-              <h2>Fall besprochen</h2>
+              <h2>{erledigt === sitzung.punkte.length ? "Fall besprochen" : "Besprechung beendet"}</h2>
               <ul className="meta">
                 <li>
-                  <b>{erledigt}</b> Prüfungspunkte
+                  <b>
+                    {erledigt} von {sitzung.punkte.length}
+                  </b>{" "}
+                  Prüfungspunkten
                 </li>
                 <li>
                   <b>{sitzung.punkte.reduce((s, p) => s + p.hilfen, 0)}</b>{" "}
@@ -371,10 +377,13 @@ export default function Rep({
                 <button
                   className="sekundaer"
                   onClick={() =>
-                    anfrage<{ inhalt: LoeserAusgabe }>(
+                    anfrage<{ inhalt: LoeserAusgabe; redaktionell?: boolean }>(
                       `/api/musterloesung?caseId=${encodeURIComponent(fall.id)}`,
                     )
-                      .then((m) => setMuster(m.inhalt))
+                      .then((m) => {
+                        setRedaktionell(!!m.redaktionell);
+                        setMuster(m.inhalt);
+                      })
                       .catch((e) =>
                         setFehler(e instanceof Error ? e.message : "Fehler"),
                       )
@@ -385,9 +394,6 @@ export default function Rep({
               </div>
               {muster && (
                 <div className="muster abstand-oben">
-                  <p className="hint">
-                    Verfasst von der {experte} und gegengeprüft.
-                  </p>
                   {muster.pruefungspunkte.map((p, i) => (
                     <div key={i} className="muster-punkt">
                       <h3>
@@ -403,6 +409,9 @@ export default function Rep({
                   ))}
                   <p className="muster-ergebnis">
                     <b>Ergebnis:</b> {muster.gesamtergebnis}
+                  </p>
+                  <p className="hint">
+                    {redaktionell ? "Redaktionell" : "Automatisch"} erstellt, nicht anwaltlich geprüft. Andere Lösungswege können vertretbar sein.
                   </p>
                 </div>
               )}
@@ -440,7 +449,7 @@ export default function Rep({
                 >
                   Ich komme nicht weiter
                 </button>
-                <span className="hint taste">Enter sendet</span>
+                <span className="hint">{sitzung.restAntworten === 1 ? "Letzte Antwort" : `Noch ${sitzung.restAntworten} Antworten`}</span>
               </div>
             </form>
           )}

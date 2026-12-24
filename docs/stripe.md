@@ -5,10 +5,10 @@
 | Plan | Preis | Auswertungen/Monat | Geführte Trainings/Monat | Uploads | Handschrift-OCR | Plugin |
 |---|---|---|---|---|---|---|
 | Free | 0 € | 3 | 3 | – | – | – |
-| Plus | 13,90 €/Monat · 69 €/Jahr | 20 | 30 | PDF, Word | – | ✓ |
-| Examen | 113,90 €/Monat · 149 €/Jahr | 60 | 60 | alle | 150 Seiten | ✓ |
+| Plus | 16,90 €/Monat · 169 €/Jahr | 12 | 15 | PDF, Word | – | ✓ |
+| Examen | 28,90 €/Monat · 289 €/Jahr | 25 | 30 | alle | 60 Seiten | ✓ |
 
-Definiert in `lib/plaene.ts`. Schritt-Feedback und Hinweise sind nicht kontingentiert (nur Rate-Limit pro IP).
+Definiert in `lib/plaene.ts`. Schritt-Feedback und Hinweise sind nicht kontingentiert (nur Rate-Limit pro IP). Dazu gilt je Konto eine Kostengrenze (`deckelCent`), die echte Tokenkosten zählt (`mitDeckel` in `lib/kontingent.ts`).
 
 ## Einrichtung (zuerst im Testmodus)
 

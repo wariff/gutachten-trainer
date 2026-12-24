@@ -29,6 +29,7 @@ export default function Agb() {
         </li>
         <li>Abos verlängern sich automatisch um die gewählte Laufzeit und sind jederzeit zum Ende des Abrechnungszeitraums kündbar (über „Abo verwalten“).</li>
         <li>Die Zahlung erfolgt im Voraus über Stripe. Monatliche Kontingente (z. B. Anzahl der Auswertungen) ergeben sich aus der Preisseite und verfallen am Monatsende.</li>
+        <li>Zusätzlich gilt je Konto eine monatliche Obergrenze für die Rechenkosten der KI-Funktionen: {euro(PLAENE.free.deckelCent / 100)} in Free, {euro(PLAENE.plus.deckelCent / 100)} in Plus und {euro(PLAENE.examen.deckelCent / 100)} in Examen. Ist sie erreicht, stehen die KI-Funktionen erst im nächsten Kalendermonat wieder zur Verfügung; alle übrigen Funktionen und gespeicherten Texte bleiben nutzbar. Der aktuelle Stand ist in den Einstellungen einsehbar.</li>
       </ul>
       <h2>§ 5 Widerrufsrecht für Verbraucher:innen</h2>
       <p>

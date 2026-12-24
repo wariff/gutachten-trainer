@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { repStarten } from "@/lib/agenten/repetitor";
-import { erstatte, verbrauche } from "@/lib/kontingent";
+import { erstatte, mitDeckel, verbrauche } from "@/lib/kontingent";
 import { fehler, fehlerAntwort, vorbereiten } from "@/lib/llm/route-helfer";
 import { nutzerId } from "@/lib/nutzer";
 
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     return fehlerAntwort(e);
   }
   try {
-    return NextResponse.json(await repStarten({ userId, caseId: v.body.fallId, niveau, schluessel: v.schluessel }));
+    return NextResponse.json(await mitDeckel(userId, () => repStarten({ userId, caseId: v.body.fallId!, niveau, schluessel: v.schluessel })));
   } catch (e) {
     await erstatte(userId, "rep");
     return fehlerAntwort(e);

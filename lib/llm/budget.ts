@@ -1,6 +1,7 @@
 import { tagIn } from "../besucher";
 import { store } from "../db";
 import { kostenCent, type Nutzung } from "./kosten";
+import { aktuellesKonto } from "./konto";
 
 /**
  * Harte Kostenbremse für die ganze Seite: Vor jedem KI-Aufruf wird geprüft, ob das Tages- und das Monatsbudget
@@ -37,7 +38,9 @@ export async function kostenBuchen(route: string, modell: string, u: Nutzung) {
   const cent = kostenCent(modell, u);
   const tag = tagIn();
   const menge = Math.ceil(cent * GENAU);
+  const konto = aktuellesKonto();
   const r = await Promise.allSettled([
+    ...(konto ? [store().nutzungErhoehen(konto, new Date().toISOString().slice(0, 7), "ki_kosten", menge)] : []),
     store().zaehlerErhoehen(SCHLUESSEL, tag, menge),
     store().zaehlerErhoehen(SCHLUESSEL, tag.slice(0, 7), menge),
     store().kiNutzungSpeichern({

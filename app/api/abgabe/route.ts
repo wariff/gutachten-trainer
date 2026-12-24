@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { abgabeVerarbeiten, eigenenFallAnlegen } from "@/lib/agenten/orchestrator";
 import { store } from "@/lib/db";
 import { fehler, fehlerAntwort, MAX, vorbereiten } from "@/lib/llm/route-helfer";
-import { erstatte, verbrauche } from "@/lib/kontingent";
+import { erstatte, mitDeckel, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 import { istFree, kurzErgebnis } from "@/lib/vorschau";
 
@@ -22,27 +22,35 @@ export async function POST(req: Request) {
   if (text.length < 100) return fehler("Die Lösung ist zu kurz (mind. 100 Zeichen).");
   if (text.length > MAX.loesung || gliederung.length > 4000) return fehler("Text oder Gliederung zu lang.");
 
+  // Eigene Sachverhalte brauchen jedes Mal eine neue Musterlösung und haben deshalb ein eigenes Kontingent.
+  const eigen = !b.caseId || b.caseId === "eigen";
+  const sv = (b.sachverhalt ?? "").trim();
+  if (eigen && (sv.length < 50 || sv.length > MAX.sachverhalt)) return fehler("Sachverhalt fehlt oder ist zu lang.");
+  if (!eigen && !(await store().fall(b.caseId!))) return fehler("Unbekannter Fall.", 404);
+
   const userId = await nutzerId();
   let plan;
   try {
     plan = (await verbrauche(userId, "auswertung")).plan;
+    if (eigen) {
+      await verbrauche(userId, "eigen").catch(async (e) => {
+        await erstatte(userId, "auswertung");
+        throw e;
+      });
+    }
   } catch (e) {
     return fehlerAntwort(e);
   }
   try {
-    let caseId = b.caseId;
-    if (!caseId || caseId === "eigen") {
-      const sv = (b.sachverhalt ?? "").trim();
-      if (sv.length < 50 || sv.length > MAX.sachverhalt) return fehler("Sachverhalt fehlt oder ist zu lang.");
-      caseId = (await eigenenFallAnlegen(userId, sv, (b.fallfrage ?? "").trim().slice(0, MAX.fallfrage))).id;
-    } else if (!(await store().fall(caseId))) {
-      return fehler("Unbekannter Fall.", 404);
-    }
-    const r = await abgabeVerarbeiten({ userId, schluessel: v.schluessel, caseId, gliederung, text, ocrQuelle: b.ocrQuelle ?? null });
+    const { caseId, r } = await mitDeckel(userId, async () => {
+      const caseId = eigen ? (await eigenenFallAnlegen(userId, sv, (b.fallfrage ?? "").trim().slice(0, MAX.fallfrage))).id : b.caseId!;
+      return { caseId, r: await abgabeVerarbeiten({ userId, schluessel: v.schluessel, caseId, gliederung, text, ocrQuelle: b.ocrQuelle ?? null }) };
+    });
     // Free: Kurzkorrektur (schwerste Anmerkungen); der Rest bleibt auf dem Server.
     return NextResponse.json(istFree(plan) ? { ...kurzErgebnis(r), caseId } : { ...r, caseId, vollversion: true });
   } catch (e) {
     await erstatte(userId, "auswertung");
+    if (eigen) await erstatte(userId, "eigen");
     return fehlerAntwort(e);
   }
 }

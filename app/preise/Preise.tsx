@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { euro, PLAENE, type Plan, type PreisKey } from "@/lib/plaene";
+import { euro, PLAENE, REP_ANTWORTEN, TUTOR_FRAGEN_JE_KORREKTUR, type Plan, type PreisKey } from "@/lib/plaene";
 
 const ZWECK: Partial<Record<Plan, string>> = { free: "Zum Ausprobieren", plus: "Für Übungen und Semesterklausuren", examen: "Für die Examensvorbereitung" };
 
@@ -48,7 +48,7 @@ export default function Preise() {
   return (
     <>
       <header className="seitenkopf">
-        <h1>Weniger als eine korrigierte Übungsklausur im Rep</h1>
+        <h1>Feedback auf deine Gutachten, wann immer du übst</h1>
         <p className="lead">Feedback in Minuten, statt wochenlang auf eine Korrektur zu warten. Der Einstieg ist kostenlos, Monatsabos sind jederzeit zum Monatsende kündbar.</p>
         {abgebrochen && <p className="hinweis abstand-oben">Bezahlung abgebrochen, es wurde nichts berechnet.</p>}
       </header>
@@ -83,7 +83,7 @@ export default function Preise() {
                   <li key={v}>{v}</li>
                 ))}
               </ul>
-              {p === "examen" && <p className="aufpreis">Nur {euro(Math.round(aufpreis * 100) / 100)} im Monat mehr als Plus, dafür das Dreifache an Korrekturen und Handschrift-Erkennung.</p>}
+              {p === "examen" && <p className="aufpreis">{euro(Math.round(aufpreis * 100) / 100)} im Monat mehr als Plus, dafür doppelt so viele Korrekturen und Besprechungen und die Handschrift-Erkennung.</p>}
               {istAktuell ? (
                 p === "free" ? <span className="hint">Dein aktueller Plan</span> : <button className="sekundaer voll" onClick={verwalten}>Abo verwalten</button>
               ) : p === "free" ? (
@@ -100,6 +100,25 @@ export default function Preise() {
         })}
       </div>
       {fehler && <p className="fehler">{fehler}</p>}
+      <section className="block" id="nutzungsgrenze">
+        <h2 className="label">Was im Umfang steckt</h2>
+        <dl className="angaben">
+          <div>
+            <dt>Neuer Monat</dt>
+            <dd>Alle Kontingente starten am Ersten jedes Monats neu, auch beim Jahresabo. Nicht Genutztes verfällt.</dd>
+          </div>
+          <div>
+            <dt>Je Vorgang</dt>
+            <dd>Eine Rep-Fallbesprechung umfasst bis zu {REP_ANTWORTEN} Antworten von dir. In Plus und Examen kannst du dem Tutor zu jeder Korrektur {TUTOR_FRAGEN_JE_KORREKTUR} Rückfragen stellen. Eine überarbeitete Lösung zählt als neue Korrektur.</dd>
+          </div>
+          <div>
+            <dt>Nutzungsgrenze</dt>
+            <dd>
+              Jede KI-Antwort verursacht Rechenkosten. Pro Konto und Monat sind sie begrenzt: {euro(PLAENE.free.deckelCent / 100)} in Free, {euro(PLAENE.plus.deckelCent / 100)} in Plus und {euro(PLAENE.examen.deckelCent / 100)} in Examen. Nach unserer Schätzung reicht das bei Texten üblicher Länge für alle Kontingente. Bei vielen sehr langen Texten kann die Grenze früher erreicht sein, dann pausieren die KI-Funktionen bis zum nächsten Monat. Deinen Stand siehst du in den Einstellungen.
+            </dd>
+          </div>
+        </dl>
+      </section>
       <p className="hint abstand-oben">
         Sichere Bezahlung über Stripe (Karte, SEPA, Apple Pay, Google Pay je nach Freischaltung). Kündigung jederzeit zum Ende des Abrechnungszeitraums. Alle Preise sind Endpreise.
       </p>

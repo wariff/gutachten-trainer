@@ -5,6 +5,7 @@ import type { FallDB, Musterloesung, RepNachricht, RepNiveau, RepPunkt, RepSitzu
 import { findeKonzept, KONZEPTE } from "../konzepte";
 import { aktualisiere } from "../lernermodell";
 import { LLMFehler } from "../llm/client";
+import { REP_ANTWORTEN } from "../plaene";
 import { alsDaten, kuerzeAufWoerter, pruefeKeinGutachten } from "../llm/guard";
 import { fallZugriff } from "../campus";
 import { DIDAKTIK, SPRECHWEISE } from "./didaktik";
@@ -129,12 +130,15 @@ function expertenWerkzeug(fg: Fachgebiet, fall: FallDB, muster: Musterloesung, s
   };
 }
 
+const gegeben = (r: RepSitzung) => r.verlauf.filter((v) => v.rolle === "ich").length;
+
 /** Öffentliche Sicht: Titel künftiger Punkte bleiben verdeckt, Musterlösung nie. */
 export function oeffentlich(r: RepSitzung) {
   return {
     id: r.id, caseId: r.caseId, niveau: r.niveau, aktuell: r.aktuell, abgeschlossen: r.abgeschlossen, selbstkorrekturen: r.selbstkorrekturen,
     punkte: r.punkte.map((p, i) => ({ nr: i + 1, status: p.status, schwerpunkt: p.status === "offen" ? null : p.schwerpunkt, titel: p.status === "erledigt" ? p.titel : null, versuche: p.versuche, hilfen: p.hilfen })),
     verlauf: r.verlauf,
+    restAntworten: Math.max(0, REP_ANTWORTEN - gegeben(r)),
   };
 }
 export type RepSicht = ReturnType<typeof oeffentlich>;
@@ -296,6 +300,11 @@ export async function repAntworten(o: { userId: string; id: string; text: string
       z.naechsteFrage = abschlussText(r.punkte);
     }
   }
+  if (!r.abgeschlossen && gegeben(r) >= REP_ANTWORTEN) {
+    r.abgeschlossen = true;
+    await lernmodellAktualisieren(r);
+    z.naechsteFrage = limitText(r.punkte);
+  }
   r.verlauf.push(nachricht(z));
   r.aktualisiertAm = new Date().toISOString();
   await store().repSitzungSpeichern(r);
@@ -314,13 +323,21 @@ export function abschlussText(punkte: RepPunkt[]) {
   ].join(" ");
 }
 
+/** Schlusswort, wenn die Antworten aufgebraucht sind, bevor alle Punkte besprochen wurden. */
+export function limitText(punkte: RepPunkt[]) {
+  const offen = punkte.filter((p) => p.status !== "erledigt").length;
+  return `Das waren deine ${REP_ANTWORTEN} Antworten für diese Besprechung. ${offen === 1 ? "Ein Punkt ist" : `${offen} Punkte sind`} noch offen. Schreib den Fall jetzt als Klausur und nimm dir ${offen === 1 ? "diesen Punkt" : "diese Punkte"} besonders vor. Danach hilft dir der Vergleich mit der Musterlösung.`;
+}
+
 /** Abschluss: Punkte ohne Hilfe = richtig angewandt, mit vielen Hilfen = Übungsbedarf. */
 async function lernmodellAktualisieren(r: RepSitzung) {
   const s = store();
-  const konzepte = [...new Set(r.punkte.flatMap((p) => p.konzepte))].filter((k) => KONZEPTE.some((x) => x.id === k));
-  const fehler = r.punkte.flatMap((p) =>
+  // Nicht besprochene Punkte (Antworten aufgebraucht) sagen nichts über den Lernstand aus.
+  const besprochen = r.punkte.filter((p) => p.status === "erledigt" || p.versuche + p.hilfen > 0);
+  const konzepte = [...new Set(besprochen.flatMap((p) => p.konzepte))].filter((k) => KONZEPTE.some((x) => x.id === k));
+  const fehler = besprochen.flatMap((p) =>
     p.hilfen + Math.max(0, p.versuche - 1) >= 2 ? p.konzepte.map((k) => ({ konzept: k, schwere: (p.hilfen >= ERKLAEREN_AB ? "mittel" : "gering") as "mittel" | "gering" })) : []
   );
-  const richtig = r.punkte.filter((p) => p.hilfen === 0 && p.versuche <= 2).flatMap((p) => p.konzepte);
+  const richtig = besprochen.filter((p) => p.status === "erledigt" && p.hilfen === 0 && p.versuche <= 2).flatMap((p) => p.konzepte);
   for (const k of aktualisiere(await s.lernerKonzepte(r.userId), konzepte, fehler, richtig)) await s.lernerKonzeptSetzen(r.userId, k);
 }

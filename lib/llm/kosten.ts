@@ -1,4 +1,4 @@
-/** Kostenerfassung pro Aufruf und einfaches Monatsbudget pro Schlüssel (IP bzw. später user_id). */
+/** Kosten je KI-Aufruf aus den tatsächlich verbrauchten Tokens. */
 
 type Preis = { input: number; output: number; cacheRead: number; cacheWrite: number }; // $ pro 1M Token
 
@@ -36,23 +36,9 @@ export function kostenCent(modell: string, u: Nutzung): number {
   return Math.round(usd * USD_ZU_CENT * 1000) / 1000;
 }
 
-const BUDGET_CENT = Number(process.env.BUDGET_CENT_PRO_MONAT || 300);
-const verbrauch = new Map<string, { monat: string; cent: number }>();
-const monat = () => new Date().toISOString().slice(0, 7);
-
-export function budgetStatus(schluessel: string): "ok" | "sparen" | "gesperrt" {
-  const v = verbrauch.get(schluessel);
-  const cent = v && v.monat === monat() ? v.cent : 0;
-  if (cent >= BUDGET_CENT) return "gesperrt";
-  if (cent >= BUDGET_CENT * 0.8) return "sparen";
-  return "ok";
-}
-
-export function protokolliere(schluessel: string, route: string, modell: string, u: Nutzung) {
+/** Strukturierte Logzeile je Aufruf. Begrenzt wird je Konto (kontingent.ts) und für die ganze Seite (budget.ts). */
+export function protokolliere(route: string, modell: string, u: Nutzung) {
   const cent = kostenCent(modell, u);
-  const v = verbrauch.get(schluessel);
-  verbrauch.set(schluessel, { monat: monat(), cent: (v && v.monat === monat() ? v.cent : 0) + cent });
-  // Bis zur DB-Anbindung (llm_nutzung) als strukturierte Logzeile.
   console.info(JSON.stringify({ typ: "llm_nutzung", route, modell, ...u, kosten_cent: cent }));
   return cent;
 }

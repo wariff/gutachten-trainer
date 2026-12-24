@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/db";
-import { monat } from "@/lib/kontingent";
+import { deckelProzent, KI_KOSTEN, monat } from "@/lib/kontingent";
 import { aktuelleNutzerId } from "@/lib/sitzung";
 import { PLAENE } from "@/lib/plaene";
 import { effektiverPlan } from "@/lib/campus";
@@ -30,5 +30,7 @@ export async function GET(req: Request) {
   }
   const s = store();
   const [abo, nutzung, plan, konto] = await Promise.all([s.abo(userId), s.nutzung(userId, monat()), effektiverPlan(userId), s.konto(userId)]);
-  return NextResponse.json({ plan, eigenerPlan: abo.plan, angemeldet: !!konto.email, planName: PLAENE[plan].name, limits: PLAENE[plan].limits, nutzung, periodeEnde: abo.periodeEnde, kunde: !!abo.stripeCustomerId });
+  const deckel = deckelProzent(nutzung, plan);
+  delete nutzung[KI_KOSTEN]; // Beträge bleiben intern, sichtbar ist nur der Anteil
+  return NextResponse.json({ deckel, plan, eigenerPlan: abo.plan, angemeldet: !!konto.email, planName: PLAENE[plan].name, limits: PLAENE[plan].limits, nutzung, periodeEnde: abo.periodeEnde, kunde: !!abo.stripeCustomerId });
 }

@@ -20,6 +20,8 @@ import {
 import { SYNC_EVENT } from "@/lib/sync";
 import { EDITOR_BAUSTEINE, rechtsgebietVon } from "@/lib/wissen/bausteine";
 import Auswertung from "../../Auswertung";
+import { TUTOR_FRAGEN_JE_KORREKTUR } from "@/lib/plaene";
+import Restanzeige from "../../Restanzeige";
 import UpgradeHinweis from "../../UpgradeHinweis";
 import ModusWahl from "../../ModusWahl";
 import Sachverhalt from "../../Sachverhalt";
@@ -73,6 +75,8 @@ export default function Training({ fall, vorher, nachher }: Props) {
   const [chat, setChat] = useState<Nachricht[]>([]);
   const [frage, setFrage] = useState("");
   const [chatLaedt, setChatLaedt] = useState(false);
+  const [restfragen, setRestfragen] = useState(TUTOR_FRAGEN_JE_KORREKTUR);
+  const [chatFehler, setChatFehler] = useState<string | null>(null);
   const [muster, setMuster] = useState<{
     inhalt: LoeserAusgabe;
     kritikerFreigabe: boolean;
@@ -160,6 +164,8 @@ export default function Training({ fall, vorher, nachher }: Props) {
     setMethodik(null);
     setMuster(null);
     setChat([]);
+    setRestfragen(TUTOR_FRAGEN_JE_KORREKTUR);
+    setChatFehler(null);
     try {
       const json = { "Content-Type": "application/json" };
       if (hausarbeit) {
@@ -227,8 +233,9 @@ export default function Training({ fall, vorher, nachher }: Props) {
     setChat(neu);
     setFrage("");
     setChatLaedt(true);
+    setChatFehler(null);
     try {
-      const t = await anfrage<TutorAusgabe>("/api/tutor", {
+      const t = await anfrage<TutorAusgabe & { restfragen?: number }>("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -237,6 +244,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
           verlauf: neu.slice(0, -1),
         }),
       });
+      if (t.restfragen !== undefined) setRestfragen(t.restfragen);
       const hinweise = t.hinweise.map(
         (h) => `Hinweis (Stufe ${h.stufe}): ${h.text}`,
       );
@@ -250,13 +258,10 @@ export default function Training({ fall, vorher, nachher }: Props) {
         },
       ]);
     } catch (e) {
-      setChat([
-        ...neu,
-        {
-          rolle: "tutor",
-          text: `Fehler: ${e instanceof Error ? e.message : "unbekannt"}`,
-        },
-      ]);
+      // Frage zurück ins Eingabefeld, damit nichts verloren geht.
+      setChat(chat);
+      setFrage(neu[neu.length - 1].text);
+      setChatFehler(e instanceof Error ? e.message : "Das hat nicht geklappt. Bitte versuche es erneut.");
     } finally {
       setChatLaedt(false);
     }
@@ -509,6 +514,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
                   )}
                 </button>
               </div>
+              <Restanzeige art="auswertung" stand={ergebnis ?? methodik} />
               <p className="hint klein">
                 Jeder Absatz zählt als eine Zeile, damit die Randbemerkungen an
                 der richtigen Stelle stehen.
@@ -612,7 +618,13 @@ export default function Training({ fall, vorher, nachher }: Props) {
                   Pläne ansehen
                 </Link>
               </p>
+            ) : restfragen <= 0 ? (
+              <p className="abo-schloss">
+                Deine {TUTOR_FRAGEN_JE_KORREKTUR} Rückfragen zu dieser Korrektur sind aufgebraucht. Überarbeite deine Lösung und gib sie erneut ab, dann kannst du wieder fragen.
+              </p>
             ) : (
+              <>
+              {chatFehler && <UpgradeHinweis text={chatFehler} />}
               <form
                 className="chat-eingabe"
                 onSubmit={(e) => {
@@ -633,6 +645,8 @@ export default function Training({ fall, vorher, nachher }: Props) {
                   Senden
                 </button>
               </form>
+              <p className="hint restanzeige">Noch {restfragen === 1 ? "1 Rückfrage" : `${restfragen} Rückfragen`} zu dieser Korrektur</p>
+              </>
             )}
           </section>
 

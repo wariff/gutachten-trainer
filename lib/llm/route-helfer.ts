@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { clientIp, pruefeRateLimit } from "../ratelimit";
 import { BudgetFehler } from "./budget";
-import { budgetStatus } from "./kosten";
 import { GuardFehler } from "./guard";
 import { kiFehler, LLMFehler, MODELLE } from "./client";
 import { KontingentFehler, LoginFehler } from "../kontingent";
@@ -32,11 +31,9 @@ export async function vorbereiten<B>(req: Request, bereich: keyof typeof LIMITS)
       ),
     };
   }
-  const budget = budgetStatus(schluessel);
-  if (budget === "gesperrt") return { ok: false, antwort: fehler("Monatliches Nutzungsbudget erreicht.", 429) };
   try {
     const body = (await req.json()) as B;
-    return { ok: true, body, schluessel, modellDeep: budget === "sparen" ? MODELLE.fast : MODELLE.deep };
+    return { ok: true, body, schluessel, modellDeep: MODELLE.deep };
   } catch {
     return { ok: false, antwort: fehler("Ungültige Anfrage.") };
   }

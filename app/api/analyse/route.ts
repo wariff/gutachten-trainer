@@ -4,7 +4,7 @@ import { analysiere } from "@/lib/llm/dienste";
 import { fallKontextAsync } from "@/lib/llm/fall-kontext";
 import { fehlerAntwort, fehler, vorbereiten } from "@/lib/llm/route-helfer";
 import { hash } from "@/lib/llm/token";
-import { erstatte, verbrauche } from "@/lib/kontingent";
+import { erstatte, mitDeckel, verbrauche } from "@/lib/kontingent";
 import { nutzerId } from "@/lib/nutzer";
 
 export const runtime = "nodejs";
@@ -26,14 +26,14 @@ export async function POST(req: Request) {
     return fehlerAntwort(e); // nichts verbraucht → nichts erstatten
   }
   try {
-    const analyse = await analysiere(ctx, {
+    const analyse = await mitDeckel(userId, () => analysiere(ctx, {
       schluessel: v.schluessel,
       modell: v.modellDeep,
       hausarbeit: !!v.body.hausarbeit,
       fokus,
       // Analyse je Sachverhalt nur einmal erzeugen (Nachbereitung ist individuell, daher ohne Cache).
       cacheKey: fokus.length ? undefined : hash(`${ctx.fallId}|${ctx.sachverhalt}|${ctx.fallfrage}|${!!v.body.hausarbeit}`),
-    });
+    }));
     return NextResponse.json({ analyseToken: versiegleAnalyse(analyse, ctx), analyse: oeffentlicheAnalyse(analyse) });
   } catch (e) {
     await erstatte(userId, "training");

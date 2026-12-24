@@ -81,7 +81,6 @@ export async function agentLauf<S extends z.ZodType>(o: {
       messages: gesendet,
     });
     protokolliere(
-      o.schluessel,
       `agent:${o.agent}`,
       res.model ?? o.modell,
       res.usage,
