@@ -11,6 +11,7 @@ import { KONTO_HINWEIS } from "@/lib/seite";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
 import Einblick from "./Einblick";
 import FallZeile from "./FallZeile";
+import ObersatzProbe from "./ObersatzProbe";
 
 const TIPPS: Record<string, string> = {
   subsumtion:
@@ -97,6 +98,8 @@ function Gast({ faelle }: { faelle: FallKarte[] }) {
           </p>
         </div>
       </header>
+
+      <ObersatzProbe />
 
       <Einblick />
 

@@ -70,7 +70,7 @@ export default function Preise() {
           const istAktuell = aktuell === p;
           return (
             <section key={p} className={`preiskarte ${p === "examen" ? "hervor" : ""}`}>
-              <div>
+              <div className="preis-kopf">
                 <h2>{plan.name}</h2>
                 <p className="preis-zweck">{ZWECK[p]}</p>
               </div>
@@ -78,12 +78,12 @@ export default function Preise() {
                 <strong>{preis === null ? "0 €" : euro(preis)}</strong>
                 <span>{preis === null ? "für immer" : jaehrlich ? `pro Jahr, das sind ${euro(Math.round((preis / 12) * 100) / 100)} im Monat` : "pro Monat"}</span>
               </div>
-              {p === "examen" && <p className="aufpreis">Nur {euro(Math.round(aufpreis * 100) / 100)} im Monat mehr als Plus, dafür das Dreifache an Korrekturen und Handschrift-Erkennung.</p>}
               <ul>
                 {plan.vorteile.map((v) => (
                   <li key={v}>{v}</li>
                 ))}
               </ul>
+              {p === "examen" && <p className="aufpreis">Nur {euro(Math.round(aufpreis * 100) / 100)} im Monat mehr als Plus, dafür das Dreifache an Korrekturen und Handschrift-Erkennung.</p>}
               {istAktuell ? (
                 p === "free" ? <span className="hint">Dein aktueller Plan</span> : <button className="sekundaer voll" onClick={verwalten}>Abo verwalten</button>
               ) : p === "free" ? (

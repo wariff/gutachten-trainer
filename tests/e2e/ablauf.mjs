@@ -240,6 +240,24 @@ await Promise.all([
   }),
 
   ablauf("Gast ohne Konto", async (p, schritt) => {
+    await schritt("Startseite: Obersatz verbessern, ohne KI-Aufruf", async () => {
+      const ki = [];
+      p.on("request", (r) => /\/api\/(analyse|tutor|abgabe|korrektur|fall|rep)/.test(r.url()) && ki.push(r.url()));
+      await p.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      await p.waitForSelector(".probe .rb.gravierend");
+      await p.click(".probe-wahl button >> nth=0");
+      await p.waitForSelector(".probe .rb.mittel");
+      await p.click(".probe-wahl button >> nth=1");
+      await p.waitForSelector(".probe .rb.positiv");
+      gleich(await p.locator(".probe a[href='/training/bgb-kaufvertrag-fahrrad']").count(), 1, "Weg zum Fall");
+      gleich(ki.length, 0, "KI-Aufrufe");
+    });
+    await schritt("Leere Fallseite behauptet keinen gespeicherten Entwurf", async () => {
+      await p.goto(`${BASE}/fall/bgb-kaufvertrag-fahrrad`, { waitUntil: "networkidle" });
+      gleich(await p.locator(".speicher").count(), 0, "Anzeige");
+      await p.fill(".gliederung-editor", "A. Anspruch");
+      await p.waitForSelector(".speicher.ok");
+    });
     await schritt("Bibliothek zeigt sechs Fälle und den Weg zum Konto", async () => {
       await p.goto(`${BASE}/faelle`, { waitUntil: "networkidle" });
       gleich(await p.locator("main .fallzeile:not(.eigen)").count(), 6, "Fälle");

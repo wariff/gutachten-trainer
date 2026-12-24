@@ -400,9 +400,11 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 ? "Deine Gliederung"
                 : "Deine Lösung"}
             </h2>
-            <span className={`speicher ${gespeichert ? "ok" : ""}`}>
-              {gespeichert ? "Entwurf gespeichert" : "Speichert …"}
-            </span>
+            {(phase === "gliederung" ? gliederung : loesung).trim() && (
+              <span className={`speicher ${gespeichert ? "ok" : ""}`}>
+                {gespeichert ? "Entwurf gespeichert" : "Speichert …"}
+              </span>
+            )}
           </div>
 
           {phase === "gliederung" ? (

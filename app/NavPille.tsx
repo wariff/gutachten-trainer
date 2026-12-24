@@ -31,7 +31,7 @@ export default function NavPille({ schluessel }: { schluessel: string }) {
         window.clearTimeout(faehrtBis);
         faehrtBis = window.setTimeout(
           () => pille.classList.remove("faehrt"),
-          520,
+          300,
         );
       }
       pille.style.width = `${r.width}px`;
