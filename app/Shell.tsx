@@ -1,5 +1,6 @@
 "use client";
 
+import NavPille from "./NavPille";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -279,6 +280,7 @@ export default function Shell({
       />
 
       <nav className="seitenleiste" aria-label="Hauptmenü">
+        <NavPille schluessel={`${pfad}|${aktiverFall ?? ""}|${eingeklappt}`} />
         <div className="nav-kopf">
           <Link href="/" className="wortmarke" aria-label="Startseite">
             <Logo size={30} />
