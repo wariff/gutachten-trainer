@@ -1,5 +1,6 @@
 "use client";
 
+import { newsletterEinloesen } from "@/lib/newsletter";
 import NavPille from "./NavPille";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -154,6 +155,7 @@ export default function Shell({
         setKonto(k);
         setGast(!k?.angemeldet);
         kontoMerken(!!k?.angemeldet);
+        if (k?.angemeldet) void newsletterEinloesen(k.email);
       })
       .catch(() => {});
   }, [pfad]);

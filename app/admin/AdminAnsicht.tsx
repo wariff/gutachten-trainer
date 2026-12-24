@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import type { AdminKonto } from "@/lib/db/typen";
+import type { AdminKonto, BesuchQuelle } from "@/lib/db/typen";
 
 type Limits = Record<string, Record<string, number>>;
 const ARTEN: [string, string][] = [["auswertung", "Korrekturen"], ["training", "Trainings"], ["rep", "Rep"], ["ocr_seiten", "OCR-Seiten"]];
@@ -12,7 +12,7 @@ const monatsname = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStri
 /** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
 const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
 
-export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute }: { konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
+export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter }: { quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
   const [suche, setSuche] = useState("");
   const [plan, setPlan] = useState("alle");
   const [sortierung, setSortierung] = useState<"neu" | "nutzung">("neu");
@@ -51,6 +51,29 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
         <div><strong>{besucheHeute ? besucheHeute.besucher : "–"}</strong><span>Besucher heute{besucheHeute ? ` (${besucheHeute.aufrufe} Aufrufe)` : ""}</span></div>
         <div><strong>{anonym}</strong><span>anonyme Sitzungen</span></div>
       </div>
+
+      <section className="admin-block">
+        <h2>Woher Besucher kommen</h2>
+        {quellen?.length ? (
+          <div className="admin-tabelle-rahmen">
+            <table className="admin-tabelle">
+              <thead><tr><th>Quelle</th><th className="zahl">Besucher</th><th className="zahl">Neue Konten</th></tr></thead>
+              <tbody>
+                {quellen.map((q) => <tr key={q.quelle}><td>{q.quelle === "direkt" ? "Direkt oder nicht erkennbar" : q.quelle === "unbekannt" ? "Ohne gezählten Besuch" : q.quelle}</td><td className="zahl">{q.besucher}</td><td className="zahl">{q.konten}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        ) : <p className="hint">{quellen ? "Noch keine Daten." : "Herkunft gerade nicht verfügbar."}</p>}
+        <p className="artikel-hinweis">Letzte 30 Tage, Besucher je Tag einmal gezählt. Neue Konten werden der Quelle vom selben Tag zugerechnet. Eigene Links für genaue Zahlen: <code>gutachten-trainer.de/?utm_source=tiktok</code>, ebenso mit <code>instagram</code>, <code>youtube</code>, <code>reddit</code>, <code>whatsapp</code>, <code>fachschaft</code> oder <code>newsletter</code>.</p>
+      </section>
+
+      <section className="admin-block admin-newsletter">
+        <div>
+          <h2>Newsletter</h2>
+          <p className="hint">{newsletter === null ? "Gerade nicht verfügbar." : newsletter === 1 ? "1 Person hat zugestimmt." : `${newsletter} Personen haben zugestimmt.`} Lade die Liste vor jedem Versand neu und setze in jede Mail den persönlichen Abmeldelink.</p>
+        </div>
+        {!!newsletter && <a className="sekundaer" href="/api/admin/newsletter" download>Liste laden (CSV)</a>}
+      </section>
 
       <div className="admin-filter">
         <input className="suchfeld" type="search" placeholder="E-Mail suchen …" value={suche} onChange={(e) => setSuche(e.target.value)} aria-label="E-Mail suchen" />

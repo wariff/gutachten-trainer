@@ -1,6 +1,8 @@
 import { createHmac, randomBytes } from "node:crypto";
+import { headers } from "next/headers";
 import { store } from "./db";
 import { env } from "./env";
+import { ipAus } from "./ratelimit";
 
 /**
  * Besucherzähler ohne Cookies und ohne Speicherung von IP-Adressen.
@@ -28,9 +30,55 @@ export const istBot = (ua: string) => !ua || /bot|crawl|spider|slurp|preview|hea
 
 export const kennung = (tag: string, ip: string, ua: string) => createHmac("sha256", geheimnis()).update(`besucher|${tag}|${ip}|${ua}`).digest("hex").slice(0, 32);
 
-export async function zaehlen(pfad: string, ip: string, ua: string, jetzt = new Date()) {
+/** Feste Liste, damit niemand über die Adresse beliebige Einträge erzeugt. Kürzel gelten für ?utm_source=… */
+const QUELLEN: [string, RegExp, RegExp][] = [
+  ["TikTok", /^(tiktok|tt)$/, /(^|\.)tiktok\.com$/],
+  ["Instagram", /^(instagram|ig)$/, /(^|\.)instagram\.com$/],
+  ["YouTube", /^(youtube|yt)$/, /(^|\.)(youtube\.com|youtu\.be)$/],
+  ["Reddit", /^reddit$/, /(^|\.)(reddit\.com|redd\.it)$|^com\.reddit\./],
+  ["WhatsApp", /^(whatsapp|wa)$/, /(^|\.)whatsapp\.com$|^com\.whatsapp/],
+  ["Newsletter", /^newsletter$/, /^$/],
+  ["E-Mail", /^(mail|email)$/, /^mail\.|^outlook\.|^com\.google\.android\.gm$/],
+  ["Fachschaft", /^(fachschaft|fs)$/, /^$/],
+  ["KI-Suche", /^(chatgpt(\.com)?|openai|perplexity|claude|gemini)$/, /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/],
+  ["Google", /^google$/, /(^|\.)google\.[a-z.]{2,6}$|^com\.google\.android\.googlequicksearchbox$/],
+  ["Andere Suche", /^(bing|ecosia|duckduckgo)$/, /(^|\.)(bing\.com|ecosia\.org|duckduckgo\.com|qwant\.com|startpage\.com|yahoo\.com)$/],
+];
+
+/** Woher kommt der Besuch? Reihenfolge: eigener Link (utm_source), verweisende Seite, App-Browser. */
+export function quelle(utm: unknown, verweis: unknown, ua: string, eigenerHost = ""): string {
+  const u = typeof utm === "string" ? utm.trim().toLowerCase() : "";
+  const perUtm = u && QUELLEN.find(([, kuerzel]) => kuerzel.test(u));
+  if (perUtm) return perUtm[0];
+  let host = "";
+  try {
+    host = typeof verweis === "string" && verweis ? new URL(verweis).hostname.toLowerCase() : "";
+  } catch {
+    /* kein gültiger Verweis */
+  }
+  if (host === eigenerHost.split(":")[0].toLowerCase()) host = "";
+  const perHost = host && QUELLEN.find(([, , muster]) => muster.test(host));
+  if (perHost) return perHost[0];
+  if (/instagram/i.test(ua)) return "Instagram";
+  if (/tiktok|musical_ly|bytedance/i.test(ua)) return "TikTok";
+  return host || u ? "Andere Seite" : "direkt";
+}
+
+/** Neues Konto der Quelle des heutigen Besuchs zurechnen. Scheitert nie sichtbar. */
+export async function kontoZaehlen(jetzt = new Date()) {
+  try {
+    const h = await headers();
+    const ip = ipAus(h);
+    const tag = tagIn(jetzt);
+    await store().besuchKonto(tag, kennung(tag, ip, h.get("user-agent") ?? ""));
+  } catch (e) {
+    console.error("Herkunft neuer Konten:", (e as Error).message);
+  }
+}
+
+export async function zaehlen(pfad: string, ip: string, ua: string, jetzt = new Date(), woher = "direkt") {
   const tag = tagIn(jetzt);
-  await store().besuchZaehlen(tag, kennung(tag, ip, ua), pfad);
+  await store().besuchZaehlen(tag, kennung(tag, ip, ua), pfad, woher);
 }
 
 /** Nur Summen: Besucher und Aufrufe je Tag (lückenlos, ältester zuerst) sowie Bereiche der letzten 7 Tage. */
@@ -46,3 +94,7 @@ export async function uebersicht(jetzt = new Date()) {
     seiten: seiten.sort((a, b) => b.aufrufe - a.aufrufe).slice(0, 8),
   };
 }
+
+/** Herkunft der letzten 30 Tage, nur für die Betreiber-Übersicht. */
+export const herkunft = async (jetzt = new Date()) =>
+  (await store().besuchQuellen(tagMinus(tagIn(jetzt), TAGE - 1))).sort((a, b) => b.besucher - a.besucher || b.konten - a.konten);

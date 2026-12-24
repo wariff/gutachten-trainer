@@ -150,4 +150,41 @@ await schritt("Abmelden und wieder anmelden → gleiches Konto", async () => {
   if (!k.campus.some((c) => c.orgId === org.id)) throw new Error(JSON.stringify(k));
 });
 
+await schritt("Newsletter: Haken beim Registrieren wirkt erst nach Bestätigung, Herkunft und Abmeldelink stimmen", async () => {
+  // Eigene Browserkennung ohne „Headless“, sonst zählt der Besucherzähler nicht
+  const c = await b.newContext({ userAgent: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) Safari/604.1 e2e" });
+  const s = await c.newPage();
+  await s.goto(`${BASE}/?utm_source=tiktok`, { waitUntil: "networkidle" });
+  await s.goto(`${BASE}/anmelden?modus=registrieren`, { waitUntil: "networkidle" });
+  if (await s.getByRole("checkbox").isChecked()) throw new Error("Haken ist vorausgewählt");
+  await s.fill("input[type=email]", "leserin@example.org");
+  await s.getByRole("checkbox").check();
+  if (AUSGABE) await s.screenshot({ path: `${AUSGABE}/newsletter-1-haken.png` });
+  await s.click("button.primaer");
+  await s.waitForSelector("text=Jetzt anmelden");
+  if ((await (await c.request.get(`${BASE}/api/newsletter`)).json()).aktiv) throw new Error("schon vor der Bestätigung aktiv");
+  const gesetzt = s.waitForResponse((r) => r.url().endsWith("/api/newsletter") && r.request().method() === "POST");
+  await s.click("text=Jetzt anmelden");
+  if ((await gesetzt).status() !== 200) throw new Error("Einwilligung nicht gespeichert");
+
+  const a = await b.newContext();
+  await a.request.post(`${BASE}/api/admin/anmelden`, { data: { secret: ADMIN } });
+  const csv = await (await a.request.get(`${BASE}/api/admin/newsletter`)).text();
+  const token = csv.match(/leserin@example\.org.*abmelden\?t=([0-9a-f-]{36})/)?.[1];
+  if (!token) throw new Error(`nicht in der Liste: ${csv}`);
+  const u = await a.newPage();
+  await u.goto(`${BASE}/admin`);
+  await u.waitForSelector("text=Woher Besucher kommen");
+  const zeile = await u.locator("tr", { hasText: "TikTok" }).innerText();
+  if (!/TikTok\s+1\s+1/.test(zeile)) throw new Error(`Herkunft: ${zeile}`);
+  if (AUSGABE) await u.screenshot({ path: `${AUSGABE}/newsletter-2-admin.png` });
+  await u.goto(`${BASE}/newsletter/abmelden?t=${token}`);
+  await u.click("main button:has-text('Abmelden')");
+  await u.waitForSelector("text=Du bist abgemeldet");
+  await s.goto(`${BASE}/einstellungen`);
+  await s.waitForSelector("button:has-text('Newsletter bestellen'):enabled");
+  if (AUSGABE) await s.screenshot({ path: `${AUSGABE}/newsletter-3-einstellungen.png` });
+  await c.close(); await a.close();
+});
+
 await b.close();

@@ -77,6 +77,8 @@ export type RepSitzung = {
 export type NutzerDatum = { schluessel: string; wert: unknown; aktualisiertAm: string };
 export type BesuchTag = { tag: string; besucher: number; aufrufe: number };
 export type BesuchSeite = { pfad: string; aufrufe: number };
+export type BesuchQuelle = { quelle: string; besucher: number; konten: number };
+export type NewsletterEintrag = { email: string; seit: string; token: string };
 
 export type QualitaetEintrag = {
   id?: string;
@@ -155,6 +157,13 @@ export interface Store {
   // Allgemeine Zähler (atomar; Rückgabe: neuer Stand)
   zaehlerErhoehen(schluessel: string, zeitraum: string, menge: number): Promise<number>;
   // Besucherzähler
-  besuchZaehlen(tag: string, kennung: string, pfad: string): Promise<void>;
+  besuchZaehlen(tag: string, kennung: string, pfad: string, quelle: string): Promise<void>;
+  /** Rechnet ein neues Konto der Quelle dieser Tageskennung zu (nur Summe, kein Bezug zum Konto). */
+  besuchKonto(tag: string, kennung: string): Promise<void>;
+  besuchQuellen(ab: string): Promise<BesuchQuelle[]>;
+  newsletterAktiv(userId: string): Promise<boolean>;
+  newsletterAnmelden(userId: string, email: string, einwilligung: string): Promise<void>;
+  newsletterAbmelden(wer: { userId: string } | { token: string }): Promise<void>;
+  newsletterListe(): Promise<NewsletterEintrag[]>;
   besuche(tageAb: string, seitenAb: string): Promise<{ tage: BesuchTag[]; seiten: BesuchSeite[] }>;
 }
