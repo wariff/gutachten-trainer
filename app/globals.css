@@ -1109,3 +1109,31 @@ h1 { font-weight: 500; }
 .vorlesen-welle i { transform-origin: bottom; }
 .vorlesen-balken { flex: 1 1 80px; min-width: 60px; height: 4px; border-radius: 4px; background: var(--hair); overflow: hidden; }
 .vorlesen-balken span { display: block; height: 100%; background: var(--navy); transition: width 0.4s; }
+
+/* ===== UX-Feinschliff nach Prüfung mit dem Skill ui-ux-pro-max =====
+   readable-font-size: Fließtext 16px · Mindestgröße 12px für Labels
+   touch-target-size: Tippflächen ≥ 44 px auf Touch-Geräten */
+body { font-size: 16px; }
+.label, .eyebrow, .nav-titel, .rechtslinks, .nav-item small, .kachel .label { font-size: 0.75rem; }
+kbd { font-size: 0.72rem; }
+.zahl, .kreis { font-size: 0.75rem; }
+@media (pointer: coarse) {
+  .topbar.insel .burger { min-width: 44px; min-height: 44px; }
+  .nav-subtitel { min-height: 44px; }
+  .textlink { display: inline-block; padding-block: 11px; }
+  .rechtslinks a { display: inline-block; padding: 12px 4px; }
+}
+.nav-item .zahl, .nav-subtitel .zahl, .schritte .kreis, kbd, .tasten { font-size: 0.75rem; }
+@media (pointer: coarse) {
+  .nav-toggle { min-height: 44px; }
+  .nav-toggle { min-width: 44px; }
+}
+@media (pointer: coarse) { .modus-pille, .chip { display: inline-flex; align-items: center; justify-content: center; } }
+
+/* Pillen eng um die Schrift; auf Touch-Geräten unsichtbar vergrößerte Tippfläche (≥ 44 px) */
+.modus-pille, .chip { padding: 4px 11px; line-height: 1.3; }
+.vorlesen .chip { padding: 4px 11px; gap: 6px; }
+@media (pointer: coarse) {
+  .modus-pille, .chip { position: relative; overflow: visible; }
+  .modus-pille::after, .chip::after { content: ""; position: absolute; inset: -8px -3px; }
+}
