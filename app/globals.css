@@ -112,7 +112,7 @@ select {
 /* ---------- Rahmen: Raster, Seitenmenü ---------- */
 .app { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; transition: grid-template-columns 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
 .app.eingeklappt { grid-template-columns: 68px minmax(0, 1fr); }
-.inhalt { width: 100%; max-width: 1160px; margin-inline: auto; padding: 104px 56px 80px; }
+.inhalt { width: 100%; min-width: 0; max-width: 1160px; margin-inline: auto; padding: 104px 56px 80px; }
 .topbar, .schleier { display: none; }
 
 .seitenleiste {
@@ -692,7 +692,7 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .admin-form input { width: 100%; }
 .admin-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .admin-zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: var(--r-md); overflow: hidden; margin-bottom: 24px; }
-.admin-zahlen > div { background: var(--karte); padding: 16px 20px; display: grid; gap: 2px; }
+.admin-zahlen > div { background: var(--karte); padding: 16px 20px; display: grid; align-content: start; gap: 2px; }
 .admin-zahlen strong { font-size: 1.75rem; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .admin-zahlen span { font-size: 0.8125rem; color: var(--muted); }
 .admin-filter { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
@@ -716,7 +716,24 @@ code.code { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; le
 .admin-plan.p-campus { background: var(--richtig-soft); color: var(--richtig); }
 .admin-leer { text-align: center; color: var(--muted); padding: 28px; }
 @media (min-width: 1300px) { .admin-zahlen { grid-template-columns: repeat(6, 1fr); } }
-@media (max-width: 640px) { .admin-zahlen { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .admin-zahlen { grid-template-columns: repeat(2, 1fr); }
+  .admin-zahlen > div { padding: 12px 16px; }
+  .admin-filter .suchfeld { flex-basis: 100%; }
+  .admin-block .admin-tabelle { white-space: normal; }
+  .admin-block .admin-tabelle :is(th, td) { padding-inline: 12px; }
+  .admin-filter select { flex: 1 1 0; min-width: 0; }
+}
+/* Konten: zehn Spalten passen erst auf breite Bildschirme, darunter eine Karte je Konto */
+@media (max-width: 1250px) {
+  .admin-konten { overflow: visible; border: 0; background: none; }
+  .admin-konten table, .admin-konten tbody { display: block; }
+  .admin-konten thead { display: none; }
+  .admin-konten tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px 16px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--hair); border-radius: var(--r-md); background: var(--karte); }
+  .admin-konten td { display: block; padding: 0; border: 0; text-align: left !important; }
+  .admin-konten td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+  .admin-konten td.admin-mail { grid-column: 1 / -1; max-width: none; font-size: 1rem; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+}
 
 /* Upgrade-Angebot nach dem Login (Free-Plan) */
 .upsell-schleier { position: fixed; inset: 0; z-index: 100; background: var(--schleier-farbe); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; overflow-y: auto; animation: upsell-ein 0.2s ease; }

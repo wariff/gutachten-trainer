@@ -17,17 +17,38 @@ export class CampusFehler extends Error {
 const heute = () => new Date().toISOString().slice(0, 10);
 export const lizenzAktiv = (o: Organisation) => o.laufzeitEnde >= heute();
 
-/** Effektiver Plan: eigenes Abo, aufgewertet durch eine aktive Campus-Lizenz. */
-export async function effektiverPlan(userId: string): Promise<Plan> {
+/** Stützpunkte [Plätze, KI-Budget je Monat in Cent]: 40 % des Listenpreises der Pakete (docs/campus.md) durch 12. */
+const TOPF: [number, number][] = [[0, 0], [100, 9_667], [300, 23_000], [500, 33_000], [1000, 56_333]];
+
+/** Gemeinsamer Kostentopf einer Hochschule je Monat in Cent. Zwischen den Paketen wird linear gerechnet. */
+export function campusTopfCent(plaetze: number): number {
+  const i = Math.max(1, TOPF.findIndex(([p]) => plaetze <= p));
+  const [p0, c0] = TOPF[i - 1];
+  const [p1, c1] = TOPF[i];
+  if (plaetze > TOPF.at(-1)![0]) return Math.floor((plaetze / 1000) * TOPF.at(-1)![1]);
+  return Math.floor(c0 + ((plaetze - p0) / (p1 - p0)) * (c1 - c0));
+}
+export const topfSchluessel = (orgId: string) => `campus-kosten:${orgId}`;
+
+/** Verbrauchter Anteil des Kostentopfs in Prozent (Zähler in Tausendstel Cent, gebucht in llm/budget.ts). */
+export async function topfProzent(org: Organisation, monat: string): Promise<number> {
+  const n = await store().zaehlerErhoehen(topfSchluessel(org.id), monat, 0);
+  return Math.min(100, Math.floor(n / (campusTopfCent(org.plaetze) * 10)));
+}
+
+/** Wirksamer Plan. Ein eigenes Abo geht immer vor, die Campus-Lizenz wertet nur Free auf. */
+export async function wirksamerPlan(userId: string): Promise<{ plan: Plan; org: Organisation | null }> {
   const s = store();
   const eigen = (await s.abo(userId)).plan;
-  if (eigen === "examen") return eigen;
+  if (eigen !== "free") return { plan: eigen, org: null };
   for (const m of await s.mitgliedschaften(userId)) {
     const o = await s.org(m.orgId);
-    if (o && lizenzAktiv(o)) return "campus";
+    if (o && lizenzAktiv(o)) return { plan: "campus", org: o };
   }
-  return eigen;
+  return { plan: eigen, org: null };
 }
+
+export const effektiverPlan = async (userId: string): Promise<Plan> => (await wirksamerPlan(userId)).plan;
 
 async function belegtePlaetze(orgId: string) {
   return (await store().mitglieder(orgId)).filter((m) => m.rolle === "studierende").length;
@@ -187,6 +208,7 @@ export async function campusUebersicht(userId: string) {
         faelle: (await s.orgFaelle(org.id)).map((f) => ({ id: f.id, titel: f.titel, rechtsgebiet: f.rechtsgebietDetail })),
         ...(lehrend
           ? {
+              topf: await topfProzent(org, new Date().toISOString().slice(0, 7)),
               belegt: mitglieder.filter((x) => x.rolle === "studierende").length,
               einladungen: await s.einladungen(org.id),
               mitglieder: await Promise.all(mitglieder.map(async (x) => ({ userId: x.userId, rolle: x.rolle, email: (await s.konto(x.userId)).email, seit: x.beigetretenAm }))),

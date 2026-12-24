@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PLAENE } from "@/lib/plaene";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { KONZEPTE } from "@/lib/konzepte";
@@ -15,11 +16,14 @@ type Statistik =
       schwacheKonzepte: { id: string; name: string; mittel: number; fehler: number }[];
       faelle: { id: string; titel: string; abgaben: number }[];
     };
+const C = PLAENE.campus.limits;
+
 type Kurs = {
   org: { id: string; name: string; typ: string; laufzeitEnde: string; aktiv: boolean; plaetze: number; domains: string[] };
   rolle: "studierende" | "lehrende" | "admin";
   faelle: { id: string; titel: string; rechtsgebiet: string }[];
   belegt?: number;
+  topf?: number;
   einladungen?: Einladung[];
   mitglieder?: { userId: string; rolle: string; email: string | null; seit: string }[];
   statistik?: Statistik;
@@ -60,7 +64,7 @@ export default function Campus() {
     return (
       <header className="seitenkopf">
         <h1>Campus-Lizenz deiner Hochschule</h1>
-        <p className="lead">Fakultäten und Lehrstühle stellen ihren Studierenden den Gutachten-Trainer im vollen Umfang zur Verfügung, mit eigenen Kursfällen und anonymisierten Statistiken.</p>
+        <p className="lead">Fakultäten und Lehrstühle stellen ihren Studierenden den Gutachten-Trainer kostenlos zur Verfügung, mit eigenen Kursfällen und anonymisierten Statistiken.</p>
         <p className="hint">Lädt …</p>
       </header>
     );
@@ -73,7 +77,7 @@ export default function Campus() {
         <p className="lead">
           {kurse.length
             ? kurse[0].rolle === "studierende"
-              ? "Deine Hochschule stellt dir den Gutachten-Trainer im vollen Umfang zur Verfügung."
+              ? `Deine Hochschule schenkt dir jeden Monat ${C.auswertung} vollständige Korrekturen, ${C.training} geführte Trainings und ${C.rep} Rep-Fallbesprechung. Ein eigenes Abo mit größerem Umfang geht immer vor.`
               : "Verwalte Lizenzplätze, Einladungen und Kursfälle. Statistiken sind anonymisiert, Einzelnoten gibt es nicht."
             : "Hat deine Hochschule eine Lizenz? Dann trittst du mit dem Einladungscode bei oder automatisch mit deiner Hochschul-Mail."}
         </p>
@@ -83,7 +87,7 @@ export default function Campus() {
 
       {!ich.angemeldet ? (
         <div className="leer-box">
-          <p>Für die Campus-Lizenz brauchst du ein Konto (Login per E-Mail-Link, am besten mit deiner Hochschuladresse).</p>
+          <p>Für die Campus-Lizenz brauchst du ein Konto, am besten mit deiner Hochschuladresse.</p>
           <Link className="primaer" href={`/anmelden?weiter=${encodeURIComponent(weiter)}`}>
             Anmelden
           </Link>
@@ -166,6 +170,10 @@ function Uebersicht({ k }: { k: Kurs }) {
         <div>
           <strong>{k.faelle.length}</strong>
           <span>Kursfälle</span>
+        </div>
+        <div>
+          <strong>{k.topf ?? 0} %</strong>
+          <span>KI-Kontingent im Monat genutzt</span>
         </div>
       </div>
       {!s.ausreichend ? (

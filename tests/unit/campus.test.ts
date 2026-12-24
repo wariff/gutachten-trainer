@@ -3,9 +3,10 @@ import { PLAENE } from "@/lib/plaene";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
 import {
-  beitretenPerCode, CampusFehler, domainBeitritt, effektiverPlan, einladungErstellen, fallZugriff, kursFallAnlegen, kursStatistik, MIN_GRUPPE, organisationAnlegen,
+  beitretenPerCode, campusTopfCent, campusUebersicht, CampusFehler, domainBeitritt, effektiverPlan, einladungErstellen, fallZugriff, kursFallAnlegen, kursStatistik, MIN_GRUPPE, organisationAnlegen,
 } from "@/lib/campus";
-import { verbrauche } from "@/lib/kontingent";
+import { mitDeckel, monat, verbrauche } from "@/lib/kontingent";
+import { kostenBuchen } from "@/lib/llm/budget";
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const LEHR = id(1);
@@ -99,5 +100,32 @@ describe("Campus", () => {
     expect(JSON.stringify(s)).not.toMatch(/@|0000-4000/); // keine E-Mails oder IDs
     if (s.ausreichend) expect(s.schwacheKonzepte[0].id).toBe("wegnahme");
     await expect(kursStatistik(id(2), org.id)).rejects.toThrow(/Lehrende/);
+  });
+});
+
+describe("Kostentopf der Hochschule", () => {
+  const teuer = { input_tokens: 0, output_tokens: 100_000 }; // 184 Cent
+  const vorgang = (n: number) => mitDeckel(id(n), () => kostenBuchen("t", "claude-opus-5-5", teuer));
+
+  it("wächst mit den Plätzen und kostet nie mehr als 40 % des Paketpreises", () => {
+    for (const [plaetze, preis] of [[100, 2900], [300, 6900], [500, 9900], [1000, 16900]]) {
+      expect(campusTopfCent(plaetze) * 12).toBeLessThanOrEqual(preis * 100 * 0.4 + 12);
+      expect(campusTopfCent(plaetze) * 12).toBeGreaterThan(preis * 100 * 0.39);
+    }
+    for (let p = 2; p < 1500; p++) expect(campusTopfCent(p)).toBeGreaterThanOrEqual(campusTopfCent(p - 1));
+  });
+
+  it("gilt für alle Mitglieder zusammen und lässt eigene Abos unberührt", async () => {
+    const org = await uniMitLehrender(4); // Topf 3,86 €
+    for (const n of [2, 3, 4]) { await konto(id(n), `s${n}@uni-test.de`); await domainBeitritt(id(n), `s${n}@uni-test.de`); }
+    await vorgang(2); await vorgang(3); await vorgang(2);
+    await expect(vorgang(4)).rejects.toThrow(/deiner Hochschule .+ aufgebraucht.+eigenen Abo sofort/);
+    expect((await store().nutzung(id(4), monat())).ki_kosten).toBeUndefined();
+    const u = (await campusUebersicht(LEHR))[0] as { topf: number };
+    expect(u.topf).toBe(100);
+    await store().aboSetzen(id(4), { plan: "plus" });
+    expect(await effektiverPlan(id(4))).toBe("plus"); // zahlende Kunden werden nicht auf Campus herabgestuft
+    await vorgang(4);
+    expect(await store().zaehlerErhoehen(`campus-kosten:${org.id}`, monat(), 0)).toBe(3 * 184_000);
   });
 });

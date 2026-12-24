@@ -22,5 +22,6 @@ export default async function Page() {
     .then(([stand, aufgaben]) => ({ ...stand, aufgaben, tagMax: BUDGET.tag(), monatMax: BUDGET.monat() }))
     .catch(() => null);
   const limits = Object.fromEntries(Object.entries(PLAENE).map(([k, p]) => [k, p.limits]));
-  return <AdminAnsicht konten={konten} anonym={anonym} monat={m} limits={limits} ki={ki} quellen={quellen} newsletter={newsletter} besucheHeute={besuche ? { besucher: besuche.besucher, aufrufe: besuche.aufrufe } : null} />;
+  const deckel = Object.fromEntries(Object.entries(PLAENE).map(([k, p]) => [k, p.deckelCent]));
+  return <AdminAnsicht deckel={deckel} konten={konten} anonym={anonym} monat={m} limits={limits} ki={ki} quellen={quellen} newsletter={newsletter} besucheHeute={besuche ? { besucher: besuche.besucher, aufrufe: besuche.aufrufe } : null} />;
 }
