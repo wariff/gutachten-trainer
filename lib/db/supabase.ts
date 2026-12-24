@@ -299,7 +299,7 @@ export function supabaseStore(url: string, serviceKey: string): Store {
       return alle.map((r) => ({ email: r.email, seit: r.eingewilligt_am, token: r.token }));
     },
     async wartelisteEintragen(email, einwilligung) {
-      ok(await db.from("warteliste").delete().is("bestaetigt_am", null).lt("eingetragen_am", new Date(Date.now() - 14 * 864e5).toISOString()));
+      ok(await db.from("warteliste").delete().is("bestaetigt_am", null).lt("mail_am", new Date(Date.now() - 14 * 864e5).toISOString()));
       const neu = (ok(await db.from("warteliste").upsert({ email, einwilligung }, { onConflict: "email", ignoreDuplicates: true }).select("token")) ?? []).length > 0;
       const r = ok(await db.from("warteliste").select("token, bestaetigt_am").eq("email", email).single());
       return { token: r!.token, bestaetigt: !!r!.bestaetigt_am, neu };
@@ -310,6 +310,12 @@ export function supabaseStore(url: string, serviceKey: string): Store {
     },
     async wartelisteAbmelden(token) {
       ok(await db.from("warteliste").delete().eq("token", token));
+    },
+    async wartelisteMailGesendet(token) {
+      ok(await db.from("warteliste").update({ mail_am: new Date().toISOString() }).eq("token", token));
+    },
+    async wartelisteAusstehend() {
+      return ok(await db.from("warteliste").select("email, token").is("mail_am", null).is("bestaetigt_am", null).order("eingetragen_am").limit(1000)) ?? [];
     },
     async wartelisteBestaetigt(email) {
       return !!ok(await db.from("warteliste").select("token").eq("email", email.toLowerCase()).not("bestaetigt_am", "is", null).maybeSingle());

@@ -12,7 +12,7 @@ export default function Warteliste({ login = true }: { login?: boolean }) {
   const tage = useTageBisStart();
   const [email, setEmail] = useState("");
   const [laedt, setLaedt] = useState(false);
-  const [fertig, setFertig] = useState(false);
+  const [fertig, setFertig] = useState<false | "mail" | "spaeter">(false);
   const [fehler, setFehler] = useState<string | null>(null);
 
   async function eintragen(e: React.FormEvent) {
@@ -22,7 +22,7 @@ export default function Warteliste({ login = true }: { login?: boolean }) {
     try {
       const r = await fetch("/api/warteliste", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
       const d = await r.json().catch(() => null);
-      if (r.ok) setFertig(true);
+      if (r.ok) setFertig(d?.mail === false ? "spaeter" : "mail");
       else setFehler(d?.fehler ?? "Das hat nicht geklappt. Bitte versuche es erneut.");
     } catch {
       setFehler("Keine Verbindung. Bitte versuche es erneut.");
@@ -30,6 +30,19 @@ export default function Warteliste({ login = true }: { login?: boolean }) {
       setLaedt(false);
     }
   }
+
+  if (fertig === "spaeter")
+    return (
+      <div className="warteliste" role="status">
+        <p className="warteliste-start">Du bist vorgemerkt</p>
+        <p>
+          In den nächsten Tagen bekommst du eine Mail an <b>{email}</b>. Tippe dort auf „Platz bestätigen“, dann ist dein früher Zugang sicher.
+        </p>
+        <button type="button" className="textlink" onClick={() => setFertig(false)}>
+          Adresse ändern
+        </button>
+      </div>
+    );
 
   if (fertig)
     return (

@@ -30,7 +30,7 @@ export function speicherStore(): Store {
   };
   const kiNutzung: { route: string; kostenCent: number; am: string }[] = [];
   const newsletter = new Map<string, { email: string; einwilligung: string; seit: string; abgemeldet: boolean; token: string }>();
-  const warteliste = new Map<string, { email: string; einwilligung: string; seit: string | null; token: string }>(); // key E-Mail
+  const warteliste = new Map<string, { email: string; einwilligung: string; seit: string | null; mail: boolean; token: string }>(); // key E-Mail
   const abos = new Map<string, Abo>();
   const ereignisse = new Set<string>();
   const zaehler = new Map<string, number>();
@@ -176,7 +176,7 @@ export function speicherStore(): Store {
       const da = warteliste.get(email);
       if (da) return { token: da.token, bestaetigt: !!da.seit, neu: false };
       const token = crypto.randomUUID();
-      warteliste.set(email, { email, einwilligung, seit: null, token });
+      warteliste.set(email, { email, einwilligung, seit: null, mail: false, token });
       return { token, bestaetigt: false, neu: true };
     },
     async wartelisteBestaetigen(token) {
@@ -185,6 +185,8 @@ export function speicherStore(): Store {
       return !!e;
     },
     async wartelisteAbmelden(token) { for (const [k, e] of warteliste) if (e.token === token) warteliste.delete(k); },
+    async wartelisteMailGesendet(token) { for (const e of warteliste.values()) if (e.token === token) e.mail = true; },
+    async wartelisteAusstehend() { return [...warteliste.values()].filter((e) => !e.mail && !e.seit).map(({ email, token }) => ({ email, token })); },
     async wartelisteBestaetigt(email) { return !!warteliste.get(email.toLowerCase())?.seit; },
     async wartelisteListe() { return [...warteliste.values()].flatMap(({ email, seit, token }) => (seit ? [{ email, seit, token }] : [])); },
     async erklaerungAnlegen(e) { erklaerungListe.unshift(e); },

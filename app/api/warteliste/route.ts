@@ -3,7 +3,6 @@ import { kontoZaehlen } from "@/lib/besucher";
 import { store } from "@/lib/db";
 import { istEmail } from "@/lib/email";
 import { fehler } from "@/lib/llm/route-helfer";
-import { mailBereit } from "@/lib/mail";
 import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
 import { WARTELISTE_TEXT } from "@/lib/start";
 import { wartelisteMail } from "@/lib/warteliste";
@@ -21,12 +20,13 @@ export async function POST(req: Request) {
   // Im WLAN einer Uni teilen sich viele eine IP-Adresse, deshalb das höhere Limit.
   const [ip, adr] = [await pruefeRateLimit(`warteliste-ip:${clientIp(req)}`, 60), await pruefeRateLimit(`warteliste-mail:${email}`, 3)];
   if (!ip.ok || !adr.ok) return fehler("Zu viele Anfragen. Bitte versuche es in einer Stunde erneut.", 429);
-  if (!mailBereit()) return fehler("Die Warteliste ist gerade nicht erreichbar. Bitte versuche es später erneut.", 503);
   try {
     const { token, bestaetigt, neu } = await store().wartelisteEintragen(email, WARTELISTE_TEXT);
     if (neu) await kontoZaehlen(); // Herkunft wie bei neuen Konten, nur als Tagessumme
-    if (!(await wartelisteMail(email, token, bestaetigt))) return fehler("Die Bestätigungsmail konnte nicht gesendet werden. Bitte versuche es erneut.", 502);
-    return NextResponse.json({ ok: true });
+    // Klappt der Versand nicht, bleibt der Eintrag vorgemerkt; der Betreiber sendet die Mail nach.
+    const mail = await wartelisteMail(email, token, bestaetigt);
+    if (mail && !bestaetigt) await store().wartelisteMailGesendet(token);
+    return NextResponse.json({ ok: true, mail });
   } catch (e) {
     console.error("Warteliste:", (e as Error).message);
     return fehler("Das hat gerade nicht geklappt. Bitte versuche es erneut.", 502);

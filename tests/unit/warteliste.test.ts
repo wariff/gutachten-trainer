@@ -8,14 +8,14 @@ vi.mock("next/headers", () => ({
 let admin = false;
 vi.mock("@/lib/admin", () => ({ istAdmin: async () => admin }));
 
-import { GET as liste } from "@/app/api/admin/warteliste/route";
+import { GET as liste, POST as nachsenden } from "@/app/api/admin/warteliste/route";
 import { POST as checkout } from "@/app/api/stripe/checkout/route";
 import { DELETE, POST, PUT } from "@/app/api/warteliste/route";
 import { GET as bestaetigen } from "@/app/auth/bestaetigen/route";
 import { anmeldungAbschliessen, linkSenden } from "@/lib/auth";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
-import { phase, phaseAm, START } from "@/lib/start";
+import { phaseAm, START } from "@/lib/start";
 
 const TAG = 864e5;
 let mails: { to: string[]; subject: string; text: string; html: string }[] = [];
@@ -49,16 +49,6 @@ describe("Phasen", () => {
   });
 });
 
-describe("Schalter", () => {
-  it("bleibt ohne Mailversand offen, sonst käme niemand auf die Liste", () => {
-    expect(phase()).toBe("warteliste");
-    vi.stubEnv("RESEND_API_KEY", "");
-    expect(phase()).toBe("offen");
-    vi.stubEnv("WARTELISTE", "1");
-    expect(phase()).toBe("warteliste");
-  });
-});
-
 describe("Warteliste", () => {
   it("zählt erst nach der Bestätigung und meldet per Link wieder ab", async () => {
     expect((await eintragen("kaputt")).status).toBe(400);
@@ -82,11 +72,22 @@ describe("Warteliste", () => {
     expect(mails.at(-1)!.subject).toMatch(/schon/);
   });
 
-  it("nimmt ohne Mailversand nichts an und begrenzt Mails je Adresse", async () => {
+  it("begrenzt Mails je Adresse", async () => {
     for (let i = 0; i < 3; i++) expect((await eintragen("viel@example.org")).status).toBe(200);
     expect((await eintragen("viel@example.org")).status).toBe(429);
+  });
+
+  it("merkt Einträge ohne Mailversand vor und sendet die Bestätigung später nach", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
-    expect((await eintragen("b@example.org")).status).toBe(503);
+    expect(await (await eintragen("b@example.org")).json()).toEqual({ ok: true, mail: false });
+    expect((await nachsenden()).status).toBe(403);
+    admin = true;
+    expect((await nachsenden()).status).toBe(503);
+    vi.stubEnv("RESEND_API_KEY", "test");
+    expect(await (await nachsenden()).json()).toEqual({ gesendet: 1, offen: 0 });
+    expect(await (await nachsenden()).json()).toEqual({ gesendet: 0, offen: 0 });
+    expect(mails).toHaveLength(1);
+    expect((await PUT(link(token()))).status).toBe(200);
   });
 
   it("gibt die Liste nur dem Betreiber", async () => {

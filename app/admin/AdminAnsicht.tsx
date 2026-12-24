@@ -30,7 +30,7 @@ const kosten = (k: AdminKonto) => (k.nutzung.ki_kosten ?? 0) / 1000;
 /** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
 const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
 
-export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, warteliste, erklaerungen, ki, deckel }: { erklaerungen: Erklaerung[] | null; deckel: Record<string, number>; ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; warteliste: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
+export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, warteliste, ausstehend, erklaerungen, ki, deckel }: { erklaerungen: Erklaerung[] | null; deckel: Record<string, number>; ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; warteliste: number | null; ausstehend: number; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
   const [suche, setSuche] = useState("");
   const [plan, setPlan] = useState("alle");
   const [sortierung, setSortierung] = useState<"neu" | "nutzung" | "kosten">("neu");
@@ -125,6 +125,7 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
           <h2>Warteliste</h2>
           <p className="hint">{warteliste === null ? "Gerade nicht verfügbar." : warteliste === 1 ? "1 bestätigte Adresse." : `${warteliste} bestätigte Adressen.`} Lade die Liste vor jedem Versand neu und setze in jede Mail den persönlichen Abmeldelink.</p>
         </div>
+        {!!ausstehend && <Nachsenden offen={ausstehend} />}
         {!!warteliste && <a className="sekundaer" href="/api/admin/warteliste" download>Liste laden (CSV)</a>}
       </section>
 
@@ -183,6 +184,29 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
         </table>
       </div>
       <p className="artikel-hinweis">Der Verbrauch gilt für den laufenden Monat des Kontos, gerechnet ab Abo-Beginn oder Registrierung. Aus Punkten bezahlte KI-Kosten stehen nur in der Gesamtsumme oben. Rot markiert: Kontingent oder Kostengrenze erreicht. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
+    </div>
+  );
+}
+
+/** Bestätigungsmails der Warteliste nachsenden, die beim Eintragen nicht rausgehen konnten. */
+function Nachsenden({ offen }: { offen: number }) {
+  const [rest, setRest] = useState(offen);
+  const [laedt, setLaedt] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
+  async function senden() {
+    setLaedt(true);
+    setFehler(null);
+    const r = await fetch("/api/admin/warteliste", { method: "POST" }).catch(() => null);
+    const d = await r?.json().catch(() => null);
+    if (r?.ok) setRest(d.offen);
+    else setFehler(d?.fehler ?? "Das hat nicht geklappt.");
+    setLaedt(false);
+  }
+  return (
+    <div>
+      <p className="hint">{rest ? `${rest} ${rest === 1 ? "Bestätigungsmail steht" : "Bestätigungsmails stehen"} noch aus.` : "Alle Bestätigungsmails sind raus."}</p>
+      {!!rest && <button className="sekundaer" onClick={senden} disabled={laedt}>{laedt ? "Wird gesendet …" : "Jetzt senden"}</button>}
+      {fehler && <p className="fehler">{fehler}</p>}
     </div>
   );
 }
