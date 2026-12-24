@@ -1,7 +1,13 @@
+import { createHmac } from "node:crypto";
+import { store } from "./db";
+import { env } from "./env";
+
 /**
  * Einfaches Rate-Limiting pro IP (Fixed Window).
  * - Mit UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN: global über alle Instanzen (Upstash REST, keine Extra-Dependency).
- * - Ohne: In-Memory pro Server-Instanz (für lokal/kleine Deployments).
+ * - Mit Datenbank (Supabase): global über die Zählertabelle. Serverless-Instanzen teilen keinen Arbeitsspeicher,
+ *   ein reines In-Memory-Limit greift dort praktisch nicht.
+ * - Sonst: In-Memory pro Server-Instanz (lokal, Tests).
  */
 
 const LIMIT = Number(process.env.RATE_LIMIT_PRO_STUNDE || 10);
@@ -21,7 +27,23 @@ export async function pruefeRateLimit(schluessel: string, limit = LIMIT): Promis
       console.error("Rate-Limit (Upstash) fehlgeschlagen, nutze In-Memory:", e);
     }
   }
+  if (store().art === "supabase") {
+    try {
+      return await datenbank(schluessel, limit);
+    } catch (e) {
+      console.error("Rate-Limit (Datenbank) fehlgeschlagen, nutze In-Memory:", (e as Error).message);
+    }
+  }
   return inMemory(schluessel, limit);
+}
+
+/** Stundenfenster in der Zählertabelle. Gespeichert wird nur ein HMAC, keine IP- oder E-Mail-Adresse. */
+async function datenbank(schluessel: string, limit: number): Promise<RateLimitErgebnis> {
+  const jetzt = new Date();
+  const geheim = process.env.ANALYSE_SECRET || env.supabaseService() || "gt-lokal";
+  const kennung = createHmac("sha256", geheim).update(schluessel).digest("hex").slice(0, 32);
+  const anzahl = await store().zaehlerErhoehen(`rl:${kennung}:${jetzt.getUTCHours()}`, jetzt.toISOString().slice(0, 10), 1);
+  return { ok: anzahl <= limit, verbleibend: Math.max(0, limit - anzahl), resetSek: 3600 - (jetzt.getUTCMinutes() * 60 + jetzt.getUTCSeconds()) };
 }
 
 function inMemory(schluessel: string, limit: number): RateLimitErgebnis {

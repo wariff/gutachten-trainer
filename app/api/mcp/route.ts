@@ -28,6 +28,7 @@ export async function POST(req: Request) {
   }
   const k = { userId, schluessel: clientIp(req) };
   if (Array.isArray(body)) {
+    if (body.length > 10) return NextResponse.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Zu viele Anfragen in einem Stapel (max. 10)." } }, { status: 400 });
     const antworten = (await Promise.all(body.map((n) => verarbeite(n, k)))).filter(Boolean);
     return antworten.length ? NextResponse.json(antworten) : new NextResponse(null, { status: 202 });
   }
