@@ -23,13 +23,16 @@ const datum = (d: string | null) => (d ? new Date(d).toLocaleDateString("de-DE",
 
 const monatsname = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
 
+/** Echte KI-Kosten des Kontos im laufenden Monat in Cent. */
+const kosten = (k: AdminKonto) => (k.nutzung.ki_kosten ?? 0) / 1000;
+
 /** Wirksamer Plan: Campus-Mitglieder ohne eigenes Abo nutzen die Campus-Limits. */
 const wirksam = (k: AdminKonto) => (k.plan === "free" && k.campus ? "campus" : k.plan);
 
-export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, ki }: { ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
+export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeute, quellen, newsletter, ki, deckel }: { deckel: Record<string, number>; ki: { tag: number; monat: number; tagMax: number; monatMax: number; aufgaben: KiKosten[] } | null; quellen: BesuchQuelle[] | null; newsletter: number | null; konten: AdminKonto[]; anonym: number; monat: string; limits: Limits; besucheHeute: { besucher: number; aufrufe: number } | null }) {
   const [suche, setSuche] = useState("");
   const [plan, setPlan] = useState("alle");
-  const [sortierung, setSortierung] = useState<"neu" | "nutzung">("neu");
+  const [sortierung, setSortierung] = useState<"neu" | "nutzung" | "kosten">("neu");
 
   const zahlend = konten.filter((k) => k.plan !== "free");
   const summe = (art: string) => konten.reduce((n, k) => n + (k.nutzung[art] ?? 0), 0);
@@ -38,6 +41,7 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
   const liste = useMemo(() => {
     const q = suche.trim().toLowerCase();
     const l = konten.filter((k) => (plan === "alle" || wirksam(k) === plan) && (!q || k.email.toLowerCase().includes(q)));
+    if (sortierung === "kosten") return [...l].sort((a, b) => kosten(b) - kosten(a));
     return sortierung === "nutzung" ? [...l].sort((a, b) => gesamt(b) - gesamt(a)) : l;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [konten, suche, plan, sortierung]);
@@ -59,9 +63,9 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
 
       <div className="admin-zahlen">
         <div><strong>{konten.length}</strong><span>Konten</span></div>
-        <div><strong>{zahlend.length}</strong><span>mit Abo ({zahlend.filter((k) => k.plan === "plus").length} Plus, {zahlend.filter((k) => k.plan === "examen").length} Examen)</span></div>
-        <div><strong>{summe("auswertung")}</strong><span>Korrekturen im Monat</span></div>
-        <div><strong>{summe("training") + summe("rep")}</strong><span>Trainings + Rep im Monat</span></div>
+        <div><strong>{zahlend.length}</strong><span>Abos ({zahlend.filter((k) => k.plan === "plus").length} Plus, {zahlend.filter((k) => k.plan === "examen").length} Examen)</span></div>
+        <div><strong>{summe("auswertung")}</strong><span>Korrekturen</span></div>
+        <div><strong>{summe("training") + summe("rep")}</strong><span>Trainings und Rep</span></div>
         <div><strong>{besucheHeute ? besucheHeute.besucher : "–"}</strong><span>Besucher heute{besucheHeute ? ` (${besucheHeute.aufrufe} Aufrufe)` : ""}</span></div>
         <div><strong>{anonym}</strong><span>anonyme Sitzungen</span></div>
       </div>
@@ -113,20 +117,21 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
           <option value="alle">Alle Pläne</option>
           {Object.entries(PLAN_NAME).map(([k, n]) => <option key={k} value={k}>{n}</option>)}
         </select>
-        <select value={sortierung} onChange={(e) => setSortierung(e.target.value as "neu" | "nutzung")} aria-label="Sortierung">
+        <select value={sortierung} onChange={(e) => setSortierung(e.target.value as "neu" | "nutzung" | "kosten")} aria-label="Sortierung">
           <option value="neu">Neueste zuerst</option>
           <option value="nutzung">Höchste Nutzung zuerst</option>
+          <option value="kosten">Höchste KI-Kosten zuerst</option>
         </select>
         <span className="admin-anzahl">{liste.length} von {konten.length}</span>
       </div>
 
-      <div className="admin-tabelle-rahmen">
+      <div className="admin-tabelle-rahmen admin-konten">
         <table className="admin-tabelle">
           <thead>
             <tr>
               <th>Konto</th><th>Plan</th><th>Abo bis</th>
               {ARTEN.map(([a, n]) => <th key={a} className="zahl">{n}</th>)}
-              <th>Seit</th><th>Stripe</th>
+              <th className="zahl">KI-Kosten</th><th>Seit</th><th>Stripe</th>
             </tr>
           </thead>
           <tbody>
@@ -135,23 +140,24 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
               return (
                 <tr key={k.userId}>
                   <td className="admin-mail" title={k.userId}>{k.email}</td>
-                  <td><span className={`admin-plan p-${p}`}>{PLAN_NAME[p] ?? p}</span></td>
-                  <td>{datum(k.periodeEnde)}</td>
-                  {ARTEN.map(([a]) => {
+                  <td data-label="Plan"><span className={`admin-plan p-${p}`}>{PLAN_NAME[p] ?? p}</span></td>
+                  <td data-label="Abo bis">{datum(k.periodeEnde)}</td>
+                  {ARTEN.map(([a, name]) => {
                     const n = k.nutzung[a] ?? 0;
                     const max = limits[p]?.[a] ?? 0;
-                    return <td key={a} className={`zahl${max > 0 && n >= max ? " voll" : ""}`}>{n}<small> / {max}</small></td>;
+                    return <td key={a} data-label={name} className={`zahl${max > 0 && n >= max ? " voll" : ""}`}>{n}<small> / {max}</small></td>;
                   })}
-                  <td>{datum(k.erstelltAm)}</td>
-                  <td>{k.stripeCustomerId ? <a className="textlink" href={`https://dashboard.stripe.com/customers/${encodeURIComponent(k.stripeCustomerId)}`} target="_blank" rel="noreferrer noopener">öffnen</a> : "–"}</td>
+                  <td data-label="KI-Kosten" className={`zahl${kosten(k) >= (deckel[p] ?? Infinity) ? " voll" : ""}`}>{euro(kosten(k))}<small> / {euro(deckel[p] ?? 0)}</small></td>
+                  <td data-label="Seit">{datum(k.erstelltAm)}</td>
+                  <td data-label="Stripe">{k.stripeCustomerId ? <a className="textlink" href={`https://dashboard.stripe.com/customers/${encodeURIComponent(k.stripeCustomerId)}`} target="_blank" rel="noreferrer noopener">öffnen</a> : "–"}</td>
                 </tr>
               );
             })}
-            {!liste.length && <tr><td colSpan={9} className="admin-leer">Keine Konten gefunden.</td></tr>}
+            {!liste.length && <tr><td colSpan={10} className="admin-leer">Keine Konten gefunden.</td></tr>}
           </tbody>
         </table>
       </div>
-      <p className="artikel-hinweis">Der Verbrauch gilt für den laufenden Monat. Rot markiert: Kontingent ausgeschöpft. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
+      <p className="artikel-hinweis">Der Verbrauch gilt für den laufenden Monat. Rot markiert: Kontingent oder Kostengrenze erreicht. Zahlungen, Rechnungen und Kündigungen verwaltest du in Stripe.</p>
     </div>
   );
 }

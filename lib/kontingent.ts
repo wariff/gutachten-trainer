@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { tagIn } from "./besucher";
 import { store } from "./db";
 import { env } from "./env";
-import { effektiverPlan } from "./campus";
+import { effektiverPlan, topfProzent, topfSchluessel, wirksamerPlan } from "./campus";
 import { imKonto } from "./llm/konto";
 import { PLAENE, type Kontingentart, type Plan } from "./plaene";
 
@@ -12,7 +12,7 @@ export const monat = (d = new Date()) => d.toISOString().slice(0, 7);
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const monatsname = (d = new Date()) => MONATE[d.getUTCMonth()];
 const weiterAb = (plan: Plan) =>
-  `Ab dem 1. ${MONATE[(new Date().getUTCMonth() + 1) % 12]} geht es weiter${plan === "free" || plan === "plus" ? ", mit einem größeren Plan sofort" : ""}. Deine Texte bleiben gespeichert.`;
+  `Ab dem 1. ${MONATE[(new Date().getUTCMonth() + 1) % 12]} geht es weiter${plan === "free" || plan === "plus" ? ", mit einem größeren Plan sofort" : plan === "campus" ? ", mit einem eigenen Abo sofort" : ""}. Deine Texte bleiben gespeichert.`;
 
 export class KontingentFehler extends Error {
   status = 402;
@@ -110,7 +110,7 @@ export async function verbrauche(userId: string, art: Kontingentart, menge = 1):
   if (vorher + menge > limit) {
     throw new KontingentFehler(
       limit === 0
-        ? `${TEXT[art]} sind im Plan ${PLAENE[plan].name} nicht enthalten.`
+        ? `${art === "eigen" ? "Korrekturen zu eigenen Sachverhalten" : TEXT[art]} sind im Plan ${PLAENE[plan].name} nicht enthalten.`
         : `Dein Kontingent für ${monatsname()} ist aufgebraucht: ${vorher} von ${limit} ${TEXT[art]}. ${weiterAb(plan)}`,
       plan
     );
@@ -143,12 +143,15 @@ export const deckelProzent = (nutzung: Record<string, number>, plan: Plan) =>
  * Tokenkosten und schützt damit auch dann, wenn einzelne Vorgänge teurer sind als geschätzt. Ein begonnener Vorgang läuft zu Ende.
  */
 export async function mitDeckel<T>(userId: string, fn: () => Promise<T>): Promise<T> {
-  const plan = await effektiverPlan(userId);
+  const { plan, org } = await wirksamerPlan(userId);
   const verbraucht = (await store().nutzung(userId, monat()))[KI_KOSTEN] ?? 0;
   if (verbraucht >= PLAENE[plan].deckelCent * 1000) {
     throw new KontingentFehler(`Du hast die Nutzungsgrenze für ${monatsname()} erreicht. ${weiterAb(plan)}`, plan);
   }
-  return imKonto(userId, fn);
+  if (org && (await topfProzent(org, monat())) >= 100) {
+    throw new KontingentFehler(`Das gemeinsame KI-Kontingent deiner Hochschule für ${monatsname()} ist aufgebraucht. ${weiterAb(plan)}`, plan);
+  }
+  return imKonto(userId, fn, org && topfSchluessel(org.id));
 }
 
 export async function planVon(userId: string): Promise<Plan> {

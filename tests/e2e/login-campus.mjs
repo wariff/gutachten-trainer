@@ -86,7 +86,7 @@ await schritt("Studierende: Login, Beitritt per Code → Plan Campus, Kursfall s
   const j = await stud.request.post(`${BASE}/api/campus/beitreten`, { data: { code: studCode } });
   if (j.status() !== 200) throw new Error(JSON.stringify(await j.json()));
   const abo = await (await stud.request.get(`${BASE}/api/abo`)).json();
-  if (abo.plan !== "campus" || abo.limits.ocr_seiten !== 60) throw new Error(JSON.stringify(abo));
+  if (abo.plan !== "campus" || abo.limits.auswertung !== 3) throw new Error(JSON.stringify(abo));
   const seite = await stud.newPage();
   await seite.goto(`${BASE}/faelle`);
   await seite.waitForSelector("text=Fälle deines Kurses");

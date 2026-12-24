@@ -31,9 +31,10 @@ export const PLAENE: Record<Plan, {
   },
   campus: {
     name: "Campus", preisMonat: null, preisJahr: null,
-    limits: { auswertung: 25, eigen: 2, training: 30, ocr_seiten: 60, rep: 4 }, deckelCent: 1900,
-    uploads: "alle", plugin: true,
-    vorteile: ["Lizenz deiner Hochschule", "Umfang wie Examen", "Fälle deines Kurses"],
+    // Unter Plus: Die Hochschule zahlt je Platz deutlich weniger. Zusätzlich gilt der gemeinsame Kostentopf (campusTopfCent).
+    limits: { auswertung: 3, eigen: 0, training: 5, ocr_seiten: 0, rep: 1 }, deckelCent: 600,
+    uploads: "dokumente", plugin: true,
+    vorteile: ["Lizenz deiner Hochschule", "3 vollständige Korrekturen, 5 geführte Trainings und 1 Rep-Fallbesprechung pro Monat", "Fälle deines Kurses"],
   },
   examen: {
     name: "Examen", preisMonat: 28.9, preisJahr: 289,

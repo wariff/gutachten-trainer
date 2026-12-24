@@ -2,7 +2,7 @@
 
 ## Was eine Hochschule bekommt
 
-- Lizenzplätze für Studierende (Umfang wie Plan Examen, Plan „Campus“)
+- Lizenzplätze für Studierende (Plan „Campus“: 3 Korrekturen, 5 geführte Trainings und 1 Rep-Besprechung pro Monat; ein eigenes Abo geht vor)
 - Beitritt per Einladungscode oder automatisch über die Hochschul-Mail-Domain (inkl. Subdomains wie `stud.uni-x.de`)
 - Lehrenden-Bereich `/campus`: Plätze, Einladungscodes, Kursfälle mit eigener Lösungsskizze, Mitgliederverwaltung
 - Anonymisierte Kursstatistik (häufigste Fehlerursachen, schwächste Konzepte) – **erst ab 5 aktiven Studierenden, keine Einzelnoten, kein Personenbezug**
@@ -35,6 +35,13 @@ Den Code bzw. den Link `https://<deine-domain>/campus?code=…` an die Lehrenden
 - Laufzeit, Platzanzahl, Preis pro Platz, Nachkauf von Plätzen
 - Urheberrecht: Kursfälle stellt die Hochschule ein und verantwortet sie
 
-## Preis (Annahme, im Pilot prüfen)
+## Preis (Vorschlag, noch nicht am Markt geprüft)
 
-15–25 € pro Platz und Jahr, ab ca. 200 Plätzen. Erst Pilot (ein Semester kostenlos), dann Jahresvertrag – möglichst unterhalb der Direktvergabe-Grenze der jeweiligen Landesvergabeordnung.
+| Plätze | Preis im Jahr (netto) | KI-Budget im Monat |
+|---|---|---|
+| 100 | 2.900 € | 96,67 € |
+| 300 | 6.900 € | 230,00 € |
+| 500 | 9.900 € | 330,00 € |
+| 1.000 | 16.900 € | 563,33 € |
+
+Das KI-Budget ist ein gemeinsamer Topf je Hochschule (40 % des Preises, `campusTopfCent` in `lib/campus.ts`). Ist er leer, pausiert die KI für diese Hochschule bis zum nächsten Monat. Lehrende sehen den Stand in der Übersicht. Pilot über ein Semester: Der Preis muss über sechs Monatsbudgets liegen, bei 100 Plätzen also über 580 €. Der Umfang je Platz und der Topf gehören in den Lizenzvertrag.
