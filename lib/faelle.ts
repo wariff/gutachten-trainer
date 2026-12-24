@@ -131,16 +131,24 @@ export function findeFall(id: string) {
   return FAELLE.find((f) => f.id === id);
 }
 
-export type OeffentlicherFall = Omit<Fall, "loesungsskizze">;
+export type Schwierigkeit = "anfaenger" | "fortgeschritten" | "examen";
+
+export type OeffentlicherFall = Omit<Fall, "loesungsskizze"> & { schwierigkeit?: Schwierigkeit };
+/** Leichte Fassung ohne Sachverhalt für Menü, Startseite und Profil (steckt in jeder Seite, daher klein). */
+export type FallKarte = Omit<OeffentlicherFall, "sachverhalt">;
 
 /** Fälle ohne Lösungsskizze – nur diese dürfen an den Browser. */
 export function oeffentlicheFaelle(): OeffentlicherFall[] {
-  return FAELLE.map(({ loesungsskizze: _, ...f }) => f);
+  return FAELLE.map(({ loesungsskizze: _, ...f }) => ({ ...f, schwierigkeit: fallMeta(f.id).schwierigkeit }));
+}
+
+export function fallKarten(): FallKarte[] {
+  return oeffentlicheFaelle().map(({ sachverhalt: _, ...f }) => f);
 }
 
 export type FallMeta = {
   konzepte: string[];
-  schwierigkeit: "anfaenger" | "fortgeschritten" | "examen";
+  schwierigkeit: Schwierigkeit;
   /** Wer die Skizze juristisch geprüft hat. Pflicht vor dem Launch (Person mit 1. Staatsexamen). */
   geprueftVon: string | null;
 };

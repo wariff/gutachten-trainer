@@ -31,7 +31,7 @@ export default function Einstellungen() {
   async function geraetVerbinden() {
     const r = await fetch("/api/anmelden", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ schluessel: geraetKey.trim() }) });
     const d = await r.json();
-    setGeraetStatus(r.ok ? "Verbunden – Seite wird neu geladen …" : d.fehler);
+    setGeraetStatus(r.ok ? "Verbunden. Die Seite wird neu geladen …" : d.fehler);
     if (r.ok) setTimeout(() => window.location.reload(), 800);
   }
   const [kopiert, setKopiert] = useState(false);
@@ -57,22 +57,21 @@ export default function Einstellungen() {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Einstellungen</div>
-        <h1>Deine Daten</h1>
+        <h1>Einstellungen und Daten</h1>
         <p className="lead">
           {konto?.angemeldet
-            ? "Entwürfe, Fehlerprofil und Trainings werden mit deinem Konto abgeglichen – du machst auf jedem Gerät dort weiter, wo du aufgehört hast."
+            ? "Entwürfe, Fehlerprofil und Trainings werden mit deinem Konto abgeglichen. Du machst auf jedem Gerät dort weiter, wo du aufgehört hast."
             : "Ohne Anmeldung liegen Entwürfe, Fehlerprofil und Trainings nur in diesem Browser. Mit Konto sind sie auf all deinen Geräten verfügbar."}
         </p>
       </header>
 
-      {erfolg && <p className="hinweis">Danke! Dein Abo ist aktiv. Erzeuge unten einen Zugangsschlüssel und bewahre ihn auf – damit kannst du dein Abo auf anderen Geräten nutzen.</p>}
+      {erfolg && <p className="hinweis">Danke, dein Abo ist aktiv. Erzeuge unten einen Zugangsschlüssel und bewahre ihn auf, damit du dein Abo auf anderen Geräten nutzen kannst.</p>}
       <section className="einstellung">
         <div>
           <strong>Konto</strong>
           <p className="hint">
-            {konto?.angemeldet ? `Angemeldet als ${konto.email}` : "Nicht angemeldet – Lernstand liegt nur auf diesem Gerät. Mit Konto ist er auf allen Geräten verfügbar; für ein Abo ist ein Konto nötig."}
-            {konto?.campus?.length ? ` · Campus: ${konto.campus.map((c) => c.name).join(", ")}` : ""}
+            {konto?.angemeldet ? `Angemeldet als ${konto.email}` : "Nicht angemeldet. Dein Lernstand liegt nur auf diesem Gerät. Mit Konto ist er auf allen Geräten verfügbar, und für ein Abo brauchst du eins."}
+            {konto?.campus?.length ? `, Campus: ${konto.campus.map((c) => c.name).join(", ")}` : ""}
           </p>
         </div>
         {konto && !konto.angemeldet && (
@@ -94,7 +93,7 @@ export default function Einstellungen() {
                     <span style={{ width: `${Math.min(100, ((abo.nutzung[k] ?? 0) / abo.limits[k]) * 100)}%` }} />
                   </span>
                   <span className="anz">
-                    {abo.nutzung[k] ?? 0}/{abo.limits[k]}
+                    {abo.nutzung[k] ?? 0} / {abo.limits[k]}
                   </span>
                 </li>
               ))}
@@ -122,13 +121,13 @@ export default function Einstellungen() {
         <div>
           <strong>Alle Daten löschen</strong>
           <p className="hint">
-            Entfernt Entwürfe, Fehlerprofil, Verlauf und laufende Trainings unwiderruflich{konto?.angemeldet ? " – auf allen Geräten und in deinem Konto" : ""}.
+            Entfernt Entwürfe, Fehlerprofil, Verlauf und laufende Trainings unwiderruflich{konto?.angemeldet ? ", auf allen Geräten und in deinem Konto" : ""}.
           </p>
         </div>
         <button
           className="sekundaer gefahr"
           onClick={() => {
-            if (confirm(konto?.angemeldet ? "Wirklich alle Lerndaten löschen – auf allen Geräten und in deinem Konto?" : "Wirklich alle Daten in diesem Browser löschen?")) {
+            if (confirm(konto?.angemeldet ? "Wirklich alle Lerndaten löschen, auf allen Geräten und in deinem Konto?" : "Wirklich alle Daten in diesem Browser löschen?")) {
               loescheAlles();
               setGeloescht(true);
             }
@@ -148,7 +147,7 @@ export default function Einstellungen() {
       </section>
       <section className="einstellung">
         <div>
-          <strong>Zugangsschlüssel (Plugin & weitere Geräte)</strong>
+          <strong>Zugangsschlüssel für Plugin und weitere Geräte</strong>
           <p className="hint">
             Für das Claude-Plugin (MCP-Server <code>/api/mcp</code>) und um dein Abo auf anderen Geräten zu nutzen. Ab Plan Plus. Wird nur einmal angezeigt; gespeichert wird nur sein Hash.
           </p>
@@ -173,7 +172,7 @@ export default function Einstellungen() {
       <section className="einstellung">
         <div>
           <strong>Auf anderem Gerät weiterlernen</strong>
-          <p className="hint">Zugangsschlüssel (gt_…) von deinem ersten Gerät eingeben – dann gehört dieses Gerät zu deinem Konto inklusive Abo.</p>
+          <p className="hint">Zugangsschlüssel (gt_…) von deinem ersten Gerät eingeben. Dann gehört dieses Gerät zu deinem Konto inklusive Abo.</p>
           <div className="schluessel">
             <input value={geraetKey} onChange={(e) => setGeraetKey(e.target.value)} placeholder="gt_…" aria-label="Zugangsschlüssel" />
             <button className="sekundaer" onClick={geraetVerbinden} disabled={!geraetKey.startsWith("gt_")}>

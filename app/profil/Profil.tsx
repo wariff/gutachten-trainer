@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { URSACHE_LABEL, type Fehlerursache } from "@/lib/agenten/schemas";
 import { findeKonzept } from "@/lib/konzepte";
-import type { OeffentlicherFall } from "@/lib/faelle";
+import type { FallKarte } from "@/lib/faelle";
 import { unterGebiet } from "@/lib/format";
 import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
 import { useLernstand } from "@/lib/speicher";
 
-export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
+export default function Profil({ faelle }: { faelle: FallKarte[] }) {
   const { profil, verlauf, bestwert, zuruecksetzen, geladen } = useLernstand();
   const [lern, setLern] = useState<{
     konzepte: { conceptId: string; beherrschung: number; fehleranzahl: number; notiz: string | null }[];
@@ -29,9 +29,8 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Übersicht</div>
         <h1>Dein Fehlerprofil</h1>
-        <p className="lead">Welche Fehler dir am häufigsten passieren – über alle Korrekturen hinweg.</p>
+        <p className="lead">Welche Fehler dir am häufigsten passieren, gezählt über alle Korrekturen.</p>
       </header>
 
       <div className="kennzahlen">
@@ -41,13 +40,13 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
         </div>
         <div>
           <strong>
-            {bearbeitet.length}/{faelle.length}
+            {bearbeitet.length} von {faelle.length}
           </strong>
           <span>Fälle bearbeitet</span>
         </div>
         <div>
           <strong>{schnitt}</strong>
-          <span>Ø Punkte</span>
+          <span>Punkte im Schnitt</span>
         </div>
         <div>
           <strong>{besten || "–"}</strong>
@@ -58,10 +57,10 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
       {lern && lern.konzepte.length > 0 && (
         <section className="block">
           <div className="kopf">
-            <h2 className="label">Lernermodell: Beherrschung je Konzept</h2>
+            <h2 className="label">Wie sicher du die Konzepte beherrschst</h2>
             {lern.empfehlung && (
-              <Link className="sekundaer" href={`/fall/${lern.empfehlung.id}`}>
-                Empfohlen: {lern.empfehlung.titel} →
+              <Link className="textlink" href={`/fall/${lern.empfehlung.id}`}>
+                Passender Fall: {lern.empfehlung.titel}
               </Link>
             )}
           </div>
@@ -74,7 +73,7 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
                     <span>{findeKonzept(k.conceptId)?.name ?? k.conceptId}</span>
                     <span>{p} %</span>
                   </span>
-                  <span className={`balken ${p < 40 ? "niedrig" : p < 70 ? "mittel" : "hoch"}`}>
+                  <span className="balken">
                     <span style={{ width: `${p}%` }} />
                   </span>
                   {k.notiz && <span className="hint">Tutor: {k.notiz}</span>}
@@ -85,7 +84,7 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
           {lern.muster.length > 0 && (
             <p className="hint abstand-oben">
               Fehlerursachen:{" "}
-              {[...lern.muster].sort((a, b) => b.haeufigkeit - a.haeufigkeit).map((m) => `${URSACHE_LABEL[m.fehlertyp as Fehlerursache] ?? m.fehlertyp} ${m.haeufigkeit}×`).join(" · ")}
+              {[...lern.muster].sort((a, b) => b.haeufigkeit - a.haeufigkeit).map((m) => `${URSACHE_LABEL[m.fehlertyp as Fehlerursache] ?? m.fehlertyp} (${m.haeufigkeit}×)`).join(", ")}
             </p>
           )}
         </section>
@@ -118,7 +117,7 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
       {bearbeitet.length > 0 && (
         <section className="block">
           <h2 className="label">Verlauf je Fall</h2>
-          <ul className="verlaufliste">
+          <ul className="verlaufliste mit-balken">
             {bearbeitet.map((f) => {
               const werte = verlauf[f.id].map((v) => v.punkte);
               return (
@@ -132,7 +131,7 @@ export default function Profil({ faelle }: { faelle: OeffentlicherFall[] }) {
                       <span key={i} style={{ height: `${Math.max(8, (w / 18) * 100)}%` }} title={`${w} P.`} />
                     ))}
                   </span>
-                  <span className="verlauf-werte">{werte.join(" → ")}</span>
+                  <span className="verlauf-werte">{werte.join(", ")}</span>
                 </li>
               );
             })}

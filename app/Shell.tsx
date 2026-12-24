@@ -4,7 +4,7 @@ import NavPille from "./NavPille";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { OeffentlicherFall } from "@/lib/faelle";
+import type { FallKarte } from "@/lib/faelle";
 import { gebiet, unterGebiet } from "@/lib/format";
 import { hatEntwurf, KEYS, lese, schreibe, useLernstand } from "@/lib/speicher";
 import { abgleich, syncStarten } from "@/lib/sync";
@@ -40,7 +40,7 @@ export default function Shell({
   faelle,
   children,
 }: {
-  faelle: OeffentlicherFall[];
+  faelle: FallKarte[];
   children: React.ReactNode;
 }) {
   const pfad = usePathname();
@@ -164,14 +164,13 @@ export default function Shell({
     );
   }, [pfad, verlauf, faelle]);
 
-  const aktiverFall = pfad.startsWith("/fall/")
-    ? decodeURIComponent(pfad.slice(6))
-    : pfad.startsWith("/training/")
-      ? decodeURIComponent(pfad.slice(10))
-      : null;
-  const modusPfad = pfad.startsWith("/fall/") ? "/fall" : "/training";
+  // Offener Fall in einem der drei Modi; das Menü bleibt beim Blättern im selben Modus.
+  const [, modus, id] =
+    pfad.match(/^\/(fall|training|rep)\/([^/]+)/) ?? [];
+  const aktiverFall = id ? decodeURIComponent(id) : null;
+  const modusPfad = `/${modus ?? "training"}`;
   const gruppen = useMemo(() => {
-    const m = new Map<string, OeffentlicherFall[]>();
+    const m = new Map<string, FallKarte[]>();
     faelle.forEach((f) =>
       m.set(gebiet(f.rechtsgebiet), [
         ...(m.get(gebiet(f.rechtsgebiet)) || []),
@@ -182,9 +181,9 @@ export default function Shell({
   }, [faelle]);
   const bearbeitet = faelle.filter((f) => verlauf[f.id]?.length).length;
 
-  const passt = (f: OeffentlicherFall) =>
+  const passt = (f: FallKarte) =>
     !suche ||
-    `${f.titel} ${f.rechtsgebiet} ${f.sachverhalt}`
+    `${f.titel} ${f.rechtsgebiet} ${f.fallfrage}`
       .toLowerCase()
       .includes(suche.toLowerCase());
   const treffer = faelle.filter(passt);
@@ -261,7 +260,7 @@ export default function Shell({
           className="burger"
           aria-label={menuOffen ? "Menü schließen" : "Menü öffnen"}
           aria-expanded={menuOffen}
-          title="Menü · Strg/⌘ + B"
+          title="Menü (Strg/⌘ + B)"
           // Desktop/iPad quer: Seitenleiste ein-/ausklappen; Handy/iPad hochkant: Menü öffnen
           onClick={() =>
             window.matchMedia("(min-width: 901px)").matches
@@ -276,7 +275,7 @@ export default function Shell({
         <Link
           href="/"
           className="insel-mitte"
-          aria-label="Gutachten-Trainer – Startseite"
+          aria-label="Gutachten-Trainer, zur Startseite"
         >
           <span className="insel-marke" ref={markeRef}>
             Gutachten<em>trainer</em>
@@ -308,7 +307,7 @@ export default function Shell({
             className="nav-toggle"
             onClick={toggleMenu}
             aria-label={eingeklappt ? "Menü ausklappen" : "Menü einklappen"}
-            data-tip={eingeklappt ? "Ausklappen · Strg B" : undefined}
+            data-tip={eingeklappt ? "Ausklappen (Strg B)" : undefined}
             title="Strg/⌘ + B"
           >
             <Icon name={eingeklappt ? "aus" : "ein"} />
@@ -375,7 +374,9 @@ export default function Shell({
           {gruppen.map(([g, liste]) => {
             const sicht = liste.filter(passt);
             if (suche && !sicht.length) return null;
-            const offen = !!suche || !zu[g];
+            // Ohne eigene Wahl ist nur die Gruppe mit dem offenen Fall aufgeklappt.
+            const offen =
+              !!suche || !(zu[g] ?? !liste.some((f) => f.id === aktiverFall));
             const fertig = liste.filter((f) => verlauf[f.id]?.length).length;
             return (
               <div key={g} className={`nav-sub ${offen ? "offen" : ""}`}>
@@ -401,7 +402,7 @@ export default function Shell({
                           key={f.id}
                           href={`${modusPfad}/${f.id}`}
                           className={`nav-item fall ${an ? "an" : ""}`}
-                          data-tip={`${f.titel}${bw !== null ? ` · ${bw} P.` : ""}`}
+                          data-tip={f.titel}
                           aria-current={an ? "page" : undefined}
                           onClick={() => setSuche("")}
                         >
@@ -484,13 +485,18 @@ export default function Shell({
             <span className="nav-text">Über & Datenschutz</span>
           </Link>
           <p className="rechtslinks">
-            <Link href="/impressum">Impressum</Link> ·{" "}
-            <Link href="/datenschutz">Datenschutz</Link> ·{" "}
+            <Link href="/impressum">Impressum</Link>
+            <Link href="/datenschutz">Datenschutz</Link>
             <Link href="/agb">AGB</Link>
           </p>
           <p className="tasten">
-            <kbd>Strg</kbd>
-            <kbd>B</kbd> Menü · <kbd>/</kbd> Suche
+            <span>
+              <kbd>Strg</kbd>
+              <kbd>B</kbd> Menü
+            </span>
+            <span>
+              <kbd>/</kbd> Suche
+            </span>
           </p>
         </div>
       </nav>

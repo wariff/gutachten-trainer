@@ -9,9 +9,6 @@ import { useEffect } from "react";
  */
 const ZIELE: [string, number][] = [
   [".topbar.insel", 5],
-  [".sekundaer", 3],
-  [".chip", 3],
-  [".kachel.gross", 6],
   [".nav-pille", 1.5],
 ];
 const SVG_NS = "http://www.w3.org/2000/svg";

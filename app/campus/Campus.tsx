@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { KONZEPTE } from "@/lib/konzepte";
+import FallZeile from "../FallZeile";
 
 type Einladung = { code: string; rolle: string; maxNutzungen: number; genutzt: number; ablauf: string | null };
 type Statistik =
@@ -50,7 +51,7 @@ export default function Campus() {
     const r = await fetch("/api/campus/beitreten", { method: "POST", headers: json, body: JSON.stringify({ code }) });
     const d = await r.json();
     if (!r.ok) return setFehler(d.fehler);
-    setMeldung(`Willkommen bei ${d.org.name}!`);
+    setMeldung(`Willkommen bei ${d.org.name}`);
     setCode("");
     laden();
   }
@@ -58,9 +59,8 @@ export default function Campus() {
   if (!ich || !kurse)
     return (
       <header className="seitenkopf">
-        <div className="eyebrow">Campus</div>
         <h1>Campus-Lizenz deiner Hochschule</h1>
-        <p className="lead">Fakultäten und Lehrstühle stellen ihren Studierenden den Gutachten-Trainer im vollen Umfang zur Verfügung – mit eigenen Kursfällen und anonymisierten Statistiken.</p>
+        <p className="lead">Fakultäten und Lehrstühle stellen ihren Studierenden den Gutachten-Trainer im vollen Umfang zur Verfügung, mit eigenen Kursfällen und anonymisierten Statistiken.</p>
         <p className="hint">Lädt …</p>
       </header>
     );
@@ -69,14 +69,13 @@ export default function Campus() {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Campus</div>
         <h1>{kurse.length ? kurse[0].org.name : "Campus-Lizenz deiner Hochschule"}</h1>
         <p className="lead">
           {kurse.length
             ? kurse[0].rolle === "studierende"
               ? "Deine Hochschule stellt dir den Gutachten-Trainer im vollen Umfang zur Verfügung."
-              : "Verwalte Lizenzplätze, Einladungen und Kursfälle. Statistiken sind anonymisiert – es gibt keine Einzelnoten."
-            : "Hat deine Hochschule eine Lizenz? Dann trittst du mit dem Einladungscode bei – oder automatisch mit deiner Hochschul-Mail."}
+              : "Verwalte Lizenzplätze, Einladungen und Kursfälle. Statistiken sind anonymisiert, Einzelnoten gibt es nicht."
+            : "Hat deine Hochschule eine Lizenz? Dann trittst du mit dem Einladungscode bei oder automatisch mit deiner Hochschul-Mail."}
         </p>
       </header>
 
@@ -106,9 +105,9 @@ export default function Campus() {
         <section key={k.org.id} className="block">
           <div className="kopf">
             <h2 className="label">
-              {k.org.name} · {k.rolle === "studierende" ? "Studierende:r" : "Lehrende"}
+              {k.org.name}, {k.rolle === "studierende" ? "Studierende:r" : "Lehrende"}
             </h2>
-            <span className={`status ${k.org.aktiv ? "gut" : ""}`}>{k.org.aktiv ? `Lizenz bis ${new Date(k.org.laufzeitEnde).toLocaleDateString("de-DE")}` : "Lizenz abgelaufen"}</span>
+            <span className="status">{k.org.aktiv ? `Lizenz bis ${new Date(k.org.laufzeitEnde).toLocaleDateString("de-DE")}` : "Lizenz abgelaufen"}</span>
           </div>
 
           {k.rolle === "studierende" ? (
@@ -135,19 +134,13 @@ export default function Campus() {
 }
 
 function KursFaelle({ faelle }: { faelle: Kurs["faelle"] }) {
-  if (!faelle.length) return <p className="hint">Noch keine Kursfälle – die Fallbibliothek steht dir vollständig zur Verfügung.</p>;
+  if (!faelle.length) return <p className="hint">Noch keine Kursfälle. Die Fallbibliothek steht dir vollständig zur Verfügung.</p>;
   return (
-    <div className="fallgitter">
+    <ul className="fallliste">
       {faelle.map((f) => (
-        <Link key={f.id} href={`/fall/${f.id}`} className="fallkarte">
-          <span className="label">{f.rechtsgebiet}</span>
-          <strong>{f.titel}</strong>
-          <span className="fk-fuss">
-            Kursfall <span className="kachel-pfeil">→</span>
-          </span>
-        </Link>
+        <FallZeile key={f.id} fall={{ ...f, fallfrage: "" }} text="Kursfall" href={`/fall/${f.id}`} stand="" />
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -158,7 +151,7 @@ function Uebersicht({ k }: { k: Kurs }) {
       <div className="kennzahlen">
         <div>
           <strong>
-            {k.belegt}/{k.org.plaetze}
+            {k.belegt} von {k.org.plaetze}
           </strong>
           <span>Plätze belegt</span>
         </div>
@@ -176,7 +169,7 @@ function Uebersicht({ k }: { k: Kurs }) {
         </div>
       </div>
       {!s.ausreichend ? (
-        <p className="hint abstand-oben">Auswertungen erscheinen ab 5 aktiven Studierenden – zum Schutz der Anonymität.</p>
+        <p className="hint abstand-oben">Zum Schutz der Anonymität erscheinen Auswertungen erst ab 5 aktiven Studierenden.</p>
       ) : (
         <div className="zwei abstand-oben">
           <div className="box">
@@ -194,12 +187,12 @@ function Uebersicht({ k }: { k: Kurs }) {
             </ul>
           </div>
           <div className="box">
-            <h3>Schwächste Konzepte (Ø Beherrschung)</h3>
+            <h3>Schwächste Konzepte im Schnitt</h3>
             <ul className="profil">
               {s.schwacheKonzepte.map((c) => (
                 <li key={c.id}>
                   <span>{c.name}</span>
-                  <span className={`balken ${c.mittel < 0.4 ? "niedrig" : c.mittel < 0.7 ? "mittel" : "hoch"}`}>
+                  <span className="balken">
                     <span style={{ width: `${c.mittel * 100}%` }} />
                   </span>
                   <span className="anz">{Math.round(c.mittel * 100)} %</span>
@@ -258,7 +251,7 @@ function Einladungen({ k, neu }: { k: Kurs; neu: () => void }) {
               <code className="code">{e.code}</code> {e.rolle === "lehrende" ? "Lehrende" : "Studierende"}
             </span>
             <span className="hint">
-              {e.genutzt}/{e.maxNutzungen} genutzt{e.ablauf ? ` · bis ${new Date(e.ablauf).toLocaleDateString("de-DE")}` : ""}
+              {e.genutzt} von {e.maxNutzungen} genutzt{e.ablauf ? `, gültig bis ${new Date(e.ablauf).toLocaleDateString("de-DE")}` : ""}
             </span>
             <button className="textlink" onClick={() => navigator.clipboard?.writeText(`${basis}/campus?code=${e.code}`)}>
               Link kopieren
@@ -348,13 +341,13 @@ function Mitglieder({ k, neu }: { k: Kurs; neu: () => void }) {
   }
   return (
     <>
-      <p className="hint">Du siehst Konten und Rollen – keine Abgaben, Punkte oder Fehler einzelner Personen.</p>
+      <p className="hint">Du siehst Konten und Rollen, aber keine Abgaben, Punkte oder Fehler einzelner Personen.</p>
       <ul className="verlaufliste">
         {(k.mitglieder ?? []).map((m) => (
           <li key={m.userId}>
             <span>{m.email ?? "(ohne E-Mail)"}</span>
             <span className="hint">
-              {m.rolle === "studierende" ? "Studierende:r" : "Lehrende"} · seit {new Date(m.seit).toLocaleDateString("de-DE")}
+              {m.rolle === "studierende" ? "Studierende:r" : "Lehrende"} seit {new Date(m.seit).toLocaleDateString("de-DE")}
             </span>
             {m.rolle === "studierende" ? (
               <button className="textlink gefahr" onClick={() => entfernen(m.userId)}>

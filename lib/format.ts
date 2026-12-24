@@ -9,3 +9,5 @@ export function notenstufe(p: number) {
 }
 export const gebiet = (r: string) => r.split("–")[0].trim();
 export const unterGebiet = (r: string) => r.split("–")[1]?.trim() ?? "";
+
+export const NIVEAU_LABEL = { anfaenger: "Einstieg", fortgeschritten: "Fortgeschritten", examen: "Examen" } as const;

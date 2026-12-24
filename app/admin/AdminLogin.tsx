@@ -17,8 +17,7 @@ export default function AdminLogin() {
   return (
     <div className="admin-login">
       <header className="seitenkopf">
-        <div className="eyebrow">Betreiber</div>
-        <h1>Übersicht</h1>
+        <h1>Betreiber-Übersicht</h1>
         <p className="lead">Nur für den Betreiber. Zugang mit dem Admin-Secret.</p>
       </header>
       <form onSubmit={senden} className="admin-form">

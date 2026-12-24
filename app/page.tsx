@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { oeffentlicheFaelle } from "@/lib/faelle";
+import { fallKarten } from "@/lib/faelle";
 import { PLAENE } from "@/lib/plaene";
 import { SEITE_URL, seiteMeta } from "@/lib/seite";
 import JsonLd from "./JsonLd";
@@ -35,7 +35,7 @@ export default function Page() {
   return (
     <>
       <JsonLd daten={LD} />
-      <Start faelle={oeffentlicheFaelle()} />
+      <Start faelle={fallKarten()} />
     </>
   );
 }

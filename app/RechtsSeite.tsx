@@ -4,7 +4,6 @@ export default function RechtsSeite({ titel, children }: { titel: string; childr
   return (
     <article className="rechtstext">
       <header className="seitenkopf">
-        <div className="eyebrow">Rechtliches</div>
         <h1>{titel}</h1>
       </header>
       {istEntwurf() && (

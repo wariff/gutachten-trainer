@@ -71,7 +71,7 @@ function Upload({ feld, onText }: { feld: Feld; onText: (o: Ocr) => void }) {
         ) : (
           <>
             <strong>Datei wählen oder hierher ziehen</strong>
-            <span className="hint">PDF, Word, Foto (JPG/PNG) · max. 20 MB, 30 Seiten · auch Handschrift</span>
+            <span className="hint">PDF, Word oder Foto, auch von Handschrift. Höchstens 20 MB und 30 Seiten.</span>
           </>
         )}
       </label>
@@ -88,7 +88,7 @@ function Pruefung({ titel, text, setText, ocr }: { titel: string; text: string; 
         <h3>{titel}</h3>
         {ocr && (
           <span className="hint">
-            {ENGINE[ocr.engine] ?? ocr.engine} · Qualität {Math.round(ocr.qualitaet * 100)} %
+            {ENGINE[ocr.engine] ?? ocr.engine}, Erkennung {Math.round(ocr.qualitaet * 100)} % sicher
           </span>
         )}
       </div>
@@ -122,15 +122,14 @@ function NeuGesperrt({ pruefen }: { pruefen: boolean }) {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Neu</div>
         <h1>Eigene Aufgabe hochladen</h1>
         <p className="lead">Lade Sachverhalt und Bearbeitung als Foto, PDF oder Word hoch und lass sie auswerten.</p>
       </header>
       {!pruefen && (
         <div className="leer-box">
           <p>
-            <b>Bitte melde dich an, um eigene Aufgaben hochzuladen.</b> Das Konto ist kostenlos – so bleiben deine Klausuren und dein Lernstand
-            bei dir und gehen auf keinem Gerät verloren.
+            <b>Bitte melde dich an, um eigene Aufgaben hochzuladen.</b> Das Konto ist kostenlos. Deine Klausuren und dein Lernstand gehen damit auf
+            keinem Gerät verloren.
           </p>
           <Link className="primaer" href="/anmelden?weiter=/neu">
             Anmelden oder registrieren
@@ -159,10 +158,9 @@ function NeuFormular() {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Neu</div>
         <h1>Eigene Aufgabe hochladen</h1>
         <p className="lead">
-          Sachverhalt als Foto, PDF oder Word – optional auch deine (handschriftliche) Bearbeitung zur Nachbereitung. Dateien werden nur
+          Lade den Sachverhalt als Foto, PDF oder Word hoch, dazu auf Wunsch deine Bearbeitung, auch handschriftlich. Dateien werden nur
           zur Texterkennung verarbeitet und nicht gespeichert.
         </p>
       </header>
@@ -170,7 +168,7 @@ function NeuFormular() {
       <ol className="wizard-schritte" aria-label="Schritte">
         {["Aufgabe", "Deine Bearbeitung", "Prüfen", "Modus"].map((s, i) => (
           <li key={s} className={schritt === i + 1 ? "aktiv" : schritt > i + 1 ? "fertig" : ""}>
-            <span className="kreis">{schritt > i + 1 ? "✓" : i + 1}</span>
+            <span className="kreis">{schritt > i + 1 ? <span className="haken" /> : i + 1}</span>
             {s}
           </li>
         ))}
@@ -196,8 +194,8 @@ function NeuFormular() {
       {schritt === 2 && (
         <section className="wizard">
           <p className="fliesstext">
-            Hast du die Klausur schon geschrieben? Lade deine Bearbeitung hoch – auch als Foto der Handschrift. Sonst überspringen und geführt
-            trainieren.
+            Hast du die Klausur schon geschrieben? Lade deine Bearbeitung hoch, auch als Foto der Handschrift. Sonst überspringst du diesen Schritt und
+            trainierst geführt.
           </p>
           <Upload feld="loesung" onText={(o) => (setLoesung(o.text), setLoesungOcr(o), setSchritt(3))} />
           <p className="oder">oder Text einfügen</p>
@@ -246,7 +244,7 @@ function NeuFormular() {
             <button className="modus-karte" onClick={() => los("frei")} disabled={loesung.trim().length < 100}>
               <span className="label">{loesung.trim() ? "Nachbereitung" : "Bearbeitung nötig"}</span>
               <strong>Bearbeitung auswerten lassen</strong>
-              <span>Randbemerkungen mit Schweregrad, Punktespanne – danach die schwächsten Abschnitte gezielt neu schreiben.</span>
+              <span>Randbemerkungen mit Schweregrad und Punktespanne. Danach schreibst du die schwächsten Abschnitte gezielt neu.</span>
             </button>
           </div>
         </section>

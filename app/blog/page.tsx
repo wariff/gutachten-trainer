@@ -14,16 +14,17 @@ export default function Blog() {
   return (
     <>
       <header className="seitenkopf">
-        <div className="eyebrow">Blog</div>
-        <h1>Schemata, Stil & Klausurtipps</h1>
+        <h1>Blog: Schemata, Stil und Klausurtipps</h1>
         <p className="lead">Kompakt erklärt für Studium und Examen. Zu jedem Thema gibt es einen passenden Fall zum Üben.</p>
       </header>
       <ul className="blog-liste">
         {liste.map((a) => (
           <li key={a.slug}>
             <Link href={`/blog/${a.slug}`} className="blog-karte">
-              <div className="blog-meta">
-                {a.rechtsgebiet} · {datumDE(a.datum)} · {lesezeit(a.inhalt)} Min.
+              <div className="meta">
+                <span>{a.rechtsgebiet}</span>
+                <span>{datumDE(a.datum)}</span>
+                <span>{lesezeit(a.inhalt)} Min.</span>
               </div>
               <h2>{a.titel}</h2>
               <p>{a.beschreibung}</p>

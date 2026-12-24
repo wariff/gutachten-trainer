@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 
-/** Lichtreflex auf Glasflächen: folgt Maus bzw. Finger (setzt --mx/--my auf dem Element). */
-export const GLAS = ".glas, .next, .hinweis, .fokus, .blase.tutor, .spam-hinweis, .einstellung.hervor, .upsell-nutzung, .abo-schloss, .artikel-cta, .upsell-plan.empfohlen, .niveau.an, .nav-item.an, .schritt-pille.fertig, .kachel.gross";
+/** Lichtreflex auf dem Glas der Bedienebene (Insel, aktiver Menüeintrag): folgt Maus bzw. Finger (setzt --mx/--my auf dem Element). */
+const GLAS = ".topbar.insel, .nav-item.an";
 
 export default function GlasLicht() {
   useEffect(() => {
@@ -34,11 +34,5 @@ export default function GlasLicht() {
       cancelAnimationFrame(raf);
     };
   }, []);
-  return (
-    <div className="glas-hintergrund" aria-hidden>
-      <span />
-      <span />
-      <span />
-    </div>
-  );
+  return null;
 }

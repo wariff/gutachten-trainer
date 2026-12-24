@@ -35,15 +35,15 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
     <div className="admin">
       <header className="seitenkopf admin-kopf">
         <div>
-          <div className="eyebrow">Betreiber · {monat}</div>
-          <h1>Übersicht</h1>
+          <h1>Betreiber-Übersicht</h1>
+          <p className="hint">{monat}</p>
         </div>
         <button className="sekundaer" onClick={abmelden}>Admin abmelden</button>
       </header>
 
       <div className="admin-zahlen">
         <div><strong>{konten.length}</strong><span>Konten</span></div>
-        <div><strong>{zahlend.length}</strong><span>mit Abo ({zahlend.filter((k) => k.plan === "plus").length} Plus · {zahlend.filter((k) => k.plan === "examen").length} Examen)</span></div>
+        <div><strong>{zahlend.length}</strong><span>mit Abo ({zahlend.filter((k) => k.plan === "plus").length} Plus, {zahlend.filter((k) => k.plan === "examen").length} Examen)</span></div>
         <div><strong>{summe("auswertung")}</strong><span>Korrekturen im Monat</span></div>
         <div><strong>{summe("training") + summe("rep")}</strong><span>Trainings + Rep im Monat</span></div>
         <div><strong>{besucheHeute ? besucheHeute.besucher : "–"}</strong><span>Besucher heute{besucheHeute ? ` (${besucheHeute.aufrufe} Aufrufe)` : ""}</span></div>

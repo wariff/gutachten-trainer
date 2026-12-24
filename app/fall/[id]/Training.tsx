@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { AbgabeErgebnis } from "@/lib/agenten/orchestrator";
 import type { LoeserAusgabe, TutorAusgabe } from "@/lib/agenten/schemas";
 import type { OeffentlicherFall } from "@/lib/faelle";
+import { gebiet, NIVEAU_LABEL } from "@/lib/format";
 import type { Korrektur } from "@/lib/korrektur";
 import {
   KEYS,
@@ -24,6 +25,15 @@ import Vorlesen from "../../Vorlesen";
 
 const MIN_ZEICHEN = 100;
 const MAX_ZEICHEN = 20000;
+/** Aufbau als Vorschlag im leeren Gliederungsfeld, je nach Rechtsgebiet. */
+const MUSTERGLIEDERUNG: Record<string, string> = {
+  Zivilrecht:
+    "A. Anspruch B gegen A aus § …\n  I. Anspruch entstanden\n    1. …  (Schwerpunkt)\n  II. Anspruch untergegangen\n  III. Anspruch durchsetzbar\nB. Ergebnis",
+  Strafrecht:
+    "A. Strafbarkeit des T gem. § …\n  I. Tatbestand\n    1. Objektiver Tatbestand\n      a) …  (Schwerpunkt)\n    2. Subjektiver Tatbestand\n  II. Rechtswidrigkeit\n  III. Schuld\nB. Ergebnis",
+  "Öffentliches Recht":
+    "A. Zulässigkeit (falls gefragt)\nB. Begründetheit\n  I. Schutzbereich / Ermächtigungsgrundlage\n  II. Eingriff / formelle Rechtmäßigkeit\n  III. Rechtfertigung / materielle Rechtmäßigkeit\n    1. …  (Schwerpunkt)\nC. Ergebnis",
+};
 const GLIEDERUNG_KEY = (id: string) => `gutachten-trainer:gliederung:${id}`;
 
 type Props = {
@@ -290,10 +300,13 @@ export default function Training({ fall, vorher, nachher }: Props) {
           <Link href="/faelle">Fallbibliothek</Link> <span>/</span>{" "}
           {fall ? fall.titel : "Eigener Sachverhalt"}
         </nav>
-        <div className="eyebrow">
-          {fall ? fall.rechtsgebiet : "Eigener Fall"}
-        </div>
         <h1>{fall ? fall.titel : "Eigener Sachverhalt"}</h1>
+        {fall && (
+          <ul className="meta">
+            <li>{fall.rechtsgebiet.replace(" – ", ", ")}</li>
+            {fall.schwierigkeit && <li>{NIVEAU_LABEL[fall.schwierigkeit]}</li>}
+          </ul>
+        )}
         <div className="modus-zeile">
           {fall && (
             <Link className="modus-pille" href={`/rep/${fallId}`}>
@@ -306,14 +319,16 @@ export default function Training({ fall, vorher, nachher }: Props) {
           <span className="modus-pille an">Klausur schreiben</span>
         </div>
         <ol className="schritte" aria-label="Fortschritt">
-          {["Gliederung", "Ausformulieren", "Diagnose & Tutor"].map((s, i) => (
+          {["Gliederung", "Ausformulieren", "Auswertung"].map((s, i) => (
             <li
               key={s}
               className={
                 schritt > i + 1 ? "fertig" : schritt === i + 1 ? "aktiv" : ""
               }
             >
-              <span className="kreis">{schritt > i + 1 ? "✓" : i + 1}</span>
+              <span className="kreis">
+                {schritt > i + 1 ? <span className="haken" /> : i + 1}
+              </span>
               {s}
             </li>
           ))}
@@ -372,12 +387,12 @@ export default function Training({ fall, vorher, nachher }: Props) {
           </label>
           {hausarbeit && (
             <p className="hinweis">
-              Für Hausarbeiten gibt es nur methodische Hinweise – keine Diagnose
-              gegen eine Lösung. Deine Eigenständigkeitserklärung gilt.
+              Für Hausarbeiten gibt es nur methodische Hinweise und keinen
+              Abgleich mit einer Lösung. Deine Eigenständigkeitserklärung gilt.
             </p>
           )}
           <Link className="textlink" href="/leitfaden">
-            Leitfaden Gutachtenstil öffnen →
+            Leitfaden Gutachtenstil öffnen
           </Link>
         </aside>
 
@@ -385,8 +400,8 @@ export default function Training({ fall, vorher, nachher }: Props) {
           <div className="kopf">
             <h2 id="h-loesung" className="label">
               {phase === "gliederung"
-                ? "1 · Deine Gliederung"
-                : "2 · Deine Lösung"}
+                ? "Deine Gliederung"
+                : "Deine Lösung"}
             </h2>
             <span className={`speicher ${gespeichert ? "ok" : ""}`}>
               {gespeichert ? "Entwurf gespeichert" : "Speichert …"}
@@ -395,7 +410,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
 
           {phase === "gliederung" ? (
             <>
-              <p className="hint">
+              <p className="hint abstand-unten">
                 Wie im Examen: erst die Lösungsskizze. Prüfungspunkte mit
                 Gliederungsebenen, Schwerpunkte markieren.
               </p>
@@ -404,14 +419,15 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 value={gliederung}
                 onChange={(e) => setGliederung(e.target.value)}
                 placeholder={
-                  "A. Anspruch B gegen A aus § … \n  I. Anspruch entstanden\n    1. …  (Schwerpunkt)\n  II. …\nB. Ergebnis"
+                  MUSTERGLIEDERUNG[gebiet(fall?.rechtsgebiet ?? "")] ??
+                  MUSTERGLIEDERUNG.Zivilrecht
                 }
                 aria-label="Gliederung"
               />
               <div className="aktion">
                 <span className="hint">
                   {glOk
-                    ? "Gliederung steht."
+                    ? "Gliederung steht"
                     : `Noch ${20 - gliederung.trim().length} Zeichen`}
                 </span>
                 <button
@@ -419,7 +435,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
                   disabled={!glOk}
                   onClick={() => setPhase("text")}
                 >
-                  Weiter zum Ausformulieren →
+                  Weiter zum Ausformulieren
                 </button>
               </div>
             </>
@@ -474,8 +490,8 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 <span className="hint">
                   {zeichen < MIN_ZEICHEN
                     ? `Noch ${MIN_ZEICHEN - zeichen} Zeichen`
-                    : `${zeichen.toLocaleString("de-DE")} Zeichen · ${loesung.split("\n").length} Absätze`}
-                  <span className="taste"> · Strg/⌘ + Enter</span>
+                    : `${zeichen.toLocaleString("de-DE")} Zeichen in ${loesung.split("\n").length} Absätzen`}
+                  <span className="taste"> (Strg/⌘ + Enter gibt ab)</span>
                 </span>
                 <button
                   className="primaer"
@@ -494,8 +510,8 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 </button>
               </div>
               <p className="hint klein">
-                Jeder Absatz zählt als eine Zeile – so landen die
-                Randbemerkungen genau dort.
+                Jeder Absatz zählt als eine Zeile, damit die Randbemerkungen an
+                der richtigen Stelle stehen.
               </p>
             </>
           )}
@@ -509,8 +525,9 @@ export default function Training({ fall, vorher, nachher }: Props) {
           <div className="skeleton w90" />
           <div className="skeleton w70" />
           <p className="hint">
-            Diagnose und Tutor arbeiten – beim ersten Mal pro Fall entsteht
-            zusätzlich die geprüfte Musterlösung, das kann 1–3 Minuten dauern.
+            Deine Lösung wird korrigiert. Beim ersten Mal pro Fall entsteht
+            zusätzlich die geprüfte Musterlösung, das kann ein bis drei Minuten
+            dauern.
           </p>
         </section>
       )}
@@ -539,14 +556,18 @@ export default function Training({ fall, vorher, nachher }: Props) {
               <h2 className="label">Warum die Fehler entstehen</h2>
               <ul className="ursachen">
                 {ergebnis.fehler.map((f, i) => (
-                  <li key={i} className={`s-${f.schwere}`}>
+                  <li key={i}>
                     <span className={`tag ${f.schwere}`}>{f.label}</span>
                     <span>
                       {f.ursache}
-                      <span className="hint">
-                        {f.gliederungspunkt ? ` · ${f.gliederungspunkt}` : ""}
-                        {f.zeile ? ` · Zeile ${f.zeile}` : ""}
-                      </span>
+                      {(f.gliederungspunkt || f.zeile) && (
+                        <span className="meta">
+                          {f.gliederungspunkt && (
+                            <span>{f.gliederungspunkt}</span>
+                          )}
+                          {f.zeile && <span>Zeile {f.zeile}</span>}
+                        </span>
+                      )}
                     </span>
                   </li>
                 ))}
@@ -588,7 +609,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
               <p className="abo-schloss">
                 Rückfragen an den Tutor gibt es ab Plus.{" "}
                 <Link href="/preise" className="textlink">
-                  Pläne ansehen →
+                  Pläne ansehen
                 </Link>
               </p>
             ) : (
@@ -622,13 +643,13 @@ export default function Training({ fall, vorher, nachher }: Props) {
               <p className="abo-schloss">
                 Die geprüfte Musterlösung zum Vergleich gibt es ab Plus.{" "}
                 <Link href="/preise" className="textlink">
-                  Pläne ansehen →
+                  Pläne ansehen
                 </Link>
               </p>
             ) : !ergebnis.musterloesungVerfuegbar ? (
               <p className="hint">
-                Für eigene Sachverhalte gibt es keine Musterlösung – nur
-                Diagnose und Tutor.
+                Für eigene Sachverhalte gibt es keine Musterlösung, nur die
+                Auswertung und den Tutor.
               </p>
             ) : muster ? (
               <div className="muster">
@@ -639,11 +660,11 @@ export default function Training({ fall, vorher, nachher }: Props) {
                   </p>
                 )}
                 {muster.inhalt.pruefungspunkte.map((p, i) => (
-                  <div key={i} className={`muster-punkt sp-${p.schwerpunkt}`}>
+                  <div key={i} className="muster-punkt">
                     <h3>
                       {p.gliederung} {p.titel}
                       {p.schwerpunkt === "hoch" && (
-                        <span className="tag gravierend">Schwerpunkt</span>
+                        <span className="tag schwerpunkt">Schwerpunkt</span>
                       )}
                     </h3>
                     <p>{p.obersatz}</p>
@@ -661,8 +682,9 @@ export default function Training({ fall, vorher, nachher }: Props) {
             ) : (
               <>
                 <p className="hint">
-                  Du hast es selbst versucht – jetzt darfst du vergleichen.
-                  Tipp: Erst die Hinweise des Tutors nutzen und überarbeiten.
+                  Du hast es selbst versucht, jetzt kannst du vergleichen. Mehr
+                  bringt es, wenn du vorher mit den Hinweisen des Tutors
+                  überarbeitest.
                 </p>
                 <button
                   className="sekundaer"
@@ -693,7 +715,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
                 className="primaer"
                 href={`/fall/${ergebnis.empfehlung.id}`}
               >
-                Empfohlen: {ergebnis.empfehlung.titel} →
+                Nächster Fall: {ergebnis.empfehlung.titel}
               </Link>
             )}
           </div>
@@ -704,7 +726,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
         <nav className="blaettern" aria-label="Fälle blättern">
           {vorher ? (
             <Link href={`/fall/${vorher.id}`}>
-              <span className="label">← Vorheriger Fall</span>
+              <span className="label">Vorheriger Fall</span>
               {vorher.titel}
             </Link>
           ) : (
@@ -712,7 +734,7 @@ export default function Training({ fall, vorher, nachher }: Props) {
           )}
           {nachher && (
             <Link href={`/fall/${nachher.id}`} className="rechts">
-              <span className="label">Nächster Fall →</span>
+              <span className="label">Nächster Fall</span>
               {nachher.titel}
             </Link>
           )}

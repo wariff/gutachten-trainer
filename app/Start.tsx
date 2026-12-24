@@ -1,76 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import type { OeffentlicherFall } from "@/lib/faelle";
-import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
 import { useEffect, useState } from "react";
-import { beimScrollenEinblenden } from "@/lib/bewegung";
+import type { FallKarte } from "@/lib/faelle";
+import { gebiet, NIVEAU_LABEL, unterGebiet } from "@/lib/format";
+import { FEHLERKATEGORIEN, KATEGORIE_LABEL } from "@/lib/korrektur";
+import { naechsteFaelle } from "@/lib/naechste-faelle";
+import { KONTO_HINWEIS } from "@/lib/seite";
 import { hatEntwurf, useLernstand } from "@/lib/speicher";
 import Einblick from "./Einblick";
+import FallZeile from "./FallZeile";
 
 const TIPPS: Record<string, string> = {
   subsumtion:
-    "Nimm dir pro Merkmal mindestens zwei Sätze Subsumtion vor – Fakt nennen, unter Definition fassen.",
+    "Schreib zu jedem Merkmal mindestens zwei Sätze Subsumtion: erst die Tatsache aus dem Sachverhalt, dann warum sie unter die Definition passt.",
   definition:
-    "Schreib dir für jedes Merkmal die Definition vorab an den Rand, bevor du subsumierst.",
+    "Notiere die Definition jedes Merkmals am Rand, bevor du anfängst zu subsumieren.",
   urteilsstil:
-    "An Problemstellen erst Obersatz und Definition, das Ergebnis kommt zuletzt – Feststellungsstil nur für Unproblematisches.",
+    "An Problemstellen kommen Obersatz und Definition zuerst, das Ergebnis zuletzt. Den Feststellungsstil brauchst du nur für Unproblematisches.",
   obersatz:
-    "Jeder Prüfungspunkt braucht einen Obersatz im Konjunktiv: Wer, was, von wem, woraus?",
+    "Beginne jeden Prüfungspunkt mit einem Obersatz im Konjunktiv: Wer will was von wem woraus?",
   ergebnis:
-    "Schließe jeden Punkt mit einem klaren Zwischenergebnis im Indikativ ab.",
+    "Schließ jeden Punkt mit einem Zwischenergebnis im Indikativ ab.",
   aufbau:
-    "Erstelle vor dem Schreiben eine Gliederung mit Anspruchsgrundlagen in der richtigen Reihenfolge.",
+    "Schreib vor dem Ausformulieren eine Gliederung mit den Anspruchsgrundlagen in der richtigen Reihenfolge.",
   schwerpunkt:
-    "Halte Unproblematisches kurz und investiere die Zeit dort, wo der Sachverhalt Probleme setzt.",
+    "Halte Unproblematisches kurz und nimm dir die Zeit dort, wo der Sachverhalt Fragen aufwirft.",
   materiell:
     "Wiederhole die Grundlagen des Rechtsgebiets, in dem du die meisten Fehler machst.",
   sprache:
-    "Lies deine Lösung einmal laut – lange Schachtelsätze fallen dann sofort auf.",
+    "Lies deine Lösung einmal laut. Lange Schachtelsätze fallen dann sofort auf.",
 };
 
 const TITEL =
   "Trainer statt Korrektor: Klausuren beim nächsten Mal selbst richtig schreiben.";
 
-export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
-  const { profil, verlauf, letzter, geladen, bestwert } = useLernstand();
-  const letzterFall = faelle.find((f) => f.id === letzter);
-  const bearbeitet = faelle.filter((f) => verlauf[f.id]?.length).length;
-  const offen = faelle.filter((f) => !verlauf[f.id]?.length);
-  // Nicht denselben Fall wie in der großen Kachel empfehlen (ohne letzten Fall zeigt sie den ersten).
-  const grosseKachel = letzter ?? faelle[0].id;
-  const empfohlen =
-    offen.find((f) => f.id !== grosseKachel) ??
-    faelle.find((f) => f.id !== grosseKachel);
-  const topFehler = FEHLERKATEGORIEN.filter((k) => profil[k]).sort(
-    (a, b) => profil[b] - profil[a],
-  )[0];
-  // Vor dem Laden (Server, Suchmaschinen) als neu behandeln – die meisten Besucher sind neu.
-  const neu = !geladen || (!profil.__versuche && !letzter);
-  const besten = Math.max(0, ...faelle.map((f) => bestwert(f.id) ?? 0));
-  // „So funktioniert’s“ erscheint beim Hinscrollen
-  useEffect(
-    () =>
-      beimScrollenEinblenden([
-        ...document.querySelectorAll<HTMLElement>(".ablauf li"),
-      ]),
-    [],
-  );
-  // Anmeldestatus: bis zur Antwort (und für Suchmaschinen) als nicht angemeldet behandeln.
+export default function Start({ faelle }: { faelle: FallKarte[] }) {
+  // Server und Suchmaschinen sehen die Gästeseite. Wer zuletzt angemeldet war, bekommt sofort seine
+  // Übersicht; die Antwort des Servers korrigiert das bei Bedarf.
   const [angemeldet, setAngemeldet] = useState(false);
   useEffect(() => {
+    try {
+      if (localStorage.getItem(KONTO_HINWEIS)) setAngemeldet(true);
+    } catch {
+      /* Speicher nicht verfügbar */
+    }
     fetch("/api/auth/ich")
       .then((r) => r.json())
       .then((d: { angemeldet?: boolean }) => setAngemeldet(!!d.angemeldet))
       .catch(() => {});
   }, []);
+  return angemeldet ? <Uebersicht faelle={faelle} /> : <Gast faelle={faelle} />;
+}
 
+function Gast({ faelle }: { faelle: FallKarte[] }) {
+  // Zwei Fälle je Rechtsgebiet als Kostprobe
+  const auswahl = [...new Set(faelle.map((f) => gebiet(f.rechtsgebiet)))].flatMap(
+    (g) => faelle.filter((f) => gebiet(f.rechtsgebiet) === g).slice(0, 2),
+  );
   return (
-    <>
+    <div className="nur-gast">
       <header className="seitenkopf">
-        <div className="eyebrow">
-          {neu ? "Gutachtenstil üben mit KI" : "Willkommen zurück"}
-        </div>
         <h1 className="wortweise" aria-label={TITEL}>
           {TITEL.split(" ").map((w, i) => (
             <span key={i} aria-hidden style={{ ["--i" as string]: i }}>
@@ -79,178 +69,239 @@ export default function Start({ faelle }: { faelle: OeffentlicherFall[] }) {
           ))}
         </h1>
         <p className="lead">
-          Löse Übungsfälle oder lade deine eigene Klausur hoch – im Examen-Plan
-          auch handschriftlich. Der Fall wird in Prüfungsschritte zerlegt, du
-          schreibst die schwachen Stellen neu, mit gestuften Hinweisen statt
-          fertiger Lösung. Am Ende: zeilengenaue Auswertung mit Schweregrad.
+          Du löst Übungsfälle oder deine eigene Klausur. Hängst du fest, gibt es
+          gestufte Hinweise statt einer fertigen Lösung. Am Ende korrigiert die
+          KI Zeile für Zeile, mit Randbemerkungen und einer Punktespanne von 0
+          bis 18.
         </p>
-        {angemeldet ? (
-          <div className="knopfreihe abstand-oben">
-            {neu ? (
-              <Link href={`/training/${faelle[0].id}`} className="primaer">
-                Mit dem ersten Fall starten
+        <div className="konto-cta abstand-oben">
+          <Link
+            href="/anmelden?modus=registrieren"
+            className="primaer gross pulsieren"
+          >
+            Kostenlos Konto erstellen
+          </Link>
+          <ul className="konto-cta-vorteile">
+            {[
+              "Ohne Zahlungsdaten",
+              "3 Kurzkorrekturen pro Monat",
+              "Lernstand auf allen Geräten",
+            ].map((v) => (
+              <li key={v} className="haken">
+                {v}
+              </li>
+            ))}
+          </ul>
+          <p className="konto-cta-login">
+            Schon ein Konto?{" "}
+            <Link href="/anmelden" className="textlink">
+              Anmelden
+            </Link>
+          </p>
+        </div>
+      </header>
+
+      <Einblick />
+
+      <section className="block">
+        <div className="kopf">
+          <h2 className="label">Fälle aus allen drei Rechtsgebieten</h2>
+          <Link href="/faelle" className="textlink">
+            Alle {faelle.length} Fälle
+          </Link>
+        </div>
+        <ul className="fallliste">
+          {auswahl.map((f) => (
+            <FallZeile
+              key={f.id}
+              fall={f}
+              text={f.fallfrage}
+              mitGebiet
+              stand=""
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section className="block">
+        <h2 className="label">So arbeitest du mit dem Trainer</h2>
+        <dl className="angaben">
+          <div>
+            <dt>Üben</dt>
+            <dd>
+              Geführt in Prüfungsschritten, im Gespräch mit dem Repetitor oder
+              frei wie in der Klausur. Die Hinweise kommen in vier Stufen, von
+              der Eselsbrücke bis zum Satzgerüst. Die fertige Lösung ist nie
+              dabei.
+            </dd>
+          </div>
+          <div>
+            <dt>Auswerten</dt>
+            <dd>
+              Jede Anmerkung steht an der Zeile, auf die sie sich bezieht, und
+              sagt, wie schwer der Fehler wiegt. Dazu bekommst du eine
+              Punktespanne und Empfehlungen für die Nachbereitung.
+            </dd>
+          </div>
+          <div>
+            <dt>Eigene Klausuren</dt>
+            <dd>
+              Text fügst du in jedem Plan ein. PDF und Word lädst du mit Plus hoch,
+              Fotos deiner Handschrift mit dem Examen-Plan.
+            </dd>
+          </div>
+          <div>
+            <dt>Kosten</dt>
+            <dd>
+              Drei Kurzkorrekturen im Monat sind kostenlos. Die vollständige
+              Korrektur gibt es mit Plus oder Examen.{" "}
+              <Link href="/preise" className="textlink">
+                Preise ansehen
               </Link>
-            ) : (
-              <Link href="/neu" className="primaer">
-                Eigene Klausur hochladen
-              </Link>
+            </dd>
+          </div>
+        </dl>
+        <Link
+          href="/anmelden?modus=registrieren"
+          className="primaer nach-liste"
+        >
+          Kostenlos Konto erstellen
+        </Link>
+      </section>
+    </div>
+  );
+}
+
+const GRUND = {
+  weitermachen: "Hier warst du zuletzt",
+  neu: "Als Nächstes",
+  wiederholen: "Zum Wiederholen",
+} as const;
+
+function Uebersicht({ faelle }: { faelle: FallKarte[] }) {
+  const { profil, verlauf, letzter, geladen, bestwert } = useLernstand();
+  const bearbeitet = faelle.filter((f) => verlauf[f.id]?.length).length;
+  const versuche = profil.__versuche || 0;
+  const neu = !versuche && !letzter;
+  const besten = Math.max(0, ...faelle.map((f) => bestwert(f.id) ?? 0));
+  const { haupt, weitere, alleFertig } = naechsteFaelle(
+    faelle,
+    verlauf,
+    letzter,
+  );
+  const topFehler = FEHLERKATEGORIEN.filter((k) => profil[k]).sort(
+    (a, b) => profil[b] - profil[a],
+  )[0];
+  const entwurf = (id: string) =>
+    geladen && bestwert(id) === null && hatEntwurf(id);
+  const f = haupt.fall;
+  const punkte = bestwert(f.id);
+
+  return (
+    <>
+      <header className="seitenkopf">
+        <h1>{neu ? "Dein erster Fall" : "Dein Training"}</h1>
+        {!neu && (
+          <ul className="meta">
+            <li>
+              <b>
+                {bearbeitet} von {faelle.length}
+              </b>{" "}
+              Fällen bearbeitet
+            </li>
+            <li>
+              <b>{versuche}</b> {versuche === 1 ? "Korrektur" : "Korrekturen"}
+            </li>
+            {besten > 0 && (
+              <li>
+                Bestwert <b>{besten} Punkte</b>
+              </li>
             )}
-            <Link href="/faelle" className="sekundaer">
-              Übungsfall wählen
-            </Link>
-            <Link href={`/rep/${faelle[0].id}`} className="textlink">
-              Fall mit dem KI-Repetitor besprechen →
-            </Link>
-          </div>
-        ) : (
-          <div className="konto-cta abstand-oben">
-            <Link
-              href="/anmelden?modus=registrieren"
-              className="primaer gross pulsieren"
-            >
-              Kostenlos Konto erstellen
-            </Link>
-            <p className="konto-cta-vorteile">
-              <span>✓ Ohne Zahlungsdaten</span>
-              <span>✓ 3 Kurzkorrekturen pro Monat</span>
-              <span>✓ Lernstand auf allen Geräten</span>
-            </p>
-            <p className="konto-cta-login">
-              Schon ein Konto?{" "}
-              <Link href="/anmelden" className="textlink">
-                Anmelden
-              </Link>
-            </p>
-          </div>
+          </ul>
         )}
       </header>
 
-      {!angemeldet && <Einblick />}
-
-      <div className="start-grid">
-        {angemeldet && (
-          <>
-            {letzterFall ? (
-              <Link
-                href={`/training/${letzterFall.id}`}
-                className="kachel gross"
-              >
-                <span className="label">Weitermachen</span>
-                <strong>{letzterFall.titel}</strong>
-                <span className="kachel-meta">
-                  {letzterFall.rechtsgebiet}
-                  {bestwert(letzterFall.id) !== null
-                    ? ` · Bestwert ${bestwert(letzterFall.id)} P.`
-                    : hatEntwurf(letzterFall.id)
-                      ? " · Entwurf vorhanden"
-                      : ""}
-                </span>
-                <span className="kachel-pfeil">→</span>
-              </Link>
-            ) : (
-              <Link href={`/training/${faelle[0].id}`} className="kachel gross">
-                <span className="label">Loslegen</span>
-                <strong>Erster Fall: {faelle[0].titel}</strong>
-                <span className="kachel-meta">
-                  Ein kurzer Einstieg ins BGB – ca. 15 Minuten
-                </span>
-                <span className="kachel-pfeil">→</span>
-              </Link>
-            )}
-
-            {empfohlen && (
-              <Link href={`/training/${empfohlen.id}`} className="kachel">
-                <span className="label">
-                  {offen.length ? "Empfohlen" : "Wiederholen"}
-                </span>
-                <strong>{empfohlen.titel}</strong>
-                <span className="kachel-meta">{empfohlen.rechtsgebiet}</span>
-                <span className="kachel-pfeil">→</span>
-              </Link>
-            )}
-          </>
-        )}
-
-        {neu ? (
-          <Link href="/preise" className="kachel">
-            <span className="label">Kostenlos</span>
-            <strong>3 Kurzkorrekturen pro Monat</strong>
-            <span className="kachel-meta">
-              Ohne Zahlungsdaten – vollständige Korrektur mit Plus oder Examen
-            </span>
-            <span className="kachel-pfeil">→</span>
+      <section className="weiter">
+        <div>
+          <span className="label">
+            {neu ? "Ein kurzer Einstieg, etwa 15 Minuten" : GRUND[haupt.grund]}
+          </span>
+          <h2>{f.titel}</h2>
+          <ul className="meta">
+            <li>
+              {[gebiet(f.rechtsgebiet), unterGebiet(f.rechtsgebiet)]
+                .filter(Boolean)
+                .join(", ")}
+            </li>
+            {f.schwierigkeit && <li>{NIVEAU_LABEL[f.schwierigkeit]}</li>}
+            {punkte !== null && <li>Bestwert {punkte} Punkte</li>}
+            {entwurf(f.id) && <li>Entwurf vorhanden</li>}
+          </ul>
+          <p className="weiter-frage">{f.fallfrage}</p>
+        </div>
+        <div className="knopfreihe">
+          <Link href={`/training/${f.id}`} className="primaer">
+            {haupt.grund === "weitermachen" ? "Weitermachen" : "Fall starten"}
           </Link>
-        ) : (
-          <Link href="/profil" className="kachel">
-            <span className="label">Fortschritt</span>
-            <strong>
-              {bearbeitet} von {faelle.length} Fällen
-            </strong>
-            <span className="minibalken">
-              <span
-                style={{ width: `${(bearbeitet / faelle.length) * 100}%` }}
-              />
-            </span>
-            <span className="kachel-meta">
-              {profil.__versuche || 0} Korrekturen
-              {besten ? ` · Bestwert ${besten} P.` : ""}
-            </span>
+          <Link href={`/rep/${f.id}`} className="sekundaer">
+            Mit dem Repetitor
           </Link>
-        )}
-      </div>
+        </div>
+      </section>
 
       {topFehler && (
-        <section className="block">
-          <h2 className="label">Fokus für heute</h2>
-          <div className="fokus">
-            <div>
-              <strong>{KATEGORIE_LABEL[topFehler]}</strong>
-              <p>{TIPPS[topFehler]}</p>
-            </div>
-            <Link href="/leitfaden" className="sekundaer">
-              Zum Leitfaden
-            </Link>
+        <section className="merkzettel">
+          <div>
+            <strong>
+              Dein häufigster Fehler: {KATEGORIE_LABEL[topFehler]}
+            </strong>
+            <p>{TIPPS[topFehler]}</p>
           </div>
+          <Link href="/profil" className="textlink">
+            Zum Fehlerprofil
+          </Link>
         </section>
       )}
 
       <section className="block">
-        <h2 className="label">So funktioniert’s</h2>
-        <ol className="ablauf">
-          <li>
-            <span className="nummer">1</span>
-            <strong>Hochladen oder wählen</strong>
-            <p>
-              Ein Übungsfall oder deine eigene Klausur als Text, PDF oder Word –
-              im Examen-Plan auch als Foto.
-            </p>
-          </li>
-          <li>
-            <span className="nummer">2</span>
-            <strong>Schritt für Schritt neu schreiben</strong>
-            <p>
-              Hinweis-Leiter: Eselsbrücke, Leitfrage, Norm, Satzgerüst – nie die
-              fertige Lösung.
-            </p>
-          </li>
-          <li>
-            <span className="nummer">3</span>
-            <strong>Kurz auswerten</strong>
-            <p>
-              Zeilengenaue Randbemerkungen mit Schweregrad, Punktespanne und
-              Arbeitsempfehlungen.
-            </p>
-          </li>
-        </ol>
-        {angemeldet ? (
-          <Link href="/faelle" className="primaer">
-            Zur Fallbibliothek
+        <div className="kopf">
+          <h2 className="label">
+            {alleFertig ? "Alle Fälle bearbeitet, jetzt wiederholen" : "Danach"}
+          </h2>
+          <Link href="/faelle" className="textlink">
+            Alle {faelle.length} Fälle
           </Link>
-        ) : (
-          <Link href="/anmelden?modus=registrieren" className="primaer">
-            Kostenlos Konto erstellen
-          </Link>
+        </div>
+        {alleFertig && (
+          <p className="fliesstext abstand-unten">
+            Du hast jeden Fall mindestens einmal geschrieben. Am meisten bringt
+            jetzt ein zweiter Durchgang mit den schwächsten Fällen. Neuen Stoff
+            holst du dir mit einer eigenen Klausur.
+          </p>
         )}
+        <ul className="fallliste">
+          {weitere.map((v) => (
+            <FallZeile
+              key={v.fall.id}
+              fall={v.fall}
+              text={v.fall.fallfrage}
+              bestwert={bestwert(v.fall.id)}
+              entwurf={entwurf(v.fall.id)}
+              mitGebiet
+            />
+          ))}
+          <li>
+            <Link href="/neu" className="fallzeile eigen">
+              <span className="punkt entwurf" aria-hidden />
+              <span className="fz-titel">
+                <strong>Eigene Klausur hochladen</strong>
+                <span className="fz-text">
+                  Sachverhalt und, wenn du magst, deine Bearbeitung
+                </span>
+              </span>
+            </Link>
+          </li>
+        </ul>
       </section>
     </>
   );
