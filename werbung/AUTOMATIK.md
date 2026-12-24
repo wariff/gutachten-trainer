@@ -39,7 +39,7 @@ Nur wenn weniger als 20 datierte Entwürfe warten.
 
 **5. Stimmen (Higgsfield).** Budget siehe unten. Vor jeder Aufnahme Kosten schätzen und Guthaben prüfen. Modell `elevenlabs_v4`: Max `6b528d43-c056-4a2f-9d82-1591a7ba13b0`, Emily `6b3e3642-f7b7-4cb8-9688-51e233c4b92f`, Julian `95429266-c0ac-4137-a209-63b8812b0f23`, Chloe `e9cfbbf0-4476-46be-b396-596eb774b165`. Keine Angaben über den Inhaber in Prompts.
 
-**Budget: 0 Credits, bis der Inhaber eines freigibt.** Ohne Budget Videos ohne Stimme bauen (Geräusche selbst erzeugen).
+**Budget (vom Inhaber am 25.12.2026 freigegeben): höchstens 1,7 Credits pro Kalendertag (deutsche Zeit), nur für Stimmen, gültig bis einschließlich 24. Januar 2027.** Das Limit gilt für alle Läufe eines Tages zusammen, nicht Verbrauchtes wird nicht angespart. Vor jeder Aufnahme den Tagesverbrauch mit `transactions` prüfen. Reicht der Rest nicht, das Video ohne Stimme bauen (Geräusche selbst erzeugen). Nach dem 24. Januar gilt 0, bis der Inhaber neu freigibt: rechtzeitig nachfragen.
 
 **6. Bauen und prüfen.** Werkzeug in `hand/` (siehe README dort). Benötigt ffmpeg, Python mit numpy und pillow, Schriften `fonts-inter` und `fonts-noto-color-emoji`. Probebilder ansehen, vollständig dekodieren, Lautheit um -14 LUFS, Spitze höchstens -1 dBFS. Erst danach weiter.
 
