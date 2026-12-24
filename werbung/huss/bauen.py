@@ -6,15 +6,14 @@ O = pathlib.Path(__file__).parent; W, H, FPS, ENDE = 1080, 1920, 30, 5.8
 F = lambda g, s="ExtraBold": ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{s}.otf", g)
 # Start, Bild, Mitte x, Mitte y, Zoom von, Zoom bis, grosse Zeile, kleine Zeile, Texthoehe
 Z = [
- (0.00, 1, .5, .80, 1.00, 1.30, "in dieser\nFakultät", "", 480),
- (0.98, 2, .55, .36, 1.36, 1.44, "ist niemand", "", 1530),
- (1.70, 3, .47, .40, 1.27, 1.36, "am Lernen", "", 1290),
- (2.78, 4, .5, .52, 1.00, 1.75, "außer mir", "", 400),
- (3.97, 5, .5, .42, 1.12, 1.24, "HUSS", "Kommentare", 1300),
- (4.39, 6, .5, .45, 1.08, 1.20, "HUSS", "Definitionen", 1330),
- (4.82, 7, .5, .42, 1.10, 1.24, "HUSS", "Gutachten", 1270),
- (5.23, 8, .5, .30, 1.10, 1.40, "HUSS", "Cardio", 1330),
+ (0.00, 1, .5, .80, 1.05, 1.22, "", "", 0),
+ (2.78, 4, .5, .52, 1.00, 1.10, "", "", 0),
+ (3.97, 4, .515, .53, 1.50, 1.52, "", "", 0),
+ (4.39, 4, .515, .53, 2.10, 2.13, "", "", 0),
+ (4.82, 4, .515, .525, 2.90, 2.94, "", "", 0),
+ (5.23, 4, .515, .52, 4.00, 4.15, "", "", 0),
 ]
+TEXT = ["ich am 27.12. in der Bib,", "weil das Examen", "in 14 Monaten ist"]
 B = {z[1]: Image.open(O / f"bilder/{z[1]}.jpg").convert("RGB") for z in Z}
 
 def zeile(d, t, y, g, farbe="white"):
@@ -28,15 +27,13 @@ def bild(t):
     a, n, cx, cy, z0, z1, gross, klein, y = Z[i]
     e = Z[i + 1][0] if i + 1 < len(Z) else ENDE
     p = (t - a) / (e - a); st = max(0, 1 - (t - a) / .13)
-    z = z0 + (z1 - z0) * p + .10 * st * (i > 0)
+    z = z0 + (z1 - z0) * p
     b = B[n]; k = max(W / b.width, H / b.height) * z; bw, bh = W / k, H / k
-    if n >= 5: q = int(t * FPS); cx += .013 * (1 if q % 2 else -1) * (.4 + st); cy += .008 * (1 if q // 2 % 2 else -1)   # Wackeln beim HUSS
     x = min(max(cx * b.width - bw / 2, 0), b.width - bw); yy = min(max(cy * b.height - bh / 2, 0), b.height - bh)
     o = b.resize((W, H), Image.LANCZOS, (x, yy, x + bw, yy + bh))
-    if i and st > .5: o = Image.blend(o, Image.new("RGB", (W, H), "white"), .35 * st)
-    d = ImageDraw.Draw(o); zl = gross.split("\n")
-    for j, s in enumerate(zl): zeile(d, s, y + j * 116, 210 + round(50 * st) if s == "HUSS" else 112, "#ffe14d" if n >= 4 else "white")
-    if klein: zeile(d, klein, y + 165, 76)
+    if t < 3.97:   # beim HUSS nur noch der Blick, kein Text
+        d = ImageDraw.Draw(o)
+        for j, x in enumerate(TEXT): zeile(d, x, 330 + j * 84, 68)
     return o
 
 if len(sys.argv) > 1:
