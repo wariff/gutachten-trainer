@@ -59,6 +59,12 @@ export type Einladung = { code: string; orgId: string; rolle: Exclude<Rolle, "ad
 
 export type Abo = { plan: "free" | "plus" | "examen"; stripeCustomerId: string | null; periodeEnde: string | null; email: string | null };
 
+/** Zeile der Betreiber-Übersicht. */
+export type AdminKonto = {
+  userId: string; email: string; plan: "free" | "plus" | "examen"; periodeEnde: string | null; stripeCustomerId: string | null;
+  erstelltAm: string | null; campus: boolean; nutzung: Record<string, number>;
+};
+
 export type RepNiveau = "grundlagen" | "fortgeschritten" | "examen";
 export type RepPunkt = { titel: string; schwerpunkt: "hoch" | "mittel" | "gering"; status: "offen" | "aktiv" | "erledigt"; versuche: number; hilfen: number; konzepte: string[] };
 export type RepNachricht = { rolle: "repetitor" | "ich"; text: string; zeit: string; bewertung?: string; erklaerung?: string | null };
@@ -111,6 +117,8 @@ export interface Store {
   orgSetzen(id: string, o: Partial<Omit<Organisation, "id">>): Promise<void>;
   /** Diagnosen aller Abgaben der angegebenen Nutzer:innen (für anonymisierte Kursstatistik). */
   diagnosenVon(userIds: string[], seit: string): Promise<{ caseId: string; diagnose: DiagnoseDB }[]>;
+  /** Betreiber-Übersicht: alle Konten mit E-Mail samt Verbrauch im Monat, dazu die Zahl anonymer Sitzungen. */
+  adminKonten(monat: string): Promise<{ konten: AdminKonto[]; anonym: number }>;
   abo(userId: string): Promise<Abo>;
   aboSetzen(userId: string, a: Partial<Abo>): Promise<void>;
   nutzerPerStripeKunde(customerId: string): Promise<string | null>;
