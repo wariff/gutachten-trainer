@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Gutachtenstil üben mit KI-Korrektur · Gutachten-Trainer",
   description: "Jura-Klausuren im Gutachtenstil üben: Fälle lösen, eigene Klausuren hochladen und eine zeilengenaue KI-Korrektur mit Punkteschätzung und Hinweisen erhalten.",
   openGraph: { siteName: "Gutachten-Trainer", locale: "de_DE", type: "website" },
+  twitter: { card: "summary_large_image" },
   appleWebApp: { capable: true, title: "Gutachten", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };

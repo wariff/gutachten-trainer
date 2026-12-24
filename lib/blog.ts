@@ -12,6 +12,8 @@ export type Artikel = {
   titel: string;
   beschreibung: string;
   datum: string; // YYYY-MM-DD
+  /** Letzte inhaltliche Änderung (Kopfzeile „aktualisiert“), sonst = datum */
+  aktualisiert: string;
   rechtsgebiet: string;
   fall: string | null; // passender Übungsfall
   schlagworte: string[];
@@ -39,6 +41,7 @@ export function artikelAus(slug: string, roh: string): Artikel {
     titel: kopf.titel ?? slug,
     beschreibung: kopf.beschreibung ?? "",
     datum: kopf.datum ?? "1970-01-01",
+    aktualisiert: kopf.aktualisiert || kopf.datum || "1970-01-01",
     rechtsgebiet: kopf.rechtsgebiet ?? "",
     fall: kopf.fall || null,
     schlagworte: (kopf.schlagworte ?? "").split(",").map((s) => s.trim()).filter(Boolean),

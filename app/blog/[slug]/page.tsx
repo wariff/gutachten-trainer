@@ -19,7 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: a.beschreibung,
     keywords: a.schlagworte,
     alternates: { canonical: `/blog/${a.slug}` },
-    openGraph: { type: "article", title: a.titel, description: a.beschreibung, publishedTime: a.datum, url: `${SEITE_URL}/blog/${a.slug}`, locale: "de_DE" },
+    openGraph: {
+      type: "article", title: a.titel, description: a.beschreibung, publishedTime: a.datum, modifiedTime: a.aktualisiert,
+      section: a.rechtsgebiet, tags: a.schlagworte, url: `${SEITE_URL}/blog/${a.slug}`, siteName: "Gutachten-Trainer", locale: "de_DE",
+    },
+    twitter: { card: "summary_large_image", title: a.titel, description: a.beschreibung },
   };
 }
 
@@ -34,14 +38,28 @@ export default async function ArtikelSeite({ params }: { params: Promise<{ slug:
     headline: a.titel,
     description: a.beschreibung,
     datePublished: a.datum,
+    dateModified: a.aktualisiert,
+    image: `${SEITE_URL}/blog/${a.slug}/opengraph-image`,
+    author: { "@type": "Organization", name: "Redaktion Gutachten-Trainer", url: `${SEITE_URL}/ueber` },
+    articleSection: a.rechtsgebiet,
+    wordCount: a.inhalt.split(/\s+/).length,
     inLanguage: "de-DE",
     keywords: a.schlagworte.join(", "),
     mainEntityOfPage: `${SEITE_URL}/blog/${a.slug}`,
-    publisher: { "@type": "Organization", name: "Gutachten-Trainer", url: SEITE_URL },
+    publisher: { "@type": "Organization", name: "Gutachten-Trainer", url: SEITE_URL, logo: { "@type": "ImageObject", url: `${SEITE_URL}/app-icons/icon-512.png` } },
+  };
+  const krumen = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Start", item: SEITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SEITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: a.titel, item: `${SEITE_URL}/blog/${a.slug}` },
+    ],
   };
   return (
     <article className="artikel">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, krumen]).replace(/</g, "\\u003c") }} />
       <Link href="/blog" className="textlink">← Alle Artikel</Link>
       <header className="seitenkopf artikel-kopf">
         <div className="eyebrow">{a.rechtsgebiet}</div>
