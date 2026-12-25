@@ -53,9 +53,9 @@ Ablauf: `account_get_usage` (Tarif muss `creator` und `active` sein), dann `crea
 
 ## Sonderauftrag (vom Inhaber am 26.12.2026, einmalig)
 
-Der Inhaber postet vier Videos selbst mit eigenem Sound: Onkel Olaf, Hier fehlt was, Errate das Delikt, Zwei Studierende. Ihre Posts sind absichtlich aus Buffer gelöscht, nicht wiederherstellen.
+Der Inhaber postet fünf Videos selbst mit eigenem Sound: Schaffst du alle 3, Onkel Olaf, Hier fehlt was, Errate das Delikt, Zwei Studierende. Ihre Posts sind absichtlich aus Buffer gelöscht, nicht wiederherstellen.
 
-Als Ersatz einmal **vier neue Videos in einem Lauf**, auch wenn seit dem letzten Lauf nichts rausgegangen ist. Alle verschieden in Hook, Aufbau und Thema, keine Werbung. Als datierte Entwürfe hinten anhängen: So 3.1. 09:00, 12:00, 13:00 und Mo 4.1. 08:00, bei belegten Terminen die nächsten freien. Alle übrigen Regeln gelten weiter, auch das Tagesbudget. Stehen im Protokoll vier Zeilen mit dem Zusatz "Ersatz", ist der Auftrag erledigt.
+Als Ersatz einmal **fünf neue Videos in einem Lauf**, auch wenn seit dem letzten Lauf nichts rausgegangen ist. Alle verschieden in Hook, Aufbau und Thema, keine Werbung. Als datierte Entwürfe hinten anhängen: So 3.1. 09:00, 12:00, 13:00 und Mo 4.1. 08:00, 11:00, bei belegten Terminen die nächsten freien. Alle übrigen Regeln gelten weiter, auch das Tagesbudget. Stehen im Protokoll fünf Zeilen mit dem Zusatz "Ersatz", ist der Auftrag erledigt.
 
 ## Werbeplan (vom Inhaber am 25.12.2026 freigegeben)
 
@@ -87,12 +87,13 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 |---|---|---|
 | 24.12. | serie/3 | Parfüm, Diebstahl im Laden (online) |
 | 25.12. | miau | Katzenvideo kippt ins Gutachten, § 950 BGB (von Hand gepostet, erledigt) |
-| 25.12. bis 28.12. | serie 1, 2, 4 bis 7; woche 15, 18; hand/ki | Satzfehler, Autokauf, Preisschild, Definition, Stoppschild, Werbung, Wahr oder falsch, Bahn, KI-Examen |
+| 25.12. bis 28.12. | serie 1, 2, 4 bis 7; woche 18; hand/ki | Satzfehler, Autokauf, Preisschild, Definition, Stoppschild, Werbung, Bahn, KI-Examen |
 | 27.12. | huss | HUSS (von Hand) |
+| 27.12. 12:00 | woche/15 | Schaffst du alle 3, wahr oder falsch (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
 | 26.12. 16:00 | woche/16 | Onkel Olaf (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
 | 29.12. 22:00 | woche/17 | Hier fehlt was (von Hand, wie oben) |
 | 30.12. 21:00 | woche/21 | Errate das Delikt, Emoji (von Hand, wie oben) |
 | 2.1. 15:00 | woche/20 | Zwei Studierende, Werbung (von Hand, wie oben; beim Werbeplan mitzählen) |
 | 29.12. bis 2.1. | woche 8 bis 14, 19; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Anfechtung, Rakete, Vorsatz |
-| 27.12. 13:00 | almost2 (Datei almost3.mp4, ersetzt almost) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
+| 27.12. 13:00 | almost (Fassung mit Partyfoto; almost2/almost3.mp4 ruht ohne Termin) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
