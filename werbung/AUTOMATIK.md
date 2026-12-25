@@ -37,9 +37,14 @@ Nur wenn weniger als 20 datierte Entwürfe warten.
 - Keine echten Personen nachbilden oder bloßstellen, keine sexuellen Inhalte, keine politischen Lager.
 - Keine fremden Clips, Bilder oder Sounds einbauen. Das Format eines Memes mit eigenen Mitteln nachbauen. Braucht ein Trend den Original-Sound, geht das nur von Hand in TikTok: Video dem Inhaber mit Sound-Link schicken, nicht einplanen.
 
-**5. Stimmen (Higgsfield).** Budget siehe unten. Vor jeder Aufnahme Kosten schätzen und Guthaben prüfen. Modell `elevenlabs_v4`: Max `6b528d43-c056-4a2f-9d82-1591a7ba13b0`, Emily `6b3e3642-f7b7-4cb8-9688-51e233c4b92f`, Julian `95429266-c0ac-4137-a209-63b8812b0f23`, Chloe `e9cfbbf0-4476-46be-b396-596eb774b165`. Keine Angaben über den Inhaber in Prompts.
+**5. Stimmen (ElevenLabs).** Connector "Elevenlabs MCP", Modell `eleven_v4`, zwei vom Inhaber ausgesuchte Stimmen im Wechsel:
 
-**Budget (vom Inhaber am 25.12.2026 freigegeben): höchstens 1,7 Credits pro Kalendertag (deutsche Zeit), nur für Stimmen, gültig bis einschließlich 24. Januar 2027.** Das Limit gilt für alle Läufe eines Tages zusammen, nicht Verbrauchtes wird nicht angespart. Vor jeder Aufnahme den Tagesverbrauch mit `transactions` prüfen. Reicht der Rest nicht, das Video ohne Stimme bauen (Geräusche selbst erzeugen). Nach dem 24. Januar gilt 0, bis der Inhaber neu freigibt: rechtzeitig nachfragen.
+- Lars `raYPS0b2ZPlIzZWkcD0G`: schnell, für Rätsel, Rechtsfälle und Nachrichten.
+- Ela `NE7AIW5DoJ7lUosXV2KR`: verspielt, für Uni-Alltag und Geschichten.
+
+Ablauf: `account_get_usage` (Tarif muss `creator` und `active` sein), dann `creative_generate_speech` mit `generations_count: 1`, dann `creative_get_flow_run_status` abfragen, bis `all_completed` wahr ist. Die Datei über `download_url` laden, bei gesperrtem Host über `fallback_download_url`. Das Ergebnis enthält zu jedem Wort Start und Ende: Untertitel danach setzen. Eine Aufnahme nie als Wiederholung nach einem Fehler neu starten, sie kostet wieder. Keine Angaben über den Inhaber in Prompts. Keine Stimmen klonen, keine Bilder, Videos oder Agenten bei ElevenLabs erzeugen, nichts am Tarif ändern.
+
+**Budget (vom Inhaber am 25.12.2026 freigegeben): höchstens 1.500 ElevenLabs-Credits pro Kalendertag (deutsche Zeit), nur für Stimmen, gültig bis einschließlich 19. März 2027** (danach wird das Abo gekündigt). Richtwert: ein halber Credit pro Zeichen. Das Limit gilt für alle Läufe eines Tages zusammen, nicht Verbrauchtes wird nicht angespart. Jede Aufnahme mit Datum und Credits (`credit_costs`) in `werbung/stimmen-verbrauch.md` eintragen und vor der nächsten dort die Tagessumme prüfen. Reicht der Rest nicht, ist der Tarif nicht aktiv oder der Connector nicht erreichbar, das Video ohne Stimme bauen (Geräusche selbst erzeugen) und das melden. **Higgsfield wird nicht mehr benutzt, das Budget dort ist 0.**
 
 **6. Bauen und prüfen.** Werkzeug in `hand/` (siehe README dort). Benötigt ffmpeg, Python mit numpy und pillow, Schriften `fonts-inter` und `fonts-noto-color-emoji`. Probebilder ansehen, vollständig dekodieren, Lautheit um -14 LUFS, Spitze höchstens -1 dBFS. Erst danach weiter.
 
@@ -62,7 +67,7 @@ Erst Reichweite, dann Vertrauen, dann Anmeldungen. Es zählt der **Termin des Po
 - In jedem Werbevideo steht "gutachten-trainer.de" groß und mindestens zwei Sekunden lesbar im Bild, bei Videos mit Stimme wird die Adresse auch gesprochen. Der Link in der Bio ist noch nicht klickbar, deshalb nicht "klick auf den Link" sagen.
 - App-Aufnahmen nur aus einer lokal gestarteten Version mit Beispieldaten und ohne `ANTHROPIC_API_KEY`. Nicht auf der Live-Seite anmelden, keine Nutzerdaten zeigen, nichts zeigen, was die App nicht kann.
 - Countdown und Start: Zahl der Tage muss zum Termin des Posts passen. Entwürfe mit "Ab heute offen" erst einplanen, wenn der Inhaber den Start bestätigt hat. Verschiebt er den Start, alle betroffenen Entwürfe melden.
-- Ab Mitte Januar das Stimmen-Budget zuerst für die Countdown- und Startvideos verwenden, denn nach dem 24.1. gibt es ohne neue Freigabe keins.
+- Ab Mitte Januar das Stimmen-Budget zuerst für die Countdown- und Startvideos verwenden.
 - Um den 22.1. dem Inhaber die zwei bis drei stärksten Videos nennen, damit er entscheiden kann, welche er bewirbt. Selbst nie bezahlte Anzeigen schalten oder Geld ausgeben. Grundlagen, Rechnung und Stopp-Regeln stehen in `ADS.md`.
 
 ## Grenzen

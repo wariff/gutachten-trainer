@@ -1,0 +1,8 @@
+# Verbrauch Stimmen (ElevenLabs)
+
+Höchstens 1.500 Credits pro Tag, siehe `AUTOMATIK.md`, Abschnitt 5.
+
+| Datum | Video | Stimme | Credits |
+|---|---|---|---|
+| 25.12.2026 | Probeaufnahme | Lars | 81 |
+| 25.12.2026 | Probeaufnahme | Ela | 81 |
