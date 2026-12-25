@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Hand;src:url(../serie/caveat-latin-500-normal.woff2)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script>
+// Fotoalbum: Beziehungsgeschichte mit einem geschwärzten "er". Zeiten = Aufnahme, geteilt durch V (ton.py beschleunigt um V).
+const V=1.12,c=document.getElementById('c').getContext('2d'),W=1080,H=1920,T=x=>x/V;let t=0,boil=0,nr=0;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),aus=x=>1-(1-cl(x))**3,zu=(i,j)=>{let x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)-.5};
+const TI='#22252c',RO='#c8322b',CR='#f7f2e4',GE='#ffd84a',PN=['#ffd84a','#7fd3c0','#ff9ab0','#8fb7ff','#ffae5c'];
+function strich(p,f=TI,w=7,z=2.6,fuell){nr++;c.strokeStyle=f;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();let first=1;for(let i=0;i<p.length-1;i++){let a=p[i],b=p[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/45));for(let k=0;k<=n;k++){let u=k/n,s=nr*17+boil*5,x=a[0]+(b[0]-a[0])*u+z*2*zu(i*9+k,s),y=a[1]+(b[1]-a[1])*u+z*2*zu(i*9+k,s+3);first?c.moveTo(x,y):c.lineTo(x,y);first=0}}if(fuell){c.fillStyle=fuell;c.fill()}if(w)c.stroke()}
+const kreis=(x,y,r,ry=r,a=-1.4,um=1.05)=>Array.from({length:22},(_,i)=>{let w=a+i/21*Math.PI*2*um;return[x+Math.cos(w)*r,y+Math.sin(w)*ry]});
+function hand(s,x,y,g,f=TI,dr=0,al='center'){c.save();c.translate(x,y);c.rotate(dr);c.font=`${g}px Hand`;c.textBaseline='middle';c.textAlign=al;c.fillStyle=c.strokeStyle=f;c.lineWidth=g/40;c.fillText(s,0,0);c.strokeText(s,0,0);c.restore()}
+// Person: alt 0..1 (Augenringe, Haare), arme l/r relativ zu x,y
+function ich(x,y,g,alt,a={}){let k=y-g*3.1,r=g*.62,h=a.h||'#8a4b2a';
+ strich([[x,k+r],[x+2,y-g]],TI);if(!a.sitz)strich([[x-g*.5,y],[x,y-g],[x+g*.5,y]],TI);
+ let L=a.l||[-g*.75,-g*1.25],R=a.r||[g*.75,-g*1.25];strich([[x+L[0],y+L[1]],[x,y-g*2.15],[x+R[0],y+R[1]]],TI);
+ strich(kreis(x,k-r*1.18,r*.42),h,6,2,h);strich(kreis(x,k,r),TI,7,2,'#fff');
+ strich([[x-r*.98,k-r*.1],[x-r*.7,k-r*.72],[x,k-r*1.02],[x+r*.7,k-r*.72],[x+r*.98,k-r*.1],[x+r*.5,k-r*.5],[x-r*.1,k-r*.62],[x-r*.6,k-r*.4],[x-r*.98,k-r*.1]],h,5,2,h);
+ if(alt>.4)for(let i=0;i<4+alt*5;i++){let w=-2.7+i*.27;strich([[x+Math.cos(w)*r,k+Math.sin(w)*r],[x+Math.cos(w)*r*(1.35+.3*zu(i,3)),k+Math.sin(w+.1)*r*(1.4+.3*zu(i,8))]],i%3==1&&alt>.8?'#b9b9bd':h,5,1)}
+ for(let s of[-1,1]){let e=x+s*r*.36;if(alt>.55)strich([[e-9,k+r*.05],[e+9,k+r*.05]],TI,6,1);else strich(kreis(e,k+r*.05,4),TI,5,.6);if(alt>.3)for(let q=0;q<1+(alt>.7);q++)strich([[e-12,k+r*(.24+q*.13)],[e,k+r*(.31+q*.13)],[e+12,k+r*(.24+q*.13)]],'#8d7aa8',4,1)}
+ let m=k+r*.55;alt<.3?strich([[x-14,m-3],[x,m+6],[x+14,m-3]],TI,5,1):strich([[x-13,m+4],[x+13,m+4]],TI,5,1)}
+// Buch: Deckel vorn, Dicke d nach rechts, n Klebezettel. (x,y) = Mitte unten
+function buch(x,y,h,d,n,o={}){let b=h*.68,dx=d*.8,dy=-d*.28,x0=x-(b+dx)/2,y0=y;
+ for(let i=0;i<n;i++){let u=(i+.5)/n,s=zu(i,4)+.5,px=x0+b+dx*s,py=y0+dy*s-h*(.08+.84*u);strich([[px,py],[px+36+20*zu(i,7),py-4],[px+36+20*zu(i,7),py+17],[px,py+17]],PN[i%5],2,1,PN[i%5])}
+ for(let i=0;i<n*.5;i++){let s=(i+.5)/(n*.5),px=x0+b*s*.9+dx*.5,py=y0-h+dy*.6;strich([[px,py],[px+2,py-34-16*zu(i,2)],[px+20,py-34-16*zu(i,2)],[px+20,py]],PN[(i+2)%5],2,1,PN[(i+2)%5])}
+ strich([[x0+b,y0],[x0+b+dx,y0+dy],[x0+b+dx,y0+dy-h],[x0+b,y0-h],[x0+b,y0]],TI,5,1.5,'#fffdf4');for(let i=1;i<d/9;i++){let s=i/(d/9);strich([[x0+b+dx*s,y0+dy*s-6],[x0+b+dx*s,y0+dy*s-h+6]],'#cfc8b2',2,1)}
+ strich([[x0,y0-h],[x0+dx,y0+dy-h],[x0+b+dx,y0+dy-h],[x0+b,y0-h],[x0,y0-h]],TI,5,1.5,'#a32720');
+ strich([[x0,y0],[x0+b,y0],[x0+b,y0-h],[x0,y0-h],[x0,y0]],TI,6,2,RO);
+ if(h>90){hand('Deutsche',x0+b/2,y0-h*.66,h*.17,CR,-.02);hand('Gesetze',x0+b/2,y0-h*.49,h*.19,CR,-.02)}}
+// dichtes Gekritzel mit Filzstift
+function kritzel(x,y,rx,ry,k=1){if(k<=0)return;for(let q=0;q<3;q++){let p=[],n=26+q*4;for(let i=0;i<=n*k;i++){let u=i/n*2-1,w=Math.sqrt(Math.max(.05,1-Math.abs(u)**3)),s=i%2?1:-1;q==1?p.push([x+rx*w*s*(1+.2*zu(i,q)),y+ry*u]):p.push([x+rx*u+(q?16:-10),y+ry*w*s*(1+.16*zu(i,q+4))])}if(p.length>1)strich(p,'#16171b',19,4)}}
+const boden=(y=1120)=>strich([[165,y],[835,y+3]],'#b9b2a0',6,2);
+// Bilder. m=true: geschwärzt
+const B={
+ a(m){boden();ich(330,1120,100,0,{r:[130,-190]});if(!m)buch(600,1120,260,26,0);else kritzel(605,985,92,165)},
+ b(m){boden();strich([[640,1120],[640,760],[720,690],[800,760],[800,1120]],'#cfc8b2',6,2);hand('UNI',720,815,60,'#a59e8a');ich(285,1120,100,.35,{l:[115,-120],r:[125,-120]});if(!m)buch(510,1010,210,62,5);else kritzel(520,925,105,125)},
+ c(m){boden();let z=aus((t-T(8.8))/.5),d=70+45*z;ich(300,1120,95,.5);strich([[480,1115],[790,1115],[770,1070],[500,1070],[480,1115]],TI,6,2,'#dfe5ea');strich(kreis(635,1093,17,14),TI,4,1,'#fff');let w=-2.4+z*2.3+(t<T(11.5)&&m?.08*zu(boil,1):0);strich([[635,1097],[635+15*Math.cos(w),1097+15*Math.sin(w)]],RO,4,.5);if(!m)buch(635,1068,260,d,6);else kritzel(640,925,120+30*z,158)},
+ d(m){strich([[165,980],[835,985]],'#5aa6d6',7,4);for(let i=0;i<3;i++)strich([[200+i*220,1020+i%2*18],[240+i*220,1006+i%2*18],[280+i*220,1020+i%2*18]],'#8fc6e6',5,2);strich(kreis(760,560,48),'#f2b632',6,2,GE);strich([[165,1130],[835,1128]],'#d9b36a',8,3);
+  ich(280,1125,88,.6,{l:[-60,-95]});strich([[352,1120],[352,1050],[420,1050],[420,1120],[352,1120]],TI,6,2,'#7fd3c0');strich([[370,1050],[370,1010],[402,1010],[402,1050]],TI,5,1);
+  strich([[500,1120],[500,800],[800,800],[800,1120],[500,1120]],TI,7,2,'#8a5a3a');strich([[590,800],[590,745],[710,745],[710,800]],TI,7,1);if(!m)buch(650,1090,220,120,14);else kritzel(650,965,125,130)},
+ e(m){// Weihnachtsessen
+  strich([[205,960],[205,930]],'#7a5230',12,1);for(let i=0;i<3;i++)strich([[205,640+i*80],[150+(2-i)*14,740+i*95-10],[262-(2-i)*14,740+i*95-10],[205,640+i*80]],'#2f7a4c',5,2,'#3b8f5b');for(let i=0;i<6;i++)strich(kreis(178+i%3*28,745+Math.floor(i/3)*90+i%2*14,6),PN[i%5],4,1,PN[i%5]);
+  ich(355,1050,88,.0,{h:'#9a9aa2',sitz:1,l:[-70,-60],r:[70,-60]});ich(745,1050,88,.75,{sitz:1,l:[-70,-60],r:[70,-60]});
+  strich([[500,1000],[500,800],[620,800],[620,1000]],'#a9784a',9,2);if(!m){buch(555,985,215,125,16);strich([[482,752],[535,650],[612,672],[590,690],[598,752],[482,752]],TI,5,1.5,RO);strich(kreis(622,680,16),TI,4,1,'#fff');strich([[476,756],[604,756]],TI,30,1);strich([[476,756],[604,756]],'#fff',20,1)}else kritzel(560,865,118,140,m===true?1:m);
+  strich([[165,985],[835,985],[835,1110],[165,1110],[165,985]],TI,6,2,'#fff');strich([[165,1030],[835,1030]],RO,6,2);
+  for(let x of[340,555,760]){strich(kreis(x,1000,48,12),TI,4,1,'#eef1f4')}strich([[450,985],[450,935]],CR,14,1);strich([[450,985],[450,935]],RO,9,1);strich(kreis(450,917,7,13),'#f2a531',4,2,GE);
+  if(t>T(17.9)&&t<T(22)&&m){strich([[270,560],[520,560],[520,660],[400,660],[372,700],[362,660],[270,660],[270,560]],TI,6,2,'#fff');hand('???',395,612,82,RO)}},
+ z(){boden();ich(310,1120,100,1,{r:[80,-120]});buch(620,1120,265,190,22)}};
+const S=[['a',-1,'1. Semester',-.035],['b',5.2,'3. Semester',.03],['c',7.7,'6. Semester',-.025],['d',12.3,'Sommerurlaub',.035],['e',15.55,'Weihnachten',-.02]];
+function foto(k,cap,dr,m,x=500,y=890,s=1){c.save();c.translate(x,y);c.rotate(dr);c.scale(s,s);c.translate(-500,-880);c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=26;c.shadowOffsetY=12;c.fillStyle='#fbfaf5';c.fillRect(110,430,780,900);c.shadowColor='transparent';c.fillStyle='#efe9d8';c.fillRect(145,465,710,710);c.save();c.beginPath();c.rect(145,465,710,710);c.clip();if(k<'d'||k=='z'){c.translate(490,1130);c.scale(1.17,1.17);c.translate(-490,-1130)}B[k](m);c.restore();hand(cap,500,1252,92);c.save();c.translate(500,430);c.rotate(.04);c.fillStyle='rgba(255,236,170,.72)';c.fillRect(-85,-26,170,52);c.restore();c.restore()}
+const U=[[0,'Wir sind jetzt seit','fünf Jahren zusammen.'],[2.64,'Am Anfang war er','noch richtig schlank.'],[5.28,'Ich hab ihn jeden Tag','zur Uni getragen.'],[7.84,'Alle paar Monate','nimmt er zu.'],[10.08,'Ich sag da nichts.',''],[12.48,'Im Urlaub hat er einen','eigenen Koffer gebraucht.'],[15.68,'Und an Weihnachten','fragt meine Mutter:'],[17.92,'„Wann lernen wir ihn','denn endlich mal kennen?“'],[22,'Mama.',''],[23.1,'Er sitzt neben dir.',''],[25.68,'Jetzt mal ehrlich:',''],[26.96,'Wer von uns beiden','ist schlimmer gealtert?']];
+function bild(x){t=x;boil=Math.floor(t*7);nr=0;c.setTransform(1,0,0,1,0,0);c.fillStyle='#2d3a36';c.fillRect(0,0,W,H);for(let i=0;i<700;i++){c.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(0,0,0,.09)';c.fillRect((zu(i,1)+.5)*W,(zu(i,2)+.5)*H,5,3)}
+ let end=T(25.6),auf=T(23.12);
+ if(t<end){let i=S.findLastIndex(q=>t>=T(q[1])),q=S[i],p=S[i-1];
+  hand(t>auf?'ich und mein Gesetz':'ich und er',500,330,120,CR,-.02);if(t<=auf){c.save();c.translate(0,0);strich([[590,372],[672,366]],GE,8,2);c.restore()}
+  c.save();if(q[0]=='e'){let z=1+.06*cl((t-T(20.6))/1.2)+.04*aus((t-auf)/.16);let gx=510,gy=885;c.beginPath();c.rect(0,395,W,1000);if(t>auf)c.clip();c.translate(500,890);c.scale(z,z);c.translate(-gx+(510-500)*(1-0),-gy)}
+  if(p&&t<T(q[1])+.6)foto(p[0],p[2],p[3],true);
+  let e=aus((t-T(q[1]))/.24),m=q[0]=='e'&&t>auf?false:true;c.globalAlpha=q[1]<0?1:cl(e*2);foto(q[0],q[2],q[3]+(1-e)*.12*(i%2?1:-1),m,500,890-(1-e)*150,1+(1-e)*.18);c.globalAlpha=1;c.restore()}
+ else{let e=aus((t-end)/.25),f=aus((t-end-.35)/.25);hand('ich und mein Gesetz',500,330,120,CR,-.02);foto('a','1. Semester',-.05,false,268,835-(1-e)*120,.62);c.globalAlpha=cl(f*2);foto('z','10. Semester',.045,false,732,860-(1-f)*120,.62);c.globalAlpha=1}
+ let u=U.findLast(q=>t>=T(q[0])-.02)||U[0],gr=u[1]=='Mama.'?150:t>=end?112:96,y=t>=end?1240:1440;if(u[2]){hand(u[1],500,y,gr,CR);hand(u[2],500,y+gr*.95,gr,t>=end?GE:CR)}else hand(u[1],500,y+45,gr,CR)}
+document.fonts.load('80px Hand').then(()=>window.fertig=1)</script>

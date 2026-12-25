@@ -85,3 +85,4 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 29.12. bis 2.1. | woche 8 bis 14, 17, 19 bis 21; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Hier fehlt was, Anfechtung, zwei Studierende, Emoji, Rakete, Vorsatz |
 | 27.12. 13:00 | almost2 (Datei almost3.mp4, ersetzt almost) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
+| 2.1. 17:00 | er | "ich und er", Fotoalbum mit geschwärztem Partner, er ist das Gesetzbuch (Entwurf in Buffer) |

@@ -1,0 +1,6 @@
+// node rendern.cjs [probe s s ...]
+const {chromium}=require('playwright'),fs=require('fs'),{execFileSync:ex}=require('child_process'),D=27.8,F=30,o=__dirname+'/fertig/';
+(async()=>{const b=await chromium.launch(),neu=async()=>{const s=await b.newPage({viewport:{width:1080,height:1920}});s.on('pageerror',e=>{console.error(e);process.exit(1)});await s.goto('file://'+__dirname+'/film.html');await s.waitForFunction('window.fertig');return s};
+const pr=process.argv[2]=='probe',z=pr?process.argv.slice(3).map(Number):Array.from({length:D*F},(_,i)=>i/F),d=o+(pr?'probe/':'bilder/');fs.mkdirSync(d,{recursive:true});let i=0;
+await Promise.all([0,1,2,3].map(async()=>{const s=await neu();while(i<z.length){const n=i++;await s.evaluate(t=>bild(t),z[n]);await s.screenshot({path:d+String(n).padStart(4,0)+'.jpg',type:'jpeg',quality:93})}}));await b.close();
+if(!pr)ex('ffmpeg',['-y','-loglevel','error','-framerate',F,'-i',d+'%04d.jpg','-i',o+'ton.wav','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','17','-preset','veryfast','-c:a','aac','-b:a','224k','-shortest','-movflags','+faststart',o+'er.mp4'])})();
