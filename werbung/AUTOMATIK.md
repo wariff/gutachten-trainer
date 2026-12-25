@@ -10,6 +10,7 @@ Kanal: Buffer-Organisation `6b2d9c7c5519d87f817cc467`, TikTok `gutachtentrainer`
 2. Fehler melden, nicht blind neu posten.
 3. Solange weniger als 10 Posts geplant sind: den Entwurf mit dem frühesten Termin mit `edit_post` einplanen (`mode: customScheduled`, sein `dueAt`, `saveToDraft: false`). Text, Video und Kennzeichnung nicht ändern. Liegt der Termin in der Vergangenheit, den nächsten freien Termin aus dem Wochenplan nehmen.
 4. **Tabu:** der eigene Entwurf des Inhabers `6b2d9f1de13c557111865fe0` und jeder Entwurf ohne Termin oder ohne Text. Nie löschen, nie einplanen. Nie `shareNow`, `shareNext` oder `addToQueue`.
+   Termine, die im Protokoll mit "von Hand" stehen, gelten als belegt.
 5. Hat der Inhaber einen Post gelöscht oder geändert, gilt seine Fassung. Nichts wiederherstellen.
 
 Wochenplan (deutsche Zeit): Mo 08, 11, 13 · Di 06, 07, 22 · Mi 06, 21, 22 · Do 06, 13, 22 · Fr 18, 20, 22 · Sa 15, 16, 17 · So 09, 12, 13 Uhr. Pro Termin ein Video. Ab Mitte Januar Zeitfenster nach Aufrufen vergleichen und dem Inhaber einen Vorschlag machen.
@@ -50,6 +51,12 @@ Ablauf: `account_get_usage` (Tarif muss `creator` und `active` sein), dann `crea
 
 **7. Ablegen.** Video in Buffer hochladen (`upload_asset` mit file, dann `curl -X PUT`), als **Entwurf** mit dem nächsten freien Termin nach dem letzten Entwurf anlegen: `saveToDraft: true`, Text mit 4 bis 5 Hashtags, `isAiGenerated: true` bei KI-Stimme oder KI-Bild, `isBrandOrganic: true` bei Werbung. Video dem Inhaber in der Sitzung schicken, damit er es vor dem Termin sehen kann. Protokollzeile ergänzen, Quellen (kein mp4) committen und auf den Arbeitszweig pushen. Nie auf main.
 
+## Sonderauftrag (vom Inhaber am 26.12.2026, einmalig)
+
+Der Inhaber postet vier Videos selbst mit eigenem Sound: Onkel Olaf, Hier fehlt was, Errate das Delikt, Zwei Studierende. Ihre Posts sind absichtlich aus Buffer gelöscht, nicht wiederherstellen.
+
+Als Ersatz einmal **vier neue Videos in einem Lauf**, auch wenn seit dem letzten Lauf nichts rausgegangen ist. Alle verschieden in Hook, Aufbau und Thema, keine Werbung. Als datierte Entwürfe hinten anhängen: So 3.1. 09:00, 12:00, 13:00 und Mo 4.1. 08:00, bei belegten Terminen die nächsten freien. Alle übrigen Regeln gelten weiter, auch das Tagesbudget. Stehen im Protokoll vier Zeilen mit dem Zusatz "Ersatz", ist der Auftrag erledigt.
+
 ## Werbeplan (vom Inhaber am 25.12.2026 freigegeben)
 
 Erst Reichweite, dann Vertrauen, dann Anmeldungen. Es zählt der **Termin des Posts**, nicht der Tag, an dem das Video entsteht. Bereits geplante Werbung mitzählen.
@@ -80,9 +87,13 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 |---|---|---|
 | 24.12. | serie/3 | Parfüm, Diebstahl im Laden (online) |
 | 25.12. | miau | Katzenvideo kippt ins Gutachten, § 950 BGB (von Hand gepostet, erledigt) |
-| 25.12. bis 28.12. | serie 1, 2, 4 bis 7; woche 15, 16, 18; hand/ki | Satzfehler, Autokauf, Preisschild, Definition, Stoppschild, Werbung, Wahr oder falsch, Onkel Olaf, Bahn, KI-Examen |
+| 25.12. bis 28.12. | serie 1, 2, 4 bis 7; woche 15, 18; hand/ki | Satzfehler, Autokauf, Preisschild, Definition, Stoppschild, Werbung, Wahr oder falsch, Bahn, KI-Examen |
 | 27.12. | huss | HUSS (von Hand) |
-| 29.12. bis 2.1. | woche 8 bis 14, 17, 19 bis 21; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Hier fehlt was, Anfechtung, zwei Studierende, Emoji, Rakete, Vorsatz |
+| 26.12. 16:00 | woche/16 | Onkel Olaf (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
+| 29.12. 22:00 | woche/17 | Hier fehlt was (von Hand, wie oben) |
+| 30.12. 21:00 | woche/21 | Errate das Delikt, Emoji (von Hand, wie oben) |
+| 2.1. 15:00 | woche/20 | Zwei Studierende, Werbung (von Hand, wie oben; beim Werbeplan mitzählen) |
+| 29.12. bis 2.1. | woche 8 bis 14, 19; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Anfechtung, Rakete, Vorsatz |
 | 27.12. 13:00 | almost2 (Datei almost3.mp4, ersetzt almost) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
 | 2.1. 17:00 | er | "ich und er", Fotoalbum mit geschwärztem Partner, er ist das Gesetzbuch (Entwurf in Buffer) |
