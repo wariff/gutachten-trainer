@@ -179,8 +179,8 @@ export interface Store {
   newsletterListe(): Promise<NewsletterEintrag[]>;
   /** Warteliste: `neu` = Adresse war noch nicht eingetragen. Unbestätigte Einträge verfallen 14 Tage nach der Bestätigungsmail. */
   wartelisteEintragen(email: string, einwilligung: string): Promise<{ token: string; bestaetigt: boolean; neu: boolean }>;
-  /** false, wenn es den Eintrag nicht (mehr) gibt. */
-  wartelisteBestaetigen(token: string): Promise<boolean>;
+  /** null, wenn es den Eintrag nicht (mehr) gibt. neu nur beim ersten Klick. */
+  wartelisteBestaetigen(token: string): Promise<{ neu: boolean } | null>;
   wartelisteAbmelden(token: string): Promise<void>;
   wartelisteMailGesendet(token: string): Promise<void>;
   /** Einträge, deren Bestätigungsmail noch aussteht, älteste zuerst, höchstens 1000. */
