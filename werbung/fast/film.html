@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Inter,Arial,sans-serif;color:#222}
+#kam{position:absolute;inset:0;transform-origin:0 0}
+#fenster{position:absolute;top:120px;left:0;width:1080px;height:1590px;overflow:hidden;background:#fff}
+.seite{position:absolute;left:0;top:0;width:1080px;font-family:"Liberation Sans",Arial,sans-serif}
+.kopf{background:#3d5a78;color:#fff;height:330px;padding:215px 40px 0;font-size:46px;font-weight:700}
+.pfad{background:#e8ebee;color:#56616c;font-size:28px;padding:20px 40px;border-bottom:2px solid #c9ced3}
+h2{font-size:50px;margin:64px 40px 24px;color:#2f4a66;font-weight:700}
+table{border-collapse:collapse;margin:0 40px;width:1000px;font-size:42px}td,th{border:2px solid #c4cad0;padding:40px 24px;text-align:left}th{background:#dfe5ea;font-size:32px;padding:26px 24px}tr:nth-child(odd) td{background:#f6f7f8}
+td:last-child,th:last-child{text-align:right;width:350px;white-space:nowrap}.link{color:#0b57b0;text-decoration:underline}
+.leiste{position:absolute;left:0;width:1080px;background:#f7f7f8;z-index:4}
+#status{top:0;height:120px;padding:38px 60px;font-size:40px;font-weight:600;display:flex;justify-content:space-between}
+#status i{background:#e5352b;color:#fff;font-style:normal;border-radius:30px;padding:2px 24px}
+#url{bottom:0;height:210px;border-top:2px solid #d5d5d8;padding:26px 60px}#url div{background:#fff;border-radius:26px;box-shadow:0 2px 10px #0002;text-align:center;font-size:36px;padding:20px}
+#balken{position:absolute;left:0;top:1704px;height:7px;background:#1478f0;z-index:6}
+#rad{position:absolute;left:510px;width:60px;height:60px;z-index:3}
+#finger{position:absolute;width:92px;height:92px;border-radius:50%;background:#7778;border:4px solid #fffa;z-index:7;transform:translate(-50%,-50%)}
+#tv{position:absolute;left:60px;top:250px;height:78px;display:flex;font:800 40px/78px Inter;z-index:9;box-shadow:0 6px 24px #0006}#tv span{padding:0 24px;background:#101820;color:#fff}#tv .s{background:#fff;color:#101820}#tv .z{background:#e5352b}
+#ut{position:absolute;left:60px;width:880px;top:1360px;text-align:center;z-index:9;font:700 56px/1.42 Inter;color:#fff}#ut span{background:#000d;padding:8px 22px;-webkit-box-decoration-break:clone}
+.gross{font-size:190px;font-weight:700;color:#b3261e;text-align:center;line-height:1}
+</style>
+<div id=kam><div class=leiste id=status><span>23:58</span><i>● 00:00</i><span id=akku>9 %</span></div>
+<div id=fenster><svg id=rad viewBox="0 0 60 60"></svg>
+<div class=seite id=liste><div class=kopf>Prüfungsportal</div><div class=pfad>Start › Leistungen › Zwischenprüfung</div>
+<h2>Zivilrecht</h2><table><tr><th>Prüfung<th>Punkte<tr><td>Bürgerliches Recht I<td>6,0<tr><td>Bürgerliches Recht II<td>5,0<tr><td>Hausarbeit<td>8,0<tr><td>Modulnote<td>6,3</table>
+<h2>Strafrecht</h2><table><tr><th>Prüfung<th>Punkte<tr><td>Strafrecht I<td>7,0<tr><td>Strafrecht II<td>4,0<tr><td>Hausarbeit<td>5,0<tr><td>Modulnote<td>5,3</table>
+<h2>Öffentliches Recht</h2><table><tr><th>Prüfung<th>Punkte<tr><td>Modulnote <b style="color:#b3261e">(neu)</b><td class=link id=knopf>anzeigen</table>
+<div style="margin:90px 40px 0;font-size:30px;color:#777">Impressum · Datenschutz · Hilfe<br><br>Letzte Aktualisierung: heute, 23:57 Uhr</div></div>
+<div class=seite id=erg style="background:#fff;height:1590px"><div class=kopf>Prüfungsportal</div><div class=pfad>Leistungen › Zwischenprüfung › Öffentliches Recht</div>
+<h2>Modulnote Öffentliches Recht</h2><div style="border:2px solid #c4cad0;margin:30px 40px;padding:60px 0 50px;background:#f6f7f8"><div class=gross>3,9</div><div style="text-align:center;font-size:38px;margin-top:26px">Punkte</div></div>
+<table><tr><td>Zum Bestehen erforderlich<td><b>4,0</b><tr><td>Status<td><b style="color:#b3261e">nicht bestanden</b></table></div>
+<div class=seite id=leer style="background:#fff;height:1590px"></div></div>
+<div id=balken></div><div class=leiste id=url><div>pruefungsportal</div></div><div id=finger></div></div>
+<div id=tv><span class=z>LIVE</span><span>ICH</span><span class=s id=st></span><span>UNI</span><span class=s id=uhr></span></div><div id=ut></div>
+<script>
+const $=i=>document.getElementById(i),k=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)},m=(a,b,p)=>a+(b-a)*p;
+const UT=[[.2,2.3,'Er hat das Prüfungsportal geöffnet.'],[2.5,3.72,'Er scrollt …'],[3.76,5.08,'vorbei an Zivilrecht,'],[5.12,6.62,'vorbei an Strafrecht,'],[6.7,8.3,'ganz abgeklärt macht er das.'],[8.45,9.5,'Jetzt tippt er drauf!'],[9.6,10.68,'Es lädt …'],[10.72,11.85,'es LÄDT …'],[11.9,13.1,'DREI KOMMA NEUN!'],[13.16,13.9,'NEEEIN!'],[14,14.48,'FAST!'],[14.52,15.75,"Das gibt's doch nicht!"],[17.1,18.6,'Vier hätte er gebraucht.'],[19.82,21.3,'Er lädt die Seite nochmal neu.'],[22.66,24.5,'Immer noch drei Komma neun.']];
+function rad(t,a,y){const r=$('rad');r.style.opacity=a;r.style.top=y+'px';let s='';for(let i=0;i<8;i++){const w=i*45,o=.2+.8*(((i-Math.floor(t*10))%8+8)%8)/8;s+=`<rect x=27 y=4 width=6 height=16 rx=3 fill=#777 opacity=${o} transform="rotate(${w} 30 30)"/>`}r.innerHTML=s}
+function bild(t){
+ const s=m(m(m(0,S1,k(2.6,3.4,t)),S2,k(4.9,5.6,t)),S3,k(6.7,7.5,t));$('liste').style.top=-s+'px';
+ const warte1=t>=9.35&&t<11.88,warte2=t>=21.2&&t<22.5,erg=t>=11.88;
+ $('erg').style.display=erg?'':'none';$('liste').style.display=erg?'none':'';$('leer').style.display=(warte1||warte2)?'':'none';
+ const zug=erg?(170*k(20,20.7,t)*(1-k(21,21.2,t))+170*k(24.75,25.25,t)):0;$('erg').style.top=zug+'px';
+ rad(t,warte1||warte2||zug>20?1:0,(warte1||warte2)?700:40);$('rad').style.zIndex=(warte1||warte2)?5:0;
+ let b=0;if(warte1)b=m(80,1000,1-Math.exp(-(t-9.35)*1.1));if(warte2)b=m(80,1000,k(21.2,22.5,t));$('balken').style.width=b+'px';
+ // Finger
+ let f=[0,0,0];const w=(a,e)=>{if(t>=a&&t<=e){const p=k(a,e,t);f=[620,m(1330,760,p),Math.min(1,(t-a)/.08,(e-t)/.08)]}};w(2.6,3.4);w(4.9,5.6);w(6.7,7.5);
+ if(t>8.75&&t<9.25)f=[850,FY,Math.min(1,(t-8.75)/.1,(9.25-t)/.1)];
+ if(t>19.95&&t<21.05)f=[600,m(800,1080,k(20,20.7,t)),Math.min(1,(t-19.95)/.08,(21.05-t)/.08)];if(t>24.7)f=[600,m(800,1080,k(24.75,25.25,t)),1];
+ $('finger').style.cssText+=`;left:${f[0]}px;top:${f[1]}px;opacity:${f[2]}`;
+ $('knopf').style.background=t>8.85&&t<9.3?'#cfe0f5':'';
+ // Kamera
+ let z=1+.05*k(8.5,11.8,t),cx=540,cy=960,wa=0;
+ if(t>=11.88){z=m(1.35,1.75,k(11.9,14.2,t));if(t<12.05)z=1.9-.55*(t-11.88)/.17;cx=540;cy=905;wa=26*Math.max(0,1-(t-11.88)/3.6);}
+ if(t>=16.6){const p=k(16.6,17.3,t);z=m(1.75,1,p);cy=m(905,960,p)}
+ if(t>=22.5&&t<24.7){z=1+.28*k(22.6,24.4,t);cy=m(960,900,k(22.6,24.4,t))}if(t>=24.7){z=m(1.28,1,k(24.7,24.95,t));cy=m(900,960,k(24.7,24.95,t))}
+ const x=Math.min(0,Math.max(1080-1080*z,540-cx*z))+wa*Math.sin(t*61),y=Math.min(0,Math.max(1920-1920*z,(t>=11.88?860:960)-cy*z))+wa*Math.cos(t*53);
+ $('kam').style.transform=`translate(${x}px,${y}px) scale(${z})`;
+ document.querySelector('#status i').textContent='● 00:'+String(Math.floor(t)).padStart(2,0);
+ $('st').textContent=t<12?'2 : 2':'2 : 3';$('uhr').textContent=t<12?"90.+4":t<16.4?"90.+5":'Ende';$('st').style.background=t>12&&t<13.6&&Math.floor(t*6)%2?'#ffd84a':'#fff';
+ const u=UT.find(u=>t>=u[0]&&t<u[1]);$('ut').innerHTML=u?`<span>${u[2]}</span>`:'';$('ut').style.fontSize=t>=11.88&&t<14.5?'82px':'56px';
+}
+let FY=0,S1,S2,S3;document.fonts.ready.then(()=>{const H=[...document.querySelectorAll('#liste h2')].map(e=>e.offsetTop);S1=H[0]-330;S2=H[1]-330;S3=H[2]-560;$('liste').style.top=-S3+'px';const r=$('knopf').getBoundingClientRect();FY=r.top+r.height/2;window.fertig=1});
+</script>
