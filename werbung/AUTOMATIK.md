@@ -78,3 +78,4 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 25.12. bis 28.12. | serie 1, 2, 4 bis 7; woche 15, 16, 18; hand/ki | Satzfehler, Autokauf, Preisschild, Definition, Stoppschild, Werbung, Wahr oder falsch, Onkel Olaf, Bahn, KI-Examen |
 | 27.12. | huss | HUSS (von Hand) |
 | 29.12. bis 2.1. | woche 8 bis 14, 17, 19 bis 21; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Hier fehlt was, Anfechtung, zwei Studierende, Emoji, Rakete, Vorsatz |
+| offen | miau | Katzenvideo kippt ins Gutachten, § 950 BGB (vom Inhaber beauftragt, Termin offen, nicht selbst einplanen) |
