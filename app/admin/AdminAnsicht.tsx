@@ -101,7 +101,7 @@ export default function AdminAnsicht({ konten, anonym, monat, limits, besucheHeu
             </table>
           </div>
         ) : <p className="hint">{quellen ? "Noch keine Daten." : "Herkunft gerade nicht verfügbar."}</p>}
-        <p className="artikel-hinweis">Letzte 30 Tage, Besucher je Tag einmal gezählt. Neue Konten und Einträge in die Warteliste (auch unbestätigte) werden der Quelle vom selben Tag zugerechnet. Eigene Links für genaue Zahlen: <code>gutachten-trainer.de/?utm_source=tiktok</code>, ebenso mit <code>instagram</code>, <code>youtube</code>, <code>reddit</code>, <code>whatsapp</code>, <code>fachschaft</code> oder <code>newsletter</code>.</p>
+        <p className="artikel-hinweis">Letzte 30 Tage, Besucher je Tag einmal gezählt. Neue Konten und Einträge in die Warteliste (auch unbestätigte) werden der Quelle vom selben Tag zugerechnet. Eigene Links für genaue Zahlen: <code>gutachten-trainer.de/?utm_source=tiktok</code>, ebenso mit <code>instagram</code>, <code>youtube</code>, <code>reddit</code>, <code>whatsapp</code>, <code>facebook</code>, <code>fachschaft</code> oder <code>newsletter</code>. Bezahlte Anzeigen bekommen <code>tiktok-ads</code>, <code>instagram-ads</code> oder <code>facebook-ads</code> und stehen dann in einer eigenen Zeile.</p>
       </section>
 
       <section className="admin-block">

@@ -49,7 +49,7 @@ Zwei Videos nebeneinander sind kein fairer Test. Für einen belastbaren Untersch
 
 - Kein TikTok- oder Meta-Pixel einbauen. Er bräuchte eine Einwilligung (§ 25 TDDDG), einen Cookie-Banner und eine neue Datenschutzerklärung.
 - Unser Zähler erkennt `?utm_source=tiktok` und `?utm_source=instagram` und rechnet neue Konten der Quelle desselben Tages zu (Adminseite). Wer erst am nächsten Tag kommt, fehlt dort.
-- **Vor der ersten Anzeige zu tun:** Der Zähler trennt bezahlt und organisch noch nicht. Eigenes Kürzel für Anzeigen ergänzen (`lib/besucher.ts`, Liste `QUELLEN`), sonst ist das Ergebnis nicht lesbar.
+- **Link in jeder Anzeige:** `https://gutachten-trainer.de/?utm_source=tiktok-ads`, ebenso `instagram-ads` und `facebook-ads`. Diese Besuche stehen auf der Adminseite in einer eigenen Zeile. Nie in normalen Beiträgen verwenden. Wer die Adresse nur im Video sieht und abtippt, zählt als "direkt"; wer am selben Tag schon da war, behält seine erste Quelle.
 - Käufe zählt Stripe, nicht die Plattform.
 
 ## Blickwinkel zum Testen
