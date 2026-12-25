@@ -79,9 +79,9 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | Termin | Video | Thema |
 |---|---|---|
 | 24.12. | serie/3 | Parfüm, Diebstahl im Laden (online) |
-| 25.12. | almost2 (ersetzt almost) | fast fast fast (von Hand) |
+| 25.12. | miau | Katzenvideo kippt ins Gutachten, § 950 BGB (von Hand gepostet, erledigt) |
 | 25.12. bis 28.12. | serie 1, 2, 4 bis 7; woche 15, 16, 18; hand/ki | Satzfehler, Autokauf, Preisschild, Definition, Stoppschild, Werbung, Wahr oder falsch, Onkel Olaf, Bahn, KI-Examen |
 | 27.12. | huss | HUSS (von Hand) |
 | 29.12. bis 2.1. | woche 8 bis 14, 17, 19 bis 21; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Hier fehlt was, Anfechtung, zwei Studierende, Emoji, Rakete, Vorsatz |
-| 27.12. 13:00 | miau | Katzenvideo kippt ins Gutachten, § 950 BGB (von Hand durch den Inhaber, Termin nicht anders belegen) |
+| 27.12. 13:00 | almost2 (Datei almost3.mp4, ersetzt almost) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
