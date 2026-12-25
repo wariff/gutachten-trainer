@@ -63,7 +63,7 @@ Erst Reichweite, dann Vertrauen, dann Anmeldungen. Es zählt der **Termin des Po
 - App-Aufnahmen nur aus einer lokal gestarteten Version mit Beispieldaten und ohne `ANTHROPIC_API_KEY`. Nicht auf der Live-Seite anmelden, keine Nutzerdaten zeigen, nichts zeigen, was die App nicht kann.
 - Countdown und Start: Zahl der Tage muss zum Termin des Posts passen. Entwürfe mit "Ab heute offen" erst einplanen, wenn der Inhaber den Start bestätigt hat. Verschiebt er den Start, alle betroffenen Entwürfe melden.
 - Ab Mitte Januar das Stimmen-Budget zuerst für die Countdown- und Startvideos verwenden, denn nach dem 24.1. gibt es ohne neue Freigabe keins.
-- Um den 22.1. dem Inhaber die zwei bis drei stärksten Videos nennen, damit er entscheiden kann, welche er bewirbt. Selbst nie bezahlte Anzeigen schalten oder Geld ausgeben.
+- Um den 22.1. dem Inhaber die zwei bis drei stärksten Videos nennen, damit er entscheiden kann, welche er bewirbt. Selbst nie bezahlte Anzeigen schalten oder Geld ausgeben. Grundlagen, Rechnung und Stopp-Regeln stehen in `ADS.md`.
 
 ## Grenzen
 
