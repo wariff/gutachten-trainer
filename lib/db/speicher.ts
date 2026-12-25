@@ -181,8 +181,10 @@ export function speicherStore(): Store {
     },
     async wartelisteBestaetigen(token) {
       const e = [...warteliste.values()].find((x) => x.token === token);
-      if (e) e.seit ??= new Date().toISOString();
-      return !!e;
+      if (!e) return null;
+      const neu = !e.seit;
+      e.seit ??= new Date().toISOString();
+      return { neu };
     },
     async wartelisteAbmelden(token) { for (const [k, e] of warteliste) if (e.token === token) warteliste.delete(k); },
     async wartelisteMailGesendet(token) { for (const e of warteliste.values()) if (e.token === token) e.mail = true; },
