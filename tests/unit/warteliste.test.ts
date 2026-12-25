@@ -13,6 +13,7 @@ import { POST as checkout } from "@/app/api/stripe/checkout/route";
 import { DELETE, POST, PUT } from "@/app/api/warteliste/route";
 import { GET as bestaetigen } from "@/app/auth/bestaetigen/route";
 import { anmeldungAbschliessen, linkSenden } from "@/lib/auth";
+import { BETREIBER } from "@/lib/betreiber";
 import { setzeStore, store } from "@/lib/db";
 import { speicherStore } from "@/lib/db/speicher";
 import { phaseAm, START } from "@/lib/start";
@@ -63,6 +64,26 @@ describe("Warteliste", () => {
     expect(await store().wartelisteListe()).toHaveLength(0);
     expect((await PUT(link(t))).status).toBe(404);
     expect((await PUT(link("x"))).status).toBe(400);
+  });
+
+  it("meldet dem Betreiber jede neue Bestätigung einmal, ohne die Adresse", async () => {
+    const hinweise = () => mails.filter((m) => m.to[0] === BETREIBER.email);
+    await eintragen("neu@example.org");
+    const t = token();
+    expect(hinweise()).toHaveLength(0);
+    await PUT(link(t));
+    await PUT(link(t));
+    expect(hinweise()).toHaveLength(1);
+    expect(hinweise()[0].subject).toContain("(1 insgesamt)");
+    expect(JSON.stringify(hinweise()[0])).not.toContain("neu@example.org");
+  });
+
+  it("bestätigt auch, wenn der Hinweis an den Betreiber scheitert", async () => {
+    await eintragen("d@example.org");
+    const t = token();
+    vi.stubGlobal("fetch", async () => { throw new Error("aus"); });
+    expect((await PUT(link(t))).status).toBe(200);
+    expect(await store().wartelisteListe()).toHaveLength(1);
   });
 
   it("antwortet bei bekannten Adressen gleich", async () => {
