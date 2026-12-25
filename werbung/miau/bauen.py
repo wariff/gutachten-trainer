@@ -3,7 +3,8 @@ import subprocess, sys, math, random, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H,F=1080,1920,30
-START=55.62; T_CUT=6.2; T_STILL=11.4; ENDE=15.0
+V=8.1  # so viel laenger laufen die Katzen ungestoert; alle Zeiten unten zaehlen ab V
+T_CUT=6.2; T_STILL=11.4; ENDE=15.0
 SER='/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
 INT='/usr/share/fonts/opentype/inter/Inter-%s.otf'
 def fo(p,n): return ImageFont.truetype(p,n)
@@ -26,14 +27,9 @@ def seite(n):
         if n<len(t): x=98+d.textlength(s,font=f); d.rectangle((x+4,y+6,x+9,y+62),fill=(22,22,26))
         n-=len(t); y+=ZH
     return im,y
-def beschriftung():
-    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=fo(INT%'Bold',54)
-    for i,t in enumerate(["kurz Katzenvideos,","um von Jura abzuschalten"]):
-        d.text((500,300+i*70),t,font=f,fill='white',anchor='mm',stroke_width=6,stroke_fill='black')
-    return im
 def lesen(ss,n):
-    r=subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-i','quelle.mp4','-frames:v',str(n),'-r',str(F),'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True,check=True).stdout
-    return np.frombuffer(r,np.uint8).reshape(-1,H,W,3)
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-i','quelle.mp4','-r',str(F),'-frames:v',str(n),'-f','rawvideo','-pix_fmt','rgb24','fertig/k.raw'],check=True)
+    m=np.memmap('fertig/k.raw',np.uint8,'r').reshape(-1,H,W,3); os.remove('fertig/k.raw'); return m
 def kamera(im,z,dx,dy,rot,cx=.5,cy=.5,rand=(0,0,0)):
     w,h=im.size; a=math.radians(rot); c,s=math.cos(a)/z,math.sin(a)/z
     X,Y=cx*w+dx,cy*h+dy
@@ -47,8 +43,8 @@ def streifen(a,rng,st):
     for _ in range(int(st*9)):
         y=rng.randrange(0,H-90); h=rng.randrange(10,90); b[y:y+h]=np.roll(a[y:y+h],rng.randint(-int(150*st)-1,int(150*st)+1),axis=1)
     return b
-def bild(i,kz,neu,txt):
-    t=i/F; rng=random.Random(i)
+def bild(i,kz,neu):
+    t=i/F-V; rng=random.Random(i)
     if t>=T_STILL:
         im=Image.fromarray(neu); u=t-T_STILL; im=kamera(im,1+.02*u,0,0,0)
         d=ImageDraw.Draw(im); f=fo(INT%'Bold',60)
@@ -57,7 +53,7 @@ def bild(i,kz,neu,txt):
         return np.asarray(im)
     k=max(0,min(1,(t-3.9)/2.3)); a=None
     if t<T_CUT+.5:
-        im=Image.fromarray(kz[min(i,len(kz)-1)]).convert('RGBA'); (im.alpha_composite(txt) if t<4.7 else None); im=im.convert('RGB')
+        im=Image.fromarray(kz[min(i,len(kz)-1)])
         if k>0:
             q=k*k; im=kamera(im,1+.22*q,rng.uniform(-34,34)*q,rng.uniform(-34,34)*q,rng.uniform(-2.2,2.2)*q)
         a=np.asarray(im)
@@ -84,15 +80,13 @@ def ton():
     def l(ss,d):
         r=subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(d),'-i','quelle.mp4','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True,check=True).stdout
         return np.frombuffer(r,np.float32).astype(np.float64)
-    N=int(ENDE*R); t=np.arange(N)/R; src=l(START-20,31)   # genug Vorrat vor dem Schnitt
-    off=20*R
+    N=int((ENDE+V)*R); t=np.arange(N)/R-V; src=l(0,40)
     # Abspieltempo: erst normal, dann leiert es und sackt ab
     v=np.interp(t,[0,3.9,6.2,11.4],[1,1,.72,.42]); w=np.clip((t-3.9)/3,0,1); v=v*(1+w*.10*np.sin(2*np.pi*5.5*t))
-    pos=np.cumsum(v); pos=np.where(pos<6.0*R,pos+off,(pos-6.0*R)%(8*R)+8*R)
     # ab dem Kippen eine Schleife aus Miaus ohne Pausen
     hk=np.convolve(np.abs(src),np.ones(1200)/1200,'same'); dicht=src[:20*R][hk[:20*R]>.25*np.percentile(hk,80)]
-    s0=int(np.argmax(np.cumsum(v)>=5.9*R)); o=np.interp(pos,np.arange(len(src)),src); q=np.cumsum(v)-np.cumsum(v)[s0]
-    o[s0:]=np.interp(q[s0:]%(len(dicht)-1),np.arange(len(dicht)),dicht)
+    q=np.cumsum(v); s0=int((V+6.0)*R); o=np.interp(q,np.arange(len(src)),src)
+    o[s0:]=np.interp((q[s0:]-q[s0])%(len(dicht)-1),np.arange(len(dicht)),dicht)
     o*=1-w*.45*(.5+.5*np.sin(2*np.pi*(6+t)*t)); d=int(.19*R); e=o.copy()
     for g in range(1,4): e[g*d:]+=o[:-g*d]*w[g*d:]*.5**g
     p=np.clip((t-5)/6.4,0,1); rng=np.random.default_rng(3)
@@ -100,23 +94,23 @@ def ton():
     e+=p**2*(.22*np.sin(2*np.pi*np.cumsum(45+50*p)/R)+.5*rausch)
     # Tastaturklicks
     for x in np.cumsum(rng.uniform(.045,.1,80))+4.8:
-        a=int(x*R)
+        a=int((x+V)*R)
         if x<11.3: L=900; e[a:a+L]+=rng.normal(0,.16,L)*np.exp(-np.arange(L)/130)
-    e[int(T_STILL*R):]=0
+    e[int((T_STILL+V)*R):]=0
     # ein einzelnes Miau in die Stille
-    m=l(START-52.1,.62); L=len(m); m=m*np.minimum(1,np.minimum(np.arange(L)/600,(L-np.arange(L))/4000)); a=int(13.2*R); e[a:a+L]+=m*.8
+    m=l(3.52,.62); L=len(m); m=m*np.minimum(1,np.minimum(np.arange(L)/600,(L-np.arange(L))/4000)); a=int((13.2+V)*R); e[a:a+L]+=m*.8
     e/=np.abs(e).max(); (e*32000).astype('<i2').tofile('fertig/ton.raw')
 if __name__=='__main__':
-    kz=lesen(START,int((T_CUT+.5)*F)+1); neu=lesen(64.5,1)[0]; txt=beschriftung()
+    kz=lesen(0,int((T_CUT+.5+V)*F)+1); neu=lesen(64.5,1)[0]
     if len(sys.argv)>1:
-        bs=[Image.fromarray(bild(int(float(s)*F),kz,neu,txt)).resize((270,480)) for s in sys.argv[2:]]
+        bs=[Image.fromarray(bild(int(float(s)*F),kz,neu)).resize((270,480)) for s in sys.argv[2:]]
         o=Image.new('RGB',(270*6,480*((len(bs)+5)//6)))
         for j,b in enumerate(bs): o.paste(b,(270*(j%6),480*(j//6)))
         o.save('fertig/probe.jpg'); sys.exit()
     ton()
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-f','s16le','-ar','48000','-ac','1','-i','fertig/ton.raw','-af','loudnorm=I=-14:TP=-2:LRA=11,aresample=48000','-c:v','libx264','-crf','19','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ac','2','-movflags','+faststart','-shortest','fertig/miau.mp4'],stdin=subprocess.PIPE)
     from multiprocessing import Pool
-    def eins(i): return bild(i,kz,neu,txt).tobytes()
+    def eins(i): return bild(i,kz,neu).tobytes()
     with Pool(3) as po:
-        for b in po.imap(eins,range(int(ENDE*F)),4): p.stdin.write(b)
+        for b in po.imap(eins,range(int((ENDE+V)*F)),4): p.stdin.write(b)
     p.stdin.close(); assert p.wait()==0
