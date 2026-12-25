@@ -51,6 +51,12 @@ Ablauf: `account_get_usage` (Tarif muss `creator` und `active` sein), dann `crea
 
 **7. Ablegen.** Video in Buffer hochladen (`upload_asset` mit file, dann `curl -X PUT`), als **Entwurf** mit dem nächsten freien Termin nach dem letzten Entwurf anlegen: `saveToDraft: true`, Text mit 4 bis 5 Hashtags, `isAiGenerated: true` bei KI-Stimme oder KI-Bild, `isBrandOrganic: true` bei Werbung. Video dem Inhaber in der Sitzung schicken, damit er es vor dem Termin sehen kann. Protokollzeile ergänzen, Quellen (kein mp4) committen und auf den Arbeitszweig pushen. Nie auf main.
 
+## Sonderauftrag (vom Inhaber am 26.12.2026, einmalig)
+
+Der Inhaber postet vier Videos selbst mit eigenem Sound: Onkel Olaf, Hier fehlt was, Errate das Delikt, Zwei Studierende. Ihre Posts sind absichtlich aus Buffer gelöscht, nicht wiederherstellen.
+
+Als Ersatz einmal **vier neue Videos in einem Lauf**, auch wenn seit dem letzten Lauf nichts rausgegangen ist. Alle verschieden in Hook, Aufbau und Thema, keine Werbung. Als datierte Entwürfe hinten anhängen: So 3.1. 09:00, 12:00, 13:00 und Mo 4.1. 08:00, bei belegten Terminen die nächsten freien. Alle übrigen Regeln gelten weiter, auch das Tagesbudget. Stehen im Protokoll vier Zeilen mit dem Zusatz "Ersatz", ist der Auftrag erledigt.
+
 ## Werbeplan (vom Inhaber am 25.12.2026 freigegeben)
 
 Erst Reichweite, dann Vertrauen, dann Anmeldungen. Es zählt der **Termin des Posts**, nicht der Tag, an dem das Video entsteht. Bereits geplante Werbung mitzählen.
