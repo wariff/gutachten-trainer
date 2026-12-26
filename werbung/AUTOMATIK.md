@@ -90,7 +90,7 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 25.12. bis 28.12. | serie 1, 2, 4 bis 7; woche 18; hand/ki | Satzfehler, Autokauf, Preisschild, Definition, Stoppschild, Werbung, Bahn, KI-Examen |
 | 27.12. | huss | HUSS (von Hand) |
 | 27.12. 12:00 | woche/15 | Schaffst du alle 3, wahr oder falsch (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
-| 26.12. 15:00 | woche/16 | Onkel Olaf (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
+| 26.12. 15:00 | olaf (WhatsApp-Fassung, ersetzt woche/16) | Onkel Olaf (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
 | 29.12. 22:00 | woche/17 | Hier fehlt was (von Hand, wie oben) |
 | 30.12. 21:00 | woche/21 | Errate das Delikt, Emoji (von Hand, wie oben) |
 | 2.1. 15:00 | woche/20 | Zwei Studierende, Werbung (von Hand, wie oben; beim Werbeplan mitzählen) |
