@@ -102,3 +102,4 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 3.1. 12:00 | ersatz/jahr | Kalender, neue Auflage des Lehrbuchs (Ersatz, Entwurf in Buffer) |
 | 3.1. 13:00 | ersatz/bon | Umtausch im Laden, Kassenbon (Ersatz, Entwurf in Buffer) |
 | 4.1. 08:00 | ersatz/kamel | Kamel Balu, VG Stuttgart (Ersatz, Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
+| 4.1. 11:00 | ersatz/hai | Haakjöringsköd, Wal oder Hai, RGZ 99, 147 (Ersatz, Entwurf in Buffer) |
