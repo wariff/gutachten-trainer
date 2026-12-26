@@ -9,3 +9,6 @@ Höchstens 1.500 Credits pro Tag, siehe `AUTOMATIK.md`, Abschnitt 5.
 | 25.12.2026 | fast (2 Aufnahmen) | Andy | 418 |
 | 25.12.2026 | fast (Stadiongeräusch) | keine | 9 |
 | 25.12.2026 | er | Ela | 214 |
+| 26.12.2026 | jahr | Ela | 238 |
+| 26.12.2026 | fund | Lars | 228 |
+| 26.12.2026 | kamel | Lars | 250 |

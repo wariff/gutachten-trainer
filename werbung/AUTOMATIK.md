@@ -97,3 +97,7 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 27.12. 13:00 | almost2 (Datei almost3.mp4, ersetzt almost) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
 | 2.1. 17:00 | er | "ich und er", Fotoalbum mit geschwärztem Partner, er ist das Gesetzbuch (Entwurf in Buffer) |
+| 3.1. 09:00 | ersatz/fund | Finderlohn, 1.000 Euro (Ersatz, Entwurf in Buffer) |
+| 3.1. 12:00 | ersatz/jahr | Kalender, neue Auflage des Lehrbuchs (Ersatz, Entwurf in Buffer) |
+| 3.1. 13:00 | ersatz/bon | Umtausch im Laden, Kassenbon (Ersatz, Entwurf in Buffer) |
+| 4.1. 08:00 | ersatz/kamel | Kamel Balu, VG Stuttgart (Ersatz, Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
