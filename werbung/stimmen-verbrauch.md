@@ -13,3 +13,4 @@ Höchstens 1.500 Credits pro Tag, siehe `AUTOMATIK.md`, Abschnitt 5.
 | 26.12.2026 | fund | Lars | 228 |
 | 26.12.2026 | kamel | Lars | 250 |
 | 26.12.2026 | hai | Ela | 268 |
+| 26.12.2026 | knast | Lars | 223 |
