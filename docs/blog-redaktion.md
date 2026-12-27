@@ -51,7 +51,7 @@ klausurnah, gut gegliedert.
 
 Strafrecht
 - [x] Betrug, § 263 StGB (2026-12-24)
-- [ ] Raub, § 249 StGB, und Abgrenzung zur räuberischen Erpressung
+- [x] Raub, § 249 StGB, und Abgrenzung zur räuberischen Erpressung (2026-12-27)
 - [ ] Versuch und Rücktritt, §§ 22–24 StGB
 - [ ] Mord, § 211 StGB: Mordmerkmale
 - [ ] Erlaubnistatbestandsirrtum
