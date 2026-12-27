@@ -95,5 +95,5 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 30.12. 21:00 | woche/21 | Errate das Delikt, Emoji (von Hand, wie oben) |
 | 2.1. 15:00 | woche/20 | Zwei Studierende, Werbung (von Hand, wie oben; beim Werbeplan mitzählen) |
 | 29.12. bis 2.1. | woche 8 bis 14, 19; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Anfechtung, Rakete, Vorsatz |
-| 27.12. 13:00 | almost (Fassung mit Partyfoto; almost2/almost3.mp4 ruht ohne Termin) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
+| 27.12. 13:00 | almost2 (Datei almost3.mp4, WhatsApp und Word; ersetzt almost mit Partyfoto) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
