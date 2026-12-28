@@ -106,3 +106,4 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 4.1. 13:00 | knast | 900 Kilo Essen in der Zelle, OLG Bremen 1 Ws 140/25 (Entwurf in Buffer) |
 | 5.1. 06:00 | mama | Mama, neun Punkte! Telefonat, § 2 JurPrNotSkV (Entwurf in Buffer) |
 | 5.1. 07:00 | pixel | Ein zufälliger Tag im Januar, Lösungen gelesen und nie geschrieben (Werbung, Entwurf in Buffer) |
+| 5.1. 22:00 | schoko | Angebissener Schoko-Weihnachtsmann, Kündigung nach 22 Jahren, ArbG Berlin 28 Ca 1174/07 (Entwurf in Buffer) |

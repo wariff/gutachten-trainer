@@ -17,3 +17,4 @@ Höchstens 1.500 Credits pro Tag, siehe `AUTOMATIK.md`, Abschnitt 5.
 | 27.12.2026 | mama (Kind) | Lars | 109 |
 | 27.12.2026 | mama (Mutter) | Ela | 81 |
 | 28.12.2026 | pixel | Ela | 283 |
+| 28.12.2026 | schoko | Lars | 225 |
