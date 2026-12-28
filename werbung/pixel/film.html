@@ -1,0 +1,62 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Px;src:url(pixelify.woff2)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src=fertig/zeiten.js></script><script>
+// Jahresrückblick als Pixelspiel. Szenen auf 180 x 320 gezeichnet, sechsfach vergrößert. Zeiten = Aufnahme, Z() rechnet um (ton.py).
+const C=document.getElementById('c').getContext('2d'),k=document.createElement('canvas');k.width=180;k.height=320;const c=k.getContext('2d');let t=0;
+const Z=x=>{let p=P.find(p=>x<=p[1])||P[P.length-1];return p[2]+(Math.max(x,p[0])-p[0])/V};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),zu=i=>{let x=Math.sin(i*127.1+9)*43758.5453;return x-Math.floor(x)},F=Math.floor;
+const r=(x,y,b,h,f)=>{c.fillStyle=f;c.fillRect(F(x),F(y),F(b),F(h))};
+const tx=(s,x,y,g,f,o={})=>{C.font=`${g}px Px`;let b=C.measureText(s).width;if(o.b&&b>o.b)C.font=`${g*o.b/b}px Px`;C.textAlign=o.al||'center';C.textBaseline='middle';if(o.r!==0){C.strokeStyle=o.r||'#1a1630';C.lineWidth=g*.22;C.lineJoin='miter';C.miterLimit=2;C.strokeText(s,x,y)}C.fillStyle=f;C.fillText(s,x,y)};
+const HA='#f2bd94',HS='#d9966c',DU='#1a1630',HR='#6b3f2a',HL='#8a5636';
+// Figur von vorn, x = Mitte, y = Oberkante Kopf. o: brille, schal, mund, schau, schweiss, pulli
+function kopf(x,y,o={}){let j=o.j||0;y+=j;r(x-15,y-2,30,20,HR);r(x-17,y+4,34,28,HR);r(x-11,y-5,20,4,HR);r(x-9,y-4,8,2,HL);
+ r(x-12,y+8,24,22,HA);r(x-14,y+16,2,6,HA);r(x+12,y+16,2,6,HA);r(x-10,y+30,20,2,HA);r(x-12,y+4,24,5,HR);r(x-12,y+9,4,3,HR);r(x+4,y+9,8,2,HR);
+ if(o.brille){r(x-12,y+15,24,2,DU);r(x-11,y+15,9,6,DU);r(x+2,y+15,9,6,DU);r(x-9,y+16,3,2,'#6a8bd0');r(x+4,y+16,3,2,'#6a8bd0')}
+ else{let zw=(t+.6)%2.3<.12,sx=o.sx||0,sy=o.sy||0;for(let q of[-8,3]){if(zw&&!o.gross){r(x+q,y+18,5,1,DU);continue}r(x+q,y+14-(o.gross?2:0),5,7+(o.gross?3:0),'#fff');r(x+q+1+sx,y+16+sy,3,4,DU);r(x+q+1+sx,y+16+sy,1,1,'#fff')}
+  let b=o.braue||0;r(x-9,y+11-b,6,1,HR);r(x+3,y+11-b,6,1,HR)}
+ r(x-11,y+23,3,2,'#ef8f7c');r(x+8,y+23,3,2,'#ef8f7c');
+ o.mund=='o'?r(x-2,y+24,4,4,'#7a2530'):o.mund=='flach'?r(x-3,y+26,6,1,DU):o.mund=='gross'?(r(x-4,y+24,8,4,'#7a2530'),r(x-4,y+24,8,1,'#fff')):(r(x-4,y+25,1,1,DU),r(x-3,y+26,6,1,DU),r(x+3,y+25,1,1,DU));
+ if(o.schweiss)for(let i=0;i<2;i++){let q=(t*1.3+i*.5)%1;r(x+(i?14:-16),y+6+q*18,2,3,'#8fdcff')}}
+function koerper(x,y,f,o={}){y+=o.j||0;r(x-5,y+32,10,4,HS);r(x-17,y+35,34,32,f);r(x-21,y+38,6,26,f);r(x+15,y+38,6,26,f);r(x-17,y+35,34,2,'rgba(255,255,255,.25)');if(o.schal){r(x-11,y+31,22,6,'#e0452f');r(x+3,y+36,6,12,'#e0452f');for(let i=0;i<4;i++)r(x-10+i*6,y+31,2,6,'#fff')}}
+function buch(x,y,o={}){r(x-23,y-1,46,28,'#a32a34');r(x-21,y,20,25,'#fffaf0');r(x+1,y,20,25,'#fffaf0');r(x-1,y,2,26,'#d8cbb8');
+ for(let i=0;i<6;i++)for(let s=0;s<2;s++){let w=i==5?10:16,X=x-19+s*22,Y=y+3+i*3.6,g=o.gelb===undefined?0:cl(o.gelb*12-(s*6+i));if(g)r(X,Y-1,w*g,3,'#ffe23d');r(X,Y,w,1,'#9b93ab')}
+ r(x-26,y+10,5,8,HA);r(x+21,y+10,5,8,HA)}
+const tisch=(y,a='#b5764a',b='#8f5936')=>{r(0,y,180,6,a);r(0,y+6,180,120,b);for(let i=0;i<9;i++)r(i*22+4,y+10,1,110,'rgba(0,0,0,.12)')};
+function jan(u){r(0,0,180,320,'#4a5a94');for(let y=0;y<14;y++)for(let x=0;x<8;x++)r(x*24+(y%2)*12,y*16,2,2,'#5768a6');
+ r(14,72,58,66,'#e9e2d0');r(18,76,50,58,'#17224a');for(let i=0;i<26;i++)r(18+zu(i)*48,76+((zu(i+50)*58+t*(12+zu(i+9)*12))%56),2,2,'#fff');r(18,126,50,8,'#fff');r(41,76,3,58,'#e9e2d0');r(18,103,50,3,'#e9e2d0');
+ r(122,122,46,4,'#8f5936');for(let i=0;i<7;i++)r(124+i*6,104+(i%3)*3,5,18-(i%3)*3,['#a32a34','#e8b23c','#3d8f6d','#a32a34','#6a55b8','#e0452f','#3d8f6d'][i]);
+ let o={j:F(Math.sin(t*7)*1.2),sy:u<Z(6.6)?2:0,mund:u>Z(6.6)?'':'flach',braue:u>Z(6.6)?2:0,schal:1};koerper(90,128,'#3f9a78',o);kopf(90,128,o);tisch(196);buch(90,178);r(142,184,12,12,'#fff');r(154,187,3,6,'#fff');for(let i=0;i<3;i++)r(145+i*3,180-((t*6+i*3)%10),1,3,'rgba(255,255,255,.7)')}
+function jun(u){r(0,0,180,320,'#8f5f3f');for(let y=0;y<3;y++){r(0,64+y*44,180,4,'#5e3a25');for(let i=0;i<30;i++){let h=22+F(zu(i+y*40)*14);r(i*6,64+y*44-h,5,h,['#c2413a','#d99a35','#4b8f78','#5672b5','#7e58a4','#e6d6b5'][F(zu(i*3+y)*6)])}}
+ let g=cl((t-Z(12.9))/(Z(15.2)-Z(12.9))),o={j:F(Math.abs(Math.sin(t*9))*-1.6),sy:2,mund:'gross',braue:1};koerper(90,128,'#d95f8a',o);kopf(90,128,o);tisch(196);buch(90,178,{gelb:g});
+ let q=g*12,s=q>=6?1:0,i=F(q%6),x=71+s*22+(q%1)*16,y=181+i*3.6;if(g<1){r(x,y-2,3,3,'#e6b800');r(x+1,y-12,5,10,'#ffe23d');r(x+1,y-14,5,3,'#1a1630');r(x+4,y-8,6,7,HA)}
+ for(let i=0;i<5;i++){r(136+i*7,196-3-i%2,5,4,['#ffe23d','#7cf0a0','#ff8fc0','#7cc8ff','#ffb35c'][i])}}
+function sep(u){r(0,0,180,150,'#7fd4f5');r(0,90,180,60,'#a8e4f5');r(130,64,22,22,'#ffe45c');r(127,68,28,14,'#ffe45c');for(let i=0;i<3;i++){let x=(i*70+t*5)%210-30;r(x,74+i*9,24,5,'#fff');r(x+5,70+i*9,12,5,'#fff')}
+ r(0,126,180,34,'#2f86c9');for(let i=0;i<9;i++)r((i*23+F(t*3)*3)%180,131+(i%4)*7,10,2,'#8fd0f0');r(0,158+Math.sin(t*2)*2,180,6,'#e8f8ff');r(0,162,180,160,'#f0d28c');for(let i=0;i<60;i++)r(zu(i)*180,166+zu(i+70)*150,2,1,'#d8b46a');
+ r(38,96,3,110,'#a97142');for(let i=0;i<7;i++){r(4+i*10,92-(3-Math.abs(i-3))*6,10,12+(3-Math.abs(i-3))*6,i%2?'#fff':'#e0452f')}
+ let o={brille:1,j:F(Math.sin(t*3)*1)};koerper(100,136,'#f2f0ea',o);kopf(100,136,o);r(66,198,70,8,'#5fbf9f');r(66,206,70,6,'#4aa686');buch(100,184);
+ let x=190-(t-Z(15.8))*42,b=F(t*8)%2;r(x,214-0,14,7,'#e0452f');r(x+2,210,2,4,DU);r(x+9,210,2,4,DU);r(x-4,208+b*2,5,5,'#e0452f');r(x+13,208+(1-b)*2,5,5,'#e0452f');for(let i=0;i<3;i++)r(x+1+i*5,221,2,2+(i+b)%2,'#b03020')}
+function dez(u){r(0,0,180,320,'#3a4158');for(let i=0;i<8;i++)r(i*24,60,22,60,'#434b66');c.save();c.translate(52,40);r(76,64,28,28,'#f4f1e6');r(74,66,32,24,'#f4f1e6');for(let i=0;i<12;i++)r(89+Math.sin(i*.5236)*11.5,77-Math.cos(i*.5236)*11.5,2,2,DU);let w=t*5;for(let i=0;i<9;i++)r(89.5+Math.sin(w)*i,77.5-Math.cos(w)*i,1,1,'#d43d2a');for(let i=0;i<6;i++)r(89.5+Math.sin(w/8)*i,77.5-Math.cos(w/8)*i,2,2,DU);c.restore();
+ for(let i=0;i<4;i++){let x=[18,48,132,162][i],y=140+(i%3?0:4)+F(Math.sin(t*14+i*2));r(x-9,y,18,14,['#c9a24a','#33283a','#8a4a2a','#d9c6a0'][i]);r(x-8,y+8,16,10,HA);r(x-11,y+18,22,22,['#7b8fc0','#9a6f8f','#6f9a80','#b08a60'][i]);r(x-14,y+34,28,4,'#8f5936')}
+ let bl=u>Z(23.55),o={gross:1,sy:bl?1:-1,mund:'flach',braue:3,schweiss:1,j:F(Math.sin(t*30)*.8)};koerper(90,128,'#6f62c4',o);kopf(90,128,o);tisch(196,'#c9a06c','#a37a4a');r(58,176,64,40,'#fff');r(58,176,64,1,'#cfd3e0');if(F(t*2.4)%2)r(64,182,1,7,DU);r(128,190,22,3,'#2f6fd0');r(150,190,3,3,DU)}
+function schreib(u){r(0,0,180,320,'#4f46e5');for(let i=0;i<16;i++)for(let j=0;j<9;j++)if((i+j)%2)r(j*20,i*20-20+(t*10%40),20,20,'#5a52ea');let o={mund:'gross',sy:1,j:F(Math.abs(Math.sin(t*8))*-2)};koerper(90,128,'#ffcf3f',o);kopf(90,128,o);tisch(196,'#c9a06c','#a37a4a');r(56,176,68,40,'#fff');let n=cl((t-Z(29.1))/2.6)*7;for(let i=0;i<n;i++)r(62,181+i*5,54*Math.min(1,n-i),2,'#4f46e5');let i=Math.min(6,F(n)),x=62+(n%1)*54;r(x,170+i*5,3,12,'#1a1630');r(x+2,174+i*5,7,7,HA)}
+function tafel(a,b,o={}){let y=o.y||1260,h=250;C.fillStyle='#fff';C.fillRect(66,y-6,868,h+12);C.fillStyle='#1a1630';C.fillRect(78,y+6,844,h-12);tx('Lösungen gelesen',110,y+72,62,'#ffe23d',{al:'left',r:0});tx(''+a,890,y+72,90,'#ffe23d',{al:'right',r:0});tx('selbst geschrieben',110,y+180,62,o.f||'#fff',{al:'left',r:0});tx(''+b,890,y+180,90*(o.s||1),o.f||'#fff',{al:'right',r:0})}
+const zahl=(a,b,m)=>F(a+(b-a)*cl((t-Z(m)-.25)/.3));
+function banner(s,f){C.fillStyle=DU;C.fillRect(110,240,780,210);C.fillStyle=f;C.fillRect(122,252,756,186);tx('Ein zufälliger Tag im',500,300,58,'#fff',{b:700});tx(s,500,385,112,'#fff')}
+const zeig=()=>{C.imageSmoothingEnabled=false;C.drawImage(k,0,0,1080,1920)};
+const unter=(L,y=545)=>{let q=L.findLast(q=>t>=Z(q[0]));if(q&&q[1])tx(q[1],500,y,q[2]||88,q[3]||'#fff',{b:870})};
+const logo=new Image();logo.src='../../public/brand/logo-gt-kachel.svg';
+function adresse(){C.fillStyle=DU;C.fillRect(50,1070,900,150);C.fillStyle='#fff';C.fillRect(62,1082,876,126);C.drawImage(logo,76,1097,96,96);tx('gutachten-trainer.de',555,1145,100,'#4f46e5',{b:735,r:0})}
+function bild(z){t=z;C.setTransform(1,0,0,1,0,0);let g=[[11.72,jan],[15.76,jun],[19.4,sep],[25,dez]].find(q=>t<Z(q[0])-.04);
+ if(g){let n=g[1];n(t);zeig();
+  if(n==jan){banner('Januar','#3d5bd0');tafel(zahl(38,47,5.4),0)}
+  if(n==jun){banner('Juni','#d9527f');tafel(zahl(47,96,12.9),0)}
+  if(n==sep){banner('September','#e08a2c');tafel(zahl(96,146,17.1),0)}
+  if(n==dez){banner('Dezember','#4a4f6a');tafel(146,0)}
+  unter([[3.14,''],[5.3,'Lösung gelesen.'],[6.7,'Klar, hätte ich auch so.'],[11.72,''],[12.8,'Lösung gelesen.'],[13.95,'Sogar mit Textmarker!'],[15.76,''],[17,'Lösung gelesen.'],[18.2,'Am Strand.'],[19.4,''],[20.9,'Klausur.',120],[22.15,'Fünf Stunden.',110],[23.65,'Leeres Blatt.',110,'#ff8a7a']])}
+ else if(t<Z(28.9)-.04){r(0,0,180,320,'#1a1630');for(let i=0;i<50;i++)r(zu(i)*180,(zu(i+60)*320+t*6)%320,1,1,'#5b5488');let o={gross:1,mund:'o',braue:4,sy:t>Z(27.1)?1:0};koerper(90,96,'#6f62c4',o);kopf(90,96,o);zeig();let x=t-Z(27.15),s=x>0?1+.5*Math.exp(-x*4)+.12*Math.sin(t*10):1;tafel(146,0,{y:1040,f:x>0?'#ff5a48':'#fff',s});
+  if(t<Z(25.9))tx('Moment.',500,390,150,'#fff');else{tx('Ich hab das ganze Jahr',500,330,80,'#fff',{b:870});tx('nichts selbst geschrieben!',500,430,80,t>Z(27.15)?'#ff8a7a':'#fff',{b:870})}}
+ else if(t<Z(33.48)-.04){schreib(t);zeig();tx('Ab Februar',500,300,120,'#fff');tx('schreib ich.',500,420,120,'#ffe23d');
+  if(t>Z(30.45)){adresse()}
+  tafel(146,t>Z(29.8)?1:0,{f:'#7cf0a0'})}
+ else{schreib(t);zeig();tx('Und wie viele Gutachten',500,290,80,'#fff',{b:870});tx('hast du letztes Jahr',500,385,80,'#fff',{b:870});tx('wirklich geschrieben?',500,490,90,'#ffe23d',{b:870});
+  tafel('viele','?',{f:'#7cf0a0'});adresse()}}
+Promise.all([document.fonts.load('80px Px'),logo.decode()]).then(()=>{bild(0);window.fertig=1});
+</script>
