@@ -109,3 +109,4 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 5.1. 22:00 | schoko | Angebissener Schoko-Weihnachtsmann, Kündigung nach 22 Jahren, ArbG Berlin 28 Ca 1174/07 (Entwurf in Buffer) |
 | 6.1. 06:00 | geist | Flaschengeist nimmt Wünsche für 2027 wörtlich, 18 Punkte in Flensburg, § 133 BGB (Entwurf in Buffer) |
 | 6.1. 21:00 | automat | Snackautomat hat sonntags frei, BayVGH 22 CS 26.1562 (Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
+| 6.1. 22:00 | zehen | Zehen im Takt krümmen, links Gutachtenstil, rechts Urteilsstil (Werbung, Entwurf in Buffer) |
