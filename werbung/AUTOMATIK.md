@@ -83,6 +83,8 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 
 ## Protokoll
 
+Am 30.12. auf Wunsch des Inhabers umsortiert: Trends, Memes und Geschichten zuerst, reine Fragevideos nach hinten (Zuschauer blieben dort nur 1,3 bis 1,6 Sekunden, bei Memes und Geschichten bis 6,7). Neu: Rakete 31.12. 06:00, Ein Schlag 5.1. 06:00, Schwarzfahren 5.1. 22:00, Tanken 6.1. 21:00. Die Termine in der Tabelle sind angepasst.
+
 | Termin | Video | Thema |
 |---|---|---|
 | 24.12. | serie/3 | Parfüm, Diebstahl im Laden (online) |
@@ -98,15 +100,15 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 27.12. 13:00 | almost2 (Datei almost3.mp4, WhatsApp und Word; ersetzt almost mit Partyfoto) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
 | 2.1. 17:00 | er | "ich und er", Fotoalbum mit geschwärztem Partner, er ist das Gesetzbuch (Entwurf in Buffer) |
-| 3.1. 09:00 | ersatz/fund | Finderlohn, 1.000 Euro (Ersatz, Entwurf in Buffer) |
-| 3.1. 12:00 | ersatz/jahr | Kalender, neue Auflage des Lehrbuchs (Ersatz, Entwurf in Buffer) |
-| 3.1. 13:00 | ersatz/bon | Umtausch im Laden, Kassenbon (Ersatz, Entwurf in Buffer) |
-| 4.1. 08:00 | ersatz/kamel | Kamel Balu, VG Stuttgart (Ersatz, Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
-| 4.1. 11:00 | ersatz/hai | Haakjöringsköd, Wal oder Hai, RGZ 99, 147 (Ersatz, Entwurf in Buffer) |
+| 6.1. 06:00 | ersatz/fund | Finderlohn, 1.000 Euro (Ersatz, Entwurf in Buffer) |
+| 1.1. 22:00 | ersatz/jahr | Kalender, neue Auflage des Lehrbuchs (Ersatz, Entwurf in Buffer) |
+| 6.1. 22:00 | ersatz/bon | Umtausch im Laden, Kassenbon (Ersatz, Entwurf in Buffer) |
+| 3.1. 09:00 | ersatz/kamel | Kamel Balu, VG Stuttgart (Ersatz, Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
+| 5.1. 07:00 | ersatz/hai | Haakjöringsköd, Wal oder Hai, RGZ 99, 147 (Ersatz, Entwurf in Buffer) |
 | 4.1. 13:00 | knast | 900 Kilo Essen in der Zelle, OLG Bremen 1 Ws 140/25 (Entwurf in Buffer) |
-| 5.1. 06:00 | mama | Mama, neun Punkte! Telefonat, § 2 JurPrNotSkV (Entwurf in Buffer) |
-| 5.1. 07:00 | pixel | Ein zufälliger Tag im Januar, Lösungen gelesen und nie geschrieben (Werbung, Entwurf in Buffer) |
-| 5.1. 22:00 | schoko | Angebissener Schoko-Weihnachtsmann, Kündigung nach 22 Jahren, ArbG Berlin 28 Ca 1174/07 (Entwurf in Buffer) |
-| 6.1. 06:00 | geist | Flaschengeist nimmt Wünsche für 2027 wörtlich, 18 Punkte in Flensburg, § 133 BGB (Entwurf in Buffer) |
-| 6.1. 21:00 | automat | Snackautomat hat sonntags frei, BayVGH 22 CS 26.1562 (Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
-| 6.1. 22:00 | zehen | Zehen im Takt krümmen, links Gutachtenstil, rechts Urteilsstil (Werbung, Entwurf in Buffer) |
+| 3.1. 12:00 | mama | Mama, neun Punkte! Telefonat, § 2 JurPrNotSkV (Entwurf in Buffer) |
+| 4.1. 08:00 | pixel | Ein zufälliger Tag im Januar, Lösungen gelesen und nie geschrieben (Werbung, Entwurf in Buffer) |
+| 4.1. 11:00 | schoko | Angebissener Schoko-Weihnachtsmann, Kündigung nach 22 Jahren, ArbG Berlin 28 Ca 1174/07 (Entwurf in Buffer) |
+| 1.1. 20:00 | geist | Flaschengeist nimmt Wünsche für 2027 wörtlich, 18 Punkte in Flensburg, § 133 BGB (Entwurf in Buffer) |
+| 3.1. 13:00 | automat | Snackautomat hat sonntags frei, BayVGH 22 CS 26.1562 (Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
+| 31.12. 13:00 | zehen | Zehen im Takt krümmen, links Gutachtenstil, rechts Urteilsstil (Werbung, Entwurf in Buffer) |
