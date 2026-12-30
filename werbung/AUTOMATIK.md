@@ -91,7 +91,7 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 | 27.12. | huss | HUSS (von Hand) |
 | 27.12. 12:00 | woche/15 | Schaffst du alle 3, wahr oder falsch (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
 | 26.12. 15:00 | olaf (WhatsApp-Fassung, ersetzt woche/16) | Onkel Olaf (von Hand durch den Inhaber mit eigenem Sound, Termin nicht anders belegen) |
-| 29.12. 22:00 | woche/17 | Hier fehlt was (von Hand, wie oben) |
+| 29.12. 22:00 | woche/17 | Hier fehlt was (von Hand, am 30.12. um 21:55 gepostet, erledigt) |
 | 30.12. 21:00 | woche/21 | Errate das Delikt, Emoji (von Hand, wie oben) |
 | 2.1. 15:00 | woche/20 | Zwei Studierende, Werbung (von Hand, wie oben; beim Werbeplan mitzählen) |
 | 29.12. bis 2.1. | woche 8 bis 14, 19; hand/rakete, hand/vorsatz | Tanken, Wein, verbotene Wörter, Tag 1, Wechselgeld, Ein Schlag, Schwarzfahren, Anfechtung, Rakete, Vorsatz |
