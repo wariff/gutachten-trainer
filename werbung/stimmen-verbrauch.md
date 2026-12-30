@@ -20,3 +20,4 @@ Höchstens 1.500 Credits pro Tag, siehe `AUTOMATIK.md`, Abschnitt 5.
 | 28.12.2026 | schoko | Lars | 225 |
 | 29.12.2026 | geist (Geist) | Lars | 168 |
 | 29.12.2026 | geist (Studentin) | Ela | 101 |
+| 30.12.2026 | automat | Ela | 260 |
