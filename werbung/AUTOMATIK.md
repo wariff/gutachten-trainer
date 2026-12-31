@@ -77,6 +77,15 @@ Erst Reichweite, dann Vertrauen, dann Anmeldungen. Es zählt der **Termin des Po
 - Ab Mitte Januar das Stimmen-Budget zuerst für die Countdown- und Startvideos verwenden.
 - Um den 22.1. dem Inhaber die zwei bis drei stärksten Videos nennen, damit er entscheiden kann, welche er bewirbt. Selbst nie bezahlte Anzeigen schalten oder Geld ausgeben. Grundlagen, Rechnung und Stopp-Regeln stehen in `ADS.md`.
 
+### Formatideen für Werbung (Liste vom Inhaber geschickt, 31.12.2026)
+
+Aus einem TikTok "21 Ad-Formate, die in Q1 printen werden". Ideenvorrat, keine Pflicht und kein belegter Trend.
+
+- Selbst baubar und noch frei: Strichmännchen, Whiteboard, Kreidetafel, Splitscreen-Vergleich, Papercraft, Retro-Fernsehen, Skeleton Story, Song, Drama.
+- Schon benutzt: sprechendes Produkt (automat, schoko), Cartoon (geist).
+- Nur mit dem Inhaber oder echten Leuten: Straßeninterview.
+- Nicht: Arzt im Podcast und Whistleblower mit erfundenen Personen, Pixar- und GTA-Stil (fremde Marken, KI-Look).
+
 ## Grenzen
 
 Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten auf TikTok, keine Käufe, keine Zugangsdaten ausgeben. Die Anthropic-Schnittstelle und die KI-Funktionen der Website nicht benutzen. Klappt etwas zweimal nicht, aufhören und berichten.
