@@ -81,8 +81,8 @@ Erst Reichweite, dann Vertrauen, dann Anmeldungen. Es zählt der **Termin des Po
 
 Aus einem TikTok "21 Ad-Formate, die in Q1 printen werden". Ideenvorrat, keine Pflicht und kein belegter Trend.
 
-- Selbst baubar und noch frei: Whiteboard, Kreidetafel, Retro-Fernsehen, Skeleton Story, Song, Drama.
-- Schon benutzt: sprechendes Produkt (automat, schoko), Cartoon (geist), Strichmännchen im Splitscreen (ich), Papercraft (dick).
+- Selbst baubar und noch frei: Whiteboard, Retro-Fernsehen, Skeleton Story, Song, Drama.
+- Schon benutzt: sprechendes Produkt (automat, schoko), Cartoon (geist), Strichmännchen im Splitscreen (ich), Papercraft (dick), Kreidetafel (flirt).
 - Nur mit dem Inhaber oder echten Leuten: Straßeninterview.
 - Nicht: Arzt im Podcast und Whistleblower mit erfundenen Personen, Pixar- und GTA-Stil (fremde Marken, KI-Look).
 
@@ -117,9 +117,10 @@ Am 30.12. auf Wunsch des Inhabers umsortiert: Trends, Memes und Geschichten zuer
 | 4.1. 13:00 | knast | 900 Kilo Essen in der Zelle, OLG Bremen 1 Ws 140/25 (Entwurf in Buffer) |
 | 3.1. 12:00 | mama | Mama, neun Punkte! Telefonat, § 2 JurPrNotSkV (Entwurf in Buffer) |
 | 4.1. 08:00 | pixel | Ein zufälliger Tag im Januar, Lösungen gelesen und nie geschrieben (Werbung, eingeplant) |
-| 4.1. 11:00 | schoko | Angebissener Schoko-Weihnachtsmann, Kündigung nach 22 Jahren, ArbG Berlin 28 Ca 1174/07 (Entwurf in Buffer) |
+| 4.1. 11:00 | schoko | Angebissener Schoko-Weihnachtsmann, Kündigung nach 22 Jahren, ArbG Berlin 28 Ca 1174/07 (eingeplant) |
 | 1.1. 20:00 | geist | Flaschengeist nimmt Wünsche für 2027 wörtlich, 18 Punkte in Flensburg, § 133 BGB (Entwurf in Buffer) |
 | 3.1. 13:00 | automat | Snackautomat hat sonntags frei, BayVGH 22 CS 26.1562 (eingeplant, Beschluss am 30.12. geprüft) |
 | 31.12. 13:00 | zehen | Zehen im Takt krümmen, links Gutachtenstil, rechts Urteilsstil (Werbung, Entwurf in Buffer) |
 | 7.1. 06:00 | ich | Ich 2026 liest Lösungen, ich 2027 schreibt selbst, Strichmännchen im Splitscreen (Werbung, Entwurf in Buffer) |
 | 7.1. 13:00 | dick | Dicker Kommentar auf der Waage: nicht dick, kommentiert, Papiertheater (Entwurf in Buffer) |
+| 7.1. 22:00 | flirt | Kreide flirtet mit Schwamm, Antrag und verspätete Annahme, §§ 145, 147, 150 BGB (Entwurf in Buffer) |

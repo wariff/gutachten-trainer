@@ -24,3 +24,5 @@ Höchstens 1.500 Credits pro Tag, siehe `AUTOMATIK.md`, Abschnitt 5.
 | 30.12.2026 | zehen | Lars | 179 |
 | 31.12.2026 | ich | Ela | 257 |
 | 31.12.2026 | dick | Lars | 220 |
+| 31.12.2026 | flirt | Lars | 202 |
+| 31.12.2026 | flirt | Ela | 143 |
