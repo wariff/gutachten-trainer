@@ -1,0 +1,67 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src=fertig/zeiten.js></script><script>
+// Papiertheater: Ein dicker Kommentar steht auf der Waage. A = Stimme, N = fliegende Zettel, HU = Mundöffnung (ton.py).
+const C=document.getElementById('c').getContext('2d');let c=C,t=0;const M=500,TI='#2b2230',HE='#fffaf0',BU='#24506b',BD='#183a50',GO='#e9b44c',RO='#d8432f';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),wei=x=>{x=cl(x);return x*x*(3-2*x)},ruck=x=>x<=0?0:x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*13),Z=i=>A[i][2],mi=(a,b,k)=>a+(b-a)*k,H=n=>{let s=Math.sin(n*127.1+31.7)*43758.5;return s-Math.floor(s)};
+const mal=(x,y,s,w,f)=>{c.save();c.translate(x,y);c.rotate(w);c.scale(s,s);f();c.restore()};
+const sch=(h=10)=>{c.shadowColor='rgba(40,20,30,.38)';c.shadowBlur=h*1.5;c.shadowOffsetX=h*.45;c.shadowOffsetY=h*.9},oh=()=>{c.shadowColor='transparent'};
+// Schnittkante: leicht unregelmäßiges Vieleck wie mit der Schere
+function ausschnitt(p,f,h=10,n=1){sch(h);c.beginPath();p.forEach((q,i)=>{let a=q[0]+(H(i*3+n)-.5)*5,b=q[1]+(H(i*7+n)-.5)*5;i?c.lineTo(a,b):c.moveTo(a,b)});c.closePath();c.fillStyle=f;c.fill();oh();c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=2.5;c.stroke()}
+const rk=(x,y,w,h,f,s=10,n=1)=>ausschnitt([[x,y],[x+w*.33,y],[x+w*.7,y],[x+w,y],[x+w,y+h*.5],[x+w,y+h],[x+w*.6,y+h],[x+w*.25,y+h],[x,y+h],[x,y+h*.45]],f,s,n);
+const kreis=(x,y,r,f,h=6,n=1,k=1)=>{let p=[];for(let i=0;i<18;i++)p.push([x+Math.cos(i*Math.PI/9)*r,y+Math.sin(i*Math.PI/9)*r*k]);ausschnitt(p,f,h,n)};
+const tx=(s,x,y,g,f=TI,b=0)=>{c.font=`900 ${g}px "Inter Display"`;let m=c.measureText(s).width;if(b&&m>b){g*=b/m;c.font=`900 ${g}px "Inter Display"`}c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(s,x,y);return Math.min(m,b||m)};
+const streif=(s,y,g,f,a,w=0,tf=TI,x=M)=>{let k=ruck((t-a)/.32);if(k<=0)return;mal(x,y,k,w,()=>{c.font=`900 ${g}px "Inter Display"`;let m=Math.min(800,c.measureText(s).width)+60;rk(-m/2,-g*.66,m,g*1.32,f,9,s.length);tx(s,0,g*.03,g,tf,800)})};
+function buehne(){c.fillStyle='#f3b9a5';c.fillRect(0,0,1080,1920);
+ for(let r=0;r<9;r++)for(let s=0;s<7;s++){let x=s*170-30,y=r*170-20;c.fillStyle=(r+s)%2?'#f6c4b1':'#f0b09a';sch(3);c.fillRect(x+5,y+5,160,160);oh()}
+ // Boden in Lagen
+ for(let [y,f,n] of[[1450,'#7fb6a4',3],[1560,'#5f9c8b',8],[1690,'#47806f',12]]){let p=[[-20,1940]];for(let i=0;i<=14;i++)p.push([i*80-20,y+Math.sin(i*1.3+n)*10+H(i+n)*8]);p.push([1100,1940]);ausschnitt(p,f,14,n)}}
+function waage(last,kaputt){let y=1440;mal(M,y,1,0,()=>{rk(-300,30,600,120,'#e8e2d6',14,4);rk(-270,0,540,50,'#fbf7ee',8,9);kreis(0,92,64,'#fff',5,3);for(let i=0;i<=8;i++){let w=Math.PI*(1+i/8);c.strokeStyle=TI;c.lineWidth=4;c.beginPath();c.moveTo(Math.cos(w)*54,96+Math.sin(w)*54);c.lineTo(Math.cos(w)*43,96+Math.sin(w)*43);c.stroke()}
+  let w=Math.PI*(1+last)+Math.sin(t*37)*.03;if(kaputt)w=Math.PI*2+.5+Math.sin(t*31)*.25;c.strokeStyle=RO;c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(0,98);c.lineTo(Math.cos(w)*46,98+Math.sin(w)*46);c.stroke();kreis(0,98,9,TI,2,2);
+  if(kaputt){let a=t-Z(10);for(let s of[-1,1]){c.strokeStyle='#8c8f98';c.lineWidth=8;c.beginPath();for(let i=0;i<=40;i++){let u=i/40,q=s*(280+u*(90+Math.sin(a*14)*22*Math.exp(-a*2)))+Math.cos(i*1.2)*17,z=60-u*110+Math.sin(i*1.2)*17;i?c.lineTo(q,z):c.moveTo(q,z)}sch(5);c.stroke();oh()}c.strokeStyle=TI;c.lineWidth=5;c.beginPath();c.moveTo(-40,46);c.lineTo(-10,70);c.lineTo(-26,96);c.lineTo(8,126);c.lineTo(-4,150);c.stroke()}})}
+const FA=['#ffd84d','#ff8fa3','#8fd8ff','#b8e986','#ffb266'];
+function arm(x0,y0,x1,y1){sch(6);c.strokeStyle=BD;c.lineWidth=30;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo((x0+x1)/2+(x0<0?-60:60),(y0+y1)/2+34,x1,y1);c.stroke();oh();kreis(x1,y1,27,HE,5,x0<0?3:5)}
+// Buchrücken von vorn, w = Breite, blick, laune
+function buch(w,o){let h=620,m=o.mund||0;
+ // Lesezeichenband, Füße
+ sch(5);c.strokeStyle=RO;c.lineWidth=20;c.beginPath();c.moveTo(w*.28,-20);c.quadraticCurveTo(w*.28+40+Math.sin(t*3)*14,60,w*.34+Math.sin(t*3)*20,120);c.stroke();oh();
+ kreis(-w*.25,0,44,BD,7,2,.5);kreis(w*.25,0,44,BD,7,6,.5);
+ // Klebezettel, Seitenblock, Deckel
+ for(let i=0;i<6;i++){let x=-w*.40+i*w*.155;rk(x,-h-74-((i*29)%34)+Math.sin(t*5+i)*3,44,100,FA[i%5],4,i)}
+ rk(-w/2+20,-h-30,w-40,60,'#f7ecd2',5,2);c.strokeStyle='#cdbd98';c.lineWidth=3;for(let i=1;i<Math.round(w/16);i++){let x=-w/2+20+i*(w-40)/Math.round(w/16);c.beginPath();c.moveTo(x,-h-24);c.lineTo(x,-h+4);c.stroke()}
+ let p=[[-w/2-26,-h],[-w/2+20,-h-8]];p.push([w/2-20,-h-8],[w/2+26,-h],[w/2+30,-h*.5],[w/2+26,-8],[w/2-30,0],[-w/2+30,0],[-w/2-26,-8],[-w/2-30,-h*.5]);ausschnitt(p,BD,16,5);
+ let b=o.bauch||18,q=[];for(let i=0;i<=8;i++){let u=i/8;q.push([-w/2-Math.sin(u*Math.PI)*b,-h+6+u*(h-14)])}for(let i=0;i<=8;i++){let u=1-i/8;q.push([w/2+Math.sin(u*Math.PI)*b,-h+6+u*(h-14)])}ausschnitt(q,BU,8,7);
+ for(let y of[-h+44,-150,-34])rk(-w/2-6,y,w+12,17,GO,3,y);
+ rk(-w*.36,-134,w*.72,88,HE,5,3);tx(o.neu?'NEUAUFLAGE':'KOMMENTAR',0,-88,60,TI,w*.66);
+ // Gesicht
+ let X=Math.min(105,w*.23),bx=(o.b||[0,0])[0],by=(o.b||[0,0])[1],zu=((t+.9)%2.7)<.11||o.zu;
+ for(let s of[-1,1]){kreis(s*X,-410,58,HE,5,s+4);if(zu){kreis(s*X,-410,61,BU,0,s+4);c.strokeStyle=TI;c.lineWidth=9;c.lineCap='round';c.beginPath();c.arc(s*X,-424,40,.5,Math.PI-.5);c.stroke()}else{c.fillStyle=TI;c.beginPath();c.arc(s*X+bx,-406+by,25,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(s*X+bx+8,-415+by,8,0,7);c.fill();if(o.lid)rk(s*X-62,-474,124,o.lid,BU,3,s+2)}
+  mal(s*X,-492-(o.br||0)-(s>0?(o.braue||0):0),1,s*(o.zorn??.2),()=>rk(-54,-13,108,27,TI,4,s+1))}
+ if(o.rot)for(let s of[-1,1]){c.globalAlpha=.6;kreis(s*(X+44),-322,34,'#ff8fa3',0,3,.7);c.globalAlpha=1}
+ let mh=8+m*62;kreis(0,-268,54,TI,3,2,mh/54);if(m>.3){c.save();c.beginPath();c.ellipse(0,-268,50,mh-4,0,0,7);c.clip();c.fillStyle='#e8574a';c.beginPath();c.ellipse(0,-268+mh*.7,36,mh*.6,0,0,7);c.fill();c.restore()}}
+const WO=['Rn. 1','h. M.','str.','a. A.','Rn. 2','m. w. N.','BGH','Rn. 17','a. A.','vgl.','Rn. 48','h. L.','str.','Rn. 93','s. o.','a. A.','Rn. 211','s. u.','BGH','m. w. N.','Rn. 340','a. A.','aber','Rn. 512','h. M.','str.','Rn. 813','Rn. 814'];
+const ZP=N.map((_,i)=>{let s=i%4,z=Math.floor(i/4)%7;return[198+s*201+(H(i)-.5)*50,352+((i*5)%7)*62+(H(i+9)-.5)*40,(H(i+4)-.5)*.5]});
+function zettel(){let ab=t-Z(8)+.12;N.forEach((n,i)=>{let a=t-n;if(a<0)return;let k=wei(a/.22),[x,y,w]=ZP[i],X=mi(M,x,k),Y=mi(1000,y,k)-Math.sin(k*3.14)*80;if(ab>0){let g=Math.max(0,ab-H(i)*.25);Y+=g*g*3600;w+=g*3*(H(i)-.5);X+=g*200*(H(i+2)-.5);if(Y>2000)return}mal(X,Y,.4+.6*k,w,()=>{rk(-98,-72,196,144,FA[i%5],9,i);tx(WO[i],0,4,52,TI,170)})})}
+function gesetz(){let k=ruck((t-Z(3)+.05)/.35),ab=Math.max(0,t-Z(8)+.12);if(k<=0||ab>1)return;mal(M,430+ab*ab*3400,k,-.012+ab*.4,()=>{rk(-420,-170,840,340,HE,14,6);tx('§ 242 BGB',0,-118,62,RO);c.font='600 39px "Inter Display"';c.fillStyle=TI;['Der Schuldner ist verpflichtet, die Leistung','so zu bewirken, wie Treu und Glauben','mit Rücksicht auf die Verkehrssitte','es erfordern.'].forEach((s,i)=>c.fillText(s,0,-48+i*52));if(t>Z(3)+2.0/V&&t<Z(4)+.3)mal(270,120,ruck((t-Z(3)-2.0/V)/.3),-.09,()=>{rk(-150,-46,300,92,GO,7,3);tx('1 Satz!',0,3,64)})})}
+function bild(z){t=z;C.setTransform(1,0,0,1,0,0);c=C;let i=A.findLastIndex(a=>t>=a[2]-.05);if(i<0)i=0;let a=t-Z(i),m=HU[Math.min(HU.length-1,Math.floor(t*30))]||0,be=Math.abs(Math.sin(t*Math.PI*112/60));
+ buehne();let plumps=t>=Z(10),nw=0;for(let j=0;j<5;j++)nw+=ruck((t-Z(9)-.35-j*.26)/.22)/5;let w=440+nw*210,last=.72+nw*.28;
+ waage(last,plumps);let o={mund:m,b:[0,0],zorn:.22},s=1,y=1442,dx=0,dr=Math.sin(t*3)*.012;
+ if(i==0){o.b=[-8,4];o.lid=34}if(i==1){o.zorn=.42;o.lid=26;dx=Math.sin(a*16)*16*Math.exp(-a*1.5)}if(i==2){o.zorn=-.2;o.br=16;o.zu=a>.4;o.bauch=34;s=1+.07*ruck((a-.37)/.3)}
+ if(i==3){o.b=[2,-20];o.zorn=.05;o.br=8}if(i>3&&i<7){o.b=[Math.sin(t*9)*14,-16];o.zorn=.35;dr+=Math.sin(t*22)*.02}if(i==7){o.b=[24,2];o.lid=50;o.zorn=-.05;o.mund=m*.55}
+ if(i==8){o.b=[-20,10];o.zorn=-.35;o.rot=1;o.lid=20}if(i==9){o.b=[0,20];o.zorn=-.3;o.rot=1;o.br=nw*20}if(i==10){o.zorn=-.2;o.br=22;o.neu=1;o.bauch=36}
+ if(i==11){o.neu=1;o.lid=44;o.zorn=.05;o.braue=36;o.bauch=30}if(plumps)y+=30-26*Math.exp(-(t-Z(10))*7)*Math.cos((t-Z(10))*26);
+ let gr=i==11?1+.13*wei(a/.4):s;mal(M+dx,y,gr,dr,()=>{c.scale(1+be*.012,1-be*.018);let ho=-300,g=i>3&&i<7,W=w/2;
+  buch(w,o);if(i==1||i==0||i==9){arm(-W,ho,-W+44,-190);arm(W,ho,W-44,-190)}else if(i==2||i==10){arm(-W,ho,-W-90,-520+Math.sin(t*14)*14);arm(W,ho,W+90,-520-Math.sin(t*14)*14)}else if(g){let q=Math.sin(t*24);arm(-W,ho,-W-60,-460-q*70);arm(W,ho,W+60,-460+q*70)}else if(i==3){arm(-W,ho,-W+44,-190);arm(W,ho,W+60,-560)}else if(i==11){arm(-W,ho,-W+44,-190);arm(W,ho,W+34,-420)}else{arm(-W,ho,-40,-190);arm(W,ho,40,-190)}});
+ gesetz();zettel();
+ if(i==0){streif('Mein Student sagt,',360,84,HE,-1,-.02);streif('ich bin DICK.',510,128,RO,-1,.02,HE)}
+ if(i==1){streif('Ich bin',360,96,HE,Z(1)-.03,-.02);streif('NICHT dick.',515,132,GO,Z(1)+.2,.02)}
+ if(i==2){streif('Ich bin',340,96,HE,Z(2)-.03,-.02);streif('KOMMENTIERT!',500,132,GO,Z(2)+.33,.02);let q=t-Z(2)-.38;if(q>0)for(let j=0;j<34;j++){let g=j*2.4,v=420+H(j)*620,x=M+Math.cos(g)*v*q*1.1,yy=640+Math.sin(g)*v*q*.8+q*q*700;mal(x,yy,1,q*7*(H(j+3)-.5),()=>rk(-15,-11,30,22,FA[j%5],3,j))}}
+ if(i==7){mal(M,1000,ruck((t-Z(7)+.12)/.25),-.06,()=>{});streif('a. A. vertretbar.',760,84,HE,Z(7)-.02,-.03)}
+ if(i==8)streif('Na gut.',450,120,HE,Z(8)+.1,-.02);
+ if(i==9){streif('Über Weihnachten',320,84,HE,Z(9)-.02,-.02);let n=Math.round(cl((t-Z(9)-.35)/1.25)*100);streif('+ '+n+' Seiten',480,128,GO,Z(9)+.3,.015)}
+ if(i==10){mal(M,440,ruck((t-Z(10))/.3),t*.25,()=>{let p=[];for(let j=0;j<36;j++){let r=j%2?250:330;p.push([Math.cos(j*Math.PI/18)*r*1.1,Math.sin(j*Math.PI/18)*r*.62])}c.rotate(-t*.25);ausschnitt(p,GO,12,2)});streif('NEUAUFLAGE!',440,122,RO,Z(10)+.03,-.04,HE)}
+ if(i==11){streif('Und bei dir?',430,146,HE,Z(11)-.02,-.02);if(t>DAUER-1.3){c.globalAlpha=cl((t-DAUER+1.3)/.25);c.drawImage(logo,454,1610,92,92);c.globalAlpha=1}}
+ C.globalCompositeOperation='multiply';C.drawImage(korn,0,0);C.globalCompositeOperation='source-over'}
+// Papierkorn
+const korn=document.createElement('canvas');korn.width=1080;korn.height=1920;{let k=korn.getContext('2d'),d=k.createImageData(1080,1920),s=9;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;let v=255-(s/2147483647)**3*34;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}k.putImageData(d,0,0);k.globalAlpha=.05;k.strokeStyle='#6b4a35';for(let i=0;i<900;i++){let x=H(i)*1080,y=H(i+.5)*1920,w=H(i+.2)*6;k.beginPath();k.moveTo(x,y);k.lineTo(x+Math.cos(w)*26,y+Math.sin(w)*26);k.stroke()}}
+const logo=new Image();logo.src='../../public/brand/logo-gt-kachel.svg';
+Promise.all([document.fonts.load('900 80px "Inter Display"'),document.fonts.load('600 40px "Inter Display"'),logo.decode()]).then(()=>{bild(0);window.fertig=1});
+</script>
