@@ -81,8 +81,8 @@ Erst Reichweite, dann Vertrauen, dann Anmeldungen. Es zählt der **Termin des Po
 
 Aus einem TikTok "21 Ad-Formate, die in Q1 printen werden". Ideenvorrat, keine Pflicht und kein belegter Trend.
 
-- Selbst baubar und noch frei: Strichmännchen, Whiteboard, Kreidetafel, Splitscreen-Vergleich, Papercraft, Retro-Fernsehen, Skeleton Story, Song, Drama.
-- Schon benutzt: sprechendes Produkt (automat, schoko), Cartoon (geist).
+- Selbst baubar und noch frei: Whiteboard, Kreidetafel, Papercraft, Retro-Fernsehen, Skeleton Story, Song, Drama.
+- Schon benutzt: sprechendes Produkt (automat, schoko), Cartoon (geist), Strichmännchen im Splitscreen (ich).
 - Nur mit dem Inhaber oder echten Leuten: Straßeninterview.
 - Nicht: Arzt im Podcast und Whistleblower mit erfundenen Personen, Pixar- und GTA-Stil (fremde Marken, KI-Look).
 
@@ -112,12 +112,13 @@ Am 30.12. auf Wunsch des Inhabers umsortiert: Trends, Memes und Geschichten zuer
 | 6.1. 06:00 | ersatz/fund | Finderlohn, 1.000 Euro (Ersatz, Entwurf in Buffer) |
 | 1.1. 22:00 | ersatz/jahr | Kalender, neue Auflage des Lehrbuchs (Ersatz, Entwurf in Buffer) |
 | 6.1. 22:00 | ersatz/bon | Umtausch im Laden, Kassenbon (Ersatz, Entwurf in Buffer) |
-| 3.1. 09:00 | ersatz/kamel | Kamel Balu, VG Stuttgart (Ersatz, Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
+| 3.1. 09:00 | ersatz/kamel | Kamel Balu, VG Stuttgart (Ersatz, eingeplant, am 30.12. geprüft) |
 | 5.1. 07:00 | ersatz/hai | Haakjöringsköd, Wal oder Hai, RGZ 99, 147 (Ersatz, Entwurf in Buffer) |
 | 4.1. 13:00 | knast | 900 Kilo Essen in der Zelle, OLG Bremen 1 Ws 140/25 (Entwurf in Buffer) |
 | 3.1. 12:00 | mama | Mama, neun Punkte! Telefonat, § 2 JurPrNotSkV (Entwurf in Buffer) |
 | 4.1. 08:00 | pixel | Ein zufälliger Tag im Januar, Lösungen gelesen und nie geschrieben (Werbung, Entwurf in Buffer) |
 | 4.1. 11:00 | schoko | Angebissener Schoko-Weihnachtsmann, Kündigung nach 22 Jahren, ArbG Berlin 28 Ca 1174/07 (Entwurf in Buffer) |
 | 1.1. 20:00 | geist | Flaschengeist nimmt Wünsche für 2027 wörtlich, 18 Punkte in Flensburg, § 133 BGB (Entwurf in Buffer) |
-| 3.1. 13:00 | automat | Snackautomat hat sonntags frei, BayVGH 22 CS 26.1562 (Entwurf in Buffer). Vor dem Einplanen prüfen, ob der Beschluss noch steht |
+| 3.1. 13:00 | automat | Snackautomat hat sonntags frei, BayVGH 22 CS 26.1562 (eingeplant, Beschluss am 30.12. geprüft) |
 | 31.12. 13:00 | zehen | Zehen im Takt krümmen, links Gutachtenstil, rechts Urteilsstil (Werbung, Entwurf in Buffer) |
+| 7.1. 06:00 | ich | Ich 2026 liest Lösungen, ich 2027 schreibt selbst, Strichmännchen im Splitscreen (Werbung, Entwurf in Buffer) |

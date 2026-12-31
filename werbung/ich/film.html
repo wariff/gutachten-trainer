@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:P;src:url(patrick.woff2)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src=fertig/zeiten.js></script><script>
+// Strichmännchen im Splitscreen: links 2026 (liest Lösungen), rechts 2027 (schreibt selbst). A = Stimme (ton.py).
+const c=document.getElementById('c').getContext('2d');let t=0,sd=0,K='#222',M=500;const HE='#fdfcf7',RO='#d92b2b',BL='#1f3fb8',GE='#ffe04a',SW='#24211f',CL=258,CR=712,TI=1190;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),wei=x=>{x=cl(x);return x*x*(3-2*x)},ruck=x=>x<=0?0:x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*13),Z=i=>A[i][2],mi=(a,b,k)=>a+(b-a)*k;
+const rn=()=>{sd=(sd*16807+11)%2147483647;return sd/2147483647-.5};
+// Handstrich: Linienzug leicht wackelig, zweimal gezogen, wechselt achtmal pro Sekunde
+function ln(p,w=9,f=K,zu=0,fu=0,j=5){c.lineCap=c.lineJoin='round';if(fu){c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.fillStyle=fu;c.fill()}c.strokeStyle=f;for(let d=0;d<2;d++){c.lineWidth=d?w*.5:w;c.beginPath();let q=p.map(a=>[a[0]+rn()*j,a[1]+rn()*j]);if(zu)q.push(q[0]);c.moveTo(...q[0]);for(let i=1;i<q.length;i++){let a=q[i-1],b=q[i];c.quadraticCurveTo((a[0]+b[0])/2+rn()*j*1.3,(a[1]+b[1])/2+rn()*j*1.3,b[0],b[1])}c.stroke()}}
+const kr=(x,y,r,w=9,f=K,fu=0,j=4)=>{let p=[];for(let i=0;i<16;i++)p.push([x+Math.cos(i*Math.PI/8)*r,y+Math.sin(i*Math.PI/8)*r]);ln(p,w,f,1,fu,j)};
+const bo=(x,y,b,h,w=8,w2=0,n=7)=>{let p=[];for(let i=0;i<=n;i++){let u=i/n*2-1;p.push([x+u*b,y+h*(1-u*u)])}ln(p,w,K,0,0,2)};
+const mal=(x,y,s,w,f)=>{c.save();c.translate(x,y);c.rotate(w);c.scale(s,s);f();c.restore()};
+function tx(s,x,y,g,f=K,b=0,d=.035){c.font=g+'px P';let m=c.measureText(s).width;if(b&&m>b){g*=b/m;c.font=g+'px P'}c.textAlign='center';c.textBaseline='middle';c.fillStyle=c.strokeStyle=f;c.lineJoin='round';c.lineWidth=g*d*2;c.strokeText(s,x,y);c.fillText(s,x,y);return Math.min(m,b||m)}
+const R=(x,y,w,h,f=HE,l=8,j=5)=>ln([[x,y],[x+w/2,y],[x+w,y],[x+w,y+h/2],[x+w,y+h],[x+w/2,y+h],[x,y+h],[x,y+h/2]],l,K,1,f,j);
+const zeilen=(L,x,y,g,a,f=K,b=430)=>{let k=ruck((t-a)/.3);if(k>0)mal(x,y,k,0,()=>L.forEach((s,i)=>tx(s,0,i*g*.98,g,f,b)))};
+function papier(){c.fillStyle='#e9dfc6';c.fillRect(0,0,M,1920);c.fillStyle=HE;c.fillRect(M,0,580,1920);c.lineWidth=2;for(let q=0;q<1920;q+=54){c.strokeStyle='rgba(120,100,70,.20)';c.beginPath();c.moveTo(0,q);c.lineTo(M,q);c.stroke();c.strokeStyle='rgba(60,110,210,.20)';c.beginPath();c.moveTo(M,q);c.lineTo(1080,q);c.stroke()}for(let q=14;q<1080;q+=54){c.strokeStyle=q<M?'rgba(120,100,70,.20)':'rgba(60,110,210,.20)';c.beginPath();c.moveTo(q,0);c.lineTo(q,1920);c.stroke()}
+ // Kaffeering links
+ c.save();c.globalAlpha=.16;c.strokeStyle='#7a4a1e';c.lineWidth=15;c.beginPath();c.arc(400,1580,84,.3,5.9);c.stroke();c.restore()}
+const naht=()=>{let p=[];for(let i=0;i<=32;i++)p.push([M+(i%2?9:-9),i*60]);ln(p,8,SW,0,0,2)};
+// Männchen am Tisch: h=[linke,rechte Hand], m Mund, k Kopfneigung, b Blick
+function mann(x,o){let {l=[x-90,TI-30],r=[x+90,TI-30],m='o',k=0,b=[0,0],kx=0,ky=0,s=0}=o,sx=x+kx*.4,sy=948+ky*.5;
+ // Hocker, Beine
+ ln([[x-6,TI-10],[x-52,1360],[x-60,1490],[x-100,1494]],10);ln([[x+6,TI-10],[x+56,1356],[x+60,1490],[x+100,1494]],10);
+ ln([[x,TI],[sx,1060],[sx,892+ky]],11);
+ for(let [h,d] of[[l,-1],[r,1]]){let e=[(sx+h[0])/2+d*46,(sy+h[1])/2+30];ln([[sx,sy],e,h],10);kr(h[0],h[1],11,7,K,K,2)}
+ mal(x+kx,812+ky,1,k,()=>{kr(0,0,82,10,K,HE);let [bx,by]=b;if(m=='zu'){bo(-28+bx,-8+by,16,9,7);bo(28+bx,-8+by,16,9,7)}else for(let q of[-28,28]){c.beginPath();c.ellipse(q+bx,-10+by,8,m=='gross'?15:11,0,0,7);c.fillStyle=K;c.fill()}
+  if(m=='o')bo(bx*.8,30+by,20,0,7);if(m=='froh')bo(bx*.8,20+by,34,22,8);if(m=='stolz'){bo(bx*.8,24+by,32,18,8);ln([[-46,-40],[-18,-36]],7,K,0,0,2);ln([[18,-46],[46,-54]],7,K,0,0,2)}if(m=='zu')bo(0,32,18,8,7);if(m=='igitt'){ln([[-32,38],[-16,28],[0,38],[16,28],[32,38]],7,K,0,0,2);ln([[-46,-44],[-16,-32]],7,K,0,0,2);ln([[46,-44],[16,-32]],7,K,0,0,2)}
+  if(m=='gross'){kr(0,36,13,7,K,0,2);ln([[-44,-46],[-16,-54]],7,K,0,0,2);ln([[44,-46],[16,-54]],7,K,0,0,2)}
+  // Haare: drei Striche
+  for(let q of[-18,4,26])ln([[q,-80],[q+10,-112+Math.abs(q-4)*.4]],7,K,0,0,3);
+  if(s)for(let i=0;i<3;i++){let u=(t*1.1+i*.37)%1;c.globalAlpha*=1-u*.6;let X=[-98,100,-90][i],Y=-50+u*120;c.beginPath();c.moveTo(X,Y-18);c.quadraticCurveTo(X+13,Y+6,X,Y+10);c.quadraticCurveTo(X-13,Y+6,X,Y-18);c.fillStyle='#4aa3e0';c.fill();c.globalAlpha/=1-u*.6}})}
+const tisch=x=>{ln([[x-226,TI],[x,TI],[x+(x<M?222:226),TI]],13);ln([[x-190,TI+6],[x-198,1494]],10);ln([[x+188,TI+6],[x+196,1494]],10)};
+// Blatt: n Schriftzeilen, rot = Striche des Korrektors
+function blatt(x,y,w,s,n,rot=0,ti='',voll=1){mal(x,y,s,w,()=>{R(-80,-104,160,208,HE,7,3);if(ti)tx(ti,0,-74,34,ti=='KLAUSUR'?RO:K,140);for(let i=0;i<n;i++){let y=-40+i*26,p=[];for(let q=0;q<=10;q++)p.push([-58+q*(i%3==2?8:11.4),y+(q%2?5:-5)]);ln(p,4,K,0,0,2)}if(rot>0)for(let i=0;i<rot;i++)ln([[-66,-48+i*27],[62,-34+i*27]],7,RO,0,0,3);if(rot>4)ln([[-70,-90],[70,90]],11,RO,0,0,3)})}
+const stift=(x,y,w=.6)=>mal(x,y,1,w,()=>{ln([[0,0],[-10,-24],[-10,-112],[10,-112],[10,-24]],5,K,1,GE,2)});
+const knuell=(x,y,r=30,w=0)=>mal(x,y,1,w,()=>{let p=[];for(let i=0;i<11;i++){let q=r*[1.15,.8,1.1,.92,1.2,.78,1.08,.9,1.18,.82,1][i];p.push([Math.cos(i*.571)*q,Math.sin(i*.571)*q*.86])}ln(p,6,K,1,HE,2);for(let q of[[[-.8,-.3],[-.2,-.1],[-.4,.5]],[[-.2,-.1],[.3,-.6]],[[-.2,-.1],[.5,.2],[.3,.7]],[[.5,.2],[.95,-.1]]])ln(q.map(a=>[a[0]*r,a[1]*r]),4,K,0,0,2)});
+function stapel(n){for(let i=0;i<n;i++)R(38+((i*37)%19-9),TI-28-i*24,130,22,i%3?HE:'#f4e9c9',5,2)}
+function links(){let i=A.findLastIndex(a=>t>=a[2]-.05);if(i<0)i=0;let a=t-Z(i);K=SW;
+ let n=i<2?1:i<4?2:4+Math.floor(cl((t-Z(4)-.3)/.8)*9);if(i<2)n=i==1&&a>.95?1:0;stapel(i==0?0:n);
+ if(i==0){mann(CL,{m:'froh',l:[CL-70,TI-26],r:[CL+118,870+Math.sin(t*16)*22],k:Math.sin(t*8)*.05});tisch(CL)}
+ else if(i==1||i==3){let q=Math.sin(t*7)*9;mann(CL,{m:'o',b:[q,14],l:[CL-84,1070],r:[CL+84,1070],ky:10});blatt(CL,1070,Math.sin(t*3)*.02,1.12,5,0,'LÖSUNG');tisch(CL);if(a<1.1)zeilen(i==1?['Lösung','gelesen.']:['Noch eine','gelesen.'],CL,440,96,Z(i))}
+ else if(i==2||i==4){let n=Math.sin(cl(a/1.1)*18)*10;mann(CL,{m:'stolz',ky:n,k:-.06,l:[CL-90,TI-26],r:[CL+122,980-ruck(a/.3)*70]});let h=980-ruck(a/.3)*70;ln([[CL+122,h],[CL+122,h-46]],15);tisch(CL);zeilen(['„Hätte ich','auch so','gemacht!“'],CL,418,96,Z(i),RO)}
+ else{let s=i>=5,ex=i<13;let auf=i==9&&a>.98&&a<1.5;
+  if(i<13){mann(CL,{m:auf?'igitt':'gross',s:1,b:auf?[10,0]:[0,8],ky:auf?24*Math.sin((a-.98)*6):4,k:auf?-.16:0,l:[CL-84,900+(auf?40:0)],r:[CL+86,900]});tisch(CL);blatt(CL,TI-78,0,.72,0,0,'KLAUSUR');}
+  if(i==5){zeilen(['Klausur.'],CL,420,112,Z(5));zeilen(['Erster Satz …'],CL,540,84,Z(5)+1.14/V)}
+  if(i==6)zeilen(['Äh.'],CL,480,190,Z(6));
+  if(i>6&&i<13){tx('Äh …',CL,480+Math.sin(t*3)*6,110)}
+ }}
+function rechts(){let i=A.findLastIndex(a=>t>=a[2]-.05);if(i<0)i=0;let a=t-Z(i);K=BL;let sch=[CR+30+Math.sin(t*19)*34,TI-32+Math.cos(t*31)*7];
+ for(let k=0;k<Math.min(3,Math.floor(t/2.6));k++)knuell(CR+[-150,150,-96][k],1524+[0,6,14][k]*1,30,k);
+ let schreib=(ti,n)=>{mann(CR,{m:'o',b:[4,20],ky:26,k:.05,l:[CR-96,TI-26],r:[sch[0]+16,sch[1]-26]});tisch(CR);ln([[CR-90,TI-8],[CR+92,TI-8]],8);stift(sch[0],sch[1]+18,.5)};
+ if(i<7)schreib();
+ else if(i==7){mann(CR,{m:'froh',l:[CR-96,TI-26],r:[CR+116,880+Math.sin(t*16)*22],k:Math.sin(t*8)*.05});tisch(CR)}
+ else if(i==8||i==10){schreib();zeilen(i==8?['Selbst','geschrieben.']:['Nochmal','geschrieben.'],CR,440,88,Z(i),BL,390)}
+ else if(i==9){let w=cl((a-.4)/.25),f=cl((a-.68)/.3);if(a<.65){mann(CR,{m:'igitt',l:[CR-86,1050],r:[CR+86,1050],ky:-4,k:.06});mal(CR,1050,1-w*.55,w*.8,()=>blatt(0,0,0,1.14,6,6))}else{let q=wei(f);mann(CR,{m:'stolz',l:[mi(CR-60,CR-150,q),mi(1000,930,q)],r:[CR+90,TI-26],k:-.05})}tisch(CR);zeilen(['Furchtbar!'],CR,460,112,Z(9),RO,390)}
+ else if(i==11){mann(CR,{m:'froh',l:[CR-86,1050],r:[CR+86,1050],k:-.05});blatt(CR,1050,-.03,1.14,6,2);tisch(CR);zeilen(['Weniger','furchtbar.'],CR,430,104,Z(11),BL,390)}
+ else if(i==12){let st=a>1.89/V;if(!st)schreib();else{mann(CR,{m:'stolz',l:[CR-90,TI-26],r:[CR+126,TI-190],k:-.05});tisch(CR);stift(CR+126,TI-190,.3)}
+  if(a<1.0)zeilen(['Klausur.'],CR,420,108,Z(12),BL,390);else{let k=cl((a-1.0)/.55);let s='A könnte sich …';c.save();let w=st?1:0;if(st){let u=wei((a-1.89/V)/.25);c.globalAlpha=.85;c.fillStyle=GE;c.fillRect(CR-190,388,380*u,70);c.globalAlpha=1}c.beginPath();c.rect(CR-200,340,400*k,160);c.clip();tx(s,CR,424,70,BL,370);c.restore();if(st)zeilen(['Steht!'],CR,580,150,Z(12)+1.85/V,BL)}}
+ }
+function flug(){let a=t-Z(9),f=(a-.68)/.32;if(f>0&&f<1){K=BL;knuell(mi(CR-150,CL+80,f),mi(930,800,f)-Math.sin(f*3.14)*130,34,f*9)}else if(f>=1&&f<3){K=BL;let g=f-1;knuell(CL+80+g*50,800-Math.sin(Math.min(1,g)*3)*50+g*g*330,34,9-g*3)}}
+function bild(z){t=z;sd=1+Math.floor(t*8)*977;c.setTransform(1,0,0,1,0,0);let i=A.findLastIndex(a=>t>=a[2]-.05);if(i<0)i=0;papier();
+ if(i<13){links();rechts();if(i<7){let u=wei((t-Z(1)+.2)/.3);c.fillStyle=`rgba(253,252,247,${.62*u})`;c.fillRect(M,0,580,1920)}else{c.fillStyle='rgba(233,223,198,.45)';c.fillRect(0,0,M,1920)}naht();if(i==9||i==10)flug();
+  let g=i==0?ruck((t+.35)/.35):1;K=SW;tx('ICH 2026',CL,290,i<7?104*g:84,i<7?SW:'#8d836f',430,.05);tx('ICH 2027',CR,290,i>=7||i==0?104:84,i>=7||i==0?BL:'#9db0df',390,.05);
+  if(i==0){zeilen(['liest Lösungen'],CL,420,74,-.3,RO);zeilen(['schreibt selbst'],CR,420,74,-.3,RO,390)}
+  if(i==7)zeilen(['schreibt selbst'],CR,420,74,Z(7),RO,390)}
+ else{naht();let a=t-Z(i),fr=i==14,h1=fr?ruck((t-Z(14)-.25)/.3):0,h2=fr?ruck((t-Z(14)-.38)/.3):0,g=wei((t-Z(13)-.5)/.6);
+  // 2027 reicht 2026 den Stift, am Ende halten beide ein Handy
+  K=SW;mann(CL,{m:fr?'o':g>=1?'froh':'gross',b:fr?[4,10]:[14,4],s:0,k:fr?0:.05,l:[CL-90,TI-26],r:fr?[mi(CL+90,CL+30,h1),mi(TI-26,1060,h1)]:[mi(CL+80,M-26,g),mi(TI-30,1040,g)]});if(fr&&h1>.3)handy(CL+30,1030,h1);tisch(CL);
+  K=BL;mann(CR,{m:fr?'o':'froh',b:fr?[-4,10]:[-14,4],k:fr?0:-.05,r:[CR+90,TI-26],l:fr?[mi(CR-90,CR-30,h2),mi(TI-26,1060,h2)]:[mi(CR-90,M+30,g),mi(TI-30,1040,g)]});if(fr&&h2>.3)handy(CR-30,1030,h2);tisch(CR);if(!fr)stift(mi(CR-70,M+4,g),mi(TI-10,1066,g),-.25);
+  K=SW;let d=ruck((t-Z(13)+.1)/.4);mal(0,-520*(1-d),1,0,()=>{R(56,270,888,400,fr?GE:'#fff',10,7);
+   if(!fr){tx('Zum Selberschreiben:',M,345,78,SW,800);let k=ruck((t-Z(13)-1.0)/.3);if(k>0)mal(M,470,k,0,()=>tx('gutachten-trainer.de',0,0,122,BL,830,.045));if(t>Z(13)+3.3/V)tx('ab 1. Februar',M,595,86,RO)}
+   else{tx('Und wer von beiden',M,345,100,SW,820);tx('schaut gerade',M,465,100,SW,820);tx('dieses Video?',M,585,118,RO,820)}});
+  if(t>DAUER-1.3){c.globalAlpha=cl((t-DAUER+1.3)/.25);c.drawImage(logo,454,1310,92,92);c.globalAlpha=1}}}
+const handy=(x,y,k)=>mal(x,y,k,0,()=>{R(-36,-62,72,124,'#333',7,3);c.fillStyle='#8fd0ff';c.fillRect(-26,-48,52,90)});
+const logo=new Image();logo.src='../../public/brand/logo-gt-kachel.svg';
+Promise.all([document.fonts.load('80px P'),logo.decode()]).then(()=>{bild(0);window.fertig=1});
+</script>
