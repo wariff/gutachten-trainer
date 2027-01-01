@@ -34,3 +34,6 @@ Stand 2027-01-01 14:47 UTC, aus Buffer, erzeugt mit `zahlen.py`. Zeiten deutsche
 | A, B oder C | Quiz | 29.12. 06:02 | 672 | 1,4 | 8 % | 0 | 0 | 0 |
 | Definition mit Lücke | Quiz | 25.12. 20:03 | 236 | 1,4 | 5 % | 1 | 0 | 0 |
 | Stoppschild | Quiz | 28.12. 11:05 | 685 | 1,3 | 5 % | 1 | 0 | 0 |
+| Tag 1 | Werbung | 01.01. 18:27 | 0* | 0,0 | 0 % | 0 | 0 | 0 |
+| Lehrbuch, neue Auflage | Meme | 01.01. 22:06 | 0* | 0,0 | 0 % | 0 | 0 | 0 |
+| Flaschengeist | Geschichte | 01.01. 20:07 | 0* | 0,0 | 0 % | 0 | 0 | 0 |

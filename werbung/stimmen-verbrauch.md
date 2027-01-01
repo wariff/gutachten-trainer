@@ -26,3 +26,5 @@ Höchstens 1.500 Credits pro Tag, siehe `AUTOMATIK.md`, Abschnitt 5.
 | 31.12.2026 | dick | Lars | 220 |
 | 31.12.2026 | flirt | Lars | 202 |
 | 31.12.2026 | flirt | Ela | 143 |
+| 1.1.2027 | tief (Giraffe) | Lars | 381 |
+| 1.1.2027 | tief (Affe) | Ela | 223 |

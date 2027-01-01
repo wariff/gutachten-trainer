@@ -141,3 +141,4 @@ Am 1.1. nach der Auswertung getauscht (nur Entwürfe): ich 5.1. 06:00, flirt 5.1
 | 5.1. 06:00 | ich | Ich 2026 liest Lösungen, ich 2027 schreibt selbst, Strichmännchen im Splitscreen (Werbung, Entwurf in Buffer) |
 | 6.1. 06:00 | dick | Dicker Kommentar auf der Waage: nicht dick, kommentiert, Papiertheater (Entwurf in Buffer) |
 | 5.1. 22:00 | flirt | Kreide flirtet mit Schwamm, Antrag und verspätete Annahme, §§ 145, 147, 150 BGB (Entwurf in Buffer) |
+| 8.1. 18:00 | tief | "Is it deep?": Affe fragt, Giraffe antwortet wie ein Gutachten, zehn Meter tief, § 675 II BGB (Entwurf in Buffer). Test: Schlussfrage nur Ja oder Nein |
