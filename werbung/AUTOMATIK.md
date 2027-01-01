@@ -15,6 +15,21 @@ Kanal: Buffer-Organisation `6b2d9c7c5519d87f817cc467`, TikTok `gutachtentrainer`
 
 Wochenplan (deutsche Zeit): Mo 08, 11, 13 · Di 06, 07, 22 · Mi 06, 21, 22 · Do 06, 13, 22 · Fr 18, 20, 22 · Sa 15, 16, 17 · So 09, 12, 13 Uhr. Pro Termin ein Video. Ab Mitte Januar Zeitfenster nach Aufrufen vergleichen und dem Inhaber einen Vorschlag machen.
 
+## Auswertung (vom Inhaber am 1.1.2027 freigegeben)
+
+Nur in Läufen, in denen seit dem letzten Lauf etwas rausgegangen ist, und vor Teil B:
+
+1. `list_posts` mit Status sent, `includeMetrics: true`, `first: 50` (bei mehr Posts weiterblättern). Neue Posts mit Name und Art in `zahlen-arten.json` eintragen (Art: Geschichte, Meme, Quiz, Tipp, Werbung), dann `python3 zahlen.py <gespeicherte Antwort>`. Das schreibt `zahlen.md`, mit committen.
+2. Verglichen wird zuerst die durchschnittliche Wiedergabe in Sekunden, dann der gesehene Anteil, dann Likes, Kommentare und Geteilt. Aufrufe trennen kaum, solange fast alles bei 670 bis 850 landet. Posts jünger als 24 Stunden oder unter 200 Aufrufen noch nicht bewerten.
+3. Ausrichtung des neuen Videos: etwa zwei von drei nach dem Muster der stärksten Videos in `zahlen.md`, eins von drei als Versuch. Muster übernehmen, nicht das Thema. Keine reinen Quizvideos mehr (Zeitdruck, Mini-Fall mit Raten, A/B/C), solange sie hinten liegen. Trendregel, Werbeplan und Abwechslung gelten weiter.
+4. Pro Video genau eine Sache bewusst testen (erster Satz, Länge, Stimme, Bildstil oder Schlussfrage) und in der Protokollzeile als "Test: ..." nennen. Ergebnis beim nächsten passenden Lauf dazuschreiben.
+5. Schlussfragen müssen ohne Jurawissen in einem Wort beantwortbar sein, bisher kommen fast keine Kommentare.
+6. Schwache Entwürfe dürfen mit stärkeren den Termin tauschen, nur Entwürfe, nie bereits geplante Posts, nie die Tabu-Entwürfe. Werbeabstand und datumsgebundene Inhalte beachten.
+7. Ein Ausreißer ist ein Video mit mindestens doppelt so vielen Aufrufen wie der Median oder über 10 Sekunden Wiedergabe. Dann dem Inhaber melden und als nächstes eine Fortsetzung bauen.
+8. Vorsicht bei kleinen Zahlen: im Bericht von Tendenz sprechen, nicht von Beweis. Abspringkurve, Gespeichert und Follower je Video zeigt Buffer nicht, dafür braucht es Screenshots aus TikTok Studio.
+
+Stand 1.1.2027: vorn liegen Wein, Rakete und Onkel Olaf mit je 6,7 Sekunden, hinten Stoppschild, Definition, A/B/C und Preisschild mit 1,3 bis 1,7.
+
 ## B Neues Video
 
 Nur wenn weniger als 20 datierte Entwürfe warten.
@@ -94,6 +109,8 @@ Nichts löschen, keine Einstellungen ändern, keine Kommentare oder Nachrichten 
 
 Am 30.12. auf Wunsch des Inhabers umsortiert: Trends, Memes und Geschichten zuerst, reine Fragevideos nach hinten (Zuschauer blieben dort nur 1,3 bis 1,6 Sekunden, bei Memes und Geschichten bis 6,7). Neu: Rakete 31.12. 06:00, Ein Schlag 5.1. 06:00, Schwarzfahren 5.1. 22:00, Tanken 6.1. 21:00. Die Termine in der Tabelle sind angepasst.
 
+Am 1.1. nach der Auswertung getauscht (nur Entwürfe): ich 5.1. 06:00, flirt 5.1. 22:00, dick 6.1. 06:00 nach vorn; Ein Schlag 7.1. 06:00, Finderlohn 7.1. 13:00, Schwarzfahren 7.1. 22:00 nach hinten.
+
 | Termin | Video | Thema |
 |---|---|---|
 | 24.12. | serie/3 | Parfüm, Diebstahl im Laden (online) |
@@ -109,7 +126,7 @@ Am 30.12. auf Wunsch des Inhabers umsortiert: Trends, Memes und Geschichten zuer
 | 27.12. 13:00 | almost2 (Datei almost3.mp4, WhatsApp und Word; ersetzt almost mit Partyfoto) | fast fast fast (von Hand durch den Inhaber, Termin nicht anders belegen) |
 | 2.1. 16:00 | fast | Fußballkommentar zur Note 3,9 (Entwurf in Buffer) |
 | 2.1. 17:00 | er | "ich und er", Fotoalbum mit geschwärztem Partner, er ist das Gesetzbuch (Entwurf in Buffer) |
-| 6.1. 06:00 | ersatz/fund | Finderlohn, 1.000 Euro (Ersatz, Entwurf in Buffer) |
+| 7.1. 13:00 | ersatz/fund | Finderlohn, 1.000 Euro (Ersatz, Entwurf in Buffer) |
 | 1.1. 22:00 | ersatz/jahr | Kalender, neue Auflage des Lehrbuchs (Ersatz, Entwurf in Buffer) |
 | 6.1. 22:00 | ersatz/bon | Umtausch im Laden, Kassenbon (Ersatz, Entwurf in Buffer) |
 | 3.1. 09:00 | ersatz/kamel | Kamel Balu, VG Stuttgart (Ersatz, eingeplant, am 30.12. geprüft) |
@@ -121,6 +138,6 @@ Am 30.12. auf Wunsch des Inhabers umsortiert: Trends, Memes und Geschichten zuer
 | 1.1. 20:00 | geist | Flaschengeist nimmt Wünsche für 2027 wörtlich, 18 Punkte in Flensburg, § 133 BGB (Entwurf in Buffer) |
 | 3.1. 13:00 | automat | Snackautomat hat sonntags frei, BayVGH 22 CS 26.1562 (eingeplant, Beschluss am 30.12. geprüft) |
 | 31.12. 13:00 | zehen | Zehen im Takt krümmen, links Gutachtenstil, rechts Urteilsstil (Werbung, Entwurf in Buffer) |
-| 7.1. 06:00 | ich | Ich 2026 liest Lösungen, ich 2027 schreibt selbst, Strichmännchen im Splitscreen (Werbung, Entwurf in Buffer) |
-| 7.1. 13:00 | dick | Dicker Kommentar auf der Waage: nicht dick, kommentiert, Papiertheater (Entwurf in Buffer) |
-| 7.1. 22:00 | flirt | Kreide flirtet mit Schwamm, Antrag und verspätete Annahme, §§ 145, 147, 150 BGB (Entwurf in Buffer) |
+| 5.1. 06:00 | ich | Ich 2026 liest Lösungen, ich 2027 schreibt selbst, Strichmännchen im Splitscreen (Werbung, Entwurf in Buffer) |
+| 6.1. 06:00 | dick | Dicker Kommentar auf der Waage: nicht dick, kommentiert, Papiertheater (Entwurf in Buffer) |
+| 5.1. 22:00 | flirt | Kreide flirtet mit Schwamm, Antrag und verspätete Annahme, §§ 145, 147, 150 BGB (Entwurf in Buffer) |
