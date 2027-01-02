@@ -5,7 +5,7 @@ import { istEmail } from "@/lib/email";
 import { fehler } from "@/lib/llm/route-helfer";
 import { clientIp, pruefeRateLimit } from "@/lib/ratelimit";
 import { WARTELISTE_TEXT } from "@/lib/start";
-import { wartelisteMail } from "@/lib/warteliste";
+import { wartelisteMail, wartelisteMelden } from "@/lib/warteliste";
 import { istWegwerfAdresse, WEGWERF_TEXT } from "@/lib/wegwerf";
 
 export const runtime = "nodejs";
@@ -40,5 +40,9 @@ async function perLink(req: Request, tun: (token: string) => Promise<boolean>) {
   if (!(await pruefeRateLimit(`warteliste-link:${clientIp(req)}`, 60)).ok) return fehler("Zu viele Anfragen. Bitte versuche es in einer Stunde erneut.", 429);
   return (await tun(token)) ? NextResponse.json({ ok: true }) : fehler("Diesen Eintrag gibt es nicht mehr. Trag dich einfach neu ein.", 404);
 }
-export const PUT = (req: Request) => perLink(req, (t) => store().wartelisteBestaetigen(t));
+export const PUT = (req: Request) => perLink(req, async (t) => {
+  const r = await store().wartelisteBestaetigen(t);
+  if (r?.neu) await wartelisteMelden();
+  return !!r;
+});
 export const DELETE = (req: Request) => perLink(req, async (t) => (await store().wartelisteAbmelden(t), true));

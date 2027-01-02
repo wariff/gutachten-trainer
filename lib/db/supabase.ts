@@ -305,8 +305,8 @@ export function supabaseStore(url: string, serviceKey: string): Store {
       return { token: r!.token, bestaetigt: !!r!.bestaetigt_am, neu };
     },
     async wartelisteBestaetigen(token) {
-      ok(await db.from("warteliste").update({ bestaetigt_am: new Date().toISOString() }).eq("token", token).is("bestaetigt_am", null));
-      return !!ok(await db.from("warteliste").select("token").eq("token", token).maybeSingle());
+      const neu = (ok(await db.from("warteliste").update({ bestaetigt_am: new Date().toISOString() }).eq("token", token).is("bestaetigt_am", null).select("token")) ?? []).length > 0;
+      return neu || ok(await db.from("warteliste").select("token").eq("token", token).maybeSingle()) ? { neu } : null;
     },
     async wartelisteAbmelden(token) {
       ok(await db.from("warteliste").delete().eq("token", token));

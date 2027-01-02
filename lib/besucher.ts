@@ -32,8 +32,13 @@ export const kennung = (tag: string, ip: string, ua: string) => createHmac("sha2
 
 /** Feste Liste, damit niemand über die Adresse beliebige Einträge erzeugt. Kürzel gelten für ?utm_source=… */
 const QUELLEN: [string, RegExp, RegExp][] = [
+  // Bezahlte Anzeigen: nur über den eigenen Link erkennbar, deshalb nie über die verweisende Seite.
+  ["TikTok-Anzeige", /^(tiktok|tt)[-_]ads?$/, /^$/],
+  ["Instagram-Anzeige", /^(instagram|ig)[-_]ads?$/, /^$/],
+  ["Facebook-Anzeige", /^(facebook|fb|meta)[-_]ads?$/, /^$/],
   ["TikTok", /^(tiktok|tt)$/, /(^|\.)tiktok\.com$/],
   ["Instagram", /^(instagram|ig)$/, /(^|\.)instagram\.com$/],
+  ["Facebook", /^(facebook|fb)$/, /(^|\.)facebook\.com$/],
   ["YouTube", /^(youtube|yt)$/, /(^|\.)(youtube\.com|youtu\.be)$/],
   ["Reddit", /^reddit$/, /(^|\.)(reddit\.com|redd\.it)$|^com\.reddit\./],
   ["WhatsApp", /^(whatsapp|wa)$/, /(^|\.)whatsapp\.com$|^com\.whatsapp/],

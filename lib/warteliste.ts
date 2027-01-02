@@ -1,3 +1,4 @@
+import { BETREIBER } from "./betreiber";
 import { store } from "./db";
 import { mailSenden } from "./mail";
 import { SEITE_URL } from "./seite";
@@ -38,4 +39,15 @@ export function wartelisteMail(email: string, token: string, bestaetigt: boolean
   const klein = "Du hast dich nicht eingetragen? Dann ignoriere diese Mail. Ohne Bestätigung löschen wir deine Adresse nach 14 Tagen.";
   return mailSenden(email, "Bestätige deinen Platz auf der Warteliste", `${text}\n\nPlatz bestätigen: ${link}\n\n${klein}`,
     html("Bestätige deinen Platz", text, "Platz bestätigen", link, klein));
+}
+
+/** Hinweis an den Betreiber bei jeder neuen Bestätigung, ohne die Adresse. Fehler stören die Bestätigung nicht. */
+export async function wartelisteMelden(): Promise<void> {
+  try {
+    const n = (await store().wartelisteListe()).length;
+    await mailSenden(BETREIBER.email, `Neu auf der Warteliste (${n} insgesamt)`,
+      `Gerade hat sich jemand auf die Warteliste eingetragen und die Adresse bestätigt.\n\nBestätigte Einträge insgesamt: ${n}\n\nZur Übersicht: ${SEITE_URL}/admin`);
+  } catch (e) {
+    console.error("Warteliste, Hinweis an den Betreiber:", (e as Error).message);
+  }
 }

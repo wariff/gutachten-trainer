@@ -38,6 +38,16 @@ describe("Besucherzähler", () => {
     expect(quelle("<script>", "https://nichtgoogle.com.example", "Safari", h)).toBe("Andere Seite");
     expect(quelle(5, "kaputt", "Safari", h)).toBe("direkt");
   });
+  it("trennt bezahlte Anzeigen von normalen Besuchen", () => {
+    const h = "gutachten-trainer.de";
+    expect(quelle("tiktok-ads", "https://www.tiktok.com", "musical_ly", h)).toBe("TikTok-Anzeige");
+    expect(quelle("TT_AD", "", "Safari", h)).toBe("TikTok-Anzeige");
+    expect(quelle("instagram-ads", "https://l.instagram.com", "Instagram", h)).toBe("Instagram-Anzeige");
+    expect(quelle("facebook-ads", "https://l.facebook.com", "Safari", h)).toBe("Facebook-Anzeige");
+    expect(quelle(undefined, "https://www.tiktok.com", "musical_ly", h)).toBe("TikTok");
+    expect(quelle(undefined, "https://l.facebook.com", "Safari", h)).toBe("Facebook");
+    expect(quelle("tiktok-adsx", "", "Safari", h)).toBe("Andere Seite");
+  });
   it("zählt je Tag nur die erste Quelle und rechnet neue Konten zu", async () => {
     await zaehlen("/", "1.1.1.1", "Safari", T2, "TikTok");
     await zaehlen("/faelle", "1.1.1.1", "Safari", T2, "Google");
